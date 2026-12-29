@@ -70,5 +70,5 @@ delivery, relay delivery, battery use.
 
 ## Licence
 
-[MPL-2.0](LICENSE), the same as Columba. Source for every release is in this repository.
+[MPL-2.0](LICENSE.md), the same as Columba. Source for every release is in this repository.
 For Columba itself, see the [original project](https://github.com/torlando-tech/columba).
