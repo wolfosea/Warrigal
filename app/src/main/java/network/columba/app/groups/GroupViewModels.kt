@@ -17,7 +17,9 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import network.columba.app.data.db.dao.PeerIconDao
+import network.columba.app.data.db.dao.ReceivedLocationDao
 import network.columba.app.data.db.entity.PeerIconEntity
+import network.columba.app.repository.SettingsRepository
 import network.columba.app.data.groups.GroupDeliveryEntity
 import network.columba.app.data.groups.GroupEntity
 import network.columba.app.data.groups.GroupMemberEntity
@@ -36,6 +38,9 @@ data class GroupChatState(
     val deliveries: Map<String, List<GroupDeliveryEntity>> = emptyMap(),
     val icons: Map<String, PeerIconEntity> = emptyMap(),
     val myHash: String = "",
+    /** Location sharing is switched on here, or someone in the group is sharing. */
+    val showLocations: Boolean = false,
+    val sharingCount: Int = 0,
 ) {
     val isAdmin: Boolean get() = group != null && group.adminHash == myHash
 
@@ -53,6 +58,8 @@ class GroupsViewModel
         private val identities: IdentityRepository,
         private val peerIcons: PeerIconDao,
         private val active: ActiveConversationManager,
+        private val locations: ReceivedLocationDao,
+        private val settings: SettingsRepository,
     ) : ViewModel() {
         private val dao = GroupsDatabase.get(context).dao()
 
@@ -86,6 +93,13 @@ class GroupsViewModel
                         icons = members.mapNotNull { peerIcons.getIcon(it.memberHash) }.associateBy { it.destinationHash },
                         myHash = identity.destinationHash,
                     )
+                }.combine(
+                    combine(locations.getLatestLocationsPerSender(), settings.locationSharingEnabledFlow) { seen, on ->
+                        seen.map { it.senderHash.lowercase() }.toSet() to on
+                    },
+                ) { state, (seen, on) ->
+                    val sharing = state.members.count { it.memberHash != state.myHash && it.memberHash in seen }
+                    state.copy(showLocations = on || sharing > 0, sharingCount = sharing)
                 }
             }
 

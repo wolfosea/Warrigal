@@ -8,6 +8,7 @@ import network.columba.app.ui.screens.MapScreen
 import network.columba.app.viewmodel.MapActions
 import network.columba.app.viewmodel.MapUiState
 import network.columba.app.viewmodel.MapViewModel
+import network.columba.app.viewmodel.UiMessage
 
 /**
  * :app-resident binding for the Map destination: collects the [MapViewModel]
@@ -34,6 +35,8 @@ internal fun MapBinding(
     onPermissionSheetDismissed: () -> Unit,
     permissionCardDismissed: Boolean,
     onPermissionCardDismissed: () -> Unit,
+    // Set for a group's map, address to name: only these people are shown, under those names.
+    groupMembers: Map<String, String>? = null,
 ) {
     val mapState by mapViewModel.state.collectAsStateWithLifecycle()
     val contacts by mapViewModel.contacts.collectAsStateWithLifecycle()
@@ -46,7 +49,17 @@ internal fun MapBinding(
             MapUiState(
                 userLocation = mapState.userLocation,
                 hasLocationPermission = mapState.hasLocationPermission,
-                contactMarkers = mapState.contactMarkers,
+                contactMarkers =
+                    if (groupMembers == null) {
+                        mapState.contactMarkers
+                    } else {
+                        // A member who is not a contact still shows under the name the group knows.
+                        mapState.contactMarkers.mapNotNull { marker ->
+                            groupMembers[marker.destinationHash.lowercase()]?.let { name ->
+                                if (name.isEmpty()) marker else marker.copy(displayName = UiMessage.Raw(name))
+                            }
+                        }
+                    },
                 isLoading = mapState.isLoading,
                 contactMarkersReady = mapState.contactMarkersReady,
                 isSharing = mapState.isSharing,
@@ -61,10 +74,10 @@ internal fun MapBinding(
                 defaultRegionCenter = mapState.defaultRegionCenter,
                 defaultRegionLoaded = mapState.defaultRegionLoaded,
                 lastCameraPosition = mapState.lastCameraPosition,
-                interfaceMarkers = mapState.interfaceMarkers,
+                interfaceMarkers = if (groupMembers == null) mapState.interfaceMarkers else emptyList(),
                 interfaceFilterEnabled = mapState.interfaceFilterEnabled,
                 contacts = contacts,
-                filteredInterfaceMarkers = filteredInterfaceMarkers,
+                filteredInterfaceMarkers = if (groupMembers == null) filteredInterfaceMarkers else emptyList(),
                 pendingFocusContact = pendingFocusContact,
                 mapStylePreference = mapStylePreference,
             ),
@@ -74,7 +87,9 @@ internal fun MapBinding(
                 onPermissionResult = mapViewModel::onPermissionResult,
                 updateUserLocation = mapViewModel::updateUserLocation,
                 refreshDefaultRegion = mapViewModel::refreshDefaultRegion,
-                saveCameraPosition = mapViewModel::saveCameraPosition,
+                saveCameraPosition = { latitude, longitude, zoom ->
+                    if (groupMembers == null) mapViewModel.saveCameraPosition(latitude, longitude, zoom)
+                },
                 clearCameraPosition = mapViewModel::clearCameraPosition,
                 consumePendingFocus = mapViewModel::consumePendingFocus,
                 startSharing = mapViewModel::startSharing,
@@ -100,5 +115,6 @@ internal fun MapBinding(
         permissionCardDismissed = permissionCardDismissed,
         onPermissionCardDismissed = onPermissionCardDismissed,
         locationSharingMessage = mapViewModel.locationSharingMessage,
+        groupView = groupMembers != null,
     )
 }

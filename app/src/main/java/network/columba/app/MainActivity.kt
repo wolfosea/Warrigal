@@ -1411,6 +1411,7 @@ fun ColumbaNavigation(
             "voice_call/",
             "incoming_call/",
             "interface_stats/",
+            "group_map/",
         )
     val shouldShowBottomNav =
         currentRoute != null &&
@@ -1658,6 +1659,20 @@ fun ColumbaNavigation(
                                     onOpen = { groupId, name ->
                                         navController.navigate("messaging/$groupId/${Uri.encode(name)}")
                                     },
+                                )
+                            }
+
+                            appComposable(
+                                AppDestination.GROUP_MAP,
+                                arguments = listOf(navArgument("groupId") { type = NavType.StringType }),
+                            ) { backStackEntry ->
+                                network.columba.app.groups.GroupLocationsScreen(
+                                    groupId = backStackEntry.arguments?.getString("groupId").orEmpty(),
+                                    onBack = { navController.popBackStack() },
+                                    onNavigateToConversation = { destinationHash ->
+                                        navController.navigate("messaging/${Uri.encode(destinationHash)}/Contact")
+                                    },
+                                    onNavigateToOfflineMaps = { navController.navigate("offline_maps") },
                                 )
                             }
 
@@ -3073,6 +3088,7 @@ fun ColumbaNavigation(
                                     destinationHash = destinationHash,
                                     name = peerName,
                                     onBack = { navController.popBackStack() },
+                                    onShowLocations = { navController.navigate("group_map/${Uri.encode(destinationHash)}") },
                                 ) {
                                     MessagingBinding(
                                         destinationHash = destinationHash,

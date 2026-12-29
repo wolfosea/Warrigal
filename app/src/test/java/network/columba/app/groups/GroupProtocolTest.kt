@@ -121,6 +121,7 @@ class GroupProtocolTest {
                 relay = admin,
                 server = TeamConfig.Server("192.168.1.2", 4242),
                 radio = TeamConfig.Radio(925_875_000, 250_000, 9, 5, 17),
+                locationSharing = true,
             )
         assertEquals(good, TeamConfig.parse(good.encode()))
         assertNull(TeamConfig.parse(good.copy(radio = good.radio?.copy(txPower = 30)).encode()))

@@ -34,6 +34,9 @@ import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.AttachFile
 import androidx.compose.material.icons.filled.Photo
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.LocationOn
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material3.AlertDialog
@@ -97,7 +100,7 @@ private fun senderOf(message: Message, myHash: String): String =
 
 @Composable
 @Suppress("LongMethod", "CyclomaticComplexMethod")
-fun GroupChatScreen(groupId: String, name: String, onBack: () -> Unit) {
+fun GroupChatScreen(groupId: String, name: String, onBack: () -> Unit, onShowLocations: () -> Unit) {
     val viewModel: GroupsViewModel = hiltViewModel()
     val flow = remember(groupId) { viewModel.chat(groupId) }
     val state by flow.collectAsStateWithLifecycle(GroupChatState())
@@ -125,6 +128,13 @@ fun GroupChatScreen(groupId: String, name: String, onBack: () -> Unit) {
     Scaffold(
         topBar = {
             BackTopBar(state.group?.name ?: name, onBack) {
+                if (state.showLocations && state.group?.state == GroupRules.STATE_ACTIVE) {
+                    IconButton(onClick = onShowLocations) {
+                        BadgedBox(badge = { if (state.sharingCount > 0) Badge { Text("${state.sharingCount}") } }) {
+                            Icon(Icons.Default.LocationOn, contentDescription = "Group locations")
+                        }
+                    }
+                }
                 IconButton(
                     onClick = {
                         viewModel.loadContacts()

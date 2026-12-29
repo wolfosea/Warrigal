@@ -143,6 +143,7 @@ enum class AppDestination(
     NEW_MESSAGE("new_message"),
     GROUPS("groups"),
     TEAM("team"),
+    GROUP_MAP("group_map/{groupId}", "group_map/0123456789abcdef0123456789abcdef"),
     INCOMING_CALL("incoming_call/{identityHash}", "incoming_call/0123456789abcdef"),
 }
 

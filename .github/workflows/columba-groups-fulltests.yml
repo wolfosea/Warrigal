@@ -1,0 +1,43 @@
+name: Columba Groups full tests
+
+# The whole of the upstream unit test suite, to catch anything the fork's changes broke.
+on:
+  push:
+    branches: [ columba-groups ]
+    paths: [ 'app/**', 'data/**', 'ui/**', 'rns-host/**', '.github/workflows/columba-groups-fulltests.yml' ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: columba-groups-fulltests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: app
+            tasks: ':app:testNoSentryPythonBackendDebugUnitTest'
+          - name: modules
+            tasks: ':rns-host:testPythonBackendDebugUnitTest :data:testDebugUnitTest :ui:testDebugUnitTest'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v6.5.0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - run: |
+          chmod +x gradlew
+          ./gradlew ${{ matrix.tasks }} --continue --max-workers=4

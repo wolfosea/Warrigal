@@ -1,14 +1,30 @@
 """A second person, played by real RNS and LXMF on the test machine."""
 import json
 import os
+import struct
 import tempfile
 import time
 
 import LXMF
 import RNS
+from RNS.vendor import umsgpack
 
 GROUP = "columba.group/1"
 TEAM = "columba.team/1"
+
+
+def position(packed):
+    """Latitude and longitude from a Sideband-format location update."""
+    where = umsgpack.unpackb(packed)[2]
+    return [struct.unpack("!i", where[0])[0] / 1e6, struct.unpack("!i", where[1])[0] / 1e6]
+
+
+def telemetry(latitude, longitude):
+    now = int(time.time())
+    number = lambda value: struct.pack("!i", int(value))
+    where = [number(latitude * 1e6), number(longitude * 1e6), number(0), struct.pack("!I", 0), number(0),
+             struct.pack("!H", 500), now]
+    return umsgpack.packb({1: now, 2: where})
 
 
 class Peer:
@@ -57,6 +73,8 @@ class Peer:
             "source": message.source_hash.hex(),
             "fields": sorted(key for key in fields),
             "audio": len(fields[7][1]) if 7 in fields else 0,
+            "position": position(fields[2]) if 2 in fields else None,
+            "cease": bool(0xFD in fields and umsgpack.unpackb(fields[0xFD]).get("cease")),
         }
         print(f"[peer] received {entry}", flush=True)
         self.inbox.append(entry)
@@ -77,11 +95,13 @@ class Peer:
             time.sleep(1)
         raise AssertionError(f"the test contact never received: {what}")
 
-    def send(self, content, kind=None, data=None):
+    def send(self, content, kind=None, data=None, location=None):
         target = bytes.fromhex(self.app)
         identity = RNS.Identity.recall(target)
         destination = RNS.Destination(identity, RNS.Destination.OUT, RNS.Destination.SINGLE, "lxmf", "delivery")
         fields = {0xFB: kind, 0xFC: json.dumps(data)} if kind else {}
+        if location:
+            fields = {2: telemetry(*location)}
         message = LXMF.LXMessage(
             destination, self.destination, content, fields=fields, desired_method=LXMF.LXMessage.DIRECT
         )

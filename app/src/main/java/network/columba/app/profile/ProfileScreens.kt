@@ -46,8 +46,8 @@ import network.columba.app.groups.ErrorDialog
 
 private const val ADMIN_CAN_CHANGE =
     "Your admin will be able to change: the message relay, delivery method, blocking of unknown senders, " +
-        "announce timing, a server connection, and your radio settings. They cannot read your messages, " +
-        "see your location through this, or take your identity."
+        "announce timing, a server connection, your radio settings, and whether location sharing is switched on. " +
+        "They cannot read your messages, start sharing your location, or take your identity."
 
 /** Asked once, on top of everything, until a choice is made. */
 @Composable
@@ -245,6 +245,7 @@ private fun PushForm(enabled: Boolean, onSend: (TeamConfig) -> Unit, onProblem: 
     var hours by remember { mutableStateOf("") }
     var pin by remember { mutableStateOf("") }
     var block by remember { mutableStateOf(false) }
+    var share by remember { mutableStateOf(false) }
 
     Text("Settings to send", style = MaterialTheme.typography.titleMedium)
     Text("Leave a box empty to leave that setting alone.", style = MaterialTheme.typography.bodySmall)
@@ -262,6 +263,10 @@ private fun PushForm(enabled: Boolean, onSend: (TeamConfig) -> Unit, onProblem: 
     Row(verticalAlignment = Alignment.CenterVertically) {
         Switch(checked = block, onCheckedChange = { block = it })
         Text("Block messages from strangers", Modifier.padding(start = 12.dp))
+    }
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Switch(checked = share, onCheckedChange = { share = it })
+        Text("Allow location sharing", Modifier.padding(start = 12.dp))
     }
     Button(
         enabled = enabled,
@@ -292,6 +297,7 @@ private fun PushForm(enabled: Boolean, onSend: (TeamConfig) -> Unit, onProblem: 
                         sequence = System.currentTimeMillis(),
                         relay = relay.trim().lowercase().ifEmpty { null },
                         blockUnknown = block.takeIf { it },
+                        locationSharing = share.takeIf { it },
                         announceHours = hours.trim().toIntOrNull(),
                         server = server,
                         radio = radio,

@@ -19,6 +19,8 @@ data class TeamConfig(
     val server: Server? = null,
     val radio: Radio? = null,
     val exitPinHash: String? = null,
+    /** Turns the phone's location sharing switch on or off. It never starts a share by itself. */
+    val locationSharing: Boolean? = null,
 ) {
     data class Server(val host: String, val port: Int)
 
@@ -44,6 +46,7 @@ data class TeamConfig(
             )
         }
         exitPinHash?.let { json.put("pin", it) }
+        locationSharing?.let { json.put("share", it) }
         return json.toString()
     }
 
@@ -69,6 +72,7 @@ data class TeamConfig(
                                 Radio(it.getLong("freq"), it.getInt("bw"), it.getInt("sf"), it.getInt("cr"), it.getInt("tx"))
                             },
                         exitPinHash = json.optString("pin").ifEmpty { null },
+                        locationSharing = if (json.has("share")) json.getBoolean("share") else null,
                     )
                 config.takeIf { it.isValid() }
             } catch (_: JSONException) {

@@ -386,6 +386,10 @@ class GroupService
             dao.putDelivery(delivery.copy(lxmfHash = hash, status = status, lastAttempt = now))
         }
 
+        /** Location updates go straight to each member, so their keys must be known first. */
+        suspend fun prepareMembers(memberHashes: List<String>) =
+            withContext(Dispatchers.IO) { memberHashes.forEach { runCatching { introduce(it) } } }
+
         /** Members need not know each other, so give the network stack the key from the roster. */
         private suspend fun introduce(memberHash: String) {
             val destination = HexCodec.decodeStrict(memberHash)

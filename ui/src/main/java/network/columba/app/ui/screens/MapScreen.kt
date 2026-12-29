@@ -126,6 +126,7 @@ import org.maplibre.android.MapLibre
 import org.maplibre.android.camera.CameraPosition
 import org.maplibre.android.camera.CameraUpdateFactory
 import org.maplibre.android.geometry.LatLng
+import org.maplibre.android.geometry.LatLngBounds
 import org.maplibre.android.location.LocationComponentActivationOptions
 import org.maplibre.android.location.modes.CameraMode
 import org.maplibre.android.location.modes.RenderMode
@@ -218,6 +219,8 @@ internal fun MapPollingLifecycleBinding(onPollingOwnerResumed: (Any, Boolean) ->
  * - Share location functionality
  * - Contact detail bottom sheets
  */
+private const val GROUP_MAP_PADDING_PX = 160
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MapScreen(
@@ -252,6 +255,8 @@ fun MapScreen(
     // One-shot location-sharing feedback events (side effect stays in the
     // screen; call site forwards the VM flow).
     locationSharingMessage: Flow<UiMessage> = emptyFlow(),
+    // A group's map frames its members and leaves sharing to the screen around it.
+    groupView: Boolean = false,
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -589,10 +594,33 @@ fun MapScreen(
         }
     }
 
+    // Group map: fit everyone who is sharing, again whenever someone new appears.
+    var framed by remember { mutableStateOf(emptySet<String>()) }
+    LaunchedEffect(mapLibreMap, state.contactMarkers, groupView) {
+        val map = mapLibreMap ?: return@LaunchedEffect
+        if (!groupView) return@LaunchedEffect
+        val present = state.contactMarkers.map { it.destinationHash }.toSet()
+        if (present.isEmpty() || framed.containsAll(present)) return@LaunchedEffect
+        val points = state.contactMarkers.map { LatLng(it.latitude, it.longitude) }.toMutableList()
+        state.userLocation?.let { points.add(LatLng(it.latitude, it.longitude)) }
+        val update =
+            if (points.distinct().size == 1) {
+                CameraUpdateFactory.newLatLngZoom(points.first(), 14.0)
+            } else {
+                val bounds = LatLngBounds.Builder().apply { points.forEach { include(it) } }.build()
+                CameraUpdateFactory.newLatLngBounds(bounds, GROUP_MAP_PADDING_PX)
+            }
+        map.animateCamera(update)
+        framed = present
+        hasInitiallyCentered = true
+        isInitialPositionSet = true
+    }
+
     // Animate camera to default region center when it changes (e.g., after setting a favorite)
     LaunchedEffect(state.defaultRegionCenter, mapLibreMap) {
         val map = mapLibreMap ?: return@LaunchedEffect
         val center = state.defaultRegionCenter ?: return@LaunchedEffect
+        if (groupView) return@LaunchedEffect
         if (hasInitiallyCentered) {
             val cameraPosition =
                 CameraPosition
@@ -1377,7 +1405,7 @@ fun MapScreen(
         )
 
         // Sharing status chip (shown when actively sharing)
-        if (state.isSharing && state.activeSessions.isNotEmpty()) {
+        if (!groupView && state.isSharing && state.activeSessions.isNotEmpty()) {
             SharingStatusChip(
                 sharingWithCount = state.activeSessions.size,
                 onStopAllClick = { actions.stopSharing() },
@@ -1470,7 +1498,7 @@ fun MapScreen(
             // Bottom row: optional Send/Request Now + Share/Stop Location
             // Group telemetry sending counts as "sharing" for the Stop button
             val isAnySharingActive = state.isSharing || state.isTelemetrySendEnabled
-            Row(
+            if (!groupView) Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {

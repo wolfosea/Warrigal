@@ -173,7 +173,7 @@ def team_member(peer):
     peer.expect("the join request", lambda e: e["type"] == TEAM and e["data"]["k"] == "enrol")
     phone.tap("OK", 10, required=False)
     sequence = int(time.time() * 1000)
-    peer.send("[settings]", TEAM, {"k": "config", "seq": sequence, "announceHours": 2, "blockUnknown": False})
+    peer.send("[settings]", TEAM, {"k": "config", "seq": sequence, "announceHours": 2, "blockUnknown": False, "share": True})
     peer.expect(
         "the settings acknowledgement",
         lambda e: e["type"] == TEAM and e["data"]["k"] == "ack" and e["data"]["seq"] == sequence,
@@ -312,11 +312,16 @@ def team_admin(peer):
     phone.tap("Announce every.*")
     phone.type_text("3")
     phone.back()
+    scroll_to("Allow location sharing")
+    label = phone.find("Allow location sharing")
+    phone.adb("shell", "input", "tap", "100", str(label["y"]))
+    time.sleep(1)
     scroll_to("Send to accepted members")
     phone.shot("adminform")
     phone.tap("Send to accepted members")
     config = peer.expect("the admin's settings", lambda e: e["type"] == TEAM and e["data"]["k"] == "config")
     assert config["verified"] and config["data"]["announceHours"] == 3, config
+    assert config["data"].get("share") is True, config
     peer.send("[Team settings applied]", TEAM, {"k": "ack", "seq": config["data"]["seq"]})
     for _ in range(4):
         if phone.wait("Settings applied", 8):
@@ -383,6 +388,35 @@ def three_people(peer):
     phone.shot("three")
 
 
+def locations(peer):
+    # The test phone and Alex are a few hundred metres apart in central Sydney.
+    phone.adb("emu", "geo", "fix", "151.2093", "-33.8688")
+    open_group("Family")
+    peer.send("", location=(-33.8650, 151.2100))
+    has("Group locations")
+    phone.tap("Group locations")
+    has("Family locations", 30)
+    phone.tap("Enable HTTP.*", 8, required=False)
+    phone.adb("emu", "geo", "fix", "151.2093", "-33.8688")
+    has("Alex \u00b7 (?!not sharing).*")
+    has("Sam \u00b7 not sharing")
+    peer.mark()
+    phone.tap("Share my location")
+    phone.shot("shareduration")
+    phone.tap("Start Sharing")
+    phone.adb("emu", "geo", "fix", "151.2095", "-33.8690")
+    update = peer.expect("the phone's location", lambda e: e["position"] and not e["cease"], 180)
+    assert abs(update["position"][0] + 33.87) < 0.05 and abs(update["position"][1] - 151.21) < 0.05, update["position"]
+    has("Stop sharing")
+    time.sleep(15)
+    phone.shot("groupmap")
+    phone.tap("Stop sharing")
+    peer.expect("the stop notice", lambda e: e["cease"], 120)
+    has("Share my location")
+    phone.back()
+    has("Group members")
+
+
 def leave_and_decline(peer):
     open_group("Campers")
     peer.mark()
@@ -423,6 +457,7 @@ def main():
     step("be a team admin", lambda: team_admin(peer))
     step("send a picture", lambda: picture(peer))
     step("three people in one group", lambda: three_people(peer))
+    step("group map, share and stop sharing location", lambda: locations(peer))
     step("leave one group and decline another", lambda: leave_and_decline(peer))
 
 

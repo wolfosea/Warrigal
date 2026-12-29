@@ -147,6 +147,7 @@ class TeamManager
                 settings.saveAutoAnnounceIntervalHours(it)
                 settings.saveAutoAnnounceEnabled(true)
             }
+            config.locationSharing?.let { settings.saveLocationSharingEnabled(it) }
             var restart = false
             config.server?.let {
                 applyServer(it)
