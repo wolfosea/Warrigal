@@ -79,6 +79,24 @@ someone who can't be reached right now.
 - Choosing **No group relay** later leaves members' relay setting as it is.
 - The relay phone keeps up to 50 MB and can't read the messages in it.
 
+### Setting up a server relay: lower its stamp cost
+
+A relay asks each sender to do a little computing per message (the "stamp"). Columba still
+uses the older, slower stamp method, and current relay software asks for 22.5 by default.
+That is many minutes per message on a phone. Set it to 16 on your relay, in `~/.lxmd/config`:
+
+```
+[propagation]
+enable_node = yes
+propagation_stamp_cost_target = 16
+```
+
+Restart `lxmd` afterwards. Tested with LXMF 1.3.2: at 16 the message was sent in seconds
+and collected by the recipient. The same applies to any public relay that uses the default.
+
+The phone relay works between Columba Teams phones. Apps on newer LXMF (some desktop and
+other apps) may have their messages rejected by it.
+
 ## Group locations
 
 A **pin icon** appears at the top of a group chat when location sharing is on in your
