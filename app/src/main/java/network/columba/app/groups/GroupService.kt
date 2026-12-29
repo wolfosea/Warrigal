@@ -527,7 +527,8 @@ class GroupService
             )
         }
 
-        suspend fun contactList() = contacts.getEnrichedContacts().first()
+        /** People who can be picked. The message relay is a contact too, but not a person. */
+        suspend fun contactList() = contacts.getEnrichedContacts().first().filterNot { it.isMyRelay }
 
         private fun newId(): String = UUID.randomUUID().toString().replace("-", "")
 

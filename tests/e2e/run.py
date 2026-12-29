@@ -366,6 +366,13 @@ def three_people(peer):
         time.sleep(3)
     go_to("Chats")
     add_contact(second)
+    go_to("Contacts")
+    # The name comes from an announce, and one can be missed.
+    for _ in range(10):
+        if phone.wait("Sam", 6):
+            break
+        second.announce()
+    has("Sam", 6)
     open_group("Family")
     peer.mark()
     phone.tap("Group members")
@@ -452,10 +459,13 @@ def rename(peer):
     phone.tap("Search icons")
     phone.type_text("star")
     time.sleep(2)
-    # Each icon in the grid is one glyph from the icon font.
-    glyphs = [n for n in phone.nodes() if len(n["label"]) == 1 and ord(n["label"]) > 0xE000]
-    assert glyphs, "no icons to pick"
-    phone.adb("shell", "input", "tap", str(glyphs[-1]["x"]), str(glyphs[-1]["y"]))
+    # The grid's glyphs have no readable label, so tap the first cell under the count.
+    phone.adb("shell", "input", "keyevent", "KEYCODE_ENTER")
+    time.sleep(2)
+    count = phone.wait(r"\d+ icons", 15)
+    edge = phone.wait("Search", 5)
+    assert count and edge, "no search results"
+    phone.adb("shell", "input", "tap", str(edge["x"]), str(count["y"] + 100))
     time.sleep(1)
     phone.shot("pickicon")
     phone.tap("Save")
