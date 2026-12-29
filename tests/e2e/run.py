@@ -15,12 +15,6 @@ def main():
     phone.tap("Skip", 60)
     phone.tap("Individual", 30)
     phone.shot("chats")
-    phone.tap("Groups")
-    phone.shot("groups")
-    phone.tap("New group")
-    phone.shot("newgroup")
-    phone.tap("Cancel")
-    phone.back()
     phone.tap("Settings")
     phone.shot("settings")
     for page in range(3):

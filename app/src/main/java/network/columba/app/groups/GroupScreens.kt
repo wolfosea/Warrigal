@@ -72,7 +72,7 @@ fun GroupsScreen(onBack: () -> Unit, onOpen: (groupId: String, name: String) -> 
                     viewModel.loadContacts()
                     creating = true
                 },
-                icon = { Icon(Icons.Default.Add, contentDescription = null) },
+                icon = { Icon(Icons.Default.Add, contentDescription = "New group") },
                 text = { Text("New group") },
             )
         },
@@ -82,14 +82,15 @@ fun GroupsScreen(onBack: () -> Unit, onOpen: (groupId: String, name: String) -> 
                 "No groups yet. Add your family to Contacts first, then tap New group.",
                 modifier = Modifier.padding(padding).padding(24.dp),
             )
-        }
-        LazyColumn(Modifier.fillMaxSize().padding(padding)) {
-            items(groups, key = { it.groupId }) { group ->
-                ListItem(
-                    headlineContent = { Text(group.name) },
-                    supportingContent = { Text(stateLabel(group.state)) },
-                    modifier = Modifier.clickable { onOpen(group.groupId, group.name) },
-                )
+        } else {
+            LazyColumn(Modifier.fillMaxSize().padding(padding)) {
+                items(groups, key = { it.groupId }) { group ->
+                    ListItem(
+                        headlineContent = { Text(group.name) },
+                        supportingContent = { Text(stateLabel(group.state)) },
+                        modifier = Modifier.clickable { onOpen(group.groupId, group.name) },
+                    )
+                }
             }
         }
     }
