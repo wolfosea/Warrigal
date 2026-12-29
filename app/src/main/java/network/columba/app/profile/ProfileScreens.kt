@@ -291,7 +291,7 @@ private fun PushForm(enabled: Boolean, onSend: (TeamConfig) -> Unit, onProblem: 
                     TeamConfig(
                         sequence = System.currentTimeMillis(),
                         relay = relay.trim().lowercase().ifEmpty { null },
-                        blockUnknown = block,
+                        blockUnknown = block.takeIf { it },
                         announceHours = hours.trim().toIntOrNull(),
                         server = server,
                         radio = radio,

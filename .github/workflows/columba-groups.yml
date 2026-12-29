@@ -33,8 +33,9 @@ jobs:
           chmod +x gradlew
           ./gradlew :app:testNoSentryPythonBackendDebugUnitTest \
             --tests 'network.columba.app.groups.*' --tests 'network.columba.app.profile.*' --stacktrace
-      # With the four signing secrets set, this is a release build that updates
-      # install over. Without them it is a debug build for testing only.
+      # With the four signing secrets set, updates install over the old app.
+      # Without them a throwaway key is made for this build only, so the next
+      # build needs the app uninstalled first.
       - name: Build the APK
         env:
           KEYSTORE_FILE: ${{ secrets.KEYSTORE_FILE }}
@@ -42,11 +43,17 @@ jobs:
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          if [ -n "$KEYSTORE_FILE" ]; then
-            ./gradlew :app:assembleNoSentryPythonBackendRelease --stacktrace
-          else
-            ./gradlew :app:assembleNoSentryPythonBackendDebug --stacktrace
+          if [ -z "$KEYSTORE_FILE" ]; then
+            echo "::warning::No signing key secrets. Using a throwaway key."
+            export KEY_ALIAS=throwaway
+            export KEYSTORE_PASSWORD="$(openssl rand -hex 24)"
+            export KEY_PASSWORD="$KEYSTORE_PASSWORD"
+            keytool -genkeypair -keystore "$RUNNER_TEMP/throwaway.jks" -alias "$KEY_ALIAS" \
+              -storepass "$KEYSTORE_PASSWORD" -keypass "$KEY_PASSWORD" \
+              -keyalg RSA -keysize 2048 -validity 30 -dname "CN=Columba Groups test build"
+            export KEYSTORE_FILE="$(base64 -w0 "$RUNNER_TEMP/throwaway.jks")"
           fi
+          ./gradlew :app:assembleNoSentryPythonBackendRelease --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: columba-groups-apk

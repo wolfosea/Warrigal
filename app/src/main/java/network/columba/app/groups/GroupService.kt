@@ -356,6 +356,7 @@ class GroupService
             val result =
                 runCatching {
                     val source = rnsLxmf.getLxmfIdentity().getOrThrow()
+                    introduce(delivery.memberHash)
                     val fields =
                         mutableMapOf<Int, Any>(
                             GroupWire.FIELD_CUSTOM_TYPE to GroupWire.TYPE_GROUP,
@@ -383,6 +384,15 @@ class GroupService
                 if (result.isFailure) GroupRules.FAILED else earlyStatus.remove(hash) ?: GroupRules.PENDING
             result.exceptionOrNull()?.let { Log.w(TAG, "Could not send a group copy", it) }
             dao.putDelivery(delivery.copy(lxmfHash = hash, status = status, lastAttempt = now))
+        }
+
+        /** Members need not know each other, so give the network stack the key from the roster. */
+        private suspend fun introduce(memberHash: String) {
+            val destination = HexCodec.decodeStrict(memberHash)
+            if (rnsCore.recallIdentity(destination) != null) return
+            val key = dao.allMembers().firstOrNull { it.memberHash == memberHash && it.publicKey.isNotEmpty() } ?: return
+            rnsCore.restoreAnnounceIdentities(listOf(memberHash to HexCodec.decodeStrict(key.publicKey))).getOrThrow()
+            rnsCore.requestPath(destination)
         }
 
         private suspend fun onDelivery(update: DeliveryStatusUpdate) {
