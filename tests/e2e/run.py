@@ -32,7 +32,12 @@ def install():
     apk = sorted(glob.glob("apk/**/*x86_64*.apk", recursive=True))[0]
     phone.adb("install", "-g", apk, check=True)
     phone.adb("shell", "monkey", "-p", phone.PACKAGE, "-c", "android.intent.category.LAUNCHER", "1")
-    phone.tap("Skip", 60)
+    has("Skip", 90)
+    # The first tap can land before the slow virtual phone is ready for it.
+    for _ in range(6):
+        phone.tap("Skip", 5, required=False)
+        if phone.wait("Individual", 10):
+            break
     phone.tap("Individual", 30)
     has("Chats", 30)
 
