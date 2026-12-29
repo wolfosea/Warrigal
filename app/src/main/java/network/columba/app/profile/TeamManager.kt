@@ -93,6 +93,7 @@ class TeamManager
                     runCatching { send(it, JSONObject().put("k", "leave").toString(), "[Left the team]") }
                 }
                 dao.putProfile(ProfileEntity(mode = INDIVIDUAL))
+                dao.clearTeamInbox(Long.MAX_VALUE)
                 true
             }
 

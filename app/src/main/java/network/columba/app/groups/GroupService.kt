@@ -186,7 +186,10 @@ class GroupService
                 val group = dao.group(groupId, me.identityHash) ?: return@withContext
                 val updated = group.copy(state = state)
                 dao.putGroup(updated)
-                val targets = dao.members(groupId, me.identityHash).map { it.memberHash }
+                val members = dao.members(groupId, me.identityHash)
+                members.firstOrNull { it.memberHash == me.destinationHash }
+                    ?.let { dao.putMember(it.copy(joined = kind == GroupWire.Kind.JOIN)) }
+                val targets = members.map { it.memberHash }
                 val rowId = GroupWire.rowId(groupId, me.destinationHash, "${kind.wire}-${newId()}")
                 val envelope = GroupWire.Envelope(kind, groupId, revision = group.revision)
                 val label = if (kind == GroupWire.Kind.JOIN) "joined" else "left"

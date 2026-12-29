@@ -80,7 +80,7 @@ class GroupInbound(
             message.messageHash,
             incoming.sender,
             incoming.me,
-            HexCodec.decode(known.publicKey),
+            HexCodec.decodeStrict(known.publicKey),
         ) == SignatureStatus.VERIFIED
     }
 
@@ -88,6 +88,10 @@ class GroupInbound(
         val envelope = GroupWire.parse(data) ?: return Result.Consumed
         val dao = groups.dao()
         val existing = dao.group(envelope.groupId, incoming.identityHash)
+        if (existing == null && isSomeonesAddress(envelope, incoming)) {
+            Log.w(TAG, "Dropped a group whose id is already an address")
+            return Result.Consumed
+        }
         val members = dao.members(envelope.groupId, incoming.identityHash)
         val known =
             existing?.let { group ->
@@ -104,6 +108,20 @@ class GroupInbound(
                 Result.Consumed
             }
         }
+    }
+
+    /**
+     * A group id shares the chat list with people's addresses. An invite that
+     * reuses one would take over that person's chat, so it is refused.
+     */
+    private suspend fun isSomeonesAddress(envelope: GroupWire.Envelope, incoming: Incoming): Boolean {
+        val id = envelope.groupId
+        return id == incoming.me ||
+            id == incoming.sender ||
+            envelope.members.any { it.hash == id } ||
+            database.contactDao().contactExists(id, incoming.identityHash) ||
+            database.conversationDao().getConversation(id, incoming.identityHash) != null ||
+            database.announceDao().getAnnounce(id) != null
     }
 
     private suspend fun saveRoster(
@@ -140,7 +158,7 @@ class GroupInbound(
 
     /** A key is only kept if it really produces the address it is listed against. */
     private fun matches(hash: String, publicKey: String): Boolean =
-        publicKey.isNotEmpty() && LxmfSignatureVerifier.senderHash(HexCodec.decode(publicKey)) == hash
+        publicKey.isNotEmpty() && LxmfSignatureVerifier.senderHash(HexCodec.decodeStrict(publicKey)) == hash
 
     private suspend fun removed(incoming: Incoming, group: GroupEntity, envelope: GroupWire.Envelope): Result {
         groups.dao().putGroup(group.copy(state = GroupRules.STATE_REMOVED, revision = envelope.revision))

@@ -159,6 +159,24 @@ class GroupInboundTest {
         }
 
     @Test
+    fun inviteCannotTakeOverSomeonesChat() =
+        runBlocking {
+            val takeover =
+                group(
+                    admin,
+                    GroupWire.Envelope(
+                        GroupWire.Kind.ROSTER,
+                        admin,
+                        name = "Family",
+                        revision = 1,
+                        members = listOf(GroupWire.Member(admin, "Dad", ""), GroupWire.Member(me, "Me", "")),
+                    ),
+                )
+            assertEquals(GroupInbound.Result.Consumed, inbound.handle(takeover))
+            assertNull(groups.dao().group(admin, identity))
+        }
+
+    @Test
     fun unverifiedSignatureIsDropped() =
         runBlocking {
             val forged = invite().copy(signatureStatus = SignatureStatus.INVALID)
