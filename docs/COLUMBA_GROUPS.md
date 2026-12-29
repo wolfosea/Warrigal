@@ -78,8 +78,26 @@ announce interval, and blocking strangers. Nothing else can be changed remotely.
 - Groups and team setup are not included in Columba's backup/export.
 - New screens are English only.
 
-## Test on real phones before relying on it
+## What has been tested
 
-None of this has been tried on a phone or over a radio. Check: invite and join,
-text both ways, picture, voice, reaction, delivery ticks, add and remove, leave,
-a phone switched off then back on, data off with radios only, and team settings.
+On a virtual Android phone, talking to a scripted second person over a local
+network (workflow **Columba Groups phone test**):
+
+- Create a group, invitation sent and signed, text both ways, delivery tick.
+- Accept an invitation from someone else.
+- Reactions both ways, voice message sent, remove and add a person.
+- Notification while the app is in the background, and opening it from there.
+- Messages and sending still work after the app is closed and reopened.
+- Team member: join request, receiving settings, settings screen hidden.
+- Team admin: accept a member and send settings.
+
+## Not tested: check on real phones before relying on it
+
+- Anything over LoRa or Bluetooth to a radio.
+- Two real phones together, including a new identity on each.
+- Three or more people, and one of them being out of range.
+- Pictures and files (choosing them uses the phone's own picker).
+- Playing a voice message, and how it sounds.
+- Leaving or declining a group, sending through a relay.
+- Changing the radio or server settings from the admin phone.
+- Battery use.

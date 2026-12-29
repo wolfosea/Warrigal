@@ -218,6 +218,7 @@ def background(peer):
         shown = phone.adb("shell", "dumpsys", "notification", "--noredact")
         time.sleep(3)
     assert "are you there" in shown, "no notification for a group message while the app was in the background"
+    assert "Tester: are you there" in shown, "the notification does not say who wrote"
     phone.adb("shell", "cmd", "statusbar", "expand-notifications")
     time.sleep(2)
     phone.shot("notification")
@@ -278,6 +279,13 @@ def restart(peer):
     phone.shot("restarted")
 
 
+def scroll_to(pattern):
+    for _ in range(5):
+        if phone.find(pattern):
+            return
+        phone.swipe_up()
+
+
 def team_admin(peer):
     go_to("Settings")
     phone.tap("Leave team")
@@ -291,13 +299,11 @@ def team_admin(peer):
     has("Asking to join.*")
     phone.shot("asking")
     phone.tap("Accept")
+    scroll_to("Announce every.*")
     phone.tap("Announce every.*")
     phone.type_text("3")
     phone.back()
-    for _ in range(4):
-        if phone.find("Send to accepted members"):
-            break
-        phone.swipe_up()
+    scroll_to("Send to accepted members")
     phone.tap("Send to accepted members")
     config = peer.expect("the admin's settings", lambda e: e["type"] == TEAM and e["data"]["k"] == "config")
     assert config["verified"] and config["data"]["announceHours"] == 3, config
