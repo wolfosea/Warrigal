@@ -112,7 +112,6 @@ def add_contact(peer):
 
 def create_group(peer):
     go_to("Chats")
-    phone.tap("Groups")
     phone.tap("New group")
     phone.tap("Group name")
     phone.type_text("Family")
@@ -434,10 +433,39 @@ def leave_and_decline(peer):
     peer.expect("declining", lambda e: is_group(e, "leave", group))
     phone.shot("declined")
     go_to("Chats")
+
+
+def rename(peer):
+    open_group("Family")
+    peer.mark()
+    phone.tap("Group members")
+    phone.tap("Rename group")
+    phone.tap("Family")
+    phone.adb("shell", "input", "keyevent", "KEYCODE_MOVE_END")
+    phone.adb("shell", "input", "keyevent", *["KEYCODE_DEL"] * 10)
+    phone.type_text("Home crew")
+    phone.tap("Save")
+    renamed = peer.expect("the new name", lambda e: is_group(e, "roster", peer.group))
+    assert renamed["data"]["n"] == "Home crew", renamed["data"]["n"]
+    peer.mark()
+    phone.tap("Change icon")
+    phone.tap("Search icons")
+    phone.type_text("star")
+    time.sleep(2)
+    # Each icon in the grid is one glyph from the icon font.
+    glyphs = [n for n in phone.nodes() if len(n["label"]) == 1 and ord(n["label"]) > 0xE000]
+    assert glyphs, "no icons to pick"
+    phone.adb("shell", "input", "tap", str(glyphs[-1]["x"]), str(glyphs[-1]["y"]))
+    time.sleep(1)
+    phone.shot("pickicon")
+    phone.tap("Save")
+    pictured = peer.expect("the new icon", lambda e: is_group(e, "roster", peer.group))
+    assert len(pictured["data"]["ic"]) == 3, pictured["data"]
+    phone.tap("Close")
+    phone.shot("renamed")
+    go_to("Chats")
+    has("Home crew")
     phone.shot("chats")
-    phone.tap("Groups")
-    has("New group")
-    phone.shot("grouplist")
 
 
 def main():
@@ -458,6 +486,7 @@ def main():
     step("send a picture", lambda: picture(peer))
     step("three people in one group", lambda: three_people(peer))
     step("group map, share and stop sharing location", lambda: locations(peer))
+    step("rename the group and give it an icon", lambda: rename(peer))
     step("leave one group and decline another", lambda: leave_and_decline(peer))
 
 

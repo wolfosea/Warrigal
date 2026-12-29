@@ -1391,7 +1391,6 @@ fun ColumbaNavigation(
             "theme_management",
             "offline_maps",
             // Own Back button. With the bar showing, tapping Chats here restored this screen.
-            AppDestination.GROUPS.routePattern,
             AppDestination.TEAM.routePattern,
         )
     val hideBottomNavPrefixes =
@@ -1463,10 +1462,16 @@ fun ColumbaNavigation(
     // (voiceOnly). Navigation callbacks are identical; only the screen mode
     // differs, so both entries stay in lockstep automatically.
     @Composable
-    fun ChatsDestination(voiceOnly: Boolean) {
+    fun ChatsDestination(
+        voiceOnly: Boolean,
+        groupIds: Set<String> = emptySet(),
+        onNewGroup: (() -> Unit)? = null,
+    ) {
         val identityViewModel: IdentityViewModel = hiltViewModel()
         ChatsBinding(
             voiceOnly = voiceOnly,
+            groupIds = groupIds,
+            onNewGroup = onNewGroup,
             navController = navController,
             mapViewModel = mapViewModel,
             displayName = settingsState.displayName,
@@ -1646,20 +1651,13 @@ fun ColumbaNavigation(
                             appComposable(AppDestination.CHATS) {
                                 DoubleBackToExitHandler(Screen.Chats.route)
                                 network.columba.app.profile.ChatsWithGroups(
-                                    onGroups = { navController.navigate("groups") },
-                                    onTeam = { navController.navigate("team") },
-                                ) {
-                                    ChatsDestination(voiceOnly = false)
-                                }
-                            }
-
-                            appComposable(AppDestination.GROUPS) {
-                                network.columba.app.groups.GroupsScreen(
-                                    onBack = { navController.popBackStack() },
-                                    onOpen = { groupId, name ->
+                                    onOpenGroup = { groupId, name ->
                                         navController.navigate("messaging/$groupId/${Uri.encode(name)}")
                                     },
-                                )
+                                    onTeam = { navController.navigate("team") },
+                                ) { groupIds, onNewGroup ->
+                                    ChatsDestination(voiceOnly = false, groupIds = groupIds, onNewGroup = onNewGroup)
+                                }
                             }
 
                             appComposable(

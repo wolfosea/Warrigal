@@ -13,6 +13,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import network.columba.app.data.db.dao.PeerIconDao
+import network.columba.app.data.db.entity.PeerIconEntity
 import network.columba.app.data.groups.GroupDeliveryEntity
 import network.columba.app.data.groups.GroupEntity
 import network.columba.app.data.groups.GroupMemberEntity
@@ -69,6 +71,7 @@ class GroupService
         private val conversations: ConversationRepository,
         private val contacts: ContactRepository,
         private val identities: IdentityRepository,
+        private val peerIcons: PeerIconDao,
     ) {
         private val dao by lazy { GroupsDatabase.get(context).dao() }
         private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -125,6 +128,27 @@ class GroupService
                 groupId
             }
 
+        /** The admin changes what the group is called and what it looks like, for everyone. */
+        suspend fun customise(groupId: String, name: String, icon: GroupWire.Icon?) =
+            withContext(Dispatchers.IO) {
+                val me = me()
+                val group = dao.group(groupId, me.identityHash) ?: return@withContext
+                require(group.adminHash == me.destinationHash) { "Only the group admin can do that" }
+                val cleaned = GroupWire.cleanName(name).ifEmpty { group.name }
+                if (icon == null) {
+                    peerIcons.deleteIcon(groupId)
+                } else {
+                    peerIcons.upsertIcon(
+                        PeerIconEntity(groupId, icon.name, icon.foreground, icon.background, System.currentTimeMillis()),
+                    )
+                }
+                val updated = group.copy(name = cleaned, revision = group.revision + 1)
+                dao.putGroup(updated)
+                // The note is also what renames the chat in the list.
+                if (cleaned != group.name) note(updated, "You renamed the group to $cleaned.")
+                broadcastRoster(updated)
+            }
+
         suspend fun addMember(groupId: String, hash: String, name: String) =
             changeAsAdmin(groupId) { group, current ->
                 require(current.size < GroupWire.MAX_MEMBERS) { "Too many people" }
@@ -169,6 +193,9 @@ class GroupService
                     name = group.name,
                     revision = group.revision,
                     members = members.map { GroupWire.Member(it.memberHash, it.name, it.publicKey) },
+                    icon =
+                        peerIcons.getIcon(group.groupId)
+                            ?.let { GroupWire.Icon(it.iconName, it.foregroundColor, it.backgroundColor) },
                 )
             val targets = members.map { it.memberHash } + alsoTo
             val rowId = GroupWire.rowId(group.groupId, me.destinationHash, "roster-${group.revision}")

@@ -2,6 +2,8 @@
 
 package network.columba.app.groups
 
+import network.columba.app.ui.components.IconPickerDialog
+import network.columba.app.data.groups.GroupWire
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
@@ -128,6 +130,15 @@ fun GroupChatScreen(groupId: String, name: String, onBack: () -> Unit, onShowLoc
     Scaffold(
         topBar = {
             BackTopBar(state.group?.name ?: name, onBack) {
+                state.groupIcon?.let {
+                    ProfileIcon(
+                        iconName = it.iconName,
+                        foregroundColor = it.foregroundColor,
+                        backgroundColor = it.backgroundColor,
+                        size = 32.dp,
+                        fallbackHash = groupId.encodeToByteArray(),
+                    )
+                }
                 if (state.showLocations && state.group?.state == GroupRules.STATE_ACTIVE) {
                     IconButton(onClick = onShowLocations) {
                         BadgedBox(badge = { if (state.sharingCount > 0) Badge { Text("${state.sharingCount}") } }) {
@@ -185,6 +196,7 @@ fun GroupChatScreen(groupId: String, name: String, onBack: () -> Unit, onShowLoc
             contacts = contacts,
             onAdd = { viewModel.addMember(groupId, it) },
             onRemove = { viewModel.removeMember(groupId, it) },
+            onCustomise = { newName, icon -> viewModel.customise(groupId, newName, icon) },
             onLeave = {
                 showInfo = false
                 viewModel.leave(groupId)
@@ -465,12 +477,45 @@ private fun GroupInfoDialog(
     contacts: List<EnrichedContact>,
     onAdd: (EnrichedContact) -> Unit,
     onRemove: (String) -> Unit,
+    onCustomise: (String, GroupWire.Icon?) -> Unit,
     onLeave: () -> Unit,
     onDismiss: () -> Unit,
 ) {
     var adding by remember { mutableStateOf(false) }
     val active = state.group?.state == GroupRules.STATE_ACTIVE
     val present = state.members.map { it.memberHash }.toSet()
+    var renaming by remember { mutableStateOf(false) }
+    var pickingIcon by remember { mutableStateOf(false) }
+    val groupName = state.group?.name.orEmpty()
+    val groupIcon = state.groupIcon?.let { GroupWire.Icon(it.iconName, it.foregroundColor, it.backgroundColor) }
+    if (renaming) {
+        RenameGroupDialog(
+            current = groupName,
+            onDismiss = { renaming = false },
+            onSave = {
+                renaming = false
+                onCustomise(it, groupIcon)
+            },
+        )
+    }
+    if (pickingIcon) {
+        IconPickerDialog(
+            currentIconName = groupIcon?.name,
+            currentForegroundColor = groupIcon?.foreground,
+            currentBackgroundColor = groupIcon?.background,
+            onConfirm = { icon, foreground, background ->
+                pickingIcon = false
+                val picked =
+                    if (icon != null && foreground != null && background != null) {
+                        GroupWire.Icon(icon, foreground, background)
+                    } else {
+                        null
+                    }
+                onCustomise(groupName, picked)
+            },
+            onDismiss = { pickingIcon = false },
+        )
+    }
     AlertDialog(
         onDismissRequest = onDismiss,
         confirmButton = { TextButton(onClick = onDismiss) { Text("Close") } },
@@ -507,9 +552,34 @@ private fun GroupInfoDialog(
                     }
                     if (state.isAdmin && active) {
                         item { TextButton(onClick = { adding = true }) { Text("Add a person") } }
+                        item { TextButton(onClick = { renaming = true }) { Text("Rename group") } }
+                        item { TextButton(onClick = { pickingIcon = true }) { Text("Change icon") } }
                     }
                 }
             }
         },
+    )
+}
+
+@Composable
+private fun RenameGroupDialog(
+    current: String,
+    onDismiss: () -> Unit,
+    onSave: (String) -> Unit,
+) {
+    var name by remember { mutableStateOf(current) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Rename group") },
+        text = {
+            OutlinedTextField(
+                value = name,
+                onValueChange = { name = it.take(GroupWire.MAX_NAME_LENGTH) },
+                label = { Text("Group name") },
+                singleLine = true,
+            )
+        },
+        confirmButton = { TextButton(enabled = name.isNotBlank(), onClick = { onSave(name) }) { Text("Save") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
     )
 }

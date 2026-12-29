@@ -23,6 +23,7 @@ import network.columba.app.repository.SettingsRepository
 import network.columba.app.data.groups.GroupDeliveryEntity
 import network.columba.app.data.groups.GroupEntity
 import network.columba.app.data.groups.GroupMemberEntity
+import network.columba.app.data.groups.GroupWire
 import network.columba.app.data.groups.GroupsDatabase
 import network.columba.app.data.model.EnrichedContact
 import network.columba.app.data.repository.ConversationRepository
@@ -40,6 +41,7 @@ data class GroupChatState(
     val myHash: String = "",
     /** Location sharing is switched on here, or someone in the group is sharing. */
     val showLocations: Boolean = false,
+    val groupIcon: PeerIconEntity? = null,
     val sharingCount: Int = 0,
 ) {
     val isAdmin: Boolean get() = group != null && group.adminHash == myHash
@@ -100,7 +102,7 @@ class GroupsViewModel
                 ) { state, (seen, on) ->
                     val sharing = state.members.count { it.memberHash != state.myHash && it.memberHash in seen }
                     state.copy(showLocations = on || sharing > 0, sharingCount = sharing)
-                }
+                }.combine(peerIcons.observeIcon(groupId)) { state, icon -> state.copy(groupIcon = icon) }
             }
 
         /** Silences notifications for the group on screen and clears its unread count. */
@@ -137,6 +139,9 @@ class GroupsViewModel
 
         fun addMember(groupId: String, contact: EnrichedContact) =
             attempt { service.addMember(groupId, contact.destinationHash, contact.displayName) }
+
+        fun customise(groupId: String, name: String, icon: GroupWire.Icon?) =
+            attempt { service.customise(groupId, name, icon) }
 
         fun removeMember(groupId: String, hash: String) = attempt { service.removeMember(groupId, hash) }
 

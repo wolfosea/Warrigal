@@ -35,6 +35,8 @@ internal fun ChatsBinding(
     mapViewModel: MapViewModel,
     displayName: String,
     identityViewModel: IdentityViewModel,
+    groupIds: Set<String> = emptySet(),
+    onNewGroup: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val chatsViewModel: ChatsViewModel = hiltViewModel()
@@ -55,6 +57,8 @@ internal fun ChatsBinding(
     val pendingSharedImages by sharedImageViewModel.sharedImages.collectAsStateWithLifecycle()
 
     ChatsScreen(
+        groupIds = groupIds,
+        onNewGroup = onNewGroup,
         onChatClick = { destinationHash, peerName ->
             val encodedHash = Uri.encode(destinationHash)
             val encodedName = Uri.encode(peerName)

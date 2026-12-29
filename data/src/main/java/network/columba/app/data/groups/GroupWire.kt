@@ -24,6 +24,9 @@ object GroupWire {
     private const val PUBLIC_KEY_LENGTH = 128
     private const val MAX_DATA_LENGTH = 32_000
 
+    private val ICON_NAME = Regex("[a-z0-9-]{1,64}")
+    private val COLOUR = Regex("[0-9A-Fa-f]{6}")
+
     enum class Kind(val wire: String) {
         ROSTER("roster"),
         JOIN("join"),
@@ -33,6 +36,9 @@ object GroupWire {
     }
 
     data class Member(val hash: String, val name: String, val publicKey: String)
+
+    /** A group's picture: an icon name and two RGB hex colours. */
+    data class Icon(val name: String, val foreground: String, val background: String)
 
     data class Envelope(
         val kind: Kind,
@@ -44,6 +50,7 @@ object GroupWire {
         val target: String? = null,
         val emoji: String? = null,
         val reactionOn: Boolean = true,
+        val icon: Icon? = null,
     ) {
         fun encode(): String {
             val json = JSONObject().put("k", kind.wire).put("g", groupId).put("r", revision)
@@ -51,6 +58,7 @@ object GroupWire {
             name?.let { json.put("n", it) }
             target?.let { json.put("t", it) }
             emoji?.let { json.put("e", it).put("on", reactionOn) }
+            icon?.let { json.put("ic", JSONArray().put(it.name).put(it.foreground).put(it.background)) }
             if (members.isNotEmpty()) {
                 val array = JSONArray()
                 members.forEach { array.put(JSONArray().put(it.hash).put(it.name).put(it.publicKey)) }
@@ -104,10 +112,20 @@ object GroupWire {
                 target = target,
                 emoji = emoji,
                 reactionOn = json.optBoolean("on", true),
+                icon = parseIcon(json.optJSONArray("ic")),
             )
         } catch (_: JSONException) {
             null
         }
+    }
+
+    /** A picture that does not look like one is dropped, not the whole message. */
+    private fun parseIcon(array: JSONArray?): Icon? {
+        if (array == null) return null
+        val icon = Icon(array.optString(0), array.optString(1), array.optString(2))
+        val valid =
+            ICON_NAME.matches(icon.name) && COLOUR.matches(icon.foreground) && COLOUR.matches(icon.background)
+        return icon.takeIf { valid }
     }
 
     private fun parseMembers(array: JSONArray?): List<Member>? {

@@ -44,6 +44,14 @@ class GroupProtocolTest {
     }
 
     @Test
+    fun groupIconTravelsWithTheRosterAndJunkIsDropped() {
+        val sent = roster(3, admin, me).copy(icon = GroupWire.Icon("star", "FFFFFF", "1E88E5"))
+        assertEquals(sent, GroupWire.parse(sent.encode()))
+        val junk = sent.copy(icon = GroupWire.Icon("../x", "red", "1E88E5"))
+        assertNull(checkNotNull(GroupWire.parse(junk.encode())).icon)
+    }
+
+    @Test
     fun badEnvelopesAreRejected() {
         assertNull(GroupWire.parse("not json"))
         assertNull(GroupWire.parse("""{"k":"msg","g":"short","m":"${"2".repeat(32)}"}"""))

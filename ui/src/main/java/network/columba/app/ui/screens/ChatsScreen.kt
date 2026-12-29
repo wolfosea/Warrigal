@@ -27,6 +27,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.GroupAdd
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Badge
 import androidx.compose.material.icons.filled.Block
@@ -187,6 +188,9 @@ fun ChatsScreen(
     // The identity QR dialog is still :app-resident (IdentityQrCodeDialogContent);
     // the screen owns *when* it shows, the call site supplies *what* renders.
     identityQrDialog: @Composable (onDismiss: () -> Unit) -> Unit = { _ -> },
+    // Conversations that are group chats, and how to start one.
+    groupIds: Set<String> = emptySet(),
+    onNewGroup: (() -> Unit)? = null,
 ) {
     val effectiveSegment = if (voiceOnly) ChatsSegment.VOICE else selectedSegment
     var isSearching by remember { mutableStateOf(false) }
@@ -291,6 +295,11 @@ fun ChatsScreen(
                     ),
                 additionalActions = {
                     if (effectiveSegment == ChatsSegment.TEXT) {
+                    if (onNewGroup != null) {
+                        IconButton(onClick = onNewGroup) {
+                            Icon(imageVector = Icons.Default.GroupAdd, contentDescription = "New group")
+                        }
+                    }
                     // QR Code button
                     IconButton(onClick = { showQrBottomSheet = true }) {
                         Icon(
@@ -524,6 +533,7 @@ fun ChatsScreen(
                             ConversationCard(
                                 conversation = conversation,
                                 isSaved = isSaved,
+                                isGroup = conversation.peerHash in groupIds,
                                 draftText = draftText,
                                 onClick = { openConversation(cardTargetThreadHex) },
                                 onMainRowClick = { openConversation(null) },
@@ -565,6 +575,7 @@ fun ChatsScreen(
                                 expanded = showMenu,
                                 onDismiss = { showMenu = false },
                                 isSaved = isSaved,
+                                isGroup = conversation.peerHash in groupIds,
                                 onSaveToContacts = {
                                     onSaveToContacts(conversation)
                                     showMenu = false
@@ -779,6 +790,7 @@ fun ConversationCard(
     onToggleExpand: () -> Unit = {},
     onThreadRowClick: (threadIdHex: String) -> Unit = {},
     onViewAllThreads: () -> Unit = {},
+    isGroup: Boolean = false,
 ) {
     val context = LocalContext.current
     Card(
@@ -924,14 +936,17 @@ fun ConversationCard(
             }
 
             // Star button overlay
-            StarToggleButton(
-                isStarred = isSaved,
-                onClick = onStarClick,
-                modifier =
-                    Modifier
-                        .align(Alignment.TopEnd)
-                        .padding(4.dp),
-            )
+            // A group is not a contact, so it has no star.
+            if (!isGroup) {
+                StarToggleButton(
+                    isStarred = isSaved,
+                    onClick = onStarClick,
+                    modifier =
+                        Modifier
+                            .align(Alignment.TopEnd)
+                            .padding(4.dp),
+                )
+            }
         }
 
         // Threads P2: expanding card (spec §6.1). The toggle row shows when
@@ -1104,6 +1119,7 @@ fun ConversationContextMenu(
     hasLocation: Boolean = false,
     onLocateOnMap: () -> Unit = {},
     onBlockUser: () -> Unit,
+    isGroup: Boolean = false,
 ) {
     DropdownMenu(
         expanded = expanded,
@@ -1112,28 +1128,30 @@ fun ConversationContextMenu(
         tonalElevation = 3.dp,
         offset = DpOffset(x = 8.dp, y = 0.dp),
     ) {
-        // Save/Remove from contacts
-        DropdownMenuItem(
-            leadingIcon = {
-                Icon(
-                    imageVector = if (isSaved) Icons.Default.Star else Icons.Default.StarBorder,
-                    contentDescription = null,
-                    tint = if (isSaved) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
-                )
-            },
-            text = {
-                Text(if (isSaved) stringResource(R.string.chats_remove_from_contacts) else stringResource(R.string.chats_save_to_contacts))
-            },
-            onClick = {
-                if (isSaved) {
-                    onRemoveFromContacts()
-                } else {
-                    onSaveToContacts()
-                }
-            },
-        )
+        if (!isGroup) {
+            // Save/Remove from contacts
+            DropdownMenuItem(
+                leadingIcon = {
+                    Icon(
+                        imageVector = if (isSaved) Icons.Default.Star else Icons.Default.StarBorder,
+                        contentDescription = null,
+                        tint = if (isSaved) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                    )
+                },
+                text = {
+                    Text(if (isSaved) stringResource(R.string.chats_remove_from_contacts) else stringResource(R.string.chats_save_to_contacts))
+                },
+                onClick = {
+                    if (isSaved) {
+                        onRemoveFromContacts()
+                    } else {
+                        onSaveToContacts()
+                    }
+                },
+            )
 
-        HorizontalDivider()
+            HorizontalDivider()
+        }
 
         // Mark as unread
         DropdownMenuItem(
@@ -1149,19 +1167,21 @@ fun ConversationContextMenu(
             onClick = onMarkAsUnread,
         )
 
-        // View details
-        DropdownMenuItem(
-            leadingIcon = {
-                Icon(
-                    imageVector = Icons.Default.Info,
-                    contentDescription = null,
-                )
-            },
-            text = {
-                Text(stringResource(R.string.chats_view_peer_details))
-            },
-            onClick = onViewDetails,
-        )
+        if (!isGroup) {
+            // View details
+            DropdownMenuItem(
+                leadingIcon = {
+                    Icon(
+                        imageVector = Icons.Default.Info,
+                        contentDescription = null,
+                    )
+                },
+                text = {
+                    Text(stringResource(R.string.chats_view_peer_details))
+                },
+                onClick = onViewDetails,
+            )
+        }
 
         // Locate on map (only shown if contact has a known location)
         if (hasLocation) {
@@ -1200,23 +1220,25 @@ fun ConversationContextMenu(
             onClick = onDeleteConversation,
         )
 
-        // Block user
-        DropdownMenuItem(
-            leadingIcon = {
-                Icon(
-                    imageVector = Icons.Default.Block,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.error,
-                )
-            },
-            text = {
-                Text(
-                    text = stringResource(R.string.messaging_block_user),
-                    color = MaterialTheme.colorScheme.error,
-                )
-            },
-            onClick = onBlockUser,
-        )
+        if (!isGroup) {
+            // Block user
+            DropdownMenuItem(
+                leadingIcon = {
+                    Icon(
+                        imageVector = Icons.Default.Block,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.error,
+                    )
+                },
+                text = {
+                    Text(
+                        text = stringResource(R.string.messaging_block_user),
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                },
+                onClick = onBlockUser,
+            )
+        }
     }
 }
 

@@ -1,5 +1,11 @@
 package network.columba.app.profile
 
+import network.columba.app.groups.NewGroupDialog
+import network.columba.app.groups.GroupsViewModel
+import network.columba.app.groups.ErrorDialog
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
@@ -64,25 +70,40 @@ fun ProfileGate(navController: NavHostController, currentRoute: String?) {
     }
 }
 
-/** The chats list with the Groups and Team buttons added. */
+/** The chats list with group chats marked, a new group button and the Team button. */
 @Composable
 fun ChatsWithGroups(
-    onGroups: () -> Unit,
+    onOpenGroup: (groupId: String, name: String) -> Unit,
     onTeam: () -> Unit,
-    chats: @Composable () -> Unit,
+    chats: @Composable (groupIds: Set<String>, onNewGroup: () -> Unit) -> Unit,
 ) {
     val state by rememberProfile().state.collectAsStateWithLifecycle()
+    val groups: GroupsViewModel = hiltViewModel()
+    val list by groups.groups.collectAsStateWithLifecycle()
+    val contacts by groups.contacts.collectAsStateWithLifecycle()
+    val error by groups.error.collectAsStateWithLifecycle()
+    var creating by remember { mutableStateOf(false) }
     Box {
-        chats()
-        SmallFloatingActionButton(
-            onClick = onGroups,
-            modifier = Modifier.align(Alignment.BottomStart).padding(16.dp),
-        ) { Text("Groups", Modifier.padding(horizontal = 12.dp)) }
+        chats(list.map { it.groupId }.toSet()) {
+            groups.loadContacts()
+            creating = true
+        }
         if (state.loaded && !state.isMember) {
             SmallFloatingActionButton(
                 onClick = onTeam,
-                modifier = Modifier.align(Alignment.BottomStart).padding(start = 120.dp, bottom = 16.dp),
+                modifier = Modifier.align(Alignment.BottomStart).padding(16.dp),
             ) { Text("Team", Modifier.padding(horizontal = 12.dp)) }
         }
     }
+    if (creating) {
+        NewGroupDialog(
+            contacts = contacts,
+            onDismiss = { creating = false },
+            onCreate = { name, picked ->
+                creating = false
+                groups.create(name, picked) { onOpenGroup(it, name) }
+            },
+        )
+    }
+    error?.let { ErrorDialog(it) { groups.error.value = null } }
 }

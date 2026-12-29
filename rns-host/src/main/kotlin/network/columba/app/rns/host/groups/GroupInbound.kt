@@ -3,6 +3,7 @@ package network.columba.app.rns.host.groups
 import android.util.Log
 import androidx.room.withTransaction
 import network.columba.app.data.db.ColumbaDatabase
+import network.columba.app.data.db.entity.PeerIconEntity
 import network.columba.app.data.groups.GroupEntity
 import network.columba.app.data.groups.GroupMemberEntity
 import network.columba.app.data.groups.GroupRules
@@ -132,6 +133,7 @@ class GroupInbound(
     ): Result {
         val dao = groups.dao()
         val name = envelope.name ?: "Group"
+        val oldName = dao.group(envelope.groupId, incoming.identityHash)?.name
         val joined = before.filter { it.joined }.map { it.memberHash }.toSet() + incoming.sender
         groups.withTransaction {
             dao.putGroup(
@@ -151,9 +153,25 @@ class GroupInbound(
                 )
             }
         }
-        if (state != GroupRules.STATE_INVITED) return Result.Consumed
+        saveIcon(envelope)
         val adminName = envelope.members.first { it.hash == incoming.sender }.name.ifEmpty { "A contact" }
+        if (state != GroupRules.STATE_INVITED) {
+            // The note is also what renames the chat in the list.
+            if (oldName == null || oldName == name) return Result.Consumed
+            return note(incoming, envelope, name, "$adminName renamed the group to $name.")
+        }
         return note(incoming, envelope, name, "$adminName invited you to $name. Open the group to accept or decline.")
+    }
+
+    private suspend fun saveIcon(envelope: GroupWire.Envelope) {
+        val icon = envelope.icon
+        if (icon == null) {
+            database.peerIconDao().deleteIcon(envelope.groupId)
+        } else {
+            database.peerIconDao().upsertIcon(
+                PeerIconEntity(envelope.groupId, icon.name, icon.foreground, icon.background, System.currentTimeMillis()),
+            )
+        }
     }
 
     /** A key is only kept if it really produces the address it is listed against. */
