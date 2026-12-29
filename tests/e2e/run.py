@@ -64,12 +64,23 @@ def connect(peer):
     phone.tap("Apply.*", 10, required=False)
     time.sleep(30)
     phone.shot("applied")
-    end = time.time() + 90
+    end = time.time() + 120
     while peer.app is None and time.time() < end:
         peer.announce()
+        go_to("Contacts")
+        phone.tap("Announce now", 10, required=False)
         time.sleep(10)
     assert peer.app, "the app never announced itself to the test contact"
     peer.announce()
+
+
+def go_to(tab):
+    """Back out of whatever is open until the bottom bar is showing, then open a tab."""
+    for _ in range(5):
+        if phone.find(tab) and phone.find("Settings"):
+            break
+        phone.back()
+    phone.tap(tab)
 
 
 def add_contact(peer):
@@ -86,7 +97,7 @@ def add_contact(peer):
 
 
 def create_group(peer):
-    phone.tap("Chats")
+    go_to("Chats")
     phone.tap("Groups")
     phone.tap("New group")
     phone.tap("Group name")
@@ -120,8 +131,7 @@ def exchange(peer):
 def invited(peer):
     group = secrets.token_hex(16)
     members = [[peer.hex, "Tester", peer.public_key], [peer.app, "App", ""]]
-    phone.back()
-    phone.tap("Chats")
+    go_to("Chats")
     peer.send("[invite]", GROUP, {"k": "roster", "g": group, "n": "Campers", "r": 1, "mem": members})
     phone.tap("Campers", 60)
     has("Join group")
@@ -135,7 +145,7 @@ def invited(peer):
 
 
 def team_member(peer):
-    phone.tap("Chats")
+    go_to("Chats")
     phone.tap("Team")
     phone.tap("Join a team as a member")
     phone.tap("Admin's address")
@@ -150,8 +160,7 @@ def team_member(peer):
         "the settings acknowledgement",
         lambda e: e["type"] == TEAM and e["data"]["k"] == "ack" and e["data"]["seq"] == sequence,
     )
-    phone.back()
-    phone.tap("Settings")
+    go_to("Settings")
     has("This phone is managed.*")
     has("Colours and theme")
     assert not phone.find("Network"), "a team member can still see network settings"
