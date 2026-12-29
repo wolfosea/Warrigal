@@ -201,7 +201,28 @@ class GroupInbound(
         val prepared = conversations.extractLargeAttachments(rowId, fields)
         val content = incoming.message.content
         save(incoming, group.groupId, group.name, rowId, content, incoming.message.timestamp, prepared)
-        return Result.Stored(incoming.identityHash, rowId, group.groupId, group.name, content)
+        val sender =
+            groups.dao().members(group.groupId, incoming.identityHash)
+                .firstOrNull { it.memberHash == incoming.sender }
+                ?.name
+                .orEmpty()
+                .ifEmpty { incoming.sender.take(8) }
+        return Result.Stored(incoming.identityHash, rowId, group.groupId, group.name, preview(sender, content, fields))
+    }
+
+    /** A notification has to say who wrote, and something even when there are no words. */
+    private fun preview(sender: String, content: String, fields: String): String {
+        val kept = JSONObject(fields)
+        val body =
+            content.ifBlank {
+                when {
+                    kept.has("7") -> "Voice message"
+                    kept.has("6") -> "Picture"
+                    kept.has("5") -> "File"
+                    else -> ""
+                }
+            }
+        return "$sender: $body"
     }
 
     /** Keep attachments only, and record who in the group sent this. */
