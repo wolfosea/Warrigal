@@ -56,8 +56,9 @@ which **erases the app's identity and messages**.
 
 ## Tests
 
-All automated tests pass on 0.2.0, including all 19 checks of the virtual phone run: group
-messages, three people, locations, teams, this phone as the group relay, rename and icon.
+All automated tests pass on 0.3.0, including all 19 checks of the virtual phone run: group
+messages, three people, locations, teams and the admin control centre, this phone as the group
+relay, rename and icon.
 An ordinary server relay (LXMF 1.3.2) was tested with the app's libraries, outside the app,
 with its stamp cost set to 16.
 
