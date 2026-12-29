@@ -1,63 +1,74 @@
-<p align="center">
-  <img src="./columba-icon.svg" width="200" height="200" alt="alt text" />
-</p>
+<p align="center"><img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="128" alt="Columba Teams icon"></p>
 
-# Columba
+# Columba Teams
 
-Columba is a simple messaging and voice app for the [Reticulum](https://github.com/markqvist/Reticulum) network on Android. Send [LXMF](https://github.com/markqvist/LXMF) messages and make [LXST](https://github.com/markqvist/LXST/tree/master/LXST) voice calls without relying on the internet, cell towers, or any central servers.
+**Family and team group chat over Reticulum, on internet, 4G and LoRa radio, in one Android app.**
 
-Built with a native Android interface and Material Design 3, Columba brings mesh networking to your pocket in a familiar, easy-to-use package.
+An unofficial fork of [Columba](https://github.com/torlando-tech/columba) by torlando-tech, not
+endorsed by the original project. It adds group chats, group locations and team setup, and
+installs beside official Columba. Everything Columba does still works.
 
-<p align="center">
-  <img src="./docs/screenshots/01_contacts.png" width="32%" alt="Contacts">
-  <img src="./docs/screenshots/02_chats.png" width="32%" alt="Chats">
-  <img src="./docs/screenshots/03_map.png" width="32%" alt="Map">
-  <img src="./docs/screenshots/04_conversation.png" width="32%" alt="Conversation">
-  <img src="./docs/screenshots/05_call.png" width="32%" alt="Voice call">
-  <img src="./docs/screenshots/06_interfaces.png" width="32%" alt="Interfaces">
-</p>
+> **Test build.** Checked on a virtual phone only, not yet on real phones or radios.
+> Please don't rely on it for safety yet.
 
-## What You Can Do
+## Download
 
-- **Message without infrastructure** - Send messages even when the internet is down or unavailable
-- **Real time voice calls** - Private, encrypted voice calls. Different quality profiles scale from LoRa to fiber
-- **Connect multiple ways** - Use Bluetooth LE to connect to those around you anywhere, Wifi for those at home, LoRa radio via [RNode](https://github.com/markqvist/RNode_Firmware) for those at a distance, or use TCP to connect to any Reticulum server around the world 
-- **Stay private** - End-to-end encryption with no accounts, no tracking, and no central servers
-- **Share location** - Share your location securely with others, viewable from a dedicated map
-- **Download maps for offline use** - Download or import map files. Supports vector and raster, in MBTiles format
-- **Browse NomadNetwork** - Access nomadnet pages over Reticulum networks
-- **Build your network** - Help relay traffic for others and expand the mesh
-- **Keep your identity** - Generate your messaging identity right on your device
-- **Manage multiple identities** - Easily swap between multiple identities
-- **Export and import identities** - Keep an external backup of your keys, or migrate to a new device. Import from other Reticulum clients like [Sideband](https://github.com/markqvist/Sideband)
-- **Share your identity via QR Code** - Built in QR code scanner and generator for sharing your identity with others
-- **Custom Color Themes** - Don't like the default colors? Rice to your heart's content! 
+**[Latest release](https://github.com/wolfosea/columba/releases)**: take the newest
+`columba-teams-…-arm64.apk`. Android 7 or newer. The x86_64 file is for emulators only.
 
-## Getting Started
+These builds are signed with a temporary key, so to update you must uninstall first,
+which **erases the app's identity and messages**.
 
-Download the latest release from [Releases](https://github.com/torlando-tech/columba/releases) and install on your Android device. See [SECURITY.md](./SECURITY.md) for APK verification instructions.
+## What's added to Columba
 
+- **Group chats** in the normal Chats list: text, pictures, files, voice messages, reactions,
+  delivery counts. The creator can add and remove people, rename the group and set its icon.
+- **Group locations:** a pin in the group chat opens a map of the group; share yours with the
+  whole group for a set time.
+- **Three profiles** chosen on first start: Individual, Team admin, Team member.
+- **Remote setup:** the admin sends radio, server and relay settings to members' phones.
+- No group server: each member gets their own end to end encrypted LXMF copy.
+- New name and a pastel green icon.
 
-As of December 1, 2026, the latest pre-release of Columba is in Early Access on Google Play. The stable release will be published later.
+## Guides
 
-<a href="https://play.google.com/store/apps/details?id=network.columba.app">
-  <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="60">
-</a>
-<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/torlando-tech/columba">
-  <img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="60" alt="Get it on Obtainium">
-</a>
+- [Install, group chats, locations and team management](docs/COLUMBA_TEAMS.md)
+- [Tester checklist](docs/TESTING.md): copy it, tick it, send it back
+- [What's next: Rooms (RRC)](docs/ROADMAP.md)
 
+## Quick start
 
+1. Install, make a new identity, set up your radio or server as in Columba.
+2. Choose **Individual**, **Team member** or **Team admin**.
+3. Add each person to **Contacts**, on both phones.
+4. On Chats, tap the **people icon**, name the group, pick people. They tap **Join group**.
 
+## Team admin in short
 
-Alternatively, you can download the apk via [NomadNet](https://github.com/markqvist/NomadNet) at `8d1788fdb4e9f85303cfdf7481e721c7:/page/index.mu`
+1. Admin phone: choose **Team admin**.
+2. Member phone: add the admin as a contact, choose **Team member**, pick the admin.
+3. Admin phone: **Team** button, check the address, **Accept**, fill in settings, send.
 
-## About Reticulum
+[Full steps and what the admin can and can't change](docs/COLUMBA_TEAMS.md#teams-setting-up-and-managing-other-phones)
 
-[Reticulum](https://github.com/markqvist/Reticulum) is a networking stack that lets devices communicate directly with each other, forming resilient mesh networks. It is optimized for low bandwidth, high latency connections, and can communicate over nearly any medium. Columba uses [LXMF](https://github.com/markqvist/LXMF) (Lightweight Extensible Message Format) to send messages across the Reticulum network, and uses a native Android implementation of [ble-reticulum](https://github.com/torlando-tech/ble-reticulum) to enable messaging over BLE with other Android and Linux devices.
+## Tests
 
-Want to learn more? Visit [Reticulum's documentation](https://reticulum.network/).
+Automated tests passed on the 0.1.0 code. On the 0.1.0 virtual phone run, 16 of 17 checks
+passed, including group map and location sharing. The one that didn't: with three people,
+the delivery count showed "1 of 2" although both had received the message.
+Results for 0.1.1 are being run.
 
-## Why "Columba"
+**Not tested:** LoRa and Bluetooth radios, two real phones, larger groups, out of range
+delivery, relay delivery, battery use.
 
-Columba, latin for "dove," is a [constellation](https://en.wikipedia.org/wiki/Columba_(constellation)) in the southern sky depicting a dove. Doves are commonly a symbol of peace and hope, and have been used as messengers throughout history. 
+## Known limits
+
+- Each message is one transmission per member. Fine for a family, slow on LoRa above about 10.
+- An out of range member gets messages from a relay, or when the sender hears them again.
+- If the group creator leaves, nobody can change its members.
+- Groups and team setup are not in Columba's backup. New screens are English only.
+
+## Licence
+
+[MPL-2.0](LICENSE), the same as Columba. Source for every release is in this repository.
+For Columba itself, see the [original project](https://github.com/torlando-tech/columba).
