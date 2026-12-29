@@ -176,7 +176,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "network.columba.app"
+        applicationId = "io.github.wolfosea.columbagroups"
         minSdk = 24
         targetSdk = 36
         versionCode = versionCodeOverride ?: versionCodeValue
@@ -239,7 +239,7 @@ android {
         }
         create("pythonBackend") {
             dimension = "rnsImpl"
-            resValue("string", "app_name", "Columba")
+            resValue("string", "app_name", "Columba Groups")
             buildConfigField("String", "RNS_IMPL", "\"python\"")
         }
     }
@@ -324,7 +324,7 @@ android {
         debug {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
-            resValue("string", "app_name", "columbatest")
+            resValue("string", "app_name", "Columba Groups test")
             // en-XA pseudo-locale: surfaces missed hardcoded strings and
             // truncation on long translations (i18n migration verification).
             isPseudoLocalesEnabled = true
