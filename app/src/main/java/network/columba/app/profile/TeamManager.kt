@@ -10,10 +10,12 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import network.columba.app.data.database.entity.InterfaceEntity
 import network.columba.app.data.groups.GroupWire
 import network.columba.app.data.groups.GroupsDatabase
 import network.columba.app.data.groups.ProfileEntity
 import network.columba.app.data.groups.TeamConfig
+import network.columba.app.data.groups.TeamControl
 import network.columba.app.data.groups.TeamMemberEntity
 import network.columba.app.domain.util.HexCodec
 import network.columba.app.groups.GroupService
@@ -21,8 +23,11 @@ import network.columba.app.repository.InterfaceRepository
 import network.columba.app.repository.SettingsRepository
 import network.columba.app.rns.api.RnsCore
 import network.columba.app.rns.api.RnsLxmf
+import network.columba.app.rns.api.RnsTransportAdmin
+import network.columba.app.rns.api.model.BatteryProfile
 import network.columba.app.rns.api.model.DeliveryMethod
 import network.columba.app.rns.api.model.InterfaceConfig
+import network.columba.app.rns.host.persistence.ReticulumConfigSnapshot
 import network.columba.app.service.InterfaceConfigManager
 import network.columba.app.service.PropagationNodeManager
 import org.json.JSONObject
@@ -44,6 +49,7 @@ class TeamManager
         private val interfaces: InterfaceRepository,
         private val interfaceConfig: InterfaceConfigManager,
         private val propagation: PropagationNodeManager,
+        private val transportAdmin: RnsTransportAdmin,
     ) {
         private val dao by lazy { GroupsDatabase.get(context).dao() }
         private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -98,7 +104,34 @@ class TeamManager
             }
 
         suspend fun confirm(member: TeamMemberEntity) =
-            withContext(Dispatchers.IO) { dao.putTeamMember(member.copy(confirmed = true)) }
+            withContext(Dispatchers.IO) {
+                dao.putTeamMember(member.copy(confirmed = true))
+                ask(member)
+            }
+
+        /** Ask a member's phone what it is set to. It answers when it is next reachable. */
+        suspend fun ask(member: TeamMemberEntity) =
+            withContext(Dispatchers.IO) {
+                know(member)
+                val request = JSONObject().put("k", "ask").put("seq", System.currentTimeMillis())
+                send(member.memberHash, request.toString(), "[Team settings request]")
+            }
+
+        /** Change one member's interfaces and app settings. */
+        suspend fun control(member: TeamMemberEntity, ops: List<TeamControl.Op>, changes: Map<String, String>) =
+            withContext(Dispatchers.IO) {
+                require(member.confirmed) { "Accept this member first" }
+                TeamControl.settingsProblem(changes)?.let { throw IllegalArgumentException(it) }
+                know(member)
+                val body = TeamControl.encode(TeamControl.Control(System.currentTimeMillis(), ops, changes))
+                send(member.memberHash, body, "[Team settings]")
+            }
+
+        private suspend fun know(member: TeamMemberEntity) {
+            if (member.publicKey.isNotEmpty()) {
+                rnsCore.restoreAnnounceIdentities(listOf(member.memberHash to HexCodec.decodeStrict(member.publicKey)))
+            }
+        }
 
         suspend fun remove(memberHash: String) = withContext(Dispatchers.IO) { dao.removeTeamMember(memberHash) }
 
@@ -106,11 +139,7 @@ class TeamManager
             withContext(Dispatchers.IO) {
                 require(config.isValid()) { "One of the settings is out of range" }
                 members.filter { it.confirmed }.forEach { member ->
-                    if (member.publicKey.isNotEmpty()) {
-                        rnsCore.restoreAnnounceIdentities(
-                            listOf(member.memberHash to HexCodec.decodeStrict(member.publicKey)),
-                        )
-                    }
+                    know(member)
                     send(member.memberHash, config.encode(), "[Team settings]")
                 }
             }
@@ -136,6 +165,18 @@ class TeamManager
             val current = dao.profile() ?: return
             val admin = current.adminHash ?: return
             if (current.mode != MEMBER) return
+            val request = runCatching { JSONObject(body) }.getOrNull() ?: return
+            when (request.optString("k")) {
+                // Only answers, so it does not move lastSequence: changes still on their way must count.
+                "ask" -> {
+                    report(admin, current.lastSequence, null)
+                    return
+                }
+                "control" -> {
+                    TeamControl.parseControl(body)?.let { applyControl(current, admin, it) }
+                    return
+                }
+            }
             val config = TeamConfig.parse(body) ?: return
             if (config.sequence <= current.lastSequence) return
 
@@ -157,6 +198,134 @@ class TeamManager
             dao.putProfile(current.copy(lastSequence = config.sequence, exitPinHash = config.exitPinHash))
             if (restart) interfaceConfig.applyInterfaceChanges().getOrThrow()
             send(admin, JSONObject().put("k", "ack").put("seq", config.sequence).toString(), "[Team settings applied]")
+            report(admin, config.sequence, null)
+        }
+
+        /** Everything is checked before anything is changed. */
+        private suspend fun applyControl(current: ProfileEntity, admin: String, control: TeamControl.Control) {
+            if (control.sequence <= current.lastSequence) return
+            dao.putProfile(current.copy(lastSequence = control.sequence))
+            val failure =
+                runCatching {
+                    TeamControl.settingsProblem(control.settings)?.let { throw IllegalArgumentException(it) }
+                    val before = interfaces.allInterfaceEntities.first()
+                    val plan = TeamControl.plan(before.map { it.toIface() }, control.ops)
+                    // Throws for anything the app itself would not load.
+                    val added = plan.added.map { interfaces.entityToConfig(it.toEntity()) }
+                    val changed =
+                        plan.changed.map { wanted ->
+                            val old = before.first { it.id == wanted.id }
+                            old.copy(name = wanted.name, enabled = wanted.enabled, configJson = wanted.json)
+                                .also { interfaces.entityToConfig(it) }
+                        }
+
+                    val restartForSettings = applySettings(control.settings)
+                    plan.removed.forEach { interfaces.deleteInterface(it.id) }
+                    changed.forEach { interfaces.updateInterfaceEntity(it) }
+                    val addedIds = added.map { interfaces.insertInterface(it) }
+                    if (restartForSettings || !plan.isEmpty) {
+                        interfaceConfig.applyInterfaceChanges().onFailure {
+                            restore(before, plan, addedIds)
+                            throw IllegalStateException("The new interfaces would not start, so the old ones were put back")
+                        }
+                    }
+                }.exceptionOrNull()
+            failure?.let { Log.w(TAG, "Could not apply the admin's changes", it) }
+            report(admin, control.sequence, failure?.let { it.message ?: "That did not work" })
+        }
+
+        private suspend fun restore(before: List<InterfaceEntity>, plan: TeamControl.Plan, addedIds: List<Long>) {
+            addedIds.forEach { interfaces.deleteInterface(it) }
+            plan.changed.forEach { changed -> interfaces.updateInterfaceEntity(before.first { it.id == changed.id }) }
+            plan.removed.forEach { gone ->
+                interfaces.insertInterface(interfaces.entityToConfig(before.first { it.id == gone.id }))
+            }
+            interfaceConfig.applyInterfaceChanges()
+        }
+
+        private fun InterfaceEntity.toIface() = TeamControl.Iface(id, type, name, enabled, configJson)
+
+        private fun TeamControl.Iface.toEntity() =
+            InterfaceEntity(id = id, name = name, type = type, enabled = enabled, configJson = json)
+
+        /** Returns true when the network service has to restart. */
+        @Suppress("CyclomaticComplexMethod")
+        private suspend fun applySettings(changes: Map<String, String>): Boolean {
+            var restart = false
+            for ((key, value) in changes) {
+                when (key) {
+                    "delivery" -> settings.saveDefaultDeliveryMethod(value)
+                    "try_propagation" -> settings.saveTryPropagationOnFail(value.toBoolean())
+                    "relay_auto" -> if (value.toBoolean()) propagation.enableAutoSelect()
+                    "relay" -> if (value.isEmpty()) propagation.clearRelay() else propagation.setManualRelay(value)
+                    "auto_retrieve" -> settings.saveAutoRetrieveEnabled(value.toBoolean())
+                    "retrieve_seconds" -> settings.saveRetrievalIntervalSeconds(value.toInt())
+                    "auto_announce" -> settings.saveAutoAnnounceEnabled(value.toBoolean())
+                    "announce_hours" -> settings.saveAutoAnnounceIntervalHours(value.toInt())
+                    "block_unknown" -> settings.saveBlockUnknownSenders(value.toBoolean())
+                    "size_limit_kb" -> {
+                        settings.saveIncomingMessageSizeLimitKb(value.toInt())
+                        rnsLxmf.setIncomingMessageSizeLimit(value.toInt())
+                        ReticulumConfigSnapshot.updateIncomingMessageSizeLimitKb(context, value.toLong())
+                    }
+                    "location_sharing" -> settings.saveLocationSharingEnabled(value.toBoolean())
+                    "location_precision" -> settings.saveLocationPrecisionRadius(value.toInt())
+                    "notifications" -> settings.saveNotificationsEnabled(value.toBoolean())
+                    "battery" -> {
+                        transportAdmin.setBatteryProfile(BatteryProfile.fromName(value))
+                        settings.saveBatteryProfile(BatteryProfile.fromName(value))
+                    }
+                    "transport" -> {
+                        settings.saveTransportNodeEnabled(value.toBoolean())
+                        restart = true
+                    }
+                    "discover" -> {
+                        settings.saveDiscoverInterfacesEnabled(value.toBoolean())
+                        restart = true
+                    }
+                    "discover_count" -> {
+                        settings.saveAutoconnectDiscoveredCount(value.toInt())
+                        restart = true
+                    }
+                }
+            }
+            return restart
+        }
+
+        private suspend fun currentSettings(): Map<String, String> =
+            buildMap {
+                put("delivery", settings.defaultDeliveryMethodFlow.first())
+                put("try_propagation", settings.tryPropagationOnFailFlow.first().toString())
+                put("relay_auto", settings.autoSelectPropagationNodeFlow.first().toString())
+                put("relay", settings.manualPropagationNodeFlow.first().orEmpty())
+                put("auto_retrieve", settings.autoRetrieveEnabledFlow.first().toString())
+                put("retrieve_seconds", settings.retrievalIntervalSecondsFlow.first().toString())
+                put("auto_announce", settings.autoAnnounceEnabledFlow.first().toString())
+                put("announce_hours", settings.autoAnnounceIntervalHoursFlow.first().toString())
+                put("block_unknown", settings.blockUnknownSendersFlow.first().toString())
+                put("size_limit_kb", settings.getIncomingMessageSizeLimitKb().toString())
+                put("location_sharing", settings.locationSharingEnabledFlow.first().toString())
+                put("location_precision", settings.locationPrecisionRadiusFlow.first().toString())
+                put("notifications", settings.notificationsEnabledFlow.first().toString())
+                put("battery", settings.batteryProfileFlow.first().name)
+                put("transport", settings.transportNodeEnabledFlow.first().toString())
+                put("discover", settings.discoverInterfacesEnabledFlow.first().toString())
+                put("discover_count", settings.autoconnectDiscoveredCountFlow.first().coerceAtLeast(0).toString())
+            }
+
+        private suspend fun report(admin: String, sequence: Long, error: String?) {
+            val report =
+                TeamControl.Report(
+                    appliedSequence = sequence,
+                    time = System.currentTimeMillis(),
+                    interfaces =
+                        interfaces.allInterfaceEntities.first()
+                            .take(TeamControl.MAX_INTERFACES)
+                            .map { TeamControl.describe(it.toIface()) },
+                    settings = currentSettings(),
+                    error = error,
+                )
+            send(admin, TeamControl.encode(report), "[Team phone settings]")
         }
 
         private suspend fun applyServer(server: TeamConfig.Server) {

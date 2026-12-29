@@ -328,11 +328,20 @@ class GroupInbound(
         val profile = dao.profile() ?: return Result.Consumed
         val key = incoming.message.publicKey?.let { HexCodec.encode(it) }.orEmpty()
         when (body.optString("k")) {
-            "config" -> {
+            "config", "control", "ask" -> {
                 val sequence = body.optLong("seq")
                 val fromAdmin = profile.mode == "member" && profile.adminHash == incoming.sender
                 if (fromAdmin && sequence > profile.lastSequence) dao.putTeamInbox(TeamInboxEntity(sequence, data))
             }
+            "state" ->
+                if (profile.mode == "admin" && data.length <= MAX_REPORT) {
+                    // Only from someone the admin accepted.
+                    dao.teamMember(incoming.sender)?.takeIf { it.confirmed }?.let {
+                        dao.putTeamMember(
+                            it.copy(state = data, appliedSequence = body.optLong("seq"), updatedAt = System.currentTimeMillis()),
+                        )
+                    }
+                }
             "enrol" ->
                 if (profile.mode == "admin" && dao.pendingTeamRequests() < MAX_PENDING_REQUESTS) {
                     val old = dao.teamMember(incoming.sender)
@@ -343,6 +352,7 @@ class GroupInbound(
                             publicKey = key.ifEmpty { old?.publicKey.orEmpty() },
                             confirmed = old?.confirmed == true,
                             updatedAt = System.currentTimeMillis(),
+                            state = old?.state.orEmpty(),
                         ),
                     )
                 }
@@ -358,6 +368,7 @@ class GroupInbound(
     companion object {
         private const val TAG = "GroupInbound"
         private const val MAX_PENDING_REQUESTS = 20
+        private const val MAX_REPORT = 30_000
 
         /** Key inside a stored message's fields holding the sender's address. */
         const val SENDER_KEY = "gs"

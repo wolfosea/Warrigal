@@ -1,6 +1,7 @@
 """Group chat and team setup between the app on an emulator and a test contact."""
 import glob
 import hashlib
+import json
 import secrets
 import struct
 import sys
@@ -179,11 +180,91 @@ def team_member(peer):
         "the settings acknowledgement",
         lambda e: e["type"] == TEAM and e["data"]["k"] == "ack" and e["data"]["seq"] == sequence,
     )
+    control_member(peer)
     go_to("Settings")
     has("This phone is managed.*")
     has("Colours and theme")
     assert not phone.find("Network"), "a team member can still see network settings"
     phone.shot("member")
+
+
+def control_member(peer):
+    """The admin's side is played by the test contact: read, change, and be refused."""
+
+    def report(sequence_wanted, what):
+        return peer.expect(
+            what,
+            lambda e: e["type"] == TEAM and e["data"]["k"] == "state" and e["data"]["seq"] == sequence_wanted,
+            150,
+        )["data"]
+
+    applied = int(time.time() * 1000)
+    peer.mark()
+    peer.send("[ask]", TEAM, {"k": "config", "seq": applied, "announceHours": 2})
+    report(applied, "the report after settings")
+    peer.mark()
+    peer.send("[ask]", TEAM, {"k": "ask", "seq": applied + 1})
+    before = report(applied, "the phone's settings when asked")
+    assert before["set"]["announce_hours"] == "2", before["set"]
+    assert any(i["type"] == "TCPClient" and i["on"] for i in before["ifs"]), before["ifs"]
+
+    peer.mark()
+    add = {"op": "add", "type": "TCPClient", "name": "Backup server", "on": False,
+           "v": {"target_host": "10.0.2.2", "target_port": "4999", "passphrase": "not-reported"}}
+    peer.send("[change]", TEAM, {"k": "control", "seq": applied + 2, "ifs": [add], "set": {"announce_hours": "4"}})
+    after = report(applied + 2, "the report after adding an interface")
+    assert "err" not in after, after["err"]
+    assert after["set"]["announce_hours"] == "4", after["set"]
+    added = [i for i in after["ifs"] if i["name"] == "Backup server"]
+    assert added and not added[0]["on"] and added[0]["secrets"] == ["passphrase"], after["ifs"]
+    assert "not-reported" not in json.dumps(after), "a passphrase was sent back"
+
+    peer.mark()
+    off = [{"op": "edit", "id": i["id"], "on": False, "v": {}} for i in after["ifs"]]
+    peer.send("[cut off]", TEAM, {"k": "control", "seq": applied + 3, "ifs": off, "set": {}})
+    refused = report(applied + 3, "the refusal to switch everything off")
+    assert "switched on" in refused.get("err", ""), refused
+    assert any(i["on"] for i in refused["ifs"]), refused["ifs"]
+
+    peer.mark()
+    drop = [{"op": "remove", "id": added[0]["id"]}]
+    peer.send("[change]", TEAM, {"k": "control", "seq": applied + 4, "ifs": drop, "set": {}})
+    gone = report(applied + 4, "the report after removing an interface")
+    assert "err" not in gone and not any(i["name"] == "Backup server" for i in gone["ifs"]), gone
+
+
+def control_admin(peer):
+    """The app is the admin: show a member's report and send a change back."""
+    phone.tap("Manage")
+    has("Get current settings")
+    peer.mark()
+    peer.send("[Team phone settings]", TEAM, {
+        "k": "state", "seq": 0, "at": int(time.time() * 1000),
+        "ifs": [
+            {"id": 1, "type": "TCPClient", "name": "Home server", "on": True,
+             "v": {"target_host": "192.168.1.10", "target_port": "4242"}, "secrets": []},
+            {"id": 2, "type": "RNode", "name": "Pocket radio", "on": True,
+             "v": {"connection_mode": "ble", "target_device_name": "RNode 1A2B", "frequency": "915000000",
+                   "bandwidth": "125000", "spreading_factor": "8"}, "secrets": []},
+        ],
+        "set": {"delivery": "direct", "announce_hours": "3", "notifications": "true", "battery": "BALANCED"},
+    })
+    has("Home server")
+    has("Pocket radio")
+    phone.shot("control")
+    phone.tap("Remove")
+    has("Will be removed")
+    for _ in range(8):
+        if phone.find(r"Send 1 change.*"):
+            break
+        phone.swipe_up()
+    phone.shot("controlsettings")
+    peer.mark()
+    phone.tap(r"Send 1 change.*")
+    sent = peer.expect("the admin's change", lambda e: e["type"] == TEAM and e["data"]["k"] == "control")
+    assert sent["verified"] and sent["data"]["ifs"] == [{"op": "remove", "id": 1}], sent["data"]
+    phone.tap("OK", 10, required=False)
+    phone.back()
 
 
 def row_id(group, sender, message_id):
@@ -330,6 +411,7 @@ def team_admin(peer):
         phone.adb("shell", "input", "swipe", "500", "600", "500", "1600", "300")
     has("Settings applied", 10)
     phone.shot("admin")
+    control_admin(peer)
 
 
 def picture(peer):

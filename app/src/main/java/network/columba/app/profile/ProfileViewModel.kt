@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import network.columba.app.data.groups.ProfileEntity
 import network.columba.app.data.groups.TeamConfig
+import network.columba.app.data.groups.TeamControl
 import network.columba.app.data.groups.TeamMemberEntity
 import network.columba.app.data.model.EnrichedContact
 import network.columba.app.groups.GroupService
@@ -66,6 +67,18 @@ class ProfileViewModel
         fun confirm(member: TeamMemberEntity) = attempt { manager.confirm(member) }
 
         fun remove(memberHash: String) = attempt { manager.remove(memberHash) }
+
+        fun ask(member: TeamMemberEntity) =
+            attempt {
+                manager.ask(member)
+                message.value = "Asked. Their phone answers when it can be reached."
+            }
+
+        fun control(member: TeamMemberEntity, ops: List<TeamControl.Op>, changes: Map<String, String>) =
+            attempt {
+                manager.control(member, ops, changes)
+                message.value = "Changes sent. This page updates when their phone answers."
+            }
 
         fun push(config: TeamConfig) =
             attempt {

@@ -45,9 +45,10 @@ import network.columba.app.groups.BackTopBar
 import network.columba.app.groups.ErrorDialog
 
 private const val ADMIN_CAN_CHANGE =
-    "Your admin will be able to change: the message relay, delivery method, blocking of unknown senders, " +
-        "announce timing, a server connection, your radio settings, and whether location sharing is switched on. " +
-        "They cannot read your messages, start sharing your location, or take your identity."
+    "Your admin will be able to see and change your connections (servers, radio, Bluetooth and Wi-Fi) " +
+        "and network settings such as the message relay, announce timing, battery use, notifications and " +
+        "whether location sharing is switched on. They see the addresses of the servers you use. " +
+        "They cannot read your messages, start sharing your location, see your passphrases or take your identity."
 
 /** Asked once, on top of everything, until a choice is made. */
 @Composable
@@ -177,6 +178,7 @@ fun TeamScreen(onBack: () -> Unit) {
     val team by viewModel.team.collectAsStateWithLifecycle()
     val message by viewModel.message.collectAsStateWithLifecycle()
     var joining by remember { mutableStateOf(false) }
+    var managing by remember { mutableStateOf<String?>(null) }
     val admin = state.profile?.mode == TeamManager.ADMIN
 
     Scaffold(topBar = { BackTopBar("Team", onBack) }) { padding ->
@@ -203,7 +205,11 @@ fun TeamScreen(onBack: () -> Unit) {
                                 }
                             Text(status, style = MaterialTheme.typography.bodySmall)
                         }
-                        if (!member.confirmed) TextButton(onClick = { viewModel.confirm(member) }) { Text("Accept") }
+                        if (!member.confirmed) {
+                            TextButton(onClick = { viewModel.confirm(member) }) { Text("Accept") }
+                        } else {
+                            TextButton(onClick = { managing = member.memberHash }) { Text("Manage") }
+                        }
                         TextButton(onClick = { viewModel.remove(member.memberHash) }) { Text("Remove") }
                     }
                 }
@@ -216,6 +222,15 @@ fun TeamScreen(onBack: () -> Unit) {
         }
     }
     if (joining) JoinTeamDialog(viewModel) { joining = false }
+    team.firstOrNull { it.memberHash == managing }?.let { member ->
+        MemberControl(
+            member = member,
+            onBack = { managing = null },
+            onAsk = { viewModel.ask(member) },
+            onSend = { ops, changes -> viewModel.control(member, ops, changes) },
+            onProblem = { viewModel.message.value = it },
+        )
+    }
     message?.let { ErrorDialog(it) { viewModel.message.value = null } }
 }
 
@@ -247,7 +262,7 @@ private fun PushForm(enabled: Boolean, onSend: (TeamConfig) -> Unit, onProblem: 
     var block by remember { mutableStateOf(false) }
     var share by remember { mutableStateOf(false) }
 
-    Text("Settings to send", style = MaterialTheme.typography.titleMedium)
+    Text("Settings to send to everyone", style = MaterialTheme.typography.titleMedium)
     Text("Leave a box empty to leave that setting alone.", style = MaterialTheme.typography.bodySmall)
     Field("Message relay address", relay) { relay = it }
     Field("Server address", host) { host = it }

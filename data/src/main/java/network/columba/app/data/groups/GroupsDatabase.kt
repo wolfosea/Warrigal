@@ -90,6 +90,8 @@ data class TeamMemberEntity(
     val confirmed: Boolean,
     val appliedSequence: Long = 0,
     val updatedAt: Long,
+    /** The last settings report from this member's phone, as received. */
+    val state: String = "",
 )
 
 /** Settings received from the admin, waiting for the app to apply them. */
@@ -207,7 +209,7 @@ interface GroupDao {
         TeamMemberEntity::class,
         TeamInboxEntity::class,
     ],
-    version = 2,
+    version = 3,
     exportSchema = false,
 )
 abstract class GroupsDatabase : RoomDatabase() {
@@ -227,12 +229,19 @@ abstract class GroupsDatabase : RoomDatabase() {
                 }
             }
 
+        private val ADD_MEMBER_STATE =
+            object : Migration(2, 3) {
+                override fun migrate(db: SupportSQLiteDatabase) {
+                    db.execSQL("ALTER TABLE team_members ADD COLUMN state TEXT NOT NULL DEFAULT ''")
+                }
+            }
+
         fun get(context: Context): GroupsDatabase =
             instance ?: synchronized(this) {
                 instance ?: Room
                     .databaseBuilder(context.applicationContext, GroupsDatabase::class.java, "columba_groups.db")
                     .enableMultiInstanceInvalidation()
-                    .addMigrations(ADD_RELAY)
+                    .addMigrations(ADD_RELAY, ADD_MEMBER_STATE)
                     .build()
                     .also { instance = it }
             }
