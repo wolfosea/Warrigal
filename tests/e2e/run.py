@@ -1,5 +1,6 @@
 """Group chat and team setup between the app on an emulator and a test contact."""
 import glob
+import hashlib
 import secrets
 import sys
 import time
@@ -11,7 +12,7 @@ from peer import GROUP, TEAM, Peer
 results = []
 
 
-def step(name, action):
+def step(name, action, needed=False):
     print(f"=== {name}", flush=True)
     try:
         action()
@@ -20,7 +21,8 @@ def step(name, action):
         results.append(("FAIL", name))
         traceback.print_exc()
         phone.shot("failed")
-        raise
+        if needed:
+            raise
 
 
 def has(pattern, seconds=60):
@@ -129,6 +131,7 @@ def exchange(peer):
     phone.type_text("hello from app")
     phone.tap("Send")
     message = peer.expect("the app's group message", lambda e: e["content"] == "hello from app")
+    peer.app_message = message["data"]["m"]
     assert message["type"] == GROUP and message["data"]["k"] == "msg" and message["data"]["g"] == group
     assert message["verified"]
     has(".*1 of 1.*")
@@ -175,15 +178,153 @@ def team_member(peer):
     phone.shot("member")
 
 
+def row_id(group, sender, message_id):
+    return hashlib.sha256(f"{group}|{sender}|{message_id}".encode()).hexdigest()
+
+
+def is_group(entry, kind, group):
+    return entry["type"] == GROUP and entry["data"]["k"] == kind and entry["data"]["g"] == group
+
+
+def open_group(name):
+    go_to("Chats")
+    phone.tap(name, 30)
+    has("Group members", 30)
+
+
+def reactions(peer):
+    open_group("Family")
+    target = row_id(peer.group, peer.app, peer.app_message)
+    peer.send("[reaction]", GROUP, {"k": "react", "g": peer.group, "t": target, "e": "\U0001F44D", "on": True, "r": 1})
+    has("\U0001F44D 1")
+    phone.shot("reaction-in")
+    peer.mark()
+    phone.tap("hello from tester")
+    phone.tap("\u2764\ufe0f", 10)
+    sent = peer.expect("the app's reaction", lambda e: is_group(e, "react", peer.group))
+    assert sent["data"]["e"] == "\u2764\ufe0f" and sent["data"]["on"]
+    phone.shot("reaction-out")
+
+
+def background(peer):
+    open_group("Family")
+    go_to("Chats")
+    phone.adb("shell", "input", "keyevent", "KEYCODE_HOME")
+    time.sleep(5)
+    peer.send("are you there", GROUP, {"k": "msg", "g": peer.group, "m": secrets.token_hex(16), "r": 1})
+    end = time.time() + 60
+    shown = ""
+    while time.time() < end and "are you there" not in shown:
+        shown = phone.adb("shell", "dumpsys", "notification", "--noredact")
+        time.sleep(3)
+    assert "are you there" in shown, "no notification for a group message while the app was in the background"
+    phone.adb("shell", "cmd", "statusbar", "expand-notifications")
+    time.sleep(2)
+    phone.shot("notification")
+    phone.tap(".*are you there.*", 15)
+    has("Group members", 30)
+    has("are you there")
+    phone.shot("opened-from-notification")
+
+
+def voice(peer):
+    open_group("Family")
+    peer.mark()
+    phone.tap("Record a voice message")
+    time.sleep(4)
+    phone.tap("Record a voice message")
+    message = peer.expect("the voice message", lambda e: 7 in e["fields"])
+    assert message["audio"] > 500, f"voice recording is only {message['audio']} bytes"
+    assert is_group(message, "msg", peer.group)
+    has(".*Voice message")
+    phone.shot("voice")
+
+
+def members(peer):
+    open_group("Family")
+    peer.mark()
+    phone.tap("Group members")
+    phone.tap("Remove")
+    gone = peer.expect("being removed", lambda e: is_group(e, "roster", peer.group))
+    assert peer.hex not in [m[0] for m in gone["data"]["mem"]]
+    phone.shot("removed")
+    peer.mark()
+    phone.tap("Add a person")
+    phone.tap("Tester.*")
+    back = peer.expect("being added again", lambda e: is_group(e, "roster", peer.group))
+    assert peer.hex in [m[0] for m in back["data"]["mem"]]
+    assert back["data"]["r"] > gone["data"]["r"]
+    peer.send("[joined]", GROUP, {"k": "join", "g": peer.group, "r": back["data"]["r"]})
+    phone.shot("added")
+    phone.tap("Close")
+
+
+def restart(peer):
+    phone.adb("shell", "am", "force-stop", phone.PACKAGE)
+    time.sleep(3)
+    phone.adb("shell", "monkey", "-p", phone.PACKAGE, "-c", "android.intent.category.LAUNCHER", "1")
+    has("Chats", 90)
+    time.sleep(20)
+    open_group("Family")
+    has("hello from app")
+    peer.mark()
+    peer.announce()
+    phone.tap("Message")
+    phone.type_text("after restart")
+    phone.tap("Send")
+    peer.expect("a message sent after restarting the app", lambda e: e["content"] == "after restart", 150)
+    peer.send("welcome back", GROUP, {"k": "msg", "g": peer.group, "m": secrets.token_hex(16), "r": 9})
+    has("welcome back")
+    phone.shot("restarted")
+
+
+def team_admin(peer):
+    go_to("Settings")
+    phone.tap("Leave team")
+    phone.tap("Leave")
+    go_to("Chats")
+    phone.tap("Team")
+    phone.tap("Become a team admin")
+    has("This phone is a team admin.")
+    peer.mark()
+    peer.send("[Team request]", TEAM, {"k": "enrol", "name": "Tester phone"})
+    has("Asking to join.*")
+    phone.shot("asking")
+    phone.tap("Accept")
+    phone.tap("Announce every.*")
+    phone.type_text("3")
+    phone.back()
+    for _ in range(4):
+        if phone.find("Send to accepted members"):
+            break
+        phone.swipe_up()
+    phone.tap("Send to accepted members")
+    config = peer.expect("the admin's settings", lambda e: e["type"] == TEAM and e["data"]["k"] == "config")
+    assert config["verified"] and config["data"]["announceHours"] == 3, config
+    peer.send("[Team settings applied]", TEAM, {"k": "ack", "seq": config["data"]["seq"]})
+    for _ in range(4):
+        if phone.wait("Settings applied", 8):
+            break
+        phone.adb("shell", "input", "swipe", "500", "600", "500", "1600", "300")
+    has("Settings applied", 10)
+    phone.shot("admin")
+
+
 def main():
     peer = Peer()
-    step("install, start and choose Individual", install)
-    step("connect to the test server", lambda: connect(peer))
-    step("add the test contact", lambda: add_contact(peer))
-    step("create a group and invite", lambda: create_group(peer))
+    step("install, start and choose Individual", install, needed=True)
+    step("connect to the test server", lambda: connect(peer), needed=True)
+    step("add the test contact", lambda: add_contact(peer), needed=True)
+    step("create a group and invite", lambda: create_group(peer), needed=True)
     step("send and receive in the group", lambda: exchange(peer))
+    step("reactions both ways", lambda: reactions(peer))
+    step("notification while in the background", lambda: background(peer))
+    step("voice message", lambda: voice(peer))
+    step("remove and add a person", lambda: members(peer))
+    step("messages survive restarting the app", lambda: restart(peer))
     step("accept an invitation", lambda: invited(peer))
     step("become a team member and apply settings", lambda: team_member(peer))
+    step("be a team admin", lambda: team_admin(peer))
 
 
 if __name__ == "__main__":
@@ -195,6 +336,8 @@ if __name__ == "__main__":
     for outcome, name in results:
         print(f"RESULT {outcome}: {name}", flush=True)
     (phone.OUT / "logcat.txt").write_text(phone.adb("logcat", "-d")[-800_000:])
+    if any(outcome == "FAIL" for outcome, _ in results):
+        code = 1
     if phone.crashes():
         print(phone.crashes(), flush=True)
         code = 1

@@ -48,12 +48,18 @@ class Peer:
             "data": json.loads(fields[0xFC]) if 0xFC in fields else None,
             "verified": message.signature_validated,
             "source": message.source_hash.hex(),
+            "fields": sorted(key for key in fields),
+            "audio": len(fields[7][1]) if 7 in fields else 0,
         }
         print(f"[peer] received {entry}", flush=True)
         self.inbox.append(entry)
 
     def announce(self):
         self.router.announce(self.destination.hash)
+
+    def mark(self):
+        """Forget what has arrived, so the next expect only sees newer messages."""
+        self.inbox = []
 
     def expect(self, what, match, seconds=90):
         end = time.time() + seconds
