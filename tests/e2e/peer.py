@@ -86,11 +86,14 @@ class Peer:
         """Leave a message for [to] on the relay at [node_hex]."""
         node = bytes.fromhex(node_hex)
         self.router.set_outbound_propagation_node(node)
-        end = time.time() + 90
+        # The phone first has to compute a stamp for the new relay's announce, which can take minutes.
+        start = time.time()
+        end = start + 420
         while RNS.Identity.recall_app_data(node) is None:
             assert time.time() < end, "the phone's relay was never announced"
             RNS.Transport.request_path(node)
             time.sleep(5)
+        print(f"the relay was announced after {time.time() - start:.0f}s", flush=True)
         destination = RNS.Destination(to.identity, RNS.Destination.OUT, RNS.Destination.SINGLE, "lxmf", "delivery")
         message = LXMF.LXMessage(destination, self.destination, content, desired_method=LXMF.LXMessage.PROPAGATED)
         self.router.handle_outbound(message)
