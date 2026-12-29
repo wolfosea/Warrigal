@@ -148,6 +148,9 @@ class MessageCollector
             suspend fun collectIncomingMessages() {
                 try {
                     rnsLxmf.observeMessages().collect { receivedMessage ->
+                        // Group and team traffic is stored by the service process (GroupInbound).
+                        if (network.columba.app.data.groups.GroupWire.tag(receivedMessage.fieldsJson) != null) return@collect
+
                         // Check if message already exists in database
                         // (may have been persisted by ServicePersistenceManager in service process)
                         val existingMessage = conversationRepository.getMessageById(receivedMessage.messageHash)

@@ -2,6 +2,8 @@ package network.columba.app.rns.host.persistence
 
 import android.content.Context
 import android.util.Log
+import network.columba.app.data.groups.GroupsDatabase
+import network.columba.app.rns.host.groups.GroupInbound
 import androidx.room.withTransaction
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -120,6 +122,9 @@ class ServicePersistenceManager(
     private val peerIdentityDao by lazy { database.peerIdentityDao() }
     private val peerActivityDao by lazy { database.peerActivityDao() }
     private val peerIconDao by lazy { database.peerIconDao() }
+    private val groupInbound by lazy {
+        GroupInbound(database, GroupsDatabase.get(context), conversationRepository)
+    }
     private val pendingDeliveryPersistence by lazy { PendingDeliveryPersistence(database) }
     private val pendingSignatureVerification by lazy { PendingSignatureVerification(database) }
     private val pendingFileNotificationSuperseder by lazy { PendingFileNotificationSuperseder(messageDao) }
@@ -642,6 +647,28 @@ class ServicePersistenceManager(
      */
     suspend fun persistReceivedMessage(message: ReceivedMessage): ReceivedMessagePersist =
         try {
+            when (val grouped = groupInbound.handle(message)) {
+                GroupInbound.Result.NotTagged -> persistDirectMessage(message)
+                GroupInbound.Result.Consumed -> ReceivedMessagePersist.Duplicate
+                is GroupInbound.Result.Stored ->
+                    ReceivedMessagePersist.Inserted(
+                        identityHash = grouped.identityHash,
+                        messageId = grouped.messageId,
+                        peerHash = grouped.groupId,
+                        peerName = grouped.groupName,
+                        preview = grouped.preview,
+                        threadIdHex = null,
+                        isSavedPeer = true,
+                    )
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.e(TAG, "Could not persist received message ${message.messageHash}", e)
+            ReceivedMessagePersist.Dropped
+        }
+
+    private suspend fun persistDirectMessage(message: ReceivedMessage): ReceivedMessagePersist {
             val sender = message.sourceHash.toHex()
             val recipient = localIdentityDao.getIdentityByDestinationHash(message.destinationHash.toHex())
             val mayPersist =
@@ -659,7 +686,7 @@ class ServicePersistenceManager(
                     message.fieldsJson
                 }
             val preparedMessage = message.toStoredMessage(sender, preparedFields)
-            database.withTransaction {
+            return database.withTransaction {
                 val identity = recipient ?: return@withTransaction ReceivedMessagePersist.Dropped
                 if (!mayPersist || isBlockedPeer(sender, identity.identityHash) || shouldBlockUnknownSender(sender, identity.identityHash)) {
                     return@withTransaction ReceivedMessagePersist.Dropped
@@ -717,12 +744,7 @@ class ServicePersistenceManager(
                             contactDao.contactExists(sender, identity.identityHash),
                 )
             }
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            Log.e(TAG, "Could not persist received message ${message.messageHash}", e)
-            ReceivedMessagePersist.Dropped
-        }
+    }
 
     /**
      * Claim the notification for a stored message.

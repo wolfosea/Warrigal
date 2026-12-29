@@ -95,6 +95,9 @@ class ColumbaApplication : Application() {
     lateinit var messageCollector: MessageCollector
 
     @Inject
+    lateinit var groupService: network.columba.app.groups.GroupService
+
+    @Inject
     lateinit var incomingCallPresenter: network.columba.app.service.IncomingCallPresenter
 
     // Foreground heartbeat shared with :reticulum, which uses it to decide whether
@@ -520,6 +523,7 @@ class ColumbaApplication : Application() {
                         )
                         // Identity matches - reconnect collectors and managers
                         messageCollector.startCollecting()
+                        groupService.start()
                         autoAnnounceManager.start()
                         identityResolutionManager.start(applicationScope)
                         propagationNodeManager.start()
@@ -750,6 +754,7 @@ class ColumbaApplication : Application() {
 
                         // Start the message collector service after Reticulum is ready
                         messageCollector.startCollecting()
+                        groupService.start()
                         autoAnnounceManager.start()
                         identityResolutionManager.start(applicationScope)
                         propagationNodeManager.start()
@@ -956,6 +961,7 @@ class ColumbaApplication : Application() {
         }
         restorePeerIdentities(rnsCore)
         messageCollector.startCollecting()
+        groupService.start()
         autoAnnounceManager.start()
         identityResolutionManager.start(applicationScope)
         propagationNodeManager.start()

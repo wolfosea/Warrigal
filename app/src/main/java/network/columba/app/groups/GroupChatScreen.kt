@@ -1,0 +1,503 @@
+@file:Suppress("TooManyFunctions")
+
+package network.columba.app.groups
+
+import android.Manifest
+import android.content.Context
+import android.content.pm.PackageManager
+import android.graphics.BitmapFactory
+import android.net.Uri
+import android.os.Build
+import android.provider.OpenableColumns
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Send
+import androidx.compose.material.icons.filled.AttachFile
+import androidx.compose.material.icons.filled.Photo
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Mic
+import androidx.compose.material.icons.filled.Stop
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import network.columba.app.audio.VoiceMessagePlayer
+import network.columba.app.audio.VoiceMessageRecorder
+import network.columba.app.data.groups.GroupRules
+import network.columba.app.data.model.EnrichedContact
+import network.columba.app.data.repository.Message
+import network.columba.app.rns.api.util.LxmfFields
+import network.columba.app.rns.host.groups.GroupInbound
+import network.columba.app.ui.components.ProfileIcon
+import network.columba.app.ui.model.loadFileAttachmentData
+import network.columba.app.ui.model.loadFileAttachmentMetadata
+import network.columba.app.ui.model.loadImageData
+import network.columba.app.ui.model.parseAudioAttachment
+import network.columba.app.ui.model.parseReactionsJson
+import network.columba.app.util.ImageUtils
+import org.json.JSONObject
+
+/** Pictures go to every member separately, so keep them small. */
+private const val GROUP_IMAGE_BYTES = 128 * 1024L
+private val REACTIONS = listOf("👍", "❤️", "😂", "😮", "😢", "🙏")
+
+private fun senderOf(message: Message, myHash: String): String =
+    if (message.isFromMe) {
+        myHash
+    } else {
+        message.fieldsJson?.let { runCatching { JSONObject(it).optString(GroupInbound.SENDER_KEY) }.getOrNull() }.orEmpty()
+    }
+
+@Composable
+@Suppress("LongMethod", "CyclomaticComplexMethod")
+fun GroupChatScreen(groupId: String, name: String, onBack: () -> Unit) {
+    val viewModel: GroupsViewModel = hiltViewModel()
+    val flow = remember(groupId) { viewModel.chat(groupId) }
+    val state by flow.collectAsStateWithLifecycle(GroupChatState())
+    val contacts by viewModel.contacts.collectAsStateWithLifecycle()
+    val error by viewModel.error.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val player = remember { VoiceMessagePlayer(context, scope) }
+    var showInfo by remember { mutableStateOf(false) }
+    var selected by remember { mutableStateOf<Message?>(null) }
+    val listState = rememberLazyListState()
+    val newest = state.messages.lastOrNull()?.id
+
+    DisposableEffect(Unit) {
+        onDispose {
+            viewModel.closed()
+            player.close()
+        }
+    }
+    LaunchedEffect(newest) {
+        viewModel.opened(groupId, newest)
+        if (state.messages.isNotEmpty()) listState.scrollToItem(state.messages.lastIndex)
+    }
+
+    Scaffold(
+        topBar = {
+            BackTopBar(state.group?.name ?: name, onBack) {
+                IconButton(
+                    onClick = {
+                        viewModel.loadContacts()
+                        showInfo = true
+                    },
+                ) { Icon(Icons.Default.Info, contentDescription = "Group members") }
+            }
+        },
+        bottomBar = {
+            Box(Modifier.navigationBarsPadding().imePadding()) {
+                when (state.group?.state) {
+                    GroupRules.STATE_INVITED ->
+                        Row(
+                            Modifier.fillMaxWidth().padding(16.dp),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            Button(onClick = { viewModel.accept(groupId) }) { Text("Join group") }
+                            OutlinedButton(onClick = { viewModel.leave(groupId) }) { Text("Decline") }
+                        }
+                    GroupRules.STATE_ACTIVE -> Composer { text, attachment -> viewModel.send(groupId, text, attachment) }
+                    null -> Unit
+                    else -> Text("You are no longer in this group.", Modifier.padding(16.dp))
+                }
+            }
+        },
+    ) { padding ->
+        LazyColumn(state = listState, modifier = Modifier.fillMaxSize().padding(padding)) {
+            items(state.messages, key = { it.id }) { message ->
+                MessageBubble(message, state, player) { selected = message }
+            }
+        }
+    }
+
+    selected?.let { message ->
+        MessageActions(
+            message = message,
+            state = state,
+            onReact = { viewModel.react(groupId, message.id, it) },
+            onResend = { viewModel.resend(message.id) },
+            onDismiss = { selected = null },
+        )
+    }
+    if (showInfo) {
+        GroupInfoDialog(
+            state = state,
+            contacts = contacts,
+            onAdd = { viewModel.addMember(groupId, it) },
+            onRemove = { viewModel.removeMember(groupId, it) },
+            onLeave = {
+                showInfo = false
+                viewModel.leave(groupId)
+            },
+            onDismiss = { showInfo = false },
+        )
+    }
+    error?.let { ErrorDialog(it) { viewModel.error.value = null } }
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+@Suppress("LongMethod")
+private fun MessageBubble(
+    message: Message,
+    state: GroupChatState,
+    player: VoiceMessagePlayer,
+    onLongPress: () -> Unit,
+) {
+    val sender = senderOf(message, state.myHash)
+    val mine = message.isFromMe
+    Row(
+        Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
+        horizontalArrangement = if (mine) Arrangement.End else Arrangement.Start,
+    ) {
+        if (!mine) {
+            val icon = state.icons[sender]
+            ProfileIcon(
+                iconName = icon?.iconName,
+                foregroundColor = icon?.foregroundColor,
+                backgroundColor = icon?.backgroundColor,
+                size = 32.dp,
+                fallbackHash = sender.encodeToByteArray(),
+                modifier = Modifier.padding(end = 8.dp),
+            )
+        }
+        Surface(
+            shape = MaterialTheme.shapes.large,
+            color =
+                if (mine) {
+                    MaterialTheme.colorScheme.primaryContainer
+                } else {
+                    MaterialTheme.colorScheme.surfaceVariant
+                },
+            modifier = Modifier.widthIn(max = 300.dp).combinedClickable(onClick = onLongPress, onLongClick = onLongPress),
+        ) {
+            Column(Modifier.padding(10.dp)) {
+                if (!mine) Text(state.nameOf(sender), style = MaterialTheme.typography.labelMedium)
+                Attachments(message, player)
+                if (message.content.isNotBlank()) Text(message.content)
+                val reactions = parseReactionsJson(message.reactionsJson)
+                if (reactions.isNotEmpty()) {
+                    Text(reactions.joinToString("  ") { "${it.emoji} ${it.senderHashes.size}" })
+                }
+                val sent = state.deliveries[message.id].orEmpty()
+                if (mine && sent.isNotEmpty()) {
+                    val delivered = sent.count { it.status == GroupRules.DELIVERED }
+                    val failed = sent.count { it.status == GroupRules.FAILED }
+                    val suffix = if (failed > 0) " · $failed failed" else ""
+                    Text(
+                        "✓ $delivered of ${sent.size}$suffix",
+                        style = MaterialTheme.typography.labelSmall,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Attachments(message: Message, player: VoiceMessagePlayer) {
+    val fields = message.fieldsJson ?: return
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val picture by produceState<ImageBitmap?>(null, message.id) {
+        value =
+            withContext(Dispatchers.IO) {
+                loadImageData(fields)?.let { BitmapFactory.decodeByteArray(it, 0, it.size)?.asImageBitmap() }
+            }
+    }
+    picture?.let { Image(it, contentDescription = "Picture", modifier = Modifier.heightIn(max = 240.dp)) }
+
+    val audio = remember(message.id) { parseAudioAttachment(fields) }
+    audio?.let { TextButton(onClick = { player.toggle(message.id, it) }) { Text("▶ Voice message") } }
+
+    val file = remember(message.id) { loadFileAttachmentMetadata(fields, 0) }
+    val save =
+        rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
+            if (uri != null) {
+                scope.launch(Dispatchers.IO) {
+                    loadFileAttachmentData(fields, 0)?.let { bytes ->
+                        context.contentResolver.openOutputStream(uri)?.use { it.write(bytes) }
+                    }
+                }
+            }
+        }
+    file?.let { info ->
+        Text(
+            "📎 ${info.filename} (tap to save)",
+            modifier = Modifier.clickable { save.launch(info.filename) }.padding(vertical = 4.dp),
+        )
+    }
+}
+
+private fun displayName(context: Context, uri: Uri): String =
+    context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use {
+        if (it.moveToFirst()) it.getString(0) else null
+    } ?: "file"
+
+@Composable
+@Suppress("LongMethod")
+private fun Composer(onSend: (String, GroupAttachment?) -> Unit) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var text by remember { mutableStateOf("") }
+    var recording by remember { mutableStateOf(false) }
+    var problem by remember { mutableStateOf<String?>(null) }
+    val recorder = remember { VoiceMessageRecorder(context, scope) }
+    DisposableEffect(Unit) { onDispose { recorder.close() } }
+
+    fun startRecording() {
+        runCatching { recorder.start() }
+            .onSuccess { recording = true }
+            .onFailure { problem = "Could not start recording" }
+    }
+
+    fun finishRecording() {
+        recording = false
+        val result = runCatching { recorder.stop() }.getOrNull() ?: return
+        scope.launch {
+            val bytes = withContext(Dispatchers.IO) { result.file.readBytes() }
+            onSend("", GroupAttachment(GroupAttachment.AUDIO, LxmfFields.AM_OPUS_OGG.toString(), bytes))
+        }
+    }
+
+    val permission =
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            if (granted) startRecording() else problem = "Microphone permission is needed for voice messages"
+        }
+    val pickPicture =
+        rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+            if (uri != null) {
+                scope.launch {
+                    val image =
+                        withContext(Dispatchers.IO) { ImageUtils.compressImage(context, uri, GROUP_IMAGE_BYTES.toInt()) }
+                    if (image == null) {
+                        problem = "Could not read that picture"
+                    } else {
+                        onSend(text, GroupAttachment(GroupAttachment.IMAGE, image.format, image.data))
+                        text = ""
+                    }
+                }
+            }
+        }
+    val pickFile =
+        rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+            if (uri != null) {
+                scope.launch {
+                    val picked =
+                        withContext(Dispatchers.IO) {
+                            val limit = GroupService.MAX_ATTACHMENT_BYTES
+                            val bytes =
+                                context.contentResolver.openInputStream(uri)?.use { input ->
+                                    val buffer = ByteArray(limit + 1)
+                                    var total = 0
+                                    while (total < buffer.size) {
+                                        val read = input.read(buffer, total, buffer.size - total)
+                                        if (read < 0) break
+                                        total += read
+                                    }
+                                    buffer.copyOf(total)
+                                }
+                            bytes?.takeIf { it.size <= limit }?.let { displayName(context, uri) to it }
+                        }
+                    if (picked == null) {
+                        problem = "Files up to 1 MB only"
+                    } else {
+                        onSend(text, GroupAttachment(GroupAttachment.FILE, picked.first, picked.second))
+                        text = ""
+                    }
+                }
+            }
+        }
+
+    Row(Modifier.fillMaxWidth().padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        IconButton(onClick = { pickPicture.launch("image/*") }) { Icon(Icons.Default.Photo, "Send a picture") }
+        IconButton(onClick = { pickFile.launch("*/*") }) { Icon(Icons.Default.AttachFile, "Send a file") }
+        OutlinedTextField(
+            value = text,
+            onValueChange = { text = it },
+            placeholder = { Text(if (recording) "Recording…" else "Message") },
+            modifier = Modifier.weight(1f),
+            maxLines = 4,
+        )
+        if (text.isBlank() && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            IconButton(
+                onClick = {
+                    val allowed =
+                        ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) ==
+                            PackageManager.PERMISSION_GRANTED
+                    when {
+                        recording -> finishRecording()
+                        allowed -> startRecording()
+                        else -> permission.launch(Manifest.permission.RECORD_AUDIO)
+                    }
+                },
+            ) { Icon(if (recording) Icons.Default.Stop else Icons.Default.Mic, "Record a voice message") }
+        } else {
+            IconButton(
+                enabled = text.isNotBlank(),
+                onClick = {
+                    onSend(text.trim(), null)
+                    text = ""
+                },
+            ) { Icon(Icons.AutoMirrored.Filled.Send, "Send") }
+        }
+    }
+    problem?.let { ErrorDialog(it) { problem = null } }
+}
+
+@Composable
+private fun MessageActions(
+    message: Message,
+    state: GroupChatState,
+    onReact: (String) -> Unit,
+    onResend: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val deliveries = state.deliveries[message.id].orEmpty()
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        confirmButton = { TextButton(onClick = onDismiss) { Text("Close") } },
+        dismissButton = {
+            if (message.isFromMe && deliveries.any { it.status != GroupRules.DELIVERED }) {
+                TextButton(
+                    onClick = {
+                        onResend()
+                        onDismiss()
+                    },
+                ) { Text("Send again to those missing it") }
+            }
+        },
+        text = {
+            Column {
+                Row {
+                    REACTIONS.forEach { emoji ->
+                        Text(
+                            emoji,
+                            style = MaterialTheme.typography.headlineSmall,
+                            modifier =
+                                Modifier.clickable {
+                                    onReact(emoji)
+                                    onDismiss()
+                                }.padding(6.dp),
+                        )
+                    }
+                }
+                if (message.isFromMe) {
+                    deliveries.forEach { Text("${state.nameOf(it.memberHash)}: ${statusLabel(it.status)}") }
+                }
+            }
+        },
+    )
+}
+
+private fun statusLabel(status: String): String =
+    when (status) {
+        GroupRules.DELIVERED -> "delivered"
+        GroupRules.PROPAGATED -> "waiting on the relay"
+        GroupRules.FAILED -> "not reached"
+        else -> "sending"
+    }
+
+@Composable
+@Suppress("LongParameterList")
+private fun GroupInfoDialog(
+    state: GroupChatState,
+    contacts: List<EnrichedContact>,
+    onAdd: (EnrichedContact) -> Unit,
+    onRemove: (String) -> Unit,
+    onLeave: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    var adding by remember { mutableStateOf(false) }
+    val active = state.group?.state == GroupRules.STATE_ACTIVE
+    val present = state.members.map { it.memberHash }.toSet()
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        confirmButton = { TextButton(onClick = onDismiss) { Text("Close") } },
+        dismissButton = { if (active) TextButton(onClick = onLeave) { Text("Leave group") } },
+        title = { Text(if (adding) "Add a person" else "Members") },
+        text = {
+            LazyColumn(Modifier.heightIn(max = 360.dp)) {
+                if (adding) {
+                    items(contacts.filter { it.destinationHash !in present }, key = { it.destinationHash }) { contact ->
+                        Text(
+                            contact.displayName,
+                            modifier =
+                                Modifier.fillMaxWidth().clickable {
+                                    onAdd(contact)
+                                    adding = false
+                                }.padding(12.dp),
+                        )
+                    }
+                } else {
+                    items(state.members, key = { it.memberHash }) { member ->
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                            val tags =
+                                listOfNotNull(
+                                    "admin".takeIf { member.memberHash == state.group?.adminHash },
+                                    "you".takeIf { member.memberHash == state.myHash },
+                                    "invited".takeIf { !member.joined },
+                                )
+                            val suffix = if (tags.isEmpty()) "" else " (${tags.joinToString()})"
+                            Text(member.name + suffix, Modifier.weight(1f).padding(vertical = 8.dp))
+                            if (state.isAdmin && active && member.memberHash != state.myHash) {
+                                TextButton(onClick = { onRemove(member.memberHash) }) { Text("Remove") }
+                            }
+                        }
+                    }
+                    if (state.isAdmin && active) {
+                        item { TextButton(onClick = { adding = true }) { Text("Add a person") } }
+                    }
+                }
+            }
+        },
+    )
+}

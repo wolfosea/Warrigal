@@ -1,0 +1,220 @@
+package network.columba.app.data.groups
+
+import android.content.Context
+import androidx.room.Dao
+import androidx.room.Database
+import androidx.room.Entity
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.PrimaryKey
+import androidx.room.Query
+import androidx.room.Room
+import androidx.room.RoomDatabase
+import kotlinx.coroutines.flow.Flow
+
+@Entity(tableName = "chat_groups", primaryKeys = ["groupId", "identityHash"])
+data class GroupEntity(
+    val groupId: String,
+    val identityHash: String,
+    val name: String,
+    val adminHash: String,
+    val revision: Int,
+    val state: String,
+    /** Set when a member left and the admin still has to send the new list. */
+    val needsBroadcast: Boolean = false,
+)
+
+@Entity(tableName = "group_members", primaryKeys = ["groupId", "identityHash", "memberHash"])
+data class GroupMemberEntity(
+    val groupId: String,
+    val identityHash: String,
+    val memberHash: String,
+    val name: String,
+    val publicKey: String,
+    val joined: Boolean = false,
+)
+
+/** One member's copy of an outgoing group message or reaction. */
+@Entity(tableName = "group_deliveries", primaryKeys = ["messageId", "identityHash", "memberHash"])
+data class GroupDeliveryEntity(
+    val messageId: String,
+    val identityHash: String,
+    val memberHash: String,
+    val lxmfHash: String,
+    val status: String,
+    val attempts: Int,
+    val lastAttempt: Long,
+)
+
+/** What is needed to send an outgoing group message again. */
+@Entity(tableName = "group_outbox", primaryKeys = ["messageId", "identityHash"])
+data class GroupOutboxEntity(
+    val messageId: String,
+    val identityHash: String,
+    val groupId: String,
+    val envelope: String,
+    val content: String,
+    val attachmentPath: String?,
+    /** "image", "file" or "audio". */
+    val attachmentKind: String?,
+    /** Image format, file name or audio mode. */
+    val attachmentMeta: String?,
+    val createdAt: Long,
+)
+
+/** Single row: how this install is used. */
+@Entity(tableName = "profile")
+data class ProfileEntity(
+    @PrimaryKey val id: Int = 0,
+    val mode: String,
+    val adminHash: String? = null,
+    val lastSequence: Long = 0,
+    val exitPinHash: String? = null,
+)
+
+/** A phone this admin manages, or one asking to be managed. */
+@Entity(tableName = "team_members")
+data class TeamMemberEntity(
+    @PrimaryKey val memberHash: String,
+    val name: String,
+    val publicKey: String,
+    val confirmed: Boolean,
+    val appliedSequence: Long = 0,
+    val updatedAt: Long,
+)
+
+/** Settings received from the admin, waiting for the app to apply them. */
+@Entity(tableName = "team_inbox")
+data class TeamInboxEntity(
+    @PrimaryKey val sequence: Long,
+    val body: String,
+)
+
+@Dao
+@Suppress("TooManyFunctions")
+interface GroupDao {
+    @Query("SELECT * FROM chat_groups WHERE groupId = :groupId AND identityHash = :identityHash")
+    suspend fun group(groupId: String, identityHash: String): GroupEntity?
+
+    @Query("SELECT * FROM chat_groups WHERE groupId = :groupId AND identityHash = :identityHash")
+    fun observeGroup(groupId: String, identityHash: String): Flow<GroupEntity?>
+
+    @Query("SELECT * FROM chat_groups ORDER BY name")
+    fun observeGroups(): Flow<List<GroupEntity>>
+
+    @Query("SELECT * FROM chat_groups WHERE needsBroadcast = 1")
+    fun observeNeedingBroadcast(): Flow<List<GroupEntity>>
+
+    @Query("SELECT EXISTS(SELECT 1 FROM chat_groups WHERE groupId = :groupId)")
+    suspend fun isGroup(groupId: String): Boolean
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun putGroup(group: GroupEntity)
+
+    @Query("SELECT * FROM group_members WHERE groupId = :groupId AND identityHash = :identityHash ORDER BY name")
+    suspend fun members(groupId: String, identityHash: String): List<GroupMemberEntity>
+
+    @Query("SELECT * FROM group_members WHERE groupId = :groupId AND identityHash = :identityHash ORDER BY name")
+    fun observeMembers(groupId: String, identityHash: String): Flow<List<GroupMemberEntity>>
+
+    @Query("SELECT * FROM group_members")
+    suspend fun allMembers(): List<GroupMemberEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun putMember(member: GroupMemberEntity)
+
+    @Query("DELETE FROM group_members WHERE groupId = :groupId AND identityHash = :identityHash AND memberHash = :memberHash")
+    suspend fun removeMember(groupId: String, identityHash: String, memberHash: String)
+
+    @Query("DELETE FROM group_members WHERE groupId = :groupId AND identityHash = :identityHash")
+    suspend fun clearMembers(groupId: String, identityHash: String)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun putDelivery(delivery: GroupDeliveryEntity)
+
+    @Query("SELECT * FROM group_deliveries WHERE lxmfHash = :lxmfHash")
+    suspend fun deliveryByHash(lxmfHash: String): GroupDeliveryEntity?
+
+    @Query("SELECT * FROM group_deliveries WHERE messageId = :messageId AND identityHash = :identityHash")
+    suspend fun deliveries(messageId: String, identityHash: String): List<GroupDeliveryEntity>
+
+    @Query("SELECT * FROM group_deliveries WHERE identityHash = :identityHash")
+    fun observeDeliveries(identityHash: String): Flow<List<GroupDeliveryEntity>>
+
+    @Query("SELECT * FROM group_deliveries WHERE memberHash = :memberHash AND status = 'failed'")
+    suspend fun failedFor(memberHash: String): List<GroupDeliveryEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun putOutbox(item: GroupOutboxEntity)
+
+    @Query("SELECT * FROM group_outbox WHERE messageId = :messageId AND identityHash = :identityHash")
+    suspend fun outbox(messageId: String, identityHash: String): GroupOutboxEntity?
+
+    @Query("SELECT * FROM profile WHERE id = 0")
+    suspend fun profile(): ProfileEntity?
+
+    @Query("SELECT * FROM profile WHERE id = 0")
+    fun observeProfile(): Flow<ProfileEntity?>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun putProfile(profile: ProfileEntity)
+
+    @Query("SELECT * FROM team_members ORDER BY name")
+    fun observeTeam(): Flow<List<TeamMemberEntity>>
+
+    @Query("SELECT * FROM team_members WHERE memberHash = :memberHash")
+    suspend fun teamMember(memberHash: String): TeamMemberEntity?
+
+    @Query("SELECT COUNT(*) FROM team_members WHERE confirmed = 0")
+    suspend fun pendingTeamRequests(): Int
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun putTeamMember(member: TeamMemberEntity)
+
+    @Query("DELETE FROM team_members WHERE memberHash = :memberHash")
+    suspend fun removeTeamMember(memberHash: String)
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun putTeamInbox(item: TeamInboxEntity)
+
+    @Query("SELECT * FROM team_inbox ORDER BY sequence")
+    fun observeTeamInbox(): Flow<List<TeamInboxEntity>>
+
+    @Query("DELETE FROM team_inbox WHERE sequence <= :sequence")
+    suspend fun clearTeamInbox(sequence: Long)
+}
+
+/**
+ * Kept apart from the main Columba database so the upstream schema and its
+ * migrations are untouched. Both app processes open it.
+ */
+@Database(
+    entities = [
+        GroupEntity::class,
+        GroupMemberEntity::class,
+        GroupDeliveryEntity::class,
+        GroupOutboxEntity::class,
+        ProfileEntity::class,
+        TeamMemberEntity::class,
+        TeamInboxEntity::class,
+    ],
+    version = 1,
+    exportSchema = false,
+)
+abstract class GroupsDatabase : RoomDatabase() {
+    abstract fun dao(): GroupDao
+
+    companion object {
+        @Volatile
+        private var instance: GroupsDatabase? = null
+
+        fun get(context: Context): GroupsDatabase =
+            instance ?: synchronized(this) {
+                instance ?: Room
+                    .databaseBuilder(context.applicationContext, GroupsDatabase::class.java, "columba_groups.db")
+                    .enableMultiInstanceInvalidation()
+                    .build()
+                    .also { instance = it }
+            }
+    }
+}

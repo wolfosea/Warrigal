@@ -1,0 +1,88 @@
+package network.columba.app.profile
+
+import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.SmallFloatingActionButton
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavHostController
+
+/** Screens that change how the phone talks to the network or holds its identity. */
+private val MEMBER_BLOCKED =
+    listOf(
+        "identity",
+        "identity_manager",
+        "my_identity",
+        "interface_management",
+        "interface_stats",
+        "discovered_interfaces",
+        "tcp_client_wizard",
+        "rnode_wizard",
+        "rnode_flasher",
+        "pyxis_updater",
+        "usb_device_action",
+        "propagation_nodes",
+        "ble_connection_status",
+        "migration",
+    )
+
+fun blockedForMember(route: String): Boolean = route.substringBefore('?').substringBefore('/') in MEMBER_BLOCKED
+
+/** Activity wide profile, so the guard and the screens agree. */
+@Composable
+fun rememberProfile(): ProfileViewModel = hiltViewModel(LocalContext.current as ComponentActivity)
+
+/**
+ * Asks how the phone will be used, and backs out of any screen a team member
+ * may not use, however it was reached.
+ */
+@Composable
+fun ProfileGate(navController: NavHostController, currentRoute: String?) {
+    val viewModel = rememberProfile()
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    LaunchedEffect(currentRoute, state.isMember) {
+        if (state.isMember && currentRoute != null && blockedForMember(currentRoute)) {
+            navController.popBackStack()
+        }
+    }
+    if (state.loaded && state.profile == null && currentRoute == "chats") {
+        Dialog(
+            onDismissRequest = {},
+            properties = DialogProperties(dismissOnBackPress = false, usePlatformDefaultWidth = false),
+        ) { ProfileChooser(viewModel) }
+    }
+}
+
+/** The chats list with the Groups and Team buttons added. */
+@Composable
+fun ChatsWithGroups(
+    onGroups: () -> Unit,
+    onTeam: () -> Unit,
+    chats: @Composable () -> Unit,
+) {
+    val state by rememberProfile().state.collectAsStateWithLifecycle()
+    Box {
+        chats()
+        SmallFloatingActionButton(
+            onClick = onGroups,
+            modifier = Modifier.align(Alignment.BottomStart).padding(16.dp),
+        ) { Text("Groups", Modifier.padding(horizontal = 12.dp)) }
+        if (state.loaded && !state.isMember) {
+            SmallFloatingActionButton(
+                onClick = onTeam,
+                modifier = Modifier.align(Alignment.BottomStart).padding(start = 120.dp, bottom = 16.dp),
+            ) { Text("Team", Modifier.padding(horizontal = 12.dp)) }
+        }
+    }
+}

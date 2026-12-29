@@ -141,6 +141,8 @@ enum class AppDestination(
     ),
     NEW_CALL("new_call"),
     NEW_MESSAGE("new_message"),
+    GROUPS("groups"),
+    TEAM("team"),
     INCOMING_CALL("incoming_call/{identityHash}", "incoming_call/0123456789abcdef"),
 }
 

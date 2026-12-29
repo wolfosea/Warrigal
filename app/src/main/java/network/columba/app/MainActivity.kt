@@ -1380,6 +1380,8 @@ fun ColumbaNavigation(
         }
     }
 
+    network.columba.app.profile.ProfileGate(navController, currentRoute)
+
     // Screens that should hide the bottom navigation bar
     val hideBottomNavScreens =
         listOf(
@@ -1639,7 +1641,25 @@ fun ColumbaNavigation(
 
                             appComposable(AppDestination.CHATS) {
                                 DoubleBackToExitHandler(Screen.Chats.route)
-                                ChatsDestination(voiceOnly = false)
+                                network.columba.app.profile.ChatsWithGroups(
+                                    onGroups = { navController.navigate("groups") },
+                                    onTeam = { navController.navigate("team") },
+                                ) {
+                                    ChatsDestination(voiceOnly = false)
+                                }
+                            }
+
+                            appComposable(AppDestination.GROUPS) {
+                                network.columba.app.groups.GroupsScreen(
+                                    onBack = { navController.popBackStack() },
+                                    onOpen = { groupId, name ->
+                                        navController.navigate("messaging/$groupId/${Uri.encode(name)}")
+                                    },
+                                )
+                            }
+
+                            appComposable(AppDestination.TEAM) {
+                                network.columba.app.profile.TeamScreen(onBack = { navController.popBackStack() })
                             }
 
                             appComposable(AppDestination.VOICE_CALLS) {
@@ -1884,6 +1904,15 @@ fun ColumbaNavigation(
 
                             appComposable(AppDestination.SETTINGS) {
                                 DoubleBackToExitHandler(Screen.Settings.route)
+                                val profileState by network.columba.app.profile.rememberProfile()
+                                    .state.collectAsStateWithLifecycle()
+                                if (!profileState.loaded) return@appComposable
+                                if (profileState.isMember) {
+                                    network.columba.app.profile.TeamMemberSettingsScreen(
+                                        onTheme = { navController.navigate("theme_management") },
+                                    )
+                                    return@appComposable
+                                }
                                 val context = androidx.compose.ui.platform.LocalContext.current
                                 val blockedUsersViewModel: BlockedUsersViewModel = hiltViewModel()
                                 val identityViewModel: IdentityViewModel = hiltViewModel()
@@ -3037,16 +3066,22 @@ fun ColumbaNavigation(
                                 val initialThreadTitle =
                                     backStackEntry.arguments?.getString("threadTitle")?.takeIf { it.isNotEmpty() }
 
-                                MessagingBinding(
+                                network.columba.app.groups.GroupOrDirect(
                                     destinationHash = destinationHash,
-                                    peerName = peerName,
-                                    fromNotification = fromNotification,
-                                    notificationEventId = notificationEventId,
-                                    initialThreadId = initialThreadId,
-                                    initialThreadTitle = initialThreadTitle,
-                                    navController = navController,
-                                    mapViewModel = mapViewModel,
-                                )
+                                    name = peerName,
+                                    onBack = { navController.popBackStack() },
+                                ) {
+                                    MessagingBinding(
+                                        destinationHash = destinationHash,
+                                        peerName = peerName,
+                                        fromNotification = fromNotification,
+                                        notificationEventId = notificationEventId,
+                                        initialThreadId = initialThreadId,
+                                        initialThreadTitle = initialThreadTitle,
+                                        navController = navController,
+                                        mapViewModel = mapViewModel,
+                                    )
+                                }
                             }
 
                             appComposable(

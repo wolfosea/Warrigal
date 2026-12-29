@@ -1,0 +1,500 @@
+package network.columba.app.groups
+
+import android.content.Context
+import android.util.Log
+import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
+import network.columba.app.data.groups.GroupDeliveryEntity
+import network.columba.app.data.groups.GroupEntity
+import network.columba.app.data.groups.GroupMemberEntity
+import network.columba.app.data.groups.GroupOutboxEntity
+import network.columba.app.data.groups.GroupRules
+import network.columba.app.data.groups.GroupWire
+import network.columba.app.data.groups.GroupsDatabase
+import network.columba.app.data.repository.ContactRepository
+import network.columba.app.data.repository.ConversationRepository
+import network.columba.app.data.repository.IdentityRepository
+import network.columba.app.data.repository.Message
+import network.columba.app.domain.util.HexCodec
+import network.columba.app.rns.api.RnsCore
+import network.columba.app.rns.api.RnsLxmf
+import network.columba.app.rns.api.model.DeliveryMethod
+import network.columba.app.rns.api.model.DeliveryStatus
+import network.columba.app.rns.api.model.DeliveryStatusUpdate
+import network.columba.app.rns.api.model.IconAppearance
+import network.columba.app.rns.api.util.LxmfFields
+import network.columba.app.rns.host.groups.GroupInbound
+import network.columba.app.viewmodel.buildFieldsJson
+import org.json.JSONObject
+import java.io.File
+import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicBoolean
+import javax.inject.Inject
+import javax.inject.Singleton
+
+/** A picture, file or voice note going to a group. */
+class GroupAttachment(
+    /** [IMAGE], [FILE] or [AUDIO]. */
+    val kind: String,
+    /** Image format, file name, or LXMF audio mode. */
+    val meta: String,
+    val data: ByteArray,
+) {
+    companion object {
+        const val IMAGE = "image"
+        const val FILE = "file"
+        const val AUDIO = "audio"
+    }
+}
+
+/** Creates groups and sends to them. Incoming traffic is handled by [GroupInbound]. */
+@Singleton
+@Suppress("TooManyFunctions")
+class GroupService
+    @Inject
+    constructor(
+        @param:ApplicationContext private val context: Context,
+        private val rnsCore: RnsCore,
+        private val rnsLxmf: RnsLxmf,
+        private val conversations: ConversationRepository,
+        private val contacts: ContactRepository,
+        private val identities: IdentityRepository,
+    ) {
+        private val dao by lazy { GroupsDatabase.get(context).dao() }
+        private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        private val started = AtomicBoolean(false)
+        private val sending = Mutex()
+
+        /** Delivery reports that arrived before we had recorded the send. */
+        private val earlyStatus = ConcurrentHashMap<String, String>()
+
+        /** Watches delivery reports and returning members. Safe to call repeatedly. */
+        fun start() {
+            if (!started.compareAndSet(false, true)) return
+            keepRunning("delivery") { rnsLxmf.observeDeliveryStatus().collect { onDelivery(it) } }
+            keepRunning("announce") {
+                rnsCore.observeAnnounces().collect { resendFailed(HexCodec.encode(it.destinationHash)) }
+            }
+            keepRunning("roster") {
+                dao.observeNeedingBroadcast().collect { pending -> pending.forEach { rebroadcast(it) } }
+            }
+            scope.launch { restoreMemberKeys() }
+        }
+
+        private fun keepRunning(label: String, block: suspend () -> Unit) {
+            scope.launch {
+                while (true) {
+                    runCatching { block() }.onFailure { Log.w(TAG, "Group $label watcher stopped", it) }
+                    delay(RESTART_DELAY_MS)
+                }
+            }
+        }
+
+        suspend fun create(name: String, members: List<Pair<String, String>>): String =
+            withContext(Dispatchers.IO) {
+                val me = me()
+                require(members.isNotEmpty()) { "Pick at least one person" }
+                require(members.size < GroupWire.MAX_MEMBERS) { "Too many people" }
+                val groupId = newId()
+                val group =
+                    GroupEntity(
+                        groupId,
+                        me.identityHash,
+                        GroupWire.cleanName(name).ifEmpty { "Group" },
+                        me.destinationHash,
+                        1,
+                        GroupRules.STATE_ACTIVE,
+                    )
+                dao.putGroup(group)
+                dao.putMember(memberEntity(groupId, me.identityHash, me.destinationHash, me.name, me.publicKey, true))
+                members.forEach { (hash, memberName) ->
+                    dao.putMember(memberEntity(groupId, me.identityHash, hash, memberName, publicKeyFor(hash), false))
+                }
+                note(group, "You created ${group.name}.")
+                broadcastRoster(group)
+                groupId
+            }
+
+        suspend fun addMember(groupId: String, hash: String, name: String) =
+            changeAsAdmin(groupId) { group, current ->
+                require(current.size < GroupWire.MAX_MEMBERS) { "Too many people" }
+                dao.putMember(memberEntity(groupId, group.identityHash, hash, name, publicKeyFor(hash), false))
+                emptyList()
+            }
+
+        suspend fun removeMember(groupId: String, hash: String) =
+            changeAsAdmin(groupId) { group, _ ->
+                dao.removeMember(groupId, group.identityHash, hash)
+                listOf(hash)
+            }
+
+        /** [change] returns people who must hear about it although no longer listed. */
+        private suspend fun changeAsAdmin(
+            groupId: String,
+            change: suspend (GroupEntity, List<GroupMemberEntity>) -> List<String>,
+        ) = withContext(Dispatchers.IO) {
+            val me = me()
+            val group = dao.group(groupId, me.identityHash) ?: return@withContext
+            require(group.adminHash == me.destinationHash) { "Only the group admin can do that" }
+            val former = change(group, dao.members(groupId, me.identityHash))
+            val updated = group.copy(revision = group.revision + 1)
+            dao.putGroup(updated)
+            broadcastRoster(updated, former)
+        }
+
+        private suspend fun rebroadcast(group: GroupEntity) {
+            val me = me()
+            if (group.identityHash != me.identityHash) return
+            dao.putGroup(group.copy(needsBroadcast = false))
+            broadcastRoster(group.copy(needsBroadcast = false))
+        }
+
+        private suspend fun broadcastRoster(group: GroupEntity, alsoTo: List<String> = emptyList()) {
+            val me = me()
+            val members = dao.members(group.groupId, group.identityHash)
+            val envelope =
+                GroupWire.Envelope(
+                    kind = GroupWire.Kind.ROSTER,
+                    groupId = group.groupId,
+                    name = group.name,
+                    revision = group.revision,
+                    members = members.map { GroupWire.Member(it.memberHash, it.name, it.publicKey) },
+                )
+            val targets = members.map { it.memberHash } + alsoTo
+            val rowId = GroupWire.rowId(group.groupId, me.destinationHash, "roster-${group.revision}")
+            fanOut(group, rowId, envelope, "[Group update: ${group.name}]", null, targets)
+        }
+
+        suspend fun accept(groupId: String) = respond(groupId, GroupWire.Kind.JOIN, GroupRules.STATE_ACTIVE)
+
+        /** Also used to decline an invitation. */
+        suspend fun leave(groupId: String) = respond(groupId, GroupWire.Kind.LEAVE, GroupRules.STATE_LEFT)
+
+        private suspend fun respond(groupId: String, kind: GroupWire.Kind, state: String) =
+            withContext(Dispatchers.IO) {
+                val me = me()
+                val group = dao.group(groupId, me.identityHash) ?: return@withContext
+                val updated = group.copy(state = state)
+                dao.putGroup(updated)
+                val targets = dao.members(groupId, me.identityHash).map { it.memberHash }
+                val rowId = GroupWire.rowId(groupId, me.destinationHash, "${kind.wire}-${newId()}")
+                val envelope = GroupWire.Envelope(kind, groupId, revision = group.revision)
+                val label = if (kind == GroupWire.Kind.JOIN) "joined" else "left"
+                note(updated, "You $label ${group.name}.")
+                fanOut(updated, rowId, envelope, "[${me.name} $label ${group.name}]", null, targets)
+            }
+
+        /** Store the message here, then send each member their own encrypted copy. */
+        suspend fun send(groupId: String, text: String, attachment: GroupAttachment?) =
+            withContext(Dispatchers.IO) {
+                if (text.isBlank() && attachment == null) return@withContext
+                require((attachment?.data?.size ?: 0) <= MAX_ATTACHMENT_BYTES) { "That attachment is too large" }
+                val me = me()
+                val group = dao.group(groupId, me.identityHash) ?: return@withContext
+                require(group.state == GroupRules.STATE_ACTIVE) { "You are not in this group" }
+                val messageId = newId()
+                val rowId = GroupWire.rowId(groupId, me.destinationHash, messageId)
+                val envelope = GroupWire.Envelope(GroupWire.Kind.MESSAGE, groupId, messageId, revision = group.revision)
+                conversations.saveMessage(
+                    peerHash = groupId,
+                    peerName = group.name,
+                    message =
+                        Message(
+                            id = rowId,
+                            destinationHash = groupId,
+                            content = text,
+                            timestamp = System.currentTimeMillis(),
+                            isFromMe = true,
+                            status = GroupRules.PENDING,
+                            fieldsJson = localFields(me.destinationHash, attachment),
+                        ),
+                )
+                val targets = dao.members(groupId, me.identityHash).map { it.memberHash }
+                fanOut(group, rowId, envelope, text, attachment, targets)
+            }
+
+        private suspend fun localFields(sender: String, attachment: GroupAttachment?): String {
+            val built =
+                attachment?.let {
+                    buildFieldsJson(
+                        imageData = it.data.takeIf { _ -> it.kind == GroupAttachment.IMAGE },
+                        imageFormat = it.meta.takeIf { _ -> it.kind == GroupAttachment.IMAGE },
+                        fileAttachments =
+                            if (it.kind == GroupAttachment.FILE) {
+                                listOf(
+                                    network.columba.app.ui.util.FileAttachment(
+                                        it.meta,
+                                        it.data,
+                                        "application/octet-stream",
+                                        it.data.size,
+                                    ),
+                                )
+                            } else {
+                                emptyList()
+                            },
+                        voiceBytes = it.data.takeIf { _ -> it.kind == GroupAttachment.AUDIO },
+                        voiceMode = it.meta.toIntOrNull(),
+                    )
+                }
+            return (built?.let { JSONObject(it) } ?: JSONObject()).put(GroupInbound.SENDER_KEY, sender).toString()
+        }
+
+        suspend fun react(groupId: String, messageId: String, emoji: String) =
+            withContext(Dispatchers.IO) {
+                val me = me()
+                val group = dao.group(groupId, me.identityHash) ?: return@withContext
+                if (group.state != GroupRules.STATE_ACTIVE) return@withContext
+                val row = conversations.getMessageById(messageId) ?: return@withContext
+                val reactions = row.reactionsJson?.let { JSONObject(it) } ?: JSONObject()
+                val mine = reactions.optJSONArray(emoji)
+                val on = mine == null || (0 until mine.length()).none { mine.getString(it) == me.destinationHash }
+                conversations.updateMessageReactions(
+                    messageId,
+                    GroupInbound.toggle(reactions, emoji, me.destinationHash, on),
+                )
+                val envelope =
+                    GroupWire.Envelope(
+                        GroupWire.Kind.REACTION,
+                        groupId,
+                        revision = group.revision,
+                        target = messageId,
+                        emoji = emoji,
+                        reactionOn = on,
+                    )
+                val rowId = GroupWire.rowId(groupId, me.destinationHash, "react-${newId()}")
+                val targets = dao.members(groupId, me.identityHash).map { it.memberHash }
+                fanOut(group, rowId, envelope, "[Reaction $emoji]", null, targets)
+            }
+
+        /** Send again to whoever has not got [messageId] yet. */
+        suspend fun resend(messageId: String) =
+            withContext(Dispatchers.IO) {
+                val me = me()
+                dao.deliveries(messageId, me.identityHash)
+                    .filter { it.status != GroupRules.DELIVERED }
+                    .forEach { resendOne(it) }
+            }
+
+        private suspend fun resendFailed(memberHash: String) {
+            val now = System.currentTimeMillis()
+            dao.failedFor(memberHash)
+                .filter { it.attempts < MAX_ATTEMPTS && now - it.lastAttempt > RETRY_GAP_MS }
+                .take(RETRY_BATCH)
+                .forEach { resendOne(it) }
+        }
+
+        private suspend fun resendOne(delivery: GroupDeliveryEntity) {
+            if (delivery.identityHash != me().identityHash) return
+            val item = dao.outbox(delivery.messageId, delivery.identityHash) ?: return
+            if (System.currentTimeMillis() - item.createdAt > RESEND_WINDOW_MS) return
+            val data = item.attachmentPath?.let { File(it) }?.takeIf { it.exists() }?.readBytes()
+            val attachment = data?.let { GroupAttachment(item.attachmentKind.orEmpty(), item.attachmentMeta.orEmpty(), it) }
+            sending.withLock {
+                sendCopy(delivery.copy(attempts = delivery.attempts + 1), item.envelope, item.content, attachment)
+            }
+            refreshStatus(delivery.messageId, delivery.identityHash)
+        }
+
+        private suspend fun fanOut(
+            group: GroupEntity,
+            rowId: String,
+            envelope: GroupWire.Envelope,
+            content: String,
+            attachment: GroupAttachment?,
+            targets: List<String>,
+        ) {
+            val me = me()
+            val encoded = envelope.encode()
+            val path =
+                attachment?.let {
+                    val directory = File(context.filesDir, "group_outbox").apply { mkdirs() }
+                    File(directory, rowId).apply { writeBytes(it.data) }.absolutePath
+                }
+            dao.putOutbox(
+                GroupOutboxEntity(
+                    rowId,
+                    group.identityHash,
+                    group.groupId,
+                    encoded,
+                    content,
+                    path,
+                    attachment?.kind,
+                    attachment?.meta,
+                    System.currentTimeMillis(),
+                ),
+            )
+            val deliveries =
+                targets.distinct().filter { it != me.destinationHash }.map {
+                    GroupDeliveryEntity(rowId, group.identityHash, it, "", GroupRules.PENDING, 1, System.currentTimeMillis())
+                }
+            deliveries.forEach { dao.putDelivery(it) }
+            // One copy at a time: a LoRa link cannot take them all at once.
+            sending.withLock { deliveries.forEach { sendCopy(it, encoded, content, attachment) } }
+            refreshStatus(rowId, group.identityHash)
+        }
+
+        private suspend fun sendCopy(
+            delivery: GroupDeliveryEntity,
+            envelope: String,
+            content: String,
+            attachment: GroupAttachment?,
+        ) {
+            val now = System.currentTimeMillis()
+            val result =
+                runCatching {
+                    val source = rnsLxmf.getLxmfIdentity().getOrThrow()
+                    val fields =
+                        mutableMapOf<Int, Any>(
+                            GroupWire.FIELD_CUSTOM_TYPE to GroupWire.TYPE_GROUP,
+                            GroupWire.FIELD_CUSTOM_DATA to envelope,
+                        )
+                    if (attachment?.kind == GroupAttachment.AUDIO) {
+                        fields[LxmfFields.FIELD_AUDIO] = listOf(attachment.meta.toInt(), attachment.data)
+                    }
+                    rnsLxmf.sendLxmfMessageWithMethod(
+                        destinationHash = HexCodec.decodeStrict(delivery.memberHash),
+                        content = content,
+                        sourceIdentity = source,
+                        deliveryMethod = DeliveryMethod.DIRECT,
+                        tryPropagationOnFail = true,
+                        imageData = attachment?.data.takeIf { attachment?.kind == GroupAttachment.IMAGE },
+                        imageFormat = attachment?.meta.takeIf { attachment?.kind == GroupAttachment.IMAGE },
+                        fileAttachments =
+                            attachment?.takeIf { it.kind == GroupAttachment.FILE }?.let { listOf(it.meta to it.data) },
+                        iconAppearance = me().icon,
+                        extraFields = fields,
+                    ).getOrThrow()
+                }
+            val hash = result.getOrNull()?.let { HexCodec.encode(it.messageHash) }.orEmpty()
+            val status =
+                if (result.isFailure) GroupRules.FAILED else earlyStatus.remove(hash) ?: GroupRules.PENDING
+            result.exceptionOrNull()?.let { Log.w(TAG, "Could not send a group copy", it) }
+            dao.putDelivery(delivery.copy(lxmfHash = hash, status = status, lastAttempt = now))
+        }
+
+        private suspend fun onDelivery(update: DeliveryStatusUpdate) {
+            val status =
+                when (update.status) {
+                    DeliveryStatus.DELIVERED -> GroupRules.DELIVERED
+                    DeliveryStatus.PROPAGATED -> GroupRules.PROPAGATED
+                    DeliveryStatus.FAILED -> GroupRules.FAILED
+                    DeliveryStatus.PENDING, DeliveryStatus.RETRYING_PROPAGATED -> return
+                }
+            val delivery = dao.deliveryByHash(update.messageHash)
+            if (delivery == null) {
+                if (earlyStatus.size > MAX_EARLY_STATUS) earlyStatus.clear()
+                earlyStatus[update.messageHash] = status
+                return
+            }
+            dao.putDelivery(delivery.copy(status = status))
+            refreshStatus(delivery.messageId, delivery.identityHash)
+        }
+
+        private suspend fun refreshStatus(messageId: String, identityHash: String) {
+            if (me().identityHash != identityHash) return
+            val row = conversations.getMessageById(messageId) ?: return
+            if (!row.isFromMe) return
+            val statuses = dao.deliveries(messageId, identityHash).map { it.status }
+            conversations.updateMessageStatus(messageId, GroupRules.overallStatus(statuses))
+        }
+
+        private suspend fun note(group: GroupEntity, text: String) {
+            conversations.saveMessage(
+                peerHash = group.groupId,
+                peerName = group.name,
+                message =
+                    Message(
+                        id = GroupWire.rowId(group.groupId, "local", newId()),
+                        destinationHash = group.groupId,
+                        content = text,
+                        timestamp = System.currentTimeMillis(),
+                        isFromMe = true,
+                        status = GroupRules.DELIVERED,
+                    ),
+            )
+        }
+
+        /** After a restart the network stack needs members' keys before it can send or verify. */
+        private suspend fun restoreMemberKeys() {
+            runCatching {
+                delay(RESTART_DELAY_MS)
+                val keys =
+                    dao.allMembers()
+                        .filter { it.publicKey.isNotEmpty() }
+                        .distinctBy { it.memberHash }
+                        .map { it.memberHash to HexCodec.decodeStrict(it.publicKey) }
+                if (keys.isNotEmpty()) rnsCore.restoreAnnounceIdentities(keys).getOrThrow()
+            }.onFailure { Log.w(TAG, "Could not restore member keys", it) }
+        }
+
+        suspend fun publicKeyFor(hash: String): String {
+            val key =
+                conversations.getPeerPublicKey(hash)
+                    ?: contacts.getContact(hash)?.publicKey
+                    ?: rnsCore.recallIdentity(HexCodec.decodeStrict(hash))?.publicKey
+            return key?.let { HexCodec.encode(it) }.orEmpty()
+        }
+
+        private fun memberEntity(
+            groupId: String,
+            identityHash: String,
+            hash: String,
+            name: String,
+            publicKey: String,
+            joined: Boolean,
+        ) = GroupMemberEntity(groupId, identityHash, hash, GroupWire.cleanName(name), publicKey, joined)
+
+        data class Me(
+            val identityHash: String,
+            val destinationHash: String,
+            val name: String,
+            val publicKey: String,
+            val icon: IconAppearance?,
+        )
+
+        suspend fun me(): Me {
+            val active = identities.getActiveIdentitySync() ?: error("No identity yet")
+            val iconName = active.iconName
+            val foreground = active.iconForegroundColor
+            val background = active.iconBackgroundColor
+            val icon =
+                if (iconName != null && foreground != null && background != null) {
+                    IconAppearance(iconName, foreground, background)
+                } else {
+                    null
+                }
+            val key = rnsLxmf.getLxmfIdentity().getOrNull()?.publicKey
+            return Me(
+                active.identityHash,
+                active.destinationHash,
+                active.displayName,
+                key?.let { HexCodec.encode(it) }.orEmpty(),
+                icon,
+            )
+        }
+
+        suspend fun contactList() = contacts.getEnrichedContacts().first()
+
+        private fun newId(): String = UUID.randomUUID().toString().replace("-", "")
+
+        companion object {
+            private const val TAG = "GroupService"
+            private const val RESTART_DELAY_MS = 5_000L
+            private const val RETRY_GAP_MS = 5 * 60_000L
+            private const val RESEND_WINDOW_MS = 7 * 24 * 60 * 60_000L
+            private const val MAX_ATTEMPTS = 5
+            private const val RETRY_BATCH = 5
+            private const val MAX_EARLY_STATUS = 200
+            const val MAX_ATTACHMENT_BYTES = 1024 * 1024
+        }
+    }
