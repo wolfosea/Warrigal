@@ -28,7 +28,7 @@ which **erases the app's identity and messages**.
 - **Group locations:** a pin in the group chat opens a map of the group; share yours with the
   whole group for a set time.
 - **Three profiles** chosen on first start: Individual, Team admin, Team member.
-- **Remote setup:** the admin sends radio, server and relay settings to members' phones.
+- **Control centre:** the admin sees and changes each member's interfaces and app settings.
 - No group server: each member gets their own end to end encrypted LXMF copy.
 - New name and a pastel green icon.
 
@@ -49,7 +49,8 @@ which **erases the app's identity and messages**.
 
 1. Admin phone: choose **Team admin**.
 2. Member phone: add the admin as a contact, choose **Team member**, pick the admin.
-3. Admin phone: **Team** button, check the address, **Accept**, fill in settings, send.
+3. Admin phone: **Team** button, check the address, **Accept**.
+4. Tap **Manage** to see and change that phone's interfaces and settings.
 
 [Full steps and what the admin can and can't change](docs/COLUMBA_TEAMS.md#teams-setting-up-and-managing-other-phones)
 

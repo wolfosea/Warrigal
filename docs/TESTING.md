@@ -56,6 +56,9 @@ Version: ______  Phone and Android version: ______  Radio: ______  Date: ______
 ## Teams
 - [ ] Member asks to join, admin sees it and the address matches
 - [ ] Admin accepts and sends settings, shows "Settings applied"
+- [ ] Manage: member's interfaces and settings appear after "Get current settings"
+- [ ] Manage: add a server connection, then switch the radio off and on again
+- [ ] Manage: switching every interface off is refused
 - [ ] Member only sees theme settings
 - [ ] Relay, server and radio settings really changed on the member's phone
 - [ ] Exit PIN is asked for when leaving

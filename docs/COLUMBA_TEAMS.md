@@ -124,20 +124,43 @@ Nothing is shared until a person taps Share on their own phone.
 3. Admin phone: tap **Team** on the Chats screen, check the address matches the member's
    phone, and tap **Accept**.
 
-**Manage**
+**Manage one member (control centre)**
 
-4. On the same screen, fill in only the settings you want to change and tap
-   **Send to accepted members**. A member shows **Settings applied** once they have them.
-5. To stop managing a phone, tap **Remove** next to it.
+4. On the Team screen tap **Manage** next to the member, then **Get current settings**.
+   Their phone answers when it can be reached.
+5. Change what you need: switch an interface on or off, **Edit** or **Remove** it,
+   **Add interface**, or change an app setting.
+6. Tap **Send**. The page updates when their phone has made the changes and answered.
+
+| Their interfaces | Their settings |
+|---|---|
+| ![](screenshots/groups/control.png) | ![](screenshots/groups/controlsettings.png) |
+
+**Send the same to everyone**
+
+Further down the Team screen, fill in only the settings you want and tap
+**Send to accepted members**. To stop managing a phone, tap **Remove** next to it.
 
 | Member joins | Admin accepts | Admin sends settings | Member's phone |
 |---|---|---|---|
 | ![](screenshots/groups/jointeam.png) | ![](screenshots/groups/asking.png) | ![](screenshots/groups/adminform.png) | ![](screenshots/groups/member.png) |
 
-The admin can set: relay address, one TCP server (without IFAC passphrase), radio
-frequency, bandwidth, SF, CR and TX power, announce interval, blocking strangers, and
-whether location sharing is switched on. Nothing else can be changed remotely, and an
-admin can never start sharing someone's location.
+**What an admin can change**
+
+- Interfaces: server connection, radio (RNode), local Wi-Fi discovery, Bluetooth, TCP
+  server and UDP, including private network name and passphrase.
+- App settings: relay, delivery method, checking for messages, announcing, blocking
+  strangers, largest message, location sharing switch and blur, notifications, battery
+  use, passing on traffic, and public interface discovery.
+
+**What an admin can't do:** read messages, see identity keys or passphrases, start sharing
+a location, grant Android permissions or pair Bluetooth. A new radio must still be paired
+on the member's phone.
+
+**Safety nets:** the member's phone refuses any change that would leave no interface switched
+on, makes all of a change or none of it, and puts the old interfaces back if the new ones
+won't start. It can't tell that a server address is simply wrong, so take care when you
+change the only connection you reach them by.
 
 The member sees only theme settings. An optional PIN stops them leaving the team
 by accident. It is a child lock, not security: someone can still uninstall the app.
@@ -173,6 +196,8 @@ network (workflow **Columba Teams phone test**):
 - Messages and sending still work after the app is closed and reopened.
 - Team member: join request, receiving settings, settings screen hidden.
 - Team admin: accept a member and send settings.
+- Control centre: a member's phone reports its interfaces, adds and removes one, and refuses
+  to switch them all off; the admin screen shows a member's interfaces and removes one.
 - Send a picture.
 - Three people in one group, delivery count "2 of 2".
 - Leave a group, and decline an invitation.
@@ -188,5 +213,5 @@ network (workflow **Columba Teams phone test**):
 - Sending a file, and receiving a picture or file.
 - Playing a voice message, and how it sounds.
 - Sending through a server relay from a phone.
-- Changing the radio or server settings from the admin phone.
+- Changing a radio or server connection from the admin phone on real hardware.
 - Battery use.

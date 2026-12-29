@@ -1,12 +1,6 @@
 # Roadmap
 
-## Next: team admin control centre (0.3.0)
-
-The admin sees each member's interfaces and can add, edit, remove, switch on and switch off
-any of them, and set the other app settings. Stays with the member: messages, identity keys,
-starting location sharing, Android permissions and Bluetooth pairing.
-
-## After that: Rooms (RRC). Staged, not built.
+## Next: Rooms (RRC). Staged, not built.
 
 Public and club chat rooms over Reticulum Relay Chat, next to the private group chats.
 
