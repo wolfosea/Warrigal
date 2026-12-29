@@ -20,7 +20,7 @@ class UpdateChecker
         companion object {
             private const val TAG = "UpdateChecker"
             private const val OWNER = "wolfosea" // this fork, never official Columba builds
-            private const val REPO = "columba"
+            private const val REPO = "columba-teams"
             private const val TIMEOUT_MS = 10_000
         }
 

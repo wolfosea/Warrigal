@@ -13,7 +13,7 @@ installs beside official Columba. Everything Columba does still works.
 
 ## Download
 
-**[Latest release](https://github.com/wolfosea/columba/releases)**: take the newest
+**[Latest release](https://github.com/wolfosea/columba-teams/releases)**: take the newest
 `columba-teams-…-arm64.apk`. Android 7 or newer. The x86_64 file is for emulators only.
 
 These builds are signed with a temporary key, so to update you must uninstall first,

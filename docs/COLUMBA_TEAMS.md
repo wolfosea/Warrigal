@@ -5,7 +5,7 @@ beside official Columba under its own app ID.
 
 ## Install
 
-1. Open [Releases](https://github.com/wolfosea/columba/releases) and take the newest one.
+1. Open [Releases](https://github.com/wolfosea/columba-teams/releases) and take the newest one.
 2. Install the `arm64` APK (the x86_64 one is for emulators).
 3. Force stop official Columba while you test, so they don't both use the radio.
 4. Make a **new identity** in Columba Teams. Do not import your Columba one.
