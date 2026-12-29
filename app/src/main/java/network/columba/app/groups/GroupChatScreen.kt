@@ -119,7 +119,7 @@ fun GroupChatScreen(groupId: String, name: String, onBack: () -> Unit) {
     }
     LaunchedEffect(newest) {
         viewModel.opened(groupId, newest)
-        if (state.messages.isNotEmpty()) listState.scrollToItem(state.messages.lastIndex)
+        if (state.messages.isNotEmpty()) listState.scrollToItem(0)
     }
 
     Scaffold(
@@ -151,8 +151,10 @@ fun GroupChatScreen(groupId: String, name: String, onBack: () -> Unit) {
             }
         },
     ) { padding ->
-        LazyColumn(state = listState, modifier = Modifier.fillMaxSize().padding(padding)) {
-            items(state.messages, key = { it.id }) { message ->
+        // Anchored at the bottom, so a picture that loads late or the keyboard opening
+        // cannot push the newest messages out of sight.
+        LazyColumn(state = listState, reverseLayout = true, modifier = Modifier.fillMaxSize().padding(padding)) {
+            items(state.messages.asReversed(), key = { it.id }) { message ->
                 MessageBubble(message, state, player) { selected = message }
             }
         }
