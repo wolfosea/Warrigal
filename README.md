@@ -55,13 +55,13 @@ which **erases the app's identity and messages**.
 
 ## Tests
 
-Automated tests passed on the 0.1.0 code. On the 0.1.0 virtual phone run, 16 of 17 checks
-passed, including group map and location sharing. The one that didn't: with three people,
-the delivery count showed "1 of 2" although both had received the message.
-Results for 0.1.1 are being run.
+All automated tests pass on 0.2.0, including all 19 checks of the virtual phone run: group
+messages, three people, locations, teams, this phone as the group relay, rename and icon.
+An ordinary server relay (LXMF 1.3.2) was tested with the app's libraries, outside the app,
+with its stamp cost set to 16.
 
-**Not tested:** LoRa and Bluetooth radios, two real phones, larger groups, out of range
-delivery, relay delivery, battery use.
+**Not tested:** LoRa and Bluetooth radios, two real phones, larger groups, a real out of
+range delivery, a server relay from a real phone, battery use.
 
 ## Known limits
 

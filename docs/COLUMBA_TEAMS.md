@@ -79,6 +79,8 @@ someone who can't be reached right now.
 - Choosing **No group relay** later leaves members' relay setting as it is.
 - The relay phone keeps up to 50 MB and can't read the messages in it.
 
+![Choosing the group relay](screenshots/groups/grouprelay.png)
+
 ### Setting up a server relay: lower its stamp cost
 
 A relay asks each sender to do a little computing per message (the "stamp"). Columba still
@@ -174,6 +176,9 @@ network (workflow **Columba Teams phone test**):
 - Send a picture.
 - Three people in one group, delivery count "2 of 2".
 - Leave a group, and decline an invitation.
+- Group locations on the map: share and stop sharing.
+- This phone as the group relay: a message left on it was collected by a second person.
+- Rename a group and change its icon.
 
 ## Not tested: check on real phones before relying on it
 
@@ -182,6 +187,6 @@ network (workflow **Columba Teams phone test**):
 - Larger groups, and someone being out of range.
 - Sending a file, and receiving a picture or file.
 - Playing a voice message, and how it sounds.
-- Sending through a relay.
+- Sending through a server relay from a phone.
 - Changing the radio or server settings from the admin phone.
 - Battery use.
