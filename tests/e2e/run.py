@@ -491,6 +491,13 @@ def rename(peer):
     count = phone.wait(r"\d+ icons", 15)
     edge = phone.wait("Search", 5)
     assert count and edge, "no search results"
+    # The grid starts below the visible part of the dialog, so scroll to it first.
+    for _ in range(2):
+        phone.adb("shell", "input", "swipe", "540", "1500", "540", "900", "600")
+        time.sleep(1)
+        count = phone.find(r"\d+ icons") or count
+        if count["y"] < 1300:
+            break
     phone.adb("shell", "input", "tap", str(edge["x"]), str(count["y"] + 100))
     time.sleep(1)
     phone.shot("pickicon")
