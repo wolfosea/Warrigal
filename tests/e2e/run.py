@@ -2,9 +2,11 @@
 import glob
 import hashlib
 import secrets
+import struct
 import sys
 import time
 import traceback
+import zlib
 
 import phone
 from peer import GROUP, TEAM, Peer
@@ -316,6 +318,81 @@ def team_admin(peer):
     phone.shot("admin")
 
 
+def picture(peer):
+    with open("testpic.png", "wb") as handle:
+        handle.write(png(640, 480))
+    phone.adb("push", "testpic.png", "/sdcard/Download/testpic.png", check=True)
+    phone.adb("shell", "am", "broadcast", "-a", "android.intent.action.MEDIA_SCANNER_SCAN_FILE",
+              "-d", "file:///sdcard/Download/testpic.png")
+    time.sleep(3)
+    open_group("Family")
+    peer.mark()
+    phone.tap("Send a picture")
+    time.sleep(3)
+    phone.shot("picker")
+    phone.tap(".*testpic.*|Photo taken.*", 20)
+    message = peer.expect("the picture", lambda e: 6 in e["fields"])
+    assert is_group(message, "msg", peer.group)
+    has("Picture")
+    phone.shot("picture")
+
+
+def png(width, height):
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+
+    rows = b"".join(b"\0" + bytes((x * y) % 256 for x in range(width * 3)) for y in range(height))
+    header = struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)
+    return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header) + chunk(b"IDAT", zlib.compress(rows)) + chunk(b"IEND", b"")
+
+
+def three_people(peer):
+    second = Peer("Second", start_network=False)
+    second.app = peer.app
+    for _ in range(3):
+        second.announce()
+        time.sleep(3)
+    go_to("Chats")
+    add_contact(second)
+    open_group("Family")
+    peer.mark()
+    phone.tap("Group members")
+    phone.tap("Add a person")
+    phone.tap("Second.*")
+    roster = second.expect("an invitation to the second person", lambda e: is_group(e, "roster", peer.group))
+    everyone = {m[0] for m in roster["data"]["mem"]}
+    assert everyone == {peer.app, peer.hex, second.hex}, everyone
+    second.send("[joined]", GROUP, {"k": "join", "g": peer.group, "r": roster["data"]["r"]})
+    phone.tap("Close")
+    second.send("second here", GROUP, {"k": "msg", "g": peer.group, "m": secrets.token_hex(16), "r": 9})
+    has("second here")
+    phone.tap("Message")
+    phone.type_text("hello both")
+    phone.tap("Send")
+    for person in (peer, second):
+        person.expect("a message to the whole group", lambda e: e["content"] == "hello both")
+    has(".*2 of 2.*")
+    phone.shot("three")
+
+
+def leave_and_decline(peer):
+    open_group("Campers")
+    peer.mark()
+    phone.tap("Group members")
+    phone.tap("Leave group")
+    peer.expect("leaving", lambda e: e["type"] == GROUP and e["data"]["k"] == "leave")
+    phone.shot("left")
+    group = secrets.token_hex(16)
+    members = [[peer.hex, "Tester", peer.public_key], [peer.app, "App", ""]]
+    go_to("Chats")
+    peer.mark()
+    peer.send("[invite]", GROUP, {"k": "roster", "g": group, "n": "Hikers", "r": 1, "mem": members})
+    phone.tap("Hikers", 60)
+    phone.tap("Decline")
+    peer.expect("declining", lambda e: is_group(e, "leave", group))
+    phone.shot("declined")
+
+
 def main():
     peer = Peer()
     step("install, start and choose Individual", install, needed=True)
@@ -331,6 +408,9 @@ def main():
     step("accept an invitation", lambda: invited(peer))
     step("become a team member and apply settings", lambda: team_member(peer))
     step("be a team admin", lambda: team_admin(peer))
+    step("send a picture", lambda: picture(peer))
+    step("three people in one group", lambda: three_people(peer))
+    step("leave one group and decline another", lambda: leave_and_decline(peer))
 
 
 if __name__ == "__main__":

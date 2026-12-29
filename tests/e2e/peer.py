@@ -12,7 +12,23 @@ TEAM = "columba.team/1"
 
 
 class Peer:
-    def __init__(self):
+    ours = set()
+
+    def __init__(self, name="Tester", start_network=True):
+        if start_network:
+            self._start_network()
+        self.identity = RNS.Identity()
+        self.router = LXMF.LXMRouter(storagepath=tempfile.mkdtemp())
+        self.destination = self.router.register_delivery_identity(self.identity, display_name=name)
+        self.router.register_delivery_callback(self._on_message)
+        self.inbox = []
+        self.app = None
+        self.hex = self.destination.hash.hex()
+        self.public_key = self.identity.get_public_key().hex()
+        Peer.ours.add(self.hex)
+        RNS.Transport.register_announce_handler(self)
+
+    def _start_network(self):
         config = tempfile.mkdtemp()
         with open(os.path.join(config, "config"), "w") as handle:
             handle.write(
@@ -21,20 +37,11 @@ class Peer:
                 "    interface_enabled = True\n    listen_ip = 0.0.0.0\n    listen_port = 4242\n"
             )
         RNS.Reticulum(config, loglevel=RNS.LOG_WARNING)
-        self.identity = RNS.Identity()
-        self.router = LXMF.LXMRouter(storagepath=tempfile.mkdtemp())
-        self.destination = self.router.register_delivery_identity(self.identity, display_name="Tester")
-        self.router.register_delivery_callback(self._on_message)
-        self.inbox = []
-        self.app = None
-        self.hex = self.destination.hash.hex()
-        self.public_key = self.identity.get_public_key().hex()
-        RNS.Transport.register_announce_handler(self)
 
     aspect_filter = "lxmf.delivery"
 
     def received_announce(self, destination_hash, announced_identity, app_data):
-        if destination_hash == self.destination.hash:
+        if destination_hash.hex() in Peer.ours:
             return
         name = LXMF.display_name_from_app_data(app_data) or ""
         print(f"[peer] announce from {destination_hash.hex()} {name!r}", flush=True)
