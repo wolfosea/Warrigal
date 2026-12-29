@@ -82,6 +82,27 @@ class Peer:
     def announce(self):
         self.router.announce(self.destination.hash)
 
+    def send_via(self, node_hex, to, content):
+        """Leave a message for [to] on the relay at [node_hex]."""
+        node = bytes.fromhex(node_hex)
+        self.router.set_outbound_propagation_node(node)
+        end = time.time() + 90
+        while RNS.Identity.recall_app_data(node) is None:
+            assert time.time() < end, "the phone's relay was never announced"
+            RNS.Transport.request_path(node)
+            time.sleep(5)
+        destination = RNS.Destination(to.identity, RNS.Destination.OUT, RNS.Destination.SINGLE, "lxmf", "delivery")
+        message = LXMF.LXMessage(destination, self.destination, content, desired_method=LXMF.LXMessage.PROPAGATED)
+        self.router.handle_outbound(message)
+        end = time.time() + 120
+        while message.state != LXMF.LXMessage.SENT:
+            assert time.time() < end and message.state != LXMF.LXMessage.FAILED, "the relay did not take the message"
+            time.sleep(1)
+
+    def fetch(self, node_hex):
+        self.router.set_outbound_propagation_node(bytes.fromhex(node_hex))
+        self.router.request_messages_from_propagation_node(self.identity)
+
     def mark(self):
         """Forget what has arrived, so the next expect only sees newer messages."""
         self.inbox = []

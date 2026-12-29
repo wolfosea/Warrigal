@@ -46,7 +46,8 @@ Group chats sit in your normal **Chats** list with your other conversations.
 
 1. Add each person to **Contacts** first, on both phones.
 2. On Chats, tap the **people icon** at the top, name the group and tick who is in it.
-3. They get an invitation in their Chats list and tap **Join group**.
+3. Tap **Next** and choose the group relay (below), then **Create**.
+4. They get an invitation in their Chats list and tap **Join group**.
 
 In a group:
 - Long press a message to react, see who has it, or send it again.
@@ -56,6 +57,27 @@ In a group:
 | New group | Messages | Renamed, with an icon |
 |---|---|---|
 | ![](screenshots/groups/newgroup.png) | ![](screenshots/groups/added.png) | ![](screenshots/groups/renamed.png) |
+
+## Group relay: messages for people out of reach
+
+**A group does not need a relay.** A relay (propagation node) only holds messages for
+someone who can't be reached right now.
+
+| Choice | Good for | What you lose |
+|---|---|---|
+| **No group relay** | Off grid, everyone in range | Someone out of reach gets it only when your phone hears them again (up to 5 tries over 7 days, app running) |
+| **Server relay** | Phones switched off or away, with internet | No use once you can't reach the server |
+| **This phone is the relay** | Camping, no internet | Others must reach your phone at some point. More battery, app must stay running |
+| **Server, then this phone** | Both | Can take a minute or two to switch |
+
+- The creator chooses when making the group, and can change it later with **(i)**, **Change relay**.
+- Members: joining a group with a relay makes your phone use it for **all** your messages,
+  including one to one chats. The button says **Join and use its relay**. If the creator adds a
+  relay later, a **Use it** button appears in the group.
+- A phone has one relay at a time, so only one group can choose it. It also switches off
+  Columba's automatic relay choice. You can change it back in **Settings**.
+- Choosing **No group relay** later leaves members' relay setting as it is.
+- The relay phone keeps up to 50 MB and can't read the messages in it.
 
 ## Group locations
 

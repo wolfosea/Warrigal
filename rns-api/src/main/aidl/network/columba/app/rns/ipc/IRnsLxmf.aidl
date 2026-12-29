@@ -85,6 +85,11 @@ oneway interface IRnsLxmf {
 
     void setOutboundPropagationNode(in @nullable byte[] destHash, in IRnsResultCallback cb);
 
+    // Returns the hosted node's hash, or null when not hosting.
+    void setRelayHosting(boolean enabled, in IRnsStringCallback cb);
+    // "true" or "false".
+    void isRelayReachable(in byte[] destHash, in IRnsStringCallback cb);
+
     // Returns Result<String?>; uses IRnsStringCallback (nullable String supported there).
     void getOutboundPropagationNode(in IRnsStringCallback cb);
 

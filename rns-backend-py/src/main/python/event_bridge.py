@@ -2563,3 +2563,60 @@ def make_nomadnet_response_capture():
     cap.on_failed = _on_failed
     return cap
 
+
+
+# ---------------------------------------------------------------------------
+# Columba Teams: this phone as the group's message relay
+# ---------------------------------------------------------------------------
+
+_RELAY_STORE_MB = 50
+_RELAY_STAMP_COST = 13  # the lowest LXMF allows, so senders' phones work less
+
+
+def set_relay_hosting(router, enabled):
+    """Start or stop storing messages for others. Returns the node hash in hex, or None."""
+    if not enabled:
+        if getattr(router, "propagation_node", False):
+            router.disable_propagation()
+        return None
+    if not getattr(router, "propagation_node", False):
+        # A phone relay serves its own group. It does not sync with other nodes.
+        router.autopeer = False
+        router.propagation_stamp_cost = _RELAY_STAMP_COST
+        router.propagation_stamp_cost_flexibility = 0
+        router.set_message_storage_limit(megabytes=_RELAY_STORE_MB)
+        if router.propagation_destination is None:
+            router.enable_propagation()
+        else:
+            # Hosted before in this run. LXMF cannot register the node twice,
+            # and stopping only cleared this flag.
+            router.propagation_node = True
+    router.announce_propagation_node()
+    return router.propagation_destination.hash.hex()
+
+
+def relay_reachable(dest_hash, timeout=20.0):
+    """True when a link to the propagation node can be opened right now."""
+    import time
+
+    import RNS
+
+    dest_hash = bytes(dest_hash)
+    deadline = time.time() + timeout
+    identity = RNS.Identity.recall(dest_hash)
+    if identity is None or not RNS.Transport.has_path(dest_hash):
+        RNS.Transport.request_path(dest_hash)
+        while time.time() < deadline and identity is None:
+            time.sleep(0.25)
+            identity = RNS.Identity.recall(dest_hash)
+    if identity is None:
+        return False
+    destination = RNS.Destination(
+        identity, RNS.Destination.OUT, RNS.Destination.SINGLE, "lxmf", "propagation"
+    )
+    link = RNS.Link(destination)
+    while time.time() < deadline and link.status not in (RNS.Link.ACTIVE, RNS.Link.CLOSED):
+        time.sleep(0.25)
+    reachable = link.status == RNS.Link.ACTIVE
+    link.teardown()
+    return reachable

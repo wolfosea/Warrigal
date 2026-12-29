@@ -65,7 +65,7 @@ jobs:
           SHOTS: ${{ runner.temp }}/shots
         run: |
           mkdir -p docs/screenshots/groups
-          for name in chooser newgroup pickicon renamed chats delivered actions voice picture three added groupmap shareduration \
+          for name in chooser newgroup grouprelay relay pickicon renamed chats delivered actions voice picture three added groupmap shareduration \
                       invitation joined team jointeam member asking adminform admin; do
             file=$(ls "$SHOTS"/*-"$name".png | head -1)
             python3 -c 'import sys; from PIL import Image' 2>/dev/null || pip install -q pillow

@@ -23,6 +23,8 @@ which **erases the app's identity and messages**.
 
 - **Group chats** in the normal Chats list: text, pictures, files, voice messages, reactions,
   delivery counts. The creator can add and remove people, rename the group and set its icon.
+- **Group relay choice:** none, a server, the leader's phone (for camping), or server with the
+  phone as backup.
 - **Group locations:** a pin in the group chat opens a map of the group; share yours with the
   whole group for a set time.
 - **Three profiles** chosen on first start: Individual, Team admin, Team member.

@@ -107,6 +107,12 @@ internal class BoundRnsLxmf(
     override suspend fun setOutboundPropagationNode(destHash: ByteArray?): Result<Unit> =
         awaitBound().lxmf.setOutboundPropagationNode(destHash)
 
+    override suspend fun setRelayHosting(enabled: Boolean): Result<String?> =
+        awaitBound().lxmf.setRelayHosting(enabled)
+
+    override suspend fun isRelayReachable(destHash: ByteArray): Result<Boolean> =
+        awaitBound().lxmf.isRelayReachable(destHash)
+
     override suspend fun getOutboundPropagationNode(): Result<String?> =
         awaitBound().lxmf.getOutboundPropagationNode()
 

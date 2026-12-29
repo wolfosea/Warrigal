@@ -82,6 +82,7 @@ fun ChatsWithGroups(
     val list by groups.groups.collectAsStateWithLifecycle()
     val contacts by groups.contacts.collectAsStateWithLifecycle()
     val error by groups.error.collectAsStateWithLifecycle()
+    val currentRelay by groups.currentRelay.collectAsStateWithLifecycle()
     var creating by remember { mutableStateOf(false) }
     Box {
         chats(list.map { it.groupId }.toSet()) {
@@ -99,10 +100,11 @@ fun ChatsWithGroups(
         NewGroupDialog(
             contacts = contacts,
             onDismiss = { creating = false },
-            onCreate = { name, picked ->
+            onCreate = { name, picked, relay ->
                 creating = false
-                groups.create(name, picked) { onOpenGroup(it, name) }
+                groups.create(name, picked, relay) { onOpenGroup(it, name) }
             },
+            currentRelay = currentRelay,
         )
     }
     error?.let { ErrorDialog(it) { groups.error.value = null } }

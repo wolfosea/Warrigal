@@ -203,6 +203,14 @@ internal class ClientRnsLxmf(
         Unit
     }
 
+    override suspend fun setRelayHosting(enabled: Boolean): Result<String?> = runCatching {
+        awaitNullableString { cb -> remote.setRelayHosting(enabled, cb) }
+    }
+
+    override suspend fun isRelayReachable(destHash: ByteArray): Result<Boolean> = runCatching {
+        awaitNullableString { cb -> remote.isRelayReachable(destHash, cb) } == "true"
+    }
+
     override suspend fun getOutboundPropagationNode(): Result<String?> = runCatching {
         awaitNullableString { cb -> remote.getOutboundPropagationNode(cb) }
     }

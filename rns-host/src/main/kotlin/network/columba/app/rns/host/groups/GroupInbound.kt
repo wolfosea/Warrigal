@@ -133,11 +133,23 @@ class GroupInbound(
     ): Result {
         val dao = groups.dao()
         val name = envelope.name ?: "Group"
-        val oldName = dao.group(envelope.groupId, incoming.identityHash)?.name
+        val old = dao.group(envelope.groupId, incoming.identityHash)
+        val oldName = old?.name
         val joined = before.filter { it.joined }.map { it.memberHash }.toSet() + incoming.sender
         groups.withTransaction {
             dao.putGroup(
-                GroupEntity(envelope.groupId, incoming.identityHash, name, incoming.sender, envelope.revision, state),
+                GroupEntity(
+                    envelope.groupId,
+                    incoming.identityHash,
+                    name,
+                    incoming.sender,
+                    envelope.revision,
+                    state,
+                    relayMode = envelope.relay?.mode.orEmpty(),
+                    relayServer = envelope.relay?.server.orEmpty(),
+                    relayPhone = envelope.relay?.phone.orEmpty(),
+                    useRelay = old?.useRelay == true,
+                ),
             )
             dao.clearMembers(envelope.groupId, incoming.identityHash)
             envelope.members.forEach { member ->

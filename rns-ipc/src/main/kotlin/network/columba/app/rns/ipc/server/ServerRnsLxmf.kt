@@ -188,6 +188,14 @@ internal class ServerRnsLxmf(
     ) =
         dispatch(cb, scope) { impl.setOutboundPropagationNode(destHash).bundleOrThrow() }
 
+    override fun setRelayHosting(enabled: Boolean, cb: IRnsStringCallback) = dispatchNullableString(cb, scope) {
+        impl.setRelayHosting(enabled).getOrThrow()
+    }
+
+    override fun isRelayReachable(destHash: ByteArray, cb: IRnsStringCallback) = dispatchNullableString(cb, scope) {
+        impl.isRelayReachable(destHash).getOrThrow().toString()
+    }
+
     override fun getOutboundPropagationNode(cb: IRnsStringCallback) = dispatchNullableString(cb, scope) {
         impl.getOutboundPropagationNode().getOrThrow()
     }

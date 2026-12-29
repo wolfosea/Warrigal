@@ -31,6 +31,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import network.columba.app.data.groups.GroupRelay
 import network.columba.app.data.groups.GroupWire
 import network.columba.app.data.model.EnrichedContact
 
@@ -59,10 +60,22 @@ fun ErrorDialog(message: String, onDismiss: () -> Unit) {
 fun NewGroupDialog(
     contacts: List<EnrichedContact>,
     onDismiss: () -> Unit,
-    onCreate: (String, List<EnrichedContact>) -> Unit,
+    onCreate: (String, List<EnrichedContact>, GroupWire.Relay) -> Unit,
+    currentRelay: String = "",
 ) {
     var name by remember { mutableStateOf("") }
     var picked by remember { mutableStateOf(emptySet<String>()) }
+    var choosingRelay by remember { mutableStateOf(false) }
+    if (choosingRelay) {
+        GroupRelayDialog(
+            initialMode = GroupRelay.NONE,
+            initialServer = currentRelay,
+            confirmLabel = "Create",
+            onDismiss = { choosingRelay = false },
+            onConfirm = { relay -> onCreate(name, contacts.filter { it.destinationHash in picked }, relay) },
+        )
+        return
+    }
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("New group") },
@@ -103,8 +116,8 @@ fun NewGroupDialog(
         confirmButton = {
             TextButton(
                 enabled = name.isNotBlank() && picked.isNotEmpty() && picked.size < GroupWire.MAX_MEMBERS,
-                onClick = { onCreate(name, contacts.filter { it.destinationHash in picked }) },
-            ) { Text("Create") }
+                onClick = { choosingRelay = true },
+            ) { Text("Next") }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
     )

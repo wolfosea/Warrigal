@@ -1,5 +1,7 @@
 package network.columba.app.groups
 
+import network.columba.app.data.groups.GroupEntity
+import network.columba.app.data.groups.GroupRelay
 import network.columba.app.data.groups.GroupRules
 import network.columba.app.data.groups.GroupWire
 import network.columba.app.data.groups.TeamConfig
@@ -49,6 +51,28 @@ class GroupProtocolTest {
         assertEquals(sent, GroupWire.parse(sent.encode()))
         val junk = sent.copy(icon = GroupWire.Icon("../x", "red", "1E88E5"))
         assertNull(checkNotNull(GroupWire.parse(junk.encode())).icon)
+    }
+
+    @Test
+    fun relayChoiceTravelsWithTheRosterAndJunkIsDropped() {
+        val relay = GroupWire.Relay(GroupRelay.HYBRID, "a".repeat(32), "b".repeat(32))
+        val sent = roster(3, admin, me).copy(relay = relay)
+        assertEquals(sent, GroupWire.parse(sent.encode()))
+        val junk = sent.copy(relay = relay.copy(server = "not an address"))
+        assertNull(checkNotNull(GroupWire.parse(junk.encode())).relay)
+    }
+
+    @Test
+    fun eachPhoneUsesTheRightRelay() {
+        fun group(mode: String) =
+            GroupEntity(groupId, "me", "Family", admin, 1, GroupRules.STATE_ACTIVE, relayMode = mode, relayServer = "s", relayPhone = "p")
+        assertNull(GroupRelay.wanted(group(GroupRelay.NONE), isAdmin = false, serverReachable = true))
+        assertEquals("s", GroupRelay.wanted(group(GroupRelay.SERVER), isAdmin = false, serverReachable = false))
+        assertEquals("p", GroupRelay.wanted(group(GroupRelay.PHONE), isAdmin = false, serverReachable = true))
+        assertNull(GroupRelay.wanted(group(GroupRelay.PHONE), isAdmin = true, serverReachable = true))
+        assertEquals("s", GroupRelay.wanted(group(GroupRelay.HYBRID), isAdmin = false, serverReachable = true))
+        assertEquals("p", GroupRelay.wanted(group(GroupRelay.HYBRID), isAdmin = false, serverReachable = false))
+        assertEquals("s", GroupRelay.wanted(group(GroupRelay.HYBRID), isAdmin = true, serverReachable = false))
     }
 
     @Test

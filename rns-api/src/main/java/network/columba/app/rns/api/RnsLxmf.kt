@@ -146,6 +146,18 @@ interface RnsLxmf {
     suspend fun setOutboundPropagationNode(destHash: ByteArray?): Result<Unit>
 
     /**
+     * Make this device a propagation node that stores messages for others, or stop.
+     *
+     * @return the node's destination hash while hosting, null when not
+     */
+    suspend fun setRelayHosting(enabled: Boolean): Result<String?> =
+        Result.failure(UnsupportedOperationException("This backend cannot host a relay"))
+
+    /** Whether a link to the propagation node at [destHash] can be opened right now. */
+    suspend fun isRelayReachable(destHash: ByteArray): Result<Boolean> =
+        Result.failure(UnsupportedOperationException("This backend cannot test a relay"))
+
+    /**
      * Get the currently configured propagation node.
      *
      * @return The hex destination hash of the propagation node, or null if none set

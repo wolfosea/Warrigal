@@ -2,6 +2,13 @@ package network.columba.app.groups
 
 import android.content.Context
 import android.util.Log
+import kotlin.coroutines.cancellation.CancellationException
+import network.columba.app.service.PropagationNodeManager
+import network.columba.app.data.model.EnrichedContact
+import network.columba.app.data.groups.GroupRelay
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -72,11 +79,13 @@ class GroupService
         private val contacts: ContactRepository,
         private val identities: IdentityRepository,
         private val peerIcons: PeerIconDao,
+        private val relayNodes: PropagationNodeManager,
     ) {
         private val dao by lazy { GroupsDatabase.get(context).dao() }
         private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
         private val started = AtomicBoolean(false)
         private val sending = Mutex()
+        private var hostingRelay = false
 
         /** Delivery reports that arrived before we had recorded the send. */
         private val earlyStatus = ConcurrentHashMap<String, String>()
@@ -91,6 +100,7 @@ class GroupService
             keepRunning("roster") {
                 dao.observeNeedingBroadcast().collect { pending -> pending.forEach { rebroadcast(it) } }
             }
+            keepRunning("relay") { watchRelay() }
             scope.launch { restoreMemberKeys() }
         }
 
@@ -103,7 +113,11 @@ class GroupService
             }
         }
 
-        suspend fun create(name: String, members: List<Pair<String, String>>): String =
+        suspend fun create(
+            name: String,
+            members: List<Pair<String, String>>,
+            relay: GroupWire.Relay = GroupWire.Relay(GroupRelay.NONE),
+        ): String =
             withContext(Dispatchers.IO) {
                 val me = me()
                 require(members.isNotEmpty()) { "Pick at least one person" }
@@ -117,7 +131,11 @@ class GroupService
                         me.destinationHash,
                         1,
                         GroupRules.STATE_ACTIVE,
+                        relayMode = relay.mode,
+                        relayServer = relay.server.takeIf { GroupRelay.usesServer(relay.mode) }.orEmpty(),
+                        useRelay = relay.mode != GroupRelay.NONE,
                     )
+                if (group.useRelay) stopFollowingOtherRelays(group)
                 dao.putGroup(group)
                 dao.putMember(memberEntity(groupId, me.identityHash, me.destinationHash, me.name, me.publicKey, true))
                 members.forEach { (hash, memberName) ->
@@ -148,6 +166,101 @@ class GroupService
                 if (cleaned != group.name) note(updated, "You renamed the group to $cleaned.")
                 broadcastRoster(updated)
             }
+
+        /** The admin changes where the group's messages wait, for everyone. */
+        suspend fun setRelay(groupId: String, relay: GroupWire.Relay) =
+            withContext(Dispatchers.IO) {
+                val me = me()
+                val group = dao.group(groupId, me.identityHash) ?: return@withContext
+                require(group.adminHash == me.destinationHash) { "Only the group admin can do that" }
+                val updated =
+                    group.copy(
+                        relayMode = relay.mode,
+                        relayServer = relay.server.takeIf { GroupRelay.usesServer(relay.mode) }.orEmpty(),
+                        relayPhone = group.relayPhone.takeIf { GroupRelay.usesPhone(relay.mode) }.orEmpty(),
+                        useRelay = relay.mode != GroupRelay.NONE,
+                        revision = group.revision + 1,
+                    )
+                if (updated.useRelay) stopFollowingOtherRelays(updated)
+                dao.putGroup(updated)
+                note(updated, "You changed the group relay.")
+                broadcastRoster(updated)
+            }
+
+        /** A member agrees to send through the group's relay. */
+        suspend fun followRelay(groupId: String) =
+            withContext(Dispatchers.IO) {
+                val group = dao.group(groupId, me().identityHash) ?: return@withContext
+                stopFollowingOtherRelays(group)
+                dao.putGroup(group.copy(useRelay = true))
+            }
+
+        /** A phone has one relay, so only one group can choose it. */
+        private suspend fun stopFollowingOtherRelays(keep: GroupEntity) {
+            dao.observeGroups().first()
+                .filter { it.useRelay && it.groupId != keep.groupId && it.identityHash == keep.identityHash }
+                .forEach { dao.putGroup(it.copy(useRelay = false)) }
+        }
+
+        /**
+         * Hosts the relay while a group this phone created needs it, and keeps the phone
+         * pointed at the followed group's relay. Restarts whenever a relay setting changes.
+         */
+        private suspend fun watchRelay() {
+            combine(dao.observeGroups(), identities.activeIdentity) { groups, identity ->
+                groups.filter {
+                    it.identityHash == identity?.identityHash && it.state == GroupRules.STATE_ACTIVE
+                }.map { it.copy(revision = 0, needsBroadcast = false) }
+            }.distinctUntilChanged().collectLatest { groups ->
+                while (true) {
+                    val result = runCatching { relayTick(groups) }
+                    result.exceptionOrNull()?.let {
+                        if (it is CancellationException) throw it
+                        Log.w(TAG, "Could not update the relay", it)
+                    }
+                    val switching = groups.any { it.useRelay && it.relayMode == GroupRelay.HYBRID }
+                    delay(
+                        when {
+                            result.isFailure -> RELAY_RETRY_MS
+                            switching -> RELAY_CHECK_MS
+                            else -> RELAY_REFRESH_MS
+                        },
+                    )
+                }
+            }
+        }
+
+        private suspend fun relayTick(groups: List<GroupEntity>) {
+            if (groups.isEmpty() && !hostingRelay) return
+            val me = me()
+            val hosted = groups.filter { it.adminHash == me.destinationHash && GroupRelay.usesPhone(it.relayMode) }
+            if (hosted.isNotEmpty()) {
+                val node = rnsLxmf.setRelayHosting(true).getOrThrow() ?: return
+                hostingRelay = true
+                hosted.filter { it.relayPhone != node }
+                    .forEach { scope.launch { publishPhoneRelay(it.groupId, node) } }
+            } else if (hostingRelay) {
+                rnsLxmf.setRelayHosting(false).getOrThrow()
+                hostingRelay = false
+            }
+            val followed = groups.firstOrNull { it.useRelay } ?: return
+            val isAdmin = followed.adminHash == me.destinationHash
+            val serverReachable =
+                followed.relayMode != GroupRelay.HYBRID || isAdmin || followed.relayServer.isEmpty() ||
+                    rnsLxmf.isRelayReachable(HexCodec.decodeStrict(followed.relayServer)).getOrDefault(false)
+            val target = GroupRelay.wanted(followed, isAdmin, serverReachable) ?: return
+            if (rnsLxmf.getOutboundPropagationNode().getOrNull() != target) {
+                relayNodes.setManualRelayByHash(target, "${followed.name} relay")
+            }
+        }
+
+        private suspend fun publishPhoneRelay(groupId: String, node: String) {
+            val me = me()
+            val group = dao.group(groupId, me.identityHash) ?: return
+            val updated = group.copy(relayPhone = node, revision = group.revision + 1)
+            dao.putGroup(updated)
+            broadcastRoster(updated)
+        }
 
         suspend fun addMember(groupId: String, hash: String, name: String) =
             changeAsAdmin(groupId) { group, current ->
@@ -193,6 +306,9 @@ class GroupService
                     name = group.name,
                     revision = group.revision,
                     members = members.map { GroupWire.Member(it.memberHash, it.name, it.publicKey) },
+                    relay =
+                        group.relayMode.takeIf { it != GroupRelay.NONE }
+                            ?.let { GroupWire.Relay(it, group.relayServer, group.relayPhone) },
                     icon =
                         peerIcons.getIcon(group.groupId)
                             ?.let { GroupWire.Icon(it.iconName, it.foregroundColor, it.backgroundColor) },
@@ -211,7 +327,9 @@ class GroupService
             withContext(Dispatchers.IO) {
                 val me = me()
                 val group = dao.group(groupId, me.identityHash) ?: return@withContext
-                val updated = group.copy(state = state)
+                val joinsRelay = kind == GroupWire.Kind.JOIN && group.relayMode != GroupRelay.NONE
+                val updated = group.copy(state = state, useRelay = joinsRelay)
+                if (joinsRelay) stopFollowingOtherRelays(updated)
                 dao.putGroup(updated)
                 val members = dao.members(groupId, me.identityHash)
                 members.firstOrNull { it.memberHash == me.destinationHash }
@@ -528,8 +646,15 @@ class GroupService
         }
 
         /** People who can be picked. Message relays can be contacts too, but are not people. */
-        suspend fun contactList() =
-            contacts.getEnrichedContacts().first().filterNot { it.isMyRelay || it.nodeType == "PROPAGATION_NODE" }
+        suspend fun contactList(): List<EnrichedContact> {
+            val relays = dao.observeGroups().first().flatMap { listOf(it.relayServer, it.relayPhone) }.toSet()
+            return contacts.getEnrichedContacts().first().filterNot {
+                it.isMyRelay || it.nodeType == "PROPAGATION_NODE" || it.destinationHash in relays
+            }
+        }
+
+        /** The relay this phone uses now, to offer as the server relay. */
+        suspend fun currentRelay(): String? = rnsLxmf.getOutboundPropagationNode().getOrNull()
 
         private fun newId(): String = UUID.randomUUID().toString().replace("-", "")
 
@@ -539,6 +664,9 @@ class GroupService
             private const val RETRY_GAP_MS = 5 * 60_000L
             private const val RESEND_WINDOW_MS = 7 * 24 * 60 * 60_000L
             private const val MAX_ATTEMPTS = 5
+            private const val RELAY_RETRY_MS = 30_000L
+            private const val RELAY_CHECK_MS = 60_000L
+            private const val RELAY_REFRESH_MS = 10 * 60_000L
             private const val RETRY_BATCH = 5
             private const val MAX_EARLY_STATUS = 200
             const val MAX_ATTACHMENT_BYTES = 1024 * 1024

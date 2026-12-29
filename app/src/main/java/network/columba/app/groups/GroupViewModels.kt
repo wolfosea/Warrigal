@@ -75,8 +75,18 @@ class GroupsViewModel
         val contacts = MutableStateFlow<List<EnrichedContact>>(emptyList())
 
         fun loadContacts() {
-            viewModelScope.launch { contacts.value = service.contactList() }
+            viewModelScope.launch {
+                contacts.value = service.contactList()
+                currentRelay.value = service.currentRelay().orEmpty()
+            }
         }
+
+        /** The relay this phone uses now, offered as the server relay. */
+        val currentRelay = MutableStateFlow("")
+
+        fun setRelay(groupId: String, relay: GroupWire.Relay) = attempt { service.setRelay(groupId, relay) }
+
+        fun followRelay(groupId: String) = attempt { service.followRelay(groupId) }
 
         fun chat(groupId: String): Flow<GroupChatState> =
             identities.activeIdentity.filterNotNull().flatMapLatest { identity ->
@@ -125,8 +135,12 @@ class GroupsViewModel
             }
         }
 
-        fun create(name: String, members: List<EnrichedContact>, onCreated: (String) -> Unit) =
-            attempt { onCreated(service.create(name, members.map { it.destinationHash to it.displayName })) }
+        fun create(
+            name: String,
+            members: List<EnrichedContact>,
+            relay: GroupWire.Relay,
+            onCreated: (String) -> Unit,
+        ) = attempt { onCreated(service.create(name, members.map { it.destinationHash to it.displayName }, relay)) }
 
         fun send(groupId: String, text: String, attachment: GroupAttachment?) =
             attempt { service.send(groupId, text, attachment) }

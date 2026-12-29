@@ -30,6 +30,13 @@ Version: ______  Phone and Android version: ______  Radio: ______  Date: ______
 - [ ] Voice or picture arrives. How long did it take? ______
 - [ ] Longest distance that worked: ______
 
+## Group relay
+- [ ] No relay: group works over radio with internet off
+- [ ] Server relay: turn a phone off, send, turn it on: the message arrives
+- [ ] This phone is the relay: member A out of reach, B sends, A later reaches the leader's phone and gets it
+- [ ] Server then phone: turn internet off, members switch to the leader's phone within two minutes
+- [ ] Member added later sees the **Use it** button
+
 ## Rename and icon
 - [ ] Admin renames the group, everyone sees the new name in Chats
 - [ ] Admin changes the group icon, everyone sees it

@@ -75,6 +75,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import network.columba.app.audio.VoiceMessagePlayer
 import network.columba.app.audio.VoiceMessageRecorder
+import network.columba.app.data.groups.GroupRelay
 import network.columba.app.data.groups.GroupRules
 import network.columba.app.data.model.EnrichedContact
 import network.columba.app.data.repository.Message
@@ -108,6 +109,7 @@ fun GroupChatScreen(groupId: String, name: String, onBack: () -> Unit, onShowLoc
     val state by flow.collectAsStateWithLifecycle(GroupChatState())
     val contacts by viewModel.contacts.collectAsStateWithLifecycle()
     val error by viewModel.error.collectAsStateWithLifecycle()
+    val currentRelay by viewModel.currentRelay.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val player = remember { VoiceMessagePlayer(context, scope) }
@@ -162,10 +164,30 @@ fun GroupChatScreen(groupId: String, name: String, onBack: () -> Unit, onShowLoc
                             Modifier.fillMaxWidth().padding(16.dp),
                             horizontalArrangement = Arrangement.spacedBy(12.dp),
                         ) {
-                            Button(onClick = { viewModel.accept(groupId) }) { Text("Join group") }
+                            Button(onClick = { viewModel.accept(groupId) }) {
+                                val relayed = state.group?.relayMode != GroupRelay.NONE
+                                Text(if (relayed) "Join and use its relay" else "Join group")
+                            }
                             OutlinedButton(onClick = { viewModel.leave(groupId) }) { Text("Decline") }
                         }
-                    GroupRules.STATE_ACTIVE -> Composer { text, attachment -> viewModel.send(groupId, text, attachment) }
+                    GroupRules.STATE_ACTIVE ->
+                        Column {
+                            val group = state.group
+                            if (group != null && group.relayMode != GroupRelay.NONE && !group.useRelay && !state.isAdmin) {
+                                Row(
+                                    Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    Text(
+                                        "This group has a relay your phone isn't using.",
+                                        Modifier.weight(1f),
+                                        style = MaterialTheme.typography.bodySmall,
+                                    )
+                                    TextButton(onClick = { viewModel.followRelay(groupId) }) { Text("Use it") }
+                                }
+                            }
+                            Composer { text, attachment -> viewModel.send(groupId, text, attachment) }
+                        }
                     null -> Unit
                     else -> Text("You are no longer in this group.", Modifier.padding(16.dp))
                 }
@@ -197,6 +219,8 @@ fun GroupChatScreen(groupId: String, name: String, onBack: () -> Unit, onShowLoc
             onAdd = { viewModel.addMember(groupId, it) },
             onRemove = { viewModel.removeMember(groupId, it) },
             onCustomise = { newName, icon -> viewModel.customise(groupId, newName, icon) },
+            onRelay = { viewModel.setRelay(groupId, it) },
+            currentRelay = currentRelay,
             onLeave = {
                 showInfo = false
                 viewModel.leave(groupId)
@@ -478,6 +502,8 @@ private fun GroupInfoDialog(
     onAdd: (EnrichedContact) -> Unit,
     onRemove: (String) -> Unit,
     onCustomise: (String, GroupWire.Icon?) -> Unit,
+    onRelay: (GroupWire.Relay) -> Unit,
+    currentRelay: String,
     onLeave: () -> Unit,
     onDismiss: () -> Unit,
 ) {
@@ -486,6 +512,19 @@ private fun GroupInfoDialog(
     val present = state.members.map { it.memberHash }.toSet()
     var renaming by remember { mutableStateOf(false) }
     var pickingIcon by remember { mutableStateOf(false) }
+    var changingRelay by remember { mutableStateOf(false) }
+    if (changingRelay) {
+        GroupRelayDialog(
+            initialMode = state.group?.relayMode.orEmpty(),
+            initialServer = state.group?.relayServer.orEmpty().ifEmpty { currentRelay },
+            confirmLabel = "Save",
+            onDismiss = { changingRelay = false },
+            onConfirm = {
+                changingRelay = false
+                onRelay(it)
+            },
+        )
+    }
     val groupName = state.group?.name.orEmpty()
     val groupIcon = state.groupIcon?.let { GroupWire.Icon(it.iconName, it.foregroundColor, it.backgroundColor) }
     if (renaming) {
@@ -550,7 +589,15 @@ private fun GroupInfoDialog(
                             }
                         }
                     }
+                    item {
+                        Text(
+                            "Relay: " + relayTitle(state.group?.relayMode.orEmpty()),
+                            Modifier.padding(vertical = 8.dp),
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                    }
                     if (state.isAdmin && active) {
+                        item { TextButton(onClick = { changingRelay = true }) { Text("Change relay") } }
                         item { TextButton(onClick = { adding = true }) { Text("Add a person") } }
                         item { TextButton(onClick = { renaming = true }) { Text("Rename group") } }
                         item { TextButton(onClick = { pickingIcon = true }) { Text("Change icon") } }

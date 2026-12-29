@@ -40,6 +40,9 @@ object GroupWire {
     /** A group's picture: an icon name and two RGB hex colours. */
     data class Icon(val name: String, val foreground: String, val background: String)
 
+    /** The group's relay: a [GroupRelay] mode and the node hashes it needs. */
+    data class Relay(val mode: String, val server: String = "", val phone: String = "")
+
     data class Envelope(
         val kind: Kind,
         val groupId: String,
@@ -51,6 +54,7 @@ object GroupWire {
         val emoji: String? = null,
         val reactionOn: Boolean = true,
         val icon: Icon? = null,
+        val relay: Relay? = null,
     ) {
         fun encode(): String {
             val json = JSONObject().put("k", kind.wire).put("g", groupId).put("r", revision)
@@ -59,6 +63,7 @@ object GroupWire {
             target?.let { json.put("t", it) }
             emoji?.let { json.put("e", it).put("on", reactionOn) }
             icon?.let { json.put("ic", JSONArray().put(it.name).put(it.foreground).put(it.background)) }
+            relay?.let { json.put("rl", JSONArray().put(it.mode).put(it.server).put(it.phone)) }
             if (members.isNotEmpty()) {
                 val array = JSONArray()
                 members.forEach { array.put(JSONArray().put(it.hash).put(it.name).put(it.publicKey)) }
@@ -113,6 +118,7 @@ object GroupWire {
                 emoji = emoji,
                 reactionOn = json.optBoolean("on", true),
                 icon = parseIcon(json.optJSONArray("ic")),
+                relay = parseRelay(json.optJSONArray("rl")),
             )
         } catch (_: JSONException) {
             null
@@ -126,6 +132,13 @@ object GroupWire {
         val valid =
             ICON_NAME.matches(icon.name) && COLOUR.matches(icon.foreground) && COLOUR.matches(icon.background)
         return icon.takeIf { valid }
+    }
+
+    private fun parseRelay(array: JSONArray?): Relay? {
+        if (array == null) return null
+        val relay = Relay(array.optString(0), array.optString(1), array.optString(2))
+        val hashes = listOf(relay.server, relay.phone).all { it.isEmpty() || isHex(it, HASH_LENGTH) }
+        return relay.takeIf { relay.mode in GroupRelay.MODES && relay.mode != GroupRelay.NONE && hashes }
     }
 
     private fun parseMembers(array: JSONArray?): List<Member>? {

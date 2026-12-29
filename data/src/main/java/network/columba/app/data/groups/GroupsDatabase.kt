@@ -10,6 +10,8 @@ import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import kotlinx.coroutines.flow.Flow
 
 @Entity(tableName = "chat_groups", primaryKeys = ["groupId", "identityHash"])
@@ -22,6 +24,13 @@ data class GroupEntity(
     val state: String,
     /** Set when a member left and the admin still has to send the new list. */
     val needsBroadcast: Boolean = false,
+    /** One of [GroupRelay]'s modes, chosen by the admin. Empty for no group relay. */
+    val relayMode: String = "",
+    val relayServer: String = "",
+    /** The node hash of the admin's phone when it hosts the relay. */
+    val relayPhone: String = "",
+    /** This phone follows the group's relay. Only ever true for one group. */
+    val useRelay: Boolean = false,
 )
 
 @Entity(tableName = "group_members", primaryKeys = ["groupId", "identityHash", "memberHash"])
@@ -198,7 +207,7 @@ interface GroupDao {
         TeamMemberEntity::class,
         TeamInboxEntity::class,
     ],
-    version = 1,
+    version = 2,
     exportSchema = false,
 )
 abstract class GroupsDatabase : RoomDatabase() {
@@ -208,11 +217,22 @@ abstract class GroupsDatabase : RoomDatabase() {
         @Volatile
         private var instance: GroupsDatabase? = null
 
+        private val ADD_RELAY =
+            object : Migration(1, 2) {
+                override fun migrate(db: SupportSQLiteDatabase) {
+                    listOf("relayMode", "relayServer", "relayPhone").forEach {
+                        db.execSQL("ALTER TABLE chat_groups ADD COLUMN $it TEXT NOT NULL DEFAULT ''")
+                    }
+                    db.execSQL("ALTER TABLE chat_groups ADD COLUMN useRelay INTEGER NOT NULL DEFAULT 0")
+                }
+            }
+
         fun get(context: Context): GroupsDatabase =
             instance ?: synchronized(this) {
                 instance ?: Room
                     .databaseBuilder(context.applicationContext, GroupsDatabase::class.java, "columba_groups.db")
                     .enableMultiInstanceInvalidation()
+                    .addMigrations(ADD_RELAY)
                     .build()
                     .also { instance = it }
             }

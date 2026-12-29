@@ -117,6 +117,8 @@ def create_group(peer):
     phone.type_text("Family")
     phone.tap("Alex.*")
     phone.shot("newgroup")
+    phone.tap("Next")
+    phone.shot("grouprelay")
     phone.tap("Create")
     roster = peer.expect("the invitation", lambda e: e["type"] == GROUP and e["data"]["k"] == "roster")
     assert roster["verified"], "invitation signature did not verify"
@@ -361,6 +363,7 @@ def png(width, height):
 def three_people(peer):
     second = Peer("Sam", start_network=False)
     second.app = peer.app
+    peer.second = second
     for _ in range(3):
         second.announce()
         time.sleep(3)
@@ -442,6 +445,29 @@ def leave_and_decline(peer):
     go_to("Chats")
 
 
+def phone_relay(peer):
+    open_group("Family")
+    peer.mark()
+    phone.tap("Group members")
+    phone.tap("Change relay")
+    phone.tap("This phone is the relay")
+    phone.shot("relay")
+    phone.tap("Save")
+    roster = peer.expect(
+        "the phone's relay address",
+        lambda e: is_group(e, "roster", peer.group) and e["data"].get("rl", ["", "", ""])[2] != "",
+        150,
+    )
+    assert roster["data"]["rl"][0] == "phone", roster["data"]["rl"]
+    node = roster["data"]["rl"][2]
+    phone.tap("Close")
+    # One test person leaves a message on the phone for the other, who collects it.
+    peer.send_via(node, peer.second, "held on the phone")
+    peer.second.mark()
+    peer.second.fetch(node)
+    peer.second.expect("a message held by the phone", lambda e: e["content"] == "held on the phone")
+
+
 def rename(peer):
     open_group("Family")
     peer.mark()
@@ -496,6 +522,7 @@ def main():
     step("send a picture", lambda: picture(peer))
     step("three people in one group", lambda: three_people(peer))
     step("group map, share and stop sharing location", lambda: locations(peer))
+    step("the phone as the group relay", lambda: phone_relay(peer))
     step("rename the group and give it an icon", lambda: rename(peer))
     step("leave one group and decline another", lambda: leave_and_decline(peer))
 

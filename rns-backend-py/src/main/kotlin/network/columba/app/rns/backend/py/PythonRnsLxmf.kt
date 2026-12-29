@@ -681,6 +681,20 @@ class PythonRnsLxmf(
             Unit
         }
 
+    override suspend fun setRelayHosting(enabled: Boolean): Result<String?> =
+        pyResult {
+            val router = runtime.lxmRouter
+                ?: throw RnsException(RnsError.BackendNotReady)
+            runtime.eventBridge.callAttr("set_relay_hosting", router, enabled)
+                ?.toJava(String::class.java)
+        }
+
+    override suspend fun isRelayReachable(destHash: ByteArray): Result<Boolean> =
+        pyResult {
+            runtime.eventBridge.callAttr("relay_reachable", destHash.toPyBytes())
+                .toJava(Boolean::class.javaObjectType)
+        }
+
     override suspend fun getOutboundPropagationNode(): Result<String?> =
         pyResult {
             val router = runtime.lxmRouter
