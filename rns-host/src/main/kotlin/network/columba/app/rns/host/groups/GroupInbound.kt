@@ -21,7 +21,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * Handles every incoming LXMF message carrying a Columba Groups tag. Both the
+ * Handles every incoming LXMF message carrying a Columba Teams tag. Both the
  * service process and the app process call it, so each step is safe to repeat.
  */
 class GroupInbound(

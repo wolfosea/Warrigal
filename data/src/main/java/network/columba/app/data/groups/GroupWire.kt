@@ -6,7 +6,7 @@ import org.json.JSONObject
 import java.security.MessageDigest
 
 /**
- * Wire format for Columba Groups. A group message is an ordinary end to end
+ * Wire format for Columba Teams. A group message is an ordinary end to end
  * encrypted LXMF message sent separately to every member, with a small tag in
  * the LXMF custom fields. No server and no change to LXMF is needed.
  */

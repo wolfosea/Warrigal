@@ -1,4 +1,4 @@
-name: Columba Groups full tests
+name: Columba Teams full tests
 
 # The whole of the upstream unit test suite, to catch anything the fork's changes broke.
 on:

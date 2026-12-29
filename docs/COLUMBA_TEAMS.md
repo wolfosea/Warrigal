@@ -1,18 +1,20 @@
-# Columba Groups
+# Columba Teams
 
 A fork of Columba with group chat and three ways to set up a phone. It installs
 beside official Columba under its own app ID.
 
 ## Install
 
-1. GitHub, **Actions**, **Columba Groups APK**, newest green run, download `columba-groups-apk`.
-2. Unzip and install the `arm64` APK (the x86_64 one is for emulators).
+1. Open [Releases](https://github.com/wolfosea/columba/releases) and take the newest one.
+2. Install the `arm64` APK (the x86_64 one is for emulators).
 3. Force stop official Columba while you test, so they don't both use the radio.
-4. Make a **new identity** in Columba Groups. Do not import your Columba one.
+4. Make a **new identity** in Columba Teams. Do not import your Columba one.
 5. Set up your radio and server as you did in Columba.
 6. Choose **Individual**, **Team member** or **Team admin**.
 
-Everyone in a group needs Columba Groups.
+Everyone in a group needs Columba Teams.
+
+![Choosing a profile](screenshots/groups/chooser.png)
 
 ## Signing key (once, so updates install over the top)
 
@@ -21,7 +23,7 @@ On your laptop:
 ```
 sudo apt install -y default-jdk-headless
 keytool -genkeypair -v -keystore ~/columba-groups.jks -alias columbagroups \
-  -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Columba Groups"
+  -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Columba Teams"
 base64 -w0 ~/columba-groups.jks > ~/columba-groups.b64
 ```
 
@@ -38,26 +40,65 @@ Keep the `.jks` file and password safe and private. Then run the workflow again
 (**Run workflow**). Until you do this, each build has a different throwaway key and
 you must uninstall before updating, which erases the app's identity and messages.
 
-## Using groups
+## Group chats
 
-- Add each person to **Contacts** first, on both phones.
-- Chats screen, **Groups**, **New group**.
-- They get an invitation in their chat list and tap **Join group**.
+Group chats sit in your normal **Chats** list with your other conversations.
+
+1. Add each person to **Contacts** first, on both phones.
+2. On Chats, tap the **people icon** at the top, name the group and tick who is in it.
+3. They get an invitation in their Chats list and tap **Join group**.
+
+In a group:
 - Long press a message to react, see who has it, or send it again.
-- The info button lists members. The admin (creator) adds and removes people.
+- The **(i)** button lists members. The admin (the creator) can add and remove people,
+  **rename** the group and **change its icon**. Everyone sees the change.
 
-## Teams
+| New group | Messages | Renamed, with an icon |
+|---|---|---|
+| ![](screenshots/groups/newgroup.png) | ![](screenshots/groups/added.png) | ![](screenshots/groups/renamed.png) |
+
+## Group locations
+
+A **pin icon** appears at the top of a group chat when location sharing is on in your
+settings (**Settings, Location Sharing**) or someone in the group is sharing. The number
+on it is how many people are sharing.
+
+- Tap it for a map of the group. Tap a name to jump to that person.
+- **Share my location** shares with everyone in the group for the time you pick.
+- **Stop sharing** ends it.
+
+Nothing is shared until a person taps Share on their own phone.
+
+| Group map | How long to share |
+|---|---|
+| ![](screenshots/groups/groupmap.png) | ![](screenshots/groups/shareduration.png) |
+
+## Teams: setting up and managing other phones
+
+**Set up**
 
 1. Admin phone: choose **Team admin**.
 2. Member phone: add the admin as a contact, choose **Team member**, pick the admin.
-3. Admin phone: **Team** button, check the address matches, **Accept**, fill in settings, send.
+3. Admin phone: tap **Team** on the Chats screen, check the address matches the member's
+   phone, and tap **Accept**.
+
+**Manage**
+
+4. On the same screen, fill in only the settings you want to change and tap
+   **Send to accepted members**. A member shows **Settings applied** once they have them.
+5. To stop managing a phone, tap **Remove** next to it.
+
+| Member joins | Admin accepts | Admin sends settings | Member's phone |
+|---|---|---|---|
+| ![](screenshots/groups/jointeam.png) | ![](screenshots/groups/asking.png) | ![](screenshots/groups/adminform.png) | ![](screenshots/groups/member.png) |
+
+The admin can set: relay address, one TCP server (without IFAC passphrase), radio
+frequency, bandwidth, SF, CR and TX power, announce interval, blocking strangers, and
+whether location sharing is switched on. Nothing else can be changed remotely, and an
+admin can never start sharing someone's location.
 
 The member sees only theme settings. An optional PIN stops them leaving the team
 by accident. It is a child lock, not security: someone can still uninstall the app.
-
-The admin can set: relay address, one TCP
-server (without IFAC passphrase), radio frequency, bandwidth, SF, CR and TX power,
-announce interval, and blocking strangers. Nothing else can be changed remotely.
 
 ## How it works and what protects it
 
@@ -81,7 +122,7 @@ announce interval, and blocking strangers. Nothing else can be changed remotely.
 ## What has been tested
 
 On a virtual Android phone, talking to a scripted second person over a local
-network (workflow **Columba Groups phone test**):
+network (workflow **Columba Teams phone test**):
 
 - Create a group, invitation sent and signed, text both ways, delivery tick.
 - Accept an invitation from someone else.

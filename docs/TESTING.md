@@ -1,4 +1,4 @@
-# Columba Groups: tester checklist
+# Columba Teams: tester checklist
 
 Copy this, tick what worked, note what didn't, and send it back.
 **Do not include passphrases, identity keys, room passwords or your location.**
@@ -29,6 +29,17 @@ Version: ______  Phone and Android version: ______  Radio: ______  Date: ______
 - [ ] Delivery count is correct
 - [ ] Voice or picture arrives. How long did it take? ______
 - [ ] Longest distance that worked: ______
+
+## Rename and icon
+- [ ] Admin renames the group, everyone sees the new name in Chats
+- [ ] Admin changes the group icon, everyone sees it
+
+## Group locations
+- [ ] Pin icon appears in the group chat
+- [ ] Share my location, others see you on the group map
+- [ ] Tapping a name jumps to that person
+- [ ] Stop sharing, you disappear from their map
+- [ ] Works over radio only
 
 ## Out of range and recovery
 - [ ] One phone off, message sent, phone on again: did it arrive? After how long? ______

@@ -239,7 +239,7 @@ android {
         }
         create("pythonBackend") {
             dimension = "rnsImpl"
-            resValue("string", "app_name", "Columba Groups")
+            resValue("string", "app_name", "Columba Teams")
             buildConfigField("String", "RNS_IMPL", "\"python\"")
         }
     }
@@ -324,7 +324,7 @@ android {
         debug {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
-            resValue("string", "app_name", "Columba Groups test")
+            resValue("string", "app_name", "Columba Teams test")
             // en-XA pseudo-locale: surfaces missed hardcoded strings and
             // truncation on long translations (i18n migration verification).
             isPseudoLocalesEnabled = true
