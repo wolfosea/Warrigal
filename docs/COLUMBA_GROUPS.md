@@ -90,14 +90,17 @@ network (workflow **Columba Groups phone test**):
 - Messages and sending still work after the app is closed and reopened.
 - Team member: join request, receiving settings, settings screen hidden.
 - Team admin: accept a member and send settings.
+- Send a picture.
+- Three people in one group, delivery count "2 of 2".
+- Leave a group, and decline an invitation.
 
 ## Not tested: check on real phones before relying on it
 
 - Anything over LoRa or Bluetooth to a radio.
 - Two real phones together, including a new identity on each.
-- Three or more people, and one of them being out of range.
-- Pictures and files (choosing them uses the phone's own picker).
+- Larger groups, and someone being out of range.
+- Sending a file, and receiving a picture or file.
 - Playing a voice message, and how it sounds.
-- Leaving or declining a group, sending through a relay.
+- Sending through a relay.
 - Changing the radio or server settings from the admin phone.
 - Battery use.
