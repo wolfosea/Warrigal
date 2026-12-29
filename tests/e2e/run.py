@@ -95,9 +95,12 @@ def add_contact(peer):
     )
     time.sleep(5)
     phone.shot("contactlink")
-    for label in ["Add", "Add Contact", "Save", "Confirm", "OK"]:
-        if phone.tap(label, 2, required=False):
-            break
+    has(r"Add Contact\?")
+    # The screen behind the question has the same words, so take the lowest one: the dialog's button.
+    button = [n for n in phone.nodes() if n["label"] == "Add Contact"][-1]
+    phone.adb("shell", "input", "tap", str(button["x"]), str(button["y"]))
+    time.sleep(3)
+    assert not phone.find(r"Add Contact\?"), "the contact question never closed"
     phone.shot("contacts")
 
 
