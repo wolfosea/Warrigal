@@ -1391,8 +1391,8 @@ fun ColumbaNavigation(
             "theme_management",
             "offline_maps",
             // Own Back button. With the bar showing, tapping Chats here restored this screen.
-            AppDestination.GROUPS.route,
-            AppDestination.TEAM.route,
+            AppDestination.GROUPS.routePattern,
+            AppDestination.TEAM.routePattern,
         )
     val hideBottomNavPrefixes =
         listOf(
