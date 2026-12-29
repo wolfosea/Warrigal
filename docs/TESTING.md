@@ -1,0 +1,49 @@
+# Columba Groups: tester checklist
+
+Copy this, tick what worked, note what didn't, and send it back.
+**Do not include passphrases, identity keys, room passwords or your location.**
+
+Version: ______  Phone and Android version: ______  Radio: ______  Date: ______
+
+## Setup
+- [ ] Installed beside official Columba
+- [ ] New identity made and name set
+- [ ] Radio connects (Bluetooth)
+- [ ] Profile chosen: Individual / Team member / Team admin
+- [ ] The other person shows up in Contacts
+
+## Groups over internet
+- [ ] Create a group, the other phone gets the invitation
+- [ ] Join, then text both ways
+- [ ] Delivery count shows (for example 2 of 2)
+- [ ] Reaction both ways
+- [ ] Picture: send and receive
+- [ ] File: send and receive
+- [ ] Voice message: send, receive and play
+- [ ] Notification arrives with the screen off
+- [ ] Add a person, remove a person, leave, decline
+
+## Groups over radio only (mobile data and Wi-Fi off)
+- [ ] Text both ways, two phones
+- [ ] Text with three or more people
+- [ ] Delivery count is correct
+- [ ] Voice or picture arrives. How long did it take? ______
+- [ ] Longest distance that worked: ______
+
+## Out of range and recovery
+- [ ] One phone off, message sent, phone on again: did it arrive? After how long? ______
+- [ ] Through a relay
+- [ ] Messages still there and sending works after restarting the phone
+
+## Teams
+- [ ] Member asks to join, admin sees it and the address matches
+- [ ] Admin accepts and sends settings, shows "Settings applied"
+- [ ] Member only sees theme settings
+- [ ] Relay, server and radio settings really changed on the member's phone
+- [ ] Exit PIN is asked for when leaving
+
+## Battery
+Start ____ % at ______, end ____ % at ______
+
+## Problems
+What you did, what you expected, what happened:

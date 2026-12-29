@@ -42,6 +42,8 @@ def install():
         phone.tap("Skip", 5, required=False)
         if phone.wait("Individual", 10):
             break
+    has("Individual", 30)
+    phone.shot("chooser")
     phone.tap("Individual", 30)
     has("Chats", 30)
 
@@ -114,7 +116,8 @@ def create_group(peer):
     phone.tap("New group")
     phone.tap("Group name")
     phone.type_text("Family")
-    phone.tap("Tester.*")
+    phone.tap("Alex.*")
+    phone.shot("newgroup")
     phone.tap("Create")
     roster = peer.expect("the invitation", lambda e: e["type"] == GROUP and e["data"]["k"] == "roster")
     assert roster["verified"], "invitation signature did not verify"
@@ -126,13 +129,13 @@ def create_group(peer):
 def exchange(peer):
     group = peer.group
     peer.send("[joined]", GROUP, {"k": "join", "g": group, "r": 1})
-    peer.send("hello from tester", GROUP, {"k": "msg", "g": group, "m": secrets.token_hex(16), "r": 1})
-    has("hello from tester")
+    peer.send("Camping this Saturday", GROUP, {"k": "msg", "g": group, "m": secrets.token_hex(16), "r": 1})
+    has("Camping this Saturday")
     phone.shot("incoming")
     phone.tap("Message")
-    phone.type_text("hello from app")
+    phone.type_text("Yes, leaving at 8")
     phone.tap("Send")
-    message = peer.expect("the app's group message", lambda e: e["content"] == "hello from app")
+    message = peer.expect("the app's group message", lambda e: e["content"] == "Yes, leaving at 8")
     peer.app_message = message["data"]["m"]
     assert message["type"] == GROUP and message["data"]["k"] == "msg" and message["data"]["g"] == group
     assert message["verified"]
@@ -143,7 +146,7 @@ def exchange(peer):
 
 def invited(peer):
     group = secrets.token_hex(16)
-    members = [[peer.hex, "Tester", peer.public_key], [peer.app, "App", ""]]
+    members = [[peer.hex, "Alex", peer.public_key], [peer.app, "App", ""]]
     go_to("Chats")
     peer.send("[invite]", GROUP, {"k": "roster", "g": group, "n": "Campers", "r": 1, "mem": members})
     phone.tap("Campers", 60)
@@ -160,10 +163,12 @@ def invited(peer):
 def team_member(peer):
     go_to("Chats")
     phone.tap("Team")
+    phone.shot("team")
     phone.tap("Join a team as a member")
     phone.tap("Admin's address")
     phone.type_text(peer.hex)
     phone.back()
+    phone.shot("jointeam")
     phone.tap("Join", 10)
     peer.expect("the join request", lambda e: e["type"] == TEAM and e["data"]["k"] == "enrol")
     phone.tap("OK", 10, required=False)
@@ -201,7 +206,9 @@ def reactions(peer):
     has("\U0001F44D 1")
     phone.shot("reaction-in")
     peer.mark()
-    phone.tap("hello from tester")
+    phone.tap("Camping this Saturday")
+    has("\u2764\ufe0f", 10)
+    phone.shot("actions")
     phone.tap("\u2764\ufe0f", 10)
     sent = peer.expect("the app's reaction", lambda e: is_group(e, "react", peer.group))
     assert sent["data"]["e"] == "\u2764\ufe0f" and sent["data"]["on"]
@@ -213,20 +220,20 @@ def background(peer):
     go_to("Chats")
     phone.adb("shell", "input", "keyevent", "KEYCODE_HOME")
     time.sleep(5)
-    peer.send("are you there", GROUP, {"k": "msg", "g": peer.group, "m": secrets.token_hex(16), "r": 1})
+    peer.send("Bring the radios", GROUP, {"k": "msg", "g": peer.group, "m": secrets.token_hex(16), "r": 1})
     end = time.time() + 60
     shown = ""
-    while time.time() < end and "are you there" not in shown:
+    while time.time() < end and "Bring the radios" not in shown:
         shown = phone.adb("shell", "dumpsys", "notification", "--noredact")
         time.sleep(3)
-    assert "are you there" in shown, "no notification for a group message while the app was in the background"
-    assert "Tester: are you there" in shown, "the notification does not say who wrote"
+    assert "Bring the radios" in shown, "no notification for a group message while the app was in the background"
+    assert "Alex: Bring the radios" in shown, "the notification does not say who wrote"
     phone.adb("shell", "cmd", "statusbar", "expand-notifications")
     time.sleep(2)
     phone.shot("notification")
-    phone.tap(".*are you there.*", 15)
+    phone.tap(".*Bring the radios.*", 15)
     has("Group members", 30)
-    has("are you there")
+    has("Bring the radios")
     phone.shot("opened-from-notification")
 
 
@@ -253,7 +260,7 @@ def members(peer):
     phone.shot("removed")
     peer.mark()
     phone.tap("Add a person")
-    phone.tap("Tester.*")
+    phone.tap("Alex.*")
     back = peer.expect("being added again", lambda e: is_group(e, "roster", peer.group))
     assert peer.hex in [m[0] for m in back["data"]["mem"]]
     assert back["data"]["r"] > gone["data"]["r"]
@@ -269,15 +276,15 @@ def restart(peer):
     has("Chats", 90)
     time.sleep(20)
     open_group("Family")
-    has("hello from app")
+    has("Yes, leaving at 8")
     peer.mark()
     peer.announce()
     phone.tap("Message")
-    phone.type_text("after restart")
+    phone.type_text("Phone is charged")
     phone.tap("Send")
-    peer.expect("a message sent after restarting the app", lambda e: e["content"] == "after restart", 150)
-    peer.send("welcome back", GROUP, {"k": "msg", "g": peer.group, "m": secrets.token_hex(16), "r": 9})
-    has("welcome back")
+    peer.expect("a message sent after restarting the app", lambda e: e["content"] == "Phone is charged", 150)
+    peer.send("Great", GROUP, {"k": "msg", "g": peer.group, "m": secrets.token_hex(16), "r": 9})
+    has("Great")
     phone.shot("restarted")
 
 
@@ -297,7 +304,7 @@ def team_admin(peer):
     phone.tap("Become a team admin")
     has("This phone is a team admin.")
     peer.mark()
-    peer.send("[Team request]", TEAM, {"k": "enrol", "name": "Tester phone"})
+    peer.send("[Team request]", TEAM, {"k": "enrol", "name": "Alex's phone"})
     has("Asking to join.*")
     phone.shot("asking")
     phone.tap("Accept")
@@ -306,6 +313,7 @@ def team_admin(peer):
     phone.type_text("3")
     phone.back()
     scroll_to("Send to accepted members")
+    phone.shot("adminform")
     phone.tap("Send to accepted members")
     config = peer.expect("the admin's settings", lambda e: e["type"] == TEAM and e["data"]["k"] == "config")
     assert config["verified"] and config["data"]["announceHours"] == 3, config
@@ -347,7 +355,7 @@ def png(width, height):
 
 
 def three_people(peer):
-    second = Peer("Second", start_network=False)
+    second = Peer("Sam", start_network=False)
     second.app = peer.app
     for _ in range(3):
         second.announce()
@@ -358,19 +366,19 @@ def three_people(peer):
     peer.mark()
     phone.tap("Group members")
     phone.tap("Add a person")
-    phone.tap("Second.*")
+    phone.tap("Sam.*")
     roster = second.expect("an invitation to the second person", lambda e: is_group(e, "roster", peer.group))
     everyone = {m[0] for m in roster["data"]["mem"]}
     assert everyone == {peer.app, peer.hex, second.hex}, everyone
     second.send("[joined]", GROUP, {"k": "join", "g": peer.group, "r": roster["data"]["r"]})
     phone.tap("Close")
-    second.send("second here", GROUP, {"k": "msg", "g": peer.group, "m": secrets.token_hex(16), "r": 9})
-    has("second here")
+    second.send("I will meet you there", GROUP, {"k": "msg", "g": peer.group, "m": secrets.token_hex(16), "r": 9})
+    has("I will meet you there")
     phone.tap("Message")
-    phone.type_text("hello both")
+    phone.type_text("See you both there")
     phone.tap("Send")
     for person in (peer, second):
-        person.expect("a message to the whole group", lambda e: e["content"] == "hello both")
+        person.expect("a message to the whole group", lambda e: e["content"] == "See you both there")
     has(".*2 of 2.*")
     phone.shot("three")
 
@@ -383,7 +391,7 @@ def leave_and_decline(peer):
     peer.expect("leaving", lambda e: e["type"] == GROUP and e["data"]["k"] == "leave")
     phone.shot("left")
     group = secrets.token_hex(16)
-    members = [[peer.hex, "Tester", peer.public_key], [peer.app, "App", ""]]
+    members = [[peer.hex, "Alex", peer.public_key], [peer.app, "App", ""]]
     go_to("Chats")
     peer.mark()
     peer.send("[invite]", GROUP, {"k": "roster", "g": group, "n": "Hikers", "r": 1, "mem": members})
@@ -391,6 +399,11 @@ def leave_and_decline(peer):
     phone.tap("Decline")
     peer.expect("declining", lambda e: is_group(e, "leave", group))
     phone.shot("declined")
+    go_to("Chats")
+    phone.shot("chats")
+    phone.tap("Groups")
+    has("New group")
+    phone.shot("grouplist")
 
 
 def main():

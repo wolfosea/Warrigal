@@ -14,7 +14,7 @@ TEAM = "columba.team/1"
 class Peer:
     ours = set()
 
-    def __init__(self, name="Tester", start_network=True):
+    def __init__(self, name="Alex", start_network=True):
         if start_network:
             self._start_network()
         self.identity = RNS.Identity()

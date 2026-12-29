@@ -46,3 +46,36 @@ jobs:
         with:
           name: phone-test
           path: e2e-out
+
+  # Puts the pictures used by the guide into the repo, only after every check passed.
+  screenshots:
+    needs: phone
+    if: github.ref == 'refs/heads/columba-groups'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v4
+        with:
+          name: phone-test
+          path: ${{ runner.temp }}/shots
+      - name: Commit the screenshots
+        env:
+          SHOTS: ${{ runner.temp }}/shots
+        run: |
+          mkdir -p docs/screenshots/groups
+          for name in chooser newgroup grouplist chats delivered actions voice picture three added \
+                      invitation joined team jointeam member asking adminform admin; do
+            file=$(ls "$SHOTS"/*-"$name".png | head -1)
+            python3 -c 'import sys; from PIL import Image' 2>/dev/null || pip install -q pillow
+            python3 -c 'import sys; from PIL import Image; i=Image.open(sys.argv[1]).convert("RGB"); i.thumbnail((540,1200)); i.save(sys.argv[2], optimize=True)' \
+              "$file" "docs/screenshots/groups/$name.png"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/screenshots/groups
+          git diff --cached --quiet && exit 0
+          git commit -qm "Screenshots from the phone test"
+          git pull -q --rebase origin columba-groups
+          git push -q origin HEAD:columba-groups

@@ -53,7 +53,11 @@ jobs:
               -keyalg RSA -keysize 2048 -validity 30 -dname "CN=Columba Groups test build"
             export KEYSTORE_FILE="$(base64 -w0 "$RUNNER_TEMP/throwaway.jks")"
           fi
-          ./gradlew :app:assembleNoSentryPythonBackendRelease --stacktrace
+          version=$(cat .github/columba-groups-version)
+          IFS=. read -r major minor patch <<< "$version"
+          ./gradlew :app:assembleNoSentryPythonBackendRelease --stacktrace \
+            -PcolumbaVersionName="$version" \
+            -PcolumbaVersionCode=$((1000000 + major * 10000 + minor * 100 + patch))
       - uses: actions/upload-artifact@v4
         with:
           name: columba-groups-apk
@@ -61,3 +65,50 @@ jobs:
             app/build/outputs/apk/**/*arm64*.apk
             app/build/outputs/apk/**/*x86_64*.apk
           if-no-files-found: error
+
+  # A new number in .github/columba-groups-version publishes a new download.
+  # Running the workflow by hand replaces the files of the current one.
+  release:
+    needs: build
+    if: github.ref == 'refs/heads/columba-groups'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: columba-groups-apk
+          path: apk
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SIGNED: ${{ secrets.KEYSTORE_FILE != '' }}
+        run: |
+          version=$(cat .github/columba-groups-version)
+          tag="v$version"
+          mkdir out
+          cp "$(find apk -name '*arm64*.apk' | head -1)" "out/columba-groups-$version-arm64.apk"
+          cp "$(find apk -name '*x86_64*.apk' | head -1)" "out/columba-groups-$version-x86_64-emulator.apk"
+          (cd out && sha256sum *.apk > SHA256SUMS.txt)
+          cp docs/TESTING.md out/TESTING-CHECKLIST.md
+          if [ "$SIGNED" = true ]; then
+            signing="Signed with this fork's own key, so later versions install over the top."
+          else
+            signing="**Signed with a temporary key.** To move to a later build you must uninstall first, which erases the app's identity and messages."
+          fi
+          notes="**Test build of Columba Groups**, an unofficial fork of Columba. It has passed checks on a virtual phone only, not on real phones or radios.
+
+          Install \`columba-groups-$version-arm64.apk\`. It installs beside official Columba. $signing
+
+          Guide: https://github.com/$GITHUB_REPOSITORY/blob/columba-groups/docs/COLUMBA_GROUPS.md
+          Source (MPL-2.0): https://github.com/$GITHUB_REPOSITORY/tree/$GITHUB_SHA"
+          if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$tag" out/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --prerelease --title "Columba Groups $version (test)" --notes "$notes"
+          elif [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            gh release upload "$tag" out/* --repo "$GITHUB_REPOSITORY" --clobber
+            gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --notes "$notes"
+          fi
