@@ -74,6 +74,8 @@ def tap(pattern, seconds=30, required=True):
     if node is None:
         if required:
             shot("missing")
+            for n in nodes():
+                print("  node", n["class"].split(".")[-1], repr(n["label"]), n["x"], n["y"], flush=True)
             raise AssertionError(f"nothing on screen matches {pattern!r}")
         return False
     adb("shell", "input", "tap", str(node["x"]), str(node["y"]))
