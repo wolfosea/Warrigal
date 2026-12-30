@@ -10,6 +10,7 @@ import traceback
 import zlib
 
 import phone
+from hub import Guest, Hub
 from peer import GROUP, TEAM, Peer
 
 results = []
@@ -593,6 +594,82 @@ def rename(peer):
     phone.shot("chats")
 
 
+def join_room(name, password=None):
+    phone.tap("Join or make a room")
+    phone.tap_field(0)
+    phone.type_text(name)
+    if password:
+        phone.tap_field(1)
+        phone.type_text(password)
+    phone.tap("Join")
+
+
+def say_in_room(text):
+    phone.tap_field(0)
+    phone.type_text(text)
+    phone.tap("Send")
+
+
+def rooms(peer):
+    hub = Hub()
+    guest = Guest(peer.identity, hub.address)
+    try:
+        guest.connect()
+        guest.join("family")
+        guest.join("private")
+        guest.say("private", "/register private")
+        guest.say("private", "/mode private +k sesame")
+        guest.expect("the password being set", lambda e: e[1] == 21 and "mode for private" in str(e.get(6)))
+
+        go_to("Rooms")
+        phone.tap("Add a hub")
+        phone.tap_field(0)
+        phone.type_text(hub.address)
+        phone.tap("Add")
+        phone.shot("roomhubs")
+        phone.tap("Connect")
+        has("Connected", 120)
+
+        join_room("family")
+        phone.tap("#family")
+        say_in_room("hello from the phone")
+        guest.expect("the phone's room message", lambda e: e[1] == 20 and e.get(6) == "hello from the phone")
+        guest.say("family", "hello from the laptop")
+        has("hello from the laptop")
+        has(".*✓.*")
+        phone.shot("roomchat")
+        phone.tap("Back")
+        if not phone.wait("Join or make a room", 5):
+            phone.tap("Back")
+
+        join_room("private")
+        has("private: Wrong or missing room password")
+        phone.tap("OK")
+        join_room("private", "sesame")
+        time.sleep(15)
+        phone.shot("rooms")
+        phone.tap("#private")
+        has("You joined")
+        phone.tap("Back")
+
+        hub.stop()
+        has("Connecting.*", 150)
+        hub.start()
+        has("Connected", 200)
+        guest.connect()
+        guest.join("family")
+        guest.say("family", "after the restart")
+        phone.tap("#family")
+        has("after the restart")
+        phone.shot("roomreconnected")
+        phone.tap("Back")
+        phone.tap("Disconnect")
+        has("Add a hub")
+    finally:
+        guest.close()
+        hub.stop()
+
+
 def main():
     peer = Peer()
     step("install, start and choose Individual", install, needed=True)
@@ -613,6 +690,7 @@ def main():
     step("group map, share and stop sharing location", lambda: locations(peer))
     step("the phone as the group relay", lambda: phone_relay(peer))
     step("rename the group and give it an icon", lambda: rename(peer))
+    step("rooms: join, chat, password and reconnect", lambda: rooms(peer))
     step("leave one group and decline another", lambda: leave_and_decline(peer))
 
 

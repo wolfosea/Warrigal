@@ -31,6 +31,9 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
+/** The bar as it was before Rooms joined the default, which leaves a place free. */
+private val FOUR_TABS = listOf(NavTab.CHATS, NavTab.CONTACTS, NavTab.MAP, NavTab.SETTINGS)
+
 /**
  * Layer B (interaction contract) for [BottomNavigationCard]: Robolectric over the real production
  * composable, faked only at its seams — recording lambdas for `onExpandedChange` and `onTabsChange`,
@@ -75,7 +78,7 @@ class BottomNavigationCardTest {
     @Test
     fun expandedCard_collapseChevronRequestsCollapse() {
         val recorder = Recorder()
-        renderCard(tabs = NavTab.DEFAULT, recorder = recorder)
+        renderCard(tabs = FOUR_TABS, recorder = recorder)
 
         composeRule.onNodeWithContentDescription(resText(R.string.collapsible_card_collapse)).performClick()
 
@@ -85,7 +88,7 @@ class BottomNavigationCardTest {
     @Test
     fun collapsedCard_expandChevronRequestsExpansion() {
         val recorder = Recorder()
-        renderCard(tabs = NavTab.DEFAULT, isExpanded = false, recorder = recorder)
+        renderCard(tabs = FOUR_TABS, isExpanded = false, recorder = recorder)
 
         composeRule.onNodeWithContentDescription(resText(R.string.collapsible_card_expand)).performClick()
 
@@ -96,7 +99,7 @@ class BottomNavigationCardTest {
     @Test
     fun collapsedCard_headerRowClickRequestsExpansion() {
         val recorder = Recorder()
-        renderCard(tabs = NavTab.DEFAULT, isExpanded = false, recorder = recorder)
+        renderCard(tabs = FOUR_TABS, isExpanded = false, recorder = recorder)
 
         composeRule
             .onNode(hasClickAction() and hasText(resText(R.string.settings_bnav_title), substring = false))
@@ -110,7 +113,7 @@ class BottomNavigationCardTest {
     @Test
     fun secondRowMoveUp_emitsShortcutsWithThatRowAheadOfItsPredecessor() {
         val recorder = Recorder()
-        renderCard(tabs = NavTab.DEFAULT, recorder = recorder)
+        renderCard(tabs = FOUR_TABS, recorder = recorder)
 
         moveUp(NavTab.CONTACTS).performScrollTo().performClick()
 
@@ -123,7 +126,7 @@ class BottomNavigationCardTest {
     @Test
     fun firstRowMoveDown_emitsShortcutsWithThatRowBehindItsSuccessor() {
         val recorder = Recorder()
-        renderCard(tabs = NavTab.DEFAULT, recorder = recorder)
+        renderCard(tabs = FOUR_TABS, recorder = recorder)
 
         moveDown(NavTab.CHATS).performScrollTo().performClick()
 
@@ -150,7 +153,7 @@ class BottomNavigationCardTest {
     @Test
     fun firstRowMoveUp_isDisabledAndTapEmitsNothing() {
         val recorder = Recorder()
-        renderCard(tabs = NavTab.DEFAULT, recorder = recorder)
+        renderCard(tabs = FOUR_TABS, recorder = recorder)
 
         val button = moveUp(NavTab.CHATS)
         button.assertIsDisplayed().assertIsNotEnabled()
@@ -163,7 +166,7 @@ class BottomNavigationCardTest {
     @Test
     fun lastRowMoveDown_isDisabledAndTapEmitsNothing() {
         val recorder = Recorder()
-        renderCard(tabs = NavTab.DEFAULT, recorder = recorder)
+        renderCard(tabs = FOUR_TABS, recorder = recorder)
 
         val button = moveDown(NavTab.MAP)
         button.assertIsDisplayed().assertIsNotEnabled()
@@ -177,7 +180,7 @@ class BottomNavigationCardTest {
     @Test
     fun removeButton_emitsShortcutsWithoutThatRowAndWithSettingsPinnedLast() {
         val recorder = Recorder()
-        renderCard(tabs = NavTab.DEFAULT, recorder = recorder)
+        renderCard(tabs = FOUR_TABS, recorder = recorder)
 
         remove(NavTab.CONTACTS).performScrollTo().performClick()
 
@@ -206,7 +209,7 @@ class BottomNavigationCardTest {
     @Test
     fun pinnedSettingsRow_offersLockInsteadOfRemovalAndInertReorderButtons() {
         val recorder = Recorder()
-        renderCard(tabs = NavTab.DEFAULT, recorder = recorder)
+        renderCard(tabs = FOUR_TABS, recorder = recorder)
 
         composeRule.onNodeWithContentDescription(resText(R.string.settings_bnav_pinned)).performScrollTo().assertIsDisplayed()
         moveUp(NavTab.SETTINGS).assertIsNotEnabled()
@@ -223,7 +226,7 @@ class BottomNavigationCardTest {
     @Test
     fun availableChip_emitsShortcutsWithTheNewRowBeforePinnedSettings() {
         val recorder = Recorder()
-        renderCard(tabs = NavTab.DEFAULT, recorder = recorder)
+        renderCard(tabs = FOUR_TABS, recorder = recorder)
 
         chip(NavTab.VOICE).performScrollTo().performClick()
 

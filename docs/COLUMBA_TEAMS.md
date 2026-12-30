@@ -99,6 +99,40 @@ and collected by the recipient. The same applies to any public relay that uses t
 The phone relay works between Columba Teams phones. Apps on newer LXMF (some desktop and
 other apps) may have their messages rejected by it.
 
+## Rooms
+
+Public, club or family chat rooms on a hub, using RRC (Reticulum Relay Chat). The
+**Rooms** button is in the middle of the bottom bar.
+
+1. **Rooms → Add a hub.** Paste the hub's address (32 letters and numbers).
+2. **Connect.** The first time can take a minute.
+3. **Join or make a room.** Enter the name, and the password if it has one.
+4. Tap the room to chat. **✓** means the hub passed your message on.
+
+The app rejoins your rooms and reconnects by itself if the connection drops.
+**Disconnect** stops it.
+
+Rooms are different from groups:
+
+| | Groups | Rooms |
+|---|---|---|
+| Who can read | Only the members | The hub's owner and everyone in the room |
+| Needs | A path to each member, or a relay | A live path to the hub |
+| Missed messages | Delivered later (with a relay) | Not replayed |
+| Pictures, voice, files | Yes | No |
+| Works well over LoRa only | Text does | Usually not |
+
+Use groups for the family when camping; use rooms to meet other people.
+
+If you customised your bottom bar before this version, add Rooms under
+**Settings → Bottom Navigation**. You can also remove it there.
+
+A team admin can add a hub and room to a member's phone under **Manage**. The
+member types the room password.
+
+The chat protocol code is ported from
+[Eridanus](https://github.com/torlando-tech/eridanus) (MPL-2.0).
+
 ## Group locations
 
 A **pin icon** appears at the top of a group chat when location sharing is on in your

@@ -14,4 +14,6 @@
     <include domain="sharedpref" path="." />
     <include domain="file" path="." />
     <exclude domain="file" path="reticulum/" />
+        <!-- Rooms: saved room passwords stay on this phone. -->
+        <exclude domain="sharedpref" path="rooms.xml" />
 </full-backup-content>

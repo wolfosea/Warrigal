@@ -11,6 +11,9 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
+/** The bar as it was before Rooms joined the default, which leaves a place free. */
+private val FOUR_TABS = listOf(NavTab.CHATS, NavTab.CONTACTS, NavTab.MAP, NavTab.SETTINGS)
+
 /**
  * Layer C, font-scale variant for [BottomNavigationCard] (issue 120): the expanded card at 2x font in a
  * real phone-portrait window (411 dp wide — `ComposeUiHarness.withWindowHeightDp` renders 640 dp and would
@@ -43,19 +46,19 @@ class BottomNavigationCardFontScaleTest : BottomNavigationCardReachabilityFixtur
 
     @Test
     fun largeFont_headerAndEveryShortcutRowButtonReachableByScrolling() {
-        renderExpandedCard(tabs = NavTab.DEFAULT) { content -> WithFontScale(2f) { content() } }
+        renderExpandedCard(tabs = FOUR_TABS) { content -> WithFontScale(2f) { content() } }
 
         assertCardBeginsBelowTheFold()
         assertCollapseChevronReachable()
-        assertShortcutRowButtonsReachable(NavTab.DEFAULT)
+        assertShortcutRowButtonsReachable(FOUR_TABS)
     }
 
     @Test
     fun largeFont_pinnedRowAndAddChipsReachableWithTheLastChipAtTheScrollEnd() {
-        renderExpandedCard(tabs = NavTab.DEFAULT) { content -> WithFontScale(2f) { content() } }
+        renderExpandedCard(tabs = FOUR_TABS) { content -> WithFontScale(2f) { content() } }
 
         assertPinnedSettingsRowReachable()
-        assertAddChipsReachable(NavTab.DEFAULT)
-        assertDeepestChipRestsAtTheScrollEnd(NavTab.DEFAULT)
+        assertAddChipsReachable(FOUR_TABS)
+        assertDeepestChipRestsAtTheScrollEnd(FOUR_TABS)
     }
 }

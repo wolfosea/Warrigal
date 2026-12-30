@@ -45,6 +45,9 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.rules.RuleChain
 
+/** The bar as it was before Rooms joined the default, which leaves a place free. */
+private val FOUR_TABS = listOf(NavTab.CHATS, NavTab.CONTACTS, NavTab.MAP, NavTab.SETTINGS)
+
 /**
  * Shared wiring for the layer-C variants of [BottomNavigationCard] (issue 120).
  *
@@ -119,7 +122,7 @@ abstract class BottomNavigationCardReachabilityFixture {
      * card edits, because it decides how many shortcut rows and how many add-chips have to be reached.
      */
     protected fun renderExpandedCard(
-        tabs: List<NavTab> = NavTab.DEFAULT,
+        tabs: List<NavTab> = FOUR_TABS,
         wrapper: @Composable (@Composable () -> Unit) -> Unit = { content -> content() },
     ) {
         composeRule.setContent {

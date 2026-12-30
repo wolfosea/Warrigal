@@ -87,6 +87,9 @@ oneway interface IRnsLxmf {
 
     // Returns the hosted node's hash, or null when not hosting.
     void setRelayHosting(boolean enabled, in IRnsStringCallback cb);
+    // Rooms: JSON request and JSON answer for the link to an RRC hub.
+    void hubLink(String request, in IRnsStringCallback cb);
+
     // "true" or "false".
     void isRelayReachable(in byte[] destHash, in IRnsStringCallback cb);
 

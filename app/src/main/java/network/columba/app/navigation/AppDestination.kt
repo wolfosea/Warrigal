@@ -142,6 +142,7 @@ enum class AppDestination(
     NEW_CALL("new_call"),
     NEW_MESSAGE("new_message"),
     TEAM("team"),
+    ROOMS("rooms", backContract = BackContract.TOP_LEVEL),
     GROUP_MAP("group_map/{groupId}", "group_map/0123456789abcdef0123456789abcdef"),
     INCOMING_CALL("incoming_call/{identityHash}", "incoming_call/0123456789abcdef"),
 }

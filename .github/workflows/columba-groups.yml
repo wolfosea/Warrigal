@@ -32,7 +32,8 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew :app:testNoSentryPythonBackendDebugUnitTest \
-            --tests 'network.columba.app.groups.*' --tests 'network.columba.app.profile.*' --stacktrace
+            --tests 'network.columba.app.groups.*' --tests 'network.columba.app.profile.*' \
+            --tests 'network.columba.app.rooms.*' --tests 'network.columba.app.navigation.NavTabTest' --stacktrace
       # With the four signing secrets set, updates install over the old app.
       # Without them a throwaway key is made for this build only, so the next
       # build needs the app uninstalled first.
@@ -103,7 +104,7 @@ jobs:
 
           Install \`columba-teams-$version-arm64.apk\`. It installs beside official Columba. $signing
 
-          Guide: https://github.com/$GITHUB_REPOSITORY/blob/columba-groups/docs/COLUMBA_GROUPS.md
+          Guide: https://github.com/$GITHUB_REPOSITORY/blob/columba-groups/docs/COLUMBA_TEAMS.md
           Source (MPL-2.0): https://github.com/$GITHUB_REPOSITORY/tree/$GITHUB_SHA"
           if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release create "$tag" out/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \

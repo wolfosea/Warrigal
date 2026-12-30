@@ -153,6 +153,13 @@ interface RnsLxmf {
     suspend fun setRelayHosting(enabled: Boolean): Result<String?> =
         Result.failure(UnsupportedOperationException("This backend cannot host a relay"))
 
+    /**
+     * One request to the link with an RRC hub (Rooms): JSON in, JSON out.
+     * The requests are described in the python backend's hub_link.py.
+     */
+    suspend fun hubLink(request: String): Result<String> =
+        Result.failure(UnsupportedOperationException("This backend cannot join rooms"))
+
     /** Whether a link to the propagation node at [destHash] can be opened right now. */
     suspend fun isRelayReachable(destHash: ByteArray): Result<Boolean> =
         Result.failure(UnsupportedOperationException("This backend cannot test a relay"))

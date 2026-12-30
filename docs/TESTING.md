@@ -41,6 +41,15 @@ Version: ______  Phone and Android version: ______  Radio: ______  Date: ______
 - [ ] Admin renames the group, everyone sees the new name in Chats
 - [ ] Admin changes the group icon, everyone sees it
 
+## Rooms
+- [ ] Rooms button is in the middle of the bottom bar
+- [ ] Add a hub by its address and Connect
+- [ ] Join a room, send and receive (a tick shows the hub passed it on)
+- [ ] Password room: wrong password is refused, right one works
+- [ ] Turn internet off and on: it reconnects and rejoins by itself
+- [ ] Leave a room, then Disconnect
+- [ ] Over LoRa only, if the hub is reachable: does it connect? ______
+
 ## Group locations
 - [ ] Pin icon appears in the group chat
 - [ ] Share my location, others see you on the group map

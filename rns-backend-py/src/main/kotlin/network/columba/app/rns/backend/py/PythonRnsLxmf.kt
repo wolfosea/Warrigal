@@ -689,6 +689,13 @@ class PythonRnsLxmf(
                 ?.toJava(String::class.java)
         }
 
+    override suspend fun hubLink(request: String): Result<String> =
+        pyResult {
+            val router = runtime.lxmRouter
+                ?: throw RnsException(RnsError.BackendNotReady)
+            runtime.eventBridge.callAttr("hub_link_request", router, request).toString()
+        }
+
     override suspend fun isRelayReachable(destHash: ByteArray): Result<Boolean> =
         pyResult {
             runtime.eventBridge.callAttr("relay_reachable", destHash.toPyBytes())

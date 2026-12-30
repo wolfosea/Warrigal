@@ -29,6 +29,8 @@ which **erases the app's identity and messages**.
   whole group for a set time.
 - **Three profiles** chosen on first start: Individual, Team admin, Team member.
 - **Control centre:** the admin sees and changes each member's interfaces and app settings.
+- **Rooms:** public, club and family chat rooms on an RRC hub, from a button in the middle of
+  the bottom bar. Reconnects by itself.
 - No group server: each member gets their own end to end encrypted LXMF copy.
 - New name and a pastel green icon.
 
@@ -36,7 +38,7 @@ which **erases the app's identity and messages**.
 
 - [Install, group chats, locations and team management](docs/COLUMBA_TEAMS.md)
 - [Tester checklist](docs/TESTING.md): copy it, tick it, send it back
-- [What's next: Rooms (RRC)](docs/ROADMAP.md)
+- [What's next](docs/ROADMAP.md)
 
 ## Quick start
 

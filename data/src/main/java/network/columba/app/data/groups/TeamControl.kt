@@ -181,6 +181,8 @@ object TeamControl {
             Field("transport", "Pass on other people's traffic", Kind.SWITCH),
             Field("discover", "Find and use public interfaces", Kind.SWITCH),
             Field("discover_count", "How many public interfaces to use", Kind.NUMBER, range = 0L..10L),
+            Field("rooms_hub", "Rooms hub address to add", Kind.TEXT),
+            Field("rooms_room", "Room to put under that hub", Kind.TEXT),
         )
 
     fun type(type: String): InterfaceType? = INTERFACE_TYPES.firstOrNull { it.type == type }
@@ -195,7 +197,7 @@ object TeamControl {
                 field.kind == Kind.NUMBER -> value.toLongOrNull()?.let { it in field.range } == true
                 field.kind == Kind.CHOICE -> value in field.choices
                 field.kind == Kind.SWITCH -> value == "true" || value == "false"
-                field.key == "relay" -> GroupWire.isHex(value, 32)
+                field.key == "relay" || field.key == "rooms_hub" -> GroupWire.isHex(value, 32)
                 else -> true
             }
         return if (ok) null else "${field.label}: not a usable value"

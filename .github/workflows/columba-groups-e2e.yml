@@ -39,6 +39,8 @@ jobs:
           for lib in Reticulum LXMF; do
             pip install "$(grep -oE "git\+https://github.com/torlando-tech/$lib@[0-9a-f]+" rns-backend-py/build.gradle.kts | head -1)"
           done
+          # The reference RRC hub, for the Rooms checks.
+          pip install "git+https://github.com/kc1awv/rrcd@f6d7e9d72bf83c70d7a9373ae8c5edaa052a7bf2"
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
@@ -70,7 +72,7 @@ jobs:
         run: |
           mkdir -p docs/screenshots/groups
           for name in chooser newgroup grouprelay relay pickicon renamed chats delivered actions voice picture three added groupmap shareduration \
-                      invitation joined team jointeam member asking adminform admin control controlsettings; do
+                      invitation joined team jointeam member asking adminform admin control controlsettings roomhubs rooms roomchat; do
             file=$(ls "$SHOTS"/*-"$name".png | head -1)
             python3 -c 'import sys; from PIL import Image' 2>/dev/null || pip install -q pillow
             python3 -c 'import sys; from PIL import Image; i=Image.open(sys.argv[1]).convert("RGB"); i.thumbnail((540,1200)); i.save(sys.argv[2], optimize=True)' \

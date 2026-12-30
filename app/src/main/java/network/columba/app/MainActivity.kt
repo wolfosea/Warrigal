@@ -1674,6 +1674,11 @@ fun ColumbaNavigation(
                                 )
                             }
 
+                            appComposable(AppDestination.ROOMS) {
+                                DoubleBackToExitHandler(AppDestination.ROOMS.routePattern)
+                                network.columba.app.rooms.RoomsScreen()
+                            }
+
                             appComposable(AppDestination.TEAM) {
                                 network.columba.app.profile.TeamScreen(onBack = { navController.popBackStack() })
                             }

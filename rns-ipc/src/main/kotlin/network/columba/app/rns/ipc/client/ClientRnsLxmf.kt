@@ -207,6 +207,10 @@ internal class ClientRnsLxmf(
         awaitNullableString { cb -> remote.setRelayHosting(enabled, cb) }
     }
 
+    override suspend fun hubLink(request: String): Result<String> = runCatching {
+        awaitNullableString { cb -> remote.hubLink(request, cb) } ?: error("No answer from the network service")
+    }
+
     override suspend fun isRelayReachable(destHash: ByteArray): Result<Boolean> = runCatching {
         awaitNullableString { cb -> remote.isRelayReachable(destHash, cb) } == "true"
     }

@@ -10,6 +10,9 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
+/** The bar as it was before Rooms joined the default, which leaves a place free. */
+private val FOUR_TABS = listOf(NavTab.CHATS, NavTab.CONTACTS, NavTab.MAP, NavTab.SETTINGS)
+
 /**
  * Layer C, short-landscape variant for [BottomNavigationCard] (issue 120): a phone turned sideways leaves a
  * 272 dp window, of which the settings app bar takes 64 dp and the page's padding another 16 dp, so the
@@ -45,19 +48,19 @@ class BottomNavigationCardLandscapeTest : BottomNavigationCardReachabilityFixtur
 
     @Test
     fun shortLandscape_headerAndEveryShortcutRowButtonReachableByScrolling() {
-        renderExpandedCard(tabs = NavTab.DEFAULT)
+        renderExpandedCard(tabs = FOUR_TABS)
 
         assertCardBeginsBelowTheFold()
         assertCollapseChevronReachable()
-        assertShortcutRowButtonsReachable(NavTab.DEFAULT)
+        assertShortcutRowButtonsReachable(FOUR_TABS)
     }
 
     @Test
     fun shortLandscape_pinnedRowAndAddChipsReachableWithTheLastChipAtTheScrollEnd() {
-        renderExpandedCard(tabs = NavTab.DEFAULT)
+        renderExpandedCard(tabs = FOUR_TABS)
 
         assertPinnedSettingsRowReachable()
-        assertAddChipsReachable(NavTab.DEFAULT)
-        assertDeepestChipRestsAtTheScrollEnd(NavTab.DEFAULT)
+        assertAddChipsReachable(FOUR_TABS)
+        assertDeepestChipRestsAtTheScrollEnd(FOUR_TABS)
     }
 }

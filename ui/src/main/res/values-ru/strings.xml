@@ -391,6 +391,7 @@
     <string name="nav_announces">Анонсы</string>
     <string name="nav_contacts">Контакты</string>
     <string name="nav_map">Карта</string>
+    <string name="nav_rooms">Комнаты</string>
     <string name="nav_nomadnet">NomadNet</string>
     <string name="nav_settings">Настройки</string>
     <string name="flasher_title_rnode_flasher">Прошивка RNode</string>

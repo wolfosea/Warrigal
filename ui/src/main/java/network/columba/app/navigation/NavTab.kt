@@ -4,6 +4,7 @@ import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Chat
 import androidx.compose.material.icons.filled.Call
+import androidx.compose.material.icons.filled.Forum
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.People
@@ -41,6 +42,7 @@ enum class NavTab(
     VOICE("voice", "voice_calls", "voice_calls", R.string.nav_voice, Icons.Default.Call),
     ANNOUNCES("announces", "announce_stream", "announce_stream", R.string.nav_announces, Icons.Default.Sensors),
     CONTACTS("contacts", "contacts", "contacts", R.string.nav_contacts, Icons.Default.People),
+    ROOMS("rooms", "rooms", "rooms", R.string.nav_rooms, Icons.Default.Forum),
     MAP("map", "map", "map", R.string.nav_map, Icons.Default.Map),
 
     // The NomadNet tab lands on nomadnet_home (which resolves the last-browsed
@@ -59,7 +61,7 @@ enum class NavTab(
         const val MAX_TABS = 5
 
         /** Bar layout shown before the user configures anything. */
-        val DEFAULT: List<NavTab> = listOf(CHATS, CONTACTS, MAP, SETTINGS)
+        val DEFAULT: List<NavTab> = listOf(CHATS, CONTACTS, ROOMS, MAP, SETTINGS)
 
         /** All tabs the user may toggle in the settings card (Settings is pinned). */
         val CONFIGURABLE: List<NavTab> = entries.filter { it != SETTINGS }

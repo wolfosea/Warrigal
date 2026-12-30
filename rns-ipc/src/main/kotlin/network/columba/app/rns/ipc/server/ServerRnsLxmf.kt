@@ -192,6 +192,10 @@ internal class ServerRnsLxmf(
         impl.setRelayHosting(enabled).getOrThrow()
     }
 
+    override fun hubLink(request: String, cb: IRnsStringCallback) = dispatchNullableString(cb, scope) {
+        impl.hubLink(request).getOrThrow()
+    }
+
     override fun isRelayReachable(destHash: ByteArray, cb: IRnsStringCallback) = dispatchNullableString(cb, scope) {
         impl.isRelayReachable(destHash).getOrThrow().toString()
     }

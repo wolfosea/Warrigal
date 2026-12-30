@@ -50,6 +50,7 @@ class TeamManager
         private val interfaceConfig: InterfaceConfigManager,
         private val propagation: PropagationNodeManager,
         private val transportAdmin: RnsTransportAdmin,
+        private val rooms: network.columba.app.rooms.RoomsManager,
     ) {
         private val dao by lazy { GroupsDatabase.get(context).dao() }
         private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -289,6 +290,7 @@ class TeamManager
                     }
                 }
             }
+            changes["rooms_hub"]?.takeIf { it.isNotEmpty() }?.let { rooms.addFromAdmin(it, changes["rooms_room"].orEmpty()) }
             return restart
         }
 
@@ -311,6 +313,9 @@ class TeamManager
                 put("transport", settings.transportNodeEnabledFlow.first().toString())
                 put("discover", settings.discoverInterfacesEnabledFlow.first().toString())
                 put("discover_count", settings.autoconnectDiscoveredCountFlow.first().coerceAtLeast(0).toString())
+                val hub = rooms.state.value.hubs.firstOrNull()
+                put("rooms_hub", hub?.address.orEmpty())
+                put("rooms_room", hub?.rooms?.keys?.firstOrNull().orEmpty())
             }
 
         private suspend fun report(admin: String, sequence: Long, error: String?) {

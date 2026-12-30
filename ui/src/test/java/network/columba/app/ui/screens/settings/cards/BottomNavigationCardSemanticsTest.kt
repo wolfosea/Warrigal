@@ -20,6 +20,9 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.io.File
 
+/** The bar as it was before Rooms joined the default, which leaves a place free. */
+private val FOUR_TABS = listOf(NavTab.CHATS, NavTab.CONTACTS, NavTab.MAP, NavTab.SETTINGS)
+
 /**
  * Layer A for [BottomNavigationCard] (`.scratch/ui-extraction-harness/plan-harness.md` §2): the
  * accessibility tree of the real card over its plain-data seam — the expansion flag and the persisted
@@ -58,7 +61,7 @@ class BottomNavigationCardSemanticsTest {
 
     @Test
     fun expandedCardWithDefaultShortcuts_matchesSemanticsSnapshot() {
-        renderCard(tabs = NavTab.DEFAULT)
+        renderCard(tabs = FOUR_TABS)
 
         val tree = tree()
         assertTreeHasContent(
@@ -80,6 +83,7 @@ class BottomNavigationCardSemanticsTest {
             resText(R.string.settings_bnav_add_shortcut),
             tabLabel(NavTab.VOICE),
             tabLabel(NavTab.ANNOUNCES),
+            tabLabel(NavTab.ROOMS),
             tabLabel(NavTab.NOMADNET),
         )
         assertTreeLacksContent(
@@ -91,16 +95,16 @@ class BottomNavigationCardSemanticsTest {
         )
         assertSnapshot(
             "BottomNavigationCard-expanded",
-            "expanded card holding the default bar (Chats, Contacts, Map, Settings): one row per " +
+            "expanded card holding a bar (Chats, Contacts, Map, Settings): one row per " +
                 "shortcut with remove and reorder controls, the pinned Settings row with its lock, and " +
-                "the three unchosen shortcuts as add-chips",
+                "the four unchosen shortcuts as add-chips",
             tree,
         )
     }
 
     @Test
     fun collapsedCard_matchesSemanticsSnapshot() {
-        renderCard(tabs = NavTab.DEFAULT, isExpanded = false)
+        renderCard(tabs = FOUR_TABS, isExpanded = false)
 
         val tree = tree()
         assertTreeHasContent(

@@ -2620,3 +2620,13 @@ def relay_reachable(dest_hash, timeout=20.0):
     reachable = link.status == RNS.Link.ACTIVE
     link.teardown()
     return reachable
+
+
+def hub_link_request(router, request_json):
+    """Columba Teams Rooms: one call to the RRC hub link. See hub_link.py."""
+    import hub_link
+
+    destination = _local_lxmf_destination(router)
+    if destination is None or destination.identity is None:
+        raise RuntimeError("The network is still starting")
+    return hub_link.request(destination.identity, request_json)
