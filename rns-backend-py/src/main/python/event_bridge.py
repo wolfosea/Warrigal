@@ -2630,6 +2630,13 @@ def sign_as_self(router, data_hex):
     return destination.identity.sign(bytes.fromhex(data_hex)).hex()
 
 
+def listen_for_hubs():
+    """Columba Teams Rooms: note hub announcements from the start."""
+    import hub_link
+
+    hub_link.listen()
+
+
 def hub_link_request(router, request_json):
     """Columba Teams Rooms: one call to the RRC hub link. See hub_link.py."""
     import hub_link

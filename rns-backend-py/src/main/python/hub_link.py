@@ -22,6 +22,8 @@ MAX_RESOURCE_BYTES = 64 * 1024
 CONNECT_TIMEOUT = 45.0
 PATH_RETRY = 10.0
 MAX_WAIT = 10.0
+MAX_HEARD = 100
+MAX_APP_DATA = 256
 
 _lock = threading.Lock()
 _ids = itertools.count(1)
@@ -150,10 +152,52 @@ def _drop_all():
         link.teardown()
 
 
+class _Heard:
+    """Remembers hubs that have announced, so the app can offer them.
+
+    Anyone can announce one, so what is kept is bounded. The app reads the name.
+    """
+
+    aspect_filter = "rrc.hub"
+    receive_path_responses = True
+
+    def __init__(self):
+        self.hubs = {}
+        self.lock = threading.Lock()
+
+    def received_announce(self, destination_hash, announced_identity, app_data):
+        data = bytes(app_data or b"")
+        if len(data) > MAX_APP_DATA:
+            return
+        with self.lock:
+            self.hubs[destination_hash.hex()] = (data, time.time())
+            if len(self.hubs) > MAX_HEARD:
+                del self.hubs[min(self.hubs, key=lambda address: self.hubs[address][1])]
+
+    def listed(self):
+        now = time.time()
+        with self.lock:
+            return [
+                {"hub": address, "d": base64.b64encode(data).decode(), "ago": int(now - at)}
+                for address, (data, at) in self.hubs.items()
+            ]
+
+
+_heard = _Heard()
+
+
+def listen():
+    """Start noting hub announcements. Safe to call again."""
+    RNS.Transport.register_announce_handler(_heard)
+
+
 def request(identity, request_json):
     """Handle one call from the app. Returns a JSON string."""
     body = json.loads(request_json)
     op = body.get("op")
+    if op == "hubs":
+        listen()
+        return json.dumps({"hubs": _heard.listed()})
     if op == "open":
         _drop_all()
         hub = _HubLink(identity, bytes.fromhex(body["hub"]))

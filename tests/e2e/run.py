@@ -645,6 +645,10 @@ def rooms(peer):
         go_to("Rooms")
         # Filled in from the app's own name (the default one, as this phone skipped setup).
         has("Anonymous Peer", 20)
+        # The test hub announces every few seconds, so it shows up by itself.
+        has("Hubs your phone has heard", 20)
+        has("Test hub", 90)
+        phone.shot("roomsfound")
         phone.tap("Add a hub")
         phone.tap_field(0)
         phone.type_text(hub.address)

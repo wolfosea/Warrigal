@@ -57,6 +57,11 @@ Version: ______  Phone and Android version: ______  Radio: ______  Date: ______
 - [ ] A phone left on the old version: what does it show? ______
 - [ ] Rename the group while one member is off, then that member sends: they catch up
 
+## Rooms: name and finding hubs (0.5.1)
+- [ ] Your app name is already filled in on the Rooms screen
+- [ ] Restart your hub with the phone connected: does it show under heard hubs? ______
+- [ ] Search finds a hub by name and by address
+
 ## Group locations
 - [ ] Pin icon appears in the group chat
 - [ ] Share my location, others see you on the group map

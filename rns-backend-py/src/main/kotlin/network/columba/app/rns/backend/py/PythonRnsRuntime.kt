@@ -462,6 +462,9 @@ class PythonRnsRuntime(
             onLxmfFailure,
             onRNodeAvailability,
         )
+        // Rooms can do without this, so it never stops the network from starting.
+        runCatching { eventBridge.callAttr("listen_for_hubs") }
+            .onFailure { Log.w(TAG, "Not listening for room hubs", it) }
         Log.i(TAG, "Event bridge wired")
     }
 

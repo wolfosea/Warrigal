@@ -95,6 +95,33 @@ class RoomsManager
         /** The name chosen when the app was set up, used in rooms unless another is saved. */
         val displayName: Flow<String> = identities.activeIdentity.map { it?.displayName.orEmpty() }
 
+        private val mutableHeard = MutableStateFlow(store.heard())
+        val heard: StateFlow<List<HeardHub>> = mutableHeard.asStateFlow()
+
+        /** Collect the hubs that have announced since last asked. Quietly does nothing before the network is up. */
+        suspend fun refreshHeard() {
+            val found =
+                try {
+                    val array = call(JSONObject().put("op", "hubs")).getJSONArray("hubs")
+                    (0 until array.length()).mapNotNull { index ->
+                        val item = array.getJSONObject(index)
+                        val address = RoomsStore.address(item.getString("hub")) ?: return@mapNotNull null
+                        val name = HubDiscovery.name(decode(item.getString("d"))) ?: return@mapNotNull null
+                        val at = System.currentTimeMillis() - item.getLong("ago") * 1000
+                        HeardHub(address, name.ifEmpty { "Hub ${address.take(8)}" }, at)
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Log.d(TAG, "Could not ask for hubs", e)
+                    return
+                }
+            if (found.isEmpty()) return
+            val merged = HubDiscovery.merge(mutableHeard.value, found)
+            store.saveHeard(merged)
+            mutableHeard.value = merged
+        }
+
         fun setNickname(nickname: String) {
             store.nickname = RrcSession.clean(nickname, MAX_NICK).trim()
             if (store.nickname.isNotEmpty()) {

@@ -22,6 +22,21 @@ class RoomsStore(context: Context) {
         get() = prefs.getString("nickname", "").orEmpty()
         set(value) = prefs.edit().putString("nickname", value).apply()
 
+    fun heard(): List<HeardHub> =
+        runCatching {
+            val array = JSONArray(prefs.getString("heard", "[]"))
+            (0 until array.length()).map { index ->
+                val item = array.getJSONObject(index)
+                HeardHub(item.getString("address"), item.getString("name"), item.getLong("at"))
+            }
+        }.getOrDefault(emptyList())
+
+    fun saveHeard(hubs: List<HeardHub>) {
+        val array = JSONArray()
+        hubs.forEach { array.put(JSONObject().put("address", it.address).put("name", it.name).put("at", it.lastHeard)) }
+        prefs.edit().putString("heard", array.toString()).apply()
+    }
+
     fun hubs(): List<Hub> =
         runCatching {
             val array = JSONArray(prefs.getString("hubs", "[]"))

@@ -51,9 +51,11 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.delay
 import java.text.DateFormat
 import java.util.Date
 
+private const val HEARD_REFRESH_MS = 5_000L
 private const val PRIVACY =
     "Rooms are not private. Whoever runs the hub can read them, and people there can see your name and address."
 
@@ -77,6 +79,19 @@ private fun HubList(
 ) {
     var adding by rememberSaveable { mutableStateOf(false) }
     var removing by rememberSaveable { mutableStateOf<String?>(null) }
+    var search by rememberSaveable { mutableStateOf("") }
+    val heard by manager.heard.collectAsState()
+    LaunchedEffect(manager) {
+        while (true) {
+            manager.refreshHeard()
+            delay(HEARD_REFRESH_MS)
+        }
+    }
+    val saved = state.hubs.filter { HubDiscovery.matches(search, it.name, it.address) }
+    val others =
+        heard.filter { found ->
+            state.hubs.none { it.address == found.address } && HubDiscovery.matches(search, found.name, found.address)
+        }
     Scaffold(topBar = { TopAppBar(title = { Text("Rooms") }) }) { padding ->
         LazyColumn(
             modifier = Modifier.fillMaxSize().padding(padding),
@@ -93,7 +108,8 @@ private fun HubList(
                 val ownName by manager.displayName.collectAsState("")
                 NicknameField(state.nickname.ifBlank { ownName.take(32) }, manager::setNickname)
             }
-            items(state.hubs, key = { it.address }) { hub ->
+            if (state.hubs.size + heard.size > 1) item { SearchField(search, "Search hubs") { search = it } }
+            items(saved, key = { it.address }) { hub ->
                 Card(Modifier.fillMaxWidth().clickable { manager.connect(hub.address) }) {
                     Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
@@ -111,6 +127,24 @@ private fun HubList(
                 OutlinedButton(onClick = { adding = true }, modifier = Modifier.fillMaxWidth()) {
                     Icon(Icons.Default.Add, contentDescription = null)
                     Text("Add a hub")
+                }
+            }
+            item { Text("Hubs your phone has heard", style = MaterialTheme.typography.titleMedium) }
+            if (others.isEmpty()) {
+                item {
+                    Text(
+                        if (search.isBlank()) {
+                            "None yet. A hub shows here after it announces itself, which some do rarely."
+                        } else {
+                            "No heard hub matches."
+                        },
+                    )
+                }
+            }
+            items(others, key = { "heard-${it.address}" }) { found ->
+                HeardCard(found) {
+                    manager.addHub(found.address, found.name)
+                    manager.connect(found.address)
                 }
             }
             item { Text(PRIVACY, style = MaterialTheme.typography.bodySmall) }
@@ -135,6 +169,38 @@ private fun HubList(
             },
             dismissButton = { TextButton(onClick = { removing = null }) { Text("Cancel") } },
         )
+    }
+}
+
+@Composable
+private fun SearchField(
+    text: String,
+    label: String,
+    onChange: (String) -> Unit,
+) {
+    OutlinedTextField(
+        value = text,
+        onValueChange = onChange,
+        label = { Text(label) },
+        singleLine = true,
+        modifier = Modifier.fillMaxWidth(),
+    )
+}
+
+@Composable
+private fun HeardCard(
+    hub: HeardHub,
+    onConnect: () -> Unit,
+) {
+    Card(Modifier.fillMaxWidth()) {
+        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(hub.name, style = MaterialTheme.typography.titleMedium)
+                Text(hub.address, style = MaterialTheme.typography.bodySmall)
+                Text(HubDiscovery.age(System.currentTimeMillis() - hub.lastHeard), style = MaterialTheme.typography.bodySmall)
+            }
+            Button(onClick = onConnect) { Text("Connect") }
+        }
     }
 }
 
@@ -189,6 +255,7 @@ private fun HubView(
     manager: RoomsManager,
 ) {
     var joining by rememberSaveable { mutableStateOf<String?>(null) }
+    var roomSearch by rememberSaveable { mutableStateOf("") }
     val online = state.status == RoomsStatus.ONLINE
     BackHandler { manager.disconnect() }
     Scaffold(
@@ -244,8 +311,10 @@ private fun HubView(
                         }
                     }
                 }
-                val others = state.listed.filter { listed -> state.rooms.none { it.name == listed.name } }
-                if (others.isEmpty()) item { Text("No other listed rooms.") }
+                val unjoined = state.listed.filter { listed -> state.rooms.none { it.name == listed.name } }
+                if (unjoined.size > 1) item { SearchField(roomSearch, "Search rooms") { roomSearch = it } }
+                val others = unjoined.filter { HubDiscovery.matches(roomSearch, it.name, it.topic.orEmpty()) }
+                if (others.isEmpty()) item { Text(if (unjoined.isEmpty()) "No other listed rooms." else "No room matches.") }
                 items(others, key = { "listed-${it.name}" }) { listed ->
                     Card(Modifier.fillMaxWidth().clickable { joining = listed.name }) {
                         Column(Modifier.padding(16.dp)) {

@@ -112,10 +112,20 @@ other apps) may have their messages rejected by it.
 Public, club or family chat rooms on a hub, using RRC (Reticulum Relay Chat). The
 **Rooms** button is in the middle of the bottom bar.
 
-1. **Rooms → Add a hub.** Paste the hub's address (32 letters and numbers).
+1. **Rooms** lists hubs your phone has heard announce themselves. Tap **Connect** on one, or
+   **Add a hub** and paste its address (32 letters and numbers).
 2. **Connect.** The first time can take a minute.
 3. **Join or make a room.** Enter the name, and the password if it has one.
 4. Tap the room to chat. **✓** means the hub passed your message on.
+
+Search finds hubs by name or address, and rooms on a hub by name or topic. Rooms are only
+listed if the hub lists them.
+
+A hub only shows by itself if it announces while your phone is connected. rrcd announces when
+it starts; to announce regularly, set `announce_period_s = 300.0` in its `rrcd.toml`. Anyone
+can run a hub and call it anything.
+
+Your name in rooms is the name you gave the app, unless you change it on the Rooms screen.
 
 The app rejoins your rooms and reconnects by itself if the connection drops.
 **Disconnect** stops it.
