@@ -59,11 +59,11 @@ which **erases the app's identity and messages**.
 
 ## Tests
 
-On 0.5.0 the unit tests pass, and all 21 checks of the virtual phone run passed: group messages
-in the new format, catching up a member with the signed member list, three people, locations,
-teams and the admin control centre, this phone as the offline message holder, rename, icon and
-Rooms against a real RRC hub. Reconnecting to a restarted hub failed once during 0.4.0 and has
-passed since.
+On 0.6.0 the unit tests pass and 20 of the 21 checks of the virtual phone run passed: group
+messages, teams (including an admin's settings being sent on accepting a member), this phone as
+the offline message holder, and Rooms against a real RRC hub. The Rooms check fails at its last
+part: **the app does not always reconnect to a hub that has restarted**, and in one run had not
+after 10 minutes.
 An ordinary server relay (LXMF 1.3.2) was tested with the app's libraries, outside the app,
 with its stamp cost set to 16.
 

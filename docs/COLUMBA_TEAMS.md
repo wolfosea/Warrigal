@@ -275,9 +275,9 @@ network (workflow **Columba Teams phone test**):
 
 By unit tests only: forged, altered and malformed member lists are refused (the
 [test vectors](test-vectors/group_v2.json)), and groups saved by 0.4.0 survive the database upgrade.
-- Rooms against a real RRC hub (rrcd): join, chat both ways, password rooms, and reconnecting
-  after the hub restarts. Reconnecting failed in one run and passed in the next, so it can take a
-  few minutes; **Disconnect** then **Connect** tries again straight away.
+- Rooms against a real RRC hub (rrcd): the hub showing up by itself, join, chat both ways and
+  password rooms. **Reconnecting after the hub restarts is unreliable**: it passes in some runs,
+  and in one had not reconnected after 10 minutes.
 
 ## Not tested: check on real phones before relying on it
 
