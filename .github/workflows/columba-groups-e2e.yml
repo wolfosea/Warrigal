@@ -29,7 +29,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           id=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow columba-groups.yml \
-            --branch columba-groups --status success -L 1 --json databaseId -q '.[0].databaseId')
+            --branch "$GITHUB_REF_NAME" --status success -L 1 --json databaseId -q '.[0].databaseId')
           gh run download "$id" --repo "$GITHUB_REPOSITORY" -n columba-groups-apk -D apk
       - name: Allow the emulator to use KVM
         run: |
