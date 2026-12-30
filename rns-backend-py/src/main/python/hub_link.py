@@ -72,6 +72,7 @@ class _HubLink:
             if not RNS.Transport.has_path(self.hub_hash):
                 RNS.Transport.request_path(self.hub_hash)
             asked = time.time()
+            previous_level, RNS.loglevel = RNS.loglevel, getattr(RNS, "LOG_PATHING", RNS.LOG_DEBUG)  # TEMPORARY
             identity = RNS.Identity.recall(self.hub_hash)
             while identity is None or not RNS.Transport.has_path(self.hub_hash):
                 if self.closed:
@@ -79,6 +80,7 @@ class _HubLink:
                 if time.time() > deadline:
                     online = [f"{i} online={i.online} rx={i.rxb}" for i in RNS.Transport.interfaces]
                     self.note(f"identity known={identity is not None} path={RNS.Transport.has_path(self.hub_hash)} {online}")
+                    RNS.loglevel = previous_level  # TEMPORARY
                     self.fail("No path to the hub")
                     return
                 if time.time() - asked > PATH_RETRY:

@@ -624,6 +624,8 @@ def print_rooms_log(hub):
     print("\n".join(lines[-60:]), flush=True)
     wanted = bytes.fromhex(hub.address)
     print(f"[server] path to the hub: {RNS.Transport.has_path(wanted)}", flush=True)
+    for i in RNS.Transport.interfaces:
+        print(f"[server] {i} mode={i.mode} out={i.OUT} rx={i.rxb} tx={i.txb} queued={len(getattr(i, 'announce_queue', []))}", flush=True)
     print((hub.home / "hub.log").read_text()[-4000:], flush=True)
 
 
