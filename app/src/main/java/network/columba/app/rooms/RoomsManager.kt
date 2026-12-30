@@ -180,6 +180,7 @@ class RoomsManager
                         e.message ?: "Could not connect"
                     }
                 currentCoroutineContext().ensureActive()
+                Log.w(TAG, "Hub connection ended: $problem")
                 mutableState.value =
                     mutableState.value.copy(status = RoomsStatus.CONNECTING, problem = "$problem. Trying again.")
                 delay(RETRY_MS[minOf(failures, RETRY_MS.lastIndex)])
@@ -213,7 +214,12 @@ class RoomsManager
                         val event = events.getJSONObject(index)
                         when (event.getString("e")) {
                             "up" -> helloAt = 1L
-                            "data" -> current.receive(decode(event.getString("d"))).forEach { send(it) }
+                            "data" -> {
+                                val packet = decode(event.getString("d"))
+                                val type = RrcWire.decode(packet)?.type
+                                if (!welcomed) Log.i(TAG, "From hub before welcome: type $type, ${packet.size} bytes")
+                                current.receive(packet).forEach { send(it) }
+                            }
                             "resource" -> current.receiveResource(decode(event.getString("d")))
                             "down" -> return event.optString("reason", "Disconnected")
                         }
@@ -230,6 +236,7 @@ class RoomsManager
                         if (helloCount == HELLO_TRIES) return "The hub did not say hello"
                         helloCount++
                         helloAt = System.currentTimeMillis()
+                        Log.i(TAG, "Saying hello, try $helloCount")
                         send(current.hello())
                     }
                     saveJoined(address, current)

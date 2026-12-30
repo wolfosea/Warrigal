@@ -48,8 +48,12 @@ class _HubLink:
                 except queue.Empty:
                     pass
 
+    def note(self, what):
+        RNS.log(f"hub_link {self.hub_hash.hex()[:8]}: {what}", RNS.LOG_WARNING)
+
     def fail(self, reason):
         if not self.closed:
+            self.note(reason)
             self.closed = True
             self.push({"e": "down", "reason": reason})
         self.teardown()
@@ -80,6 +84,7 @@ class _HubLink:
                     asked = time.time()
                 time.sleep(0.2)
                 identity = RNS.Identity.recall(self.hub_hash)
+            self.note(f"path found, {RNS.Transport.hops_to(self.hub_hash)} hops")
             destination = RNS.Destination(
                 identity, RNS.Destination.OUT, RNS.Destination.SINGLE, "rrc", "hub"
             )
@@ -106,11 +111,13 @@ class _HubLink:
         link.set_resource_concluded_callback(self._resource_done)
         link.identify(self.identity)
         self.up = True
+        self.note("link up")
         self.push({"e": "up"})
 
     def _closed(self, link):
         if not self.closed:
             self.closed = True
+            self.note(f"link closed, reason {getattr(link, 'teardown_reason', None)}")
             self.push({"e": "down", "reason": "The connection to the hub closed"})
 
     def _packet(self, message, packet):

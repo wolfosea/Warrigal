@@ -610,6 +610,14 @@ def say_in_room(text):
     phone.tap("Send")
 
 
+def print_rooms_log(hub):
+    """What the phone and the hub say about the connection, for the run log."""
+    words = ("hub_link", "RoomsManager", "hubLink", "hub_link_request")
+    lines = [line for line in phone.adb("logcat", "-d").splitlines() if any(word in line for word in words)]
+    print("\n".join(lines[-60:]), flush=True)
+    print((hub.home / "hub.log").read_text()[-4000:], flush=True)
+
+
 def rooms(peer):
     hub = Hub()
     guest = Guest(peer.identity, hub.address)
@@ -628,7 +636,9 @@ def rooms(peer):
         phone.tap("Add")
         phone.shot("roomhubs")
         phone.tap("Connect")
-        has("Connected", 120)
+        if not phone.wait("Connected", 120):
+            print_rooms_log(hub)
+            has("Connected", 1)
 
         join_room("family")
         phone.tap("#family")
