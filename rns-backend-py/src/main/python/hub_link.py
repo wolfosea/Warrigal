@@ -77,6 +77,8 @@ class _HubLink:
                 if self.closed:
                     return
                 if time.time() > deadline:
+                    online = [f"{i} online={i.online} rx={i.rxb}" for i in RNS.Transport.interfaces]
+                    self.note(f"identity known={identity is not None} path={RNS.Transport.has_path(self.hub_hash)} {online}")
                     self.fail("No path to the hub")
                     return
                 if time.time() - asked > PATH_RETRY:

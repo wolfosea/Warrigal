@@ -6,6 +6,11 @@ on:
     branches: [ columba-groups ]
     paths: [ 'tests/e2e/**', '.github/workflows/columba-groups-e2e.yml' ]
   workflow_dispatch:
+    inputs:
+      only:
+        description: 'Run only the steps whose name starts with this'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -47,6 +52,8 @@ jobs:
           arch: x86_64
           profile: pixel_6
           script: python3 -u tests/e2e/run.py
+        env:
+          E2E_ONLY: ${{ inputs.only }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -56,7 +63,7 @@ jobs:
   # Puts the pictures used by the guide into the repo, only after every check passed.
   screenshots:
     needs: phone
-    if: github.ref == 'refs/heads/columba-groups'
+    if: github.ref == 'refs/heads/columba-groups' && !inputs.only
     runs-on: ubuntu-latest
     permissions:
       contents: write

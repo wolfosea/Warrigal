@@ -2,12 +2,15 @@
 import glob
 import hashlib
 import json
+import os
 import secrets
 import struct
 import sys
 import time
 import traceback
 import zlib
+
+import RNS
 
 import phone
 from hub import Guest, Hub
@@ -17,6 +20,10 @@ results = []
 
 
 def step(name, action, needed=False):
+    # E2E_ONLY runs just the needed steps and those whose name starts with it, for a quick look at one area.
+    only = os.environ.get("E2E_ONLY")
+    if only and not needed and not name.startswith(only):
+        return
     print(f"=== {name}", flush=True)
     try:
         action()
@@ -615,10 +622,13 @@ def print_rooms_log(hub):
     words = ("hub_link", "RoomsManager", "hubLink", "hub_link_request")
     lines = [line for line in phone.adb("logcat", "-d").splitlines() if any(word in line for word in words)]
     print("\n".join(lines[-60:]), flush=True)
+    wanted = bytes.fromhex(hub.address)
+    print(f"[server] path to the hub: {RNS.Transport.has_path(wanted)}", flush=True)
     print((hub.home / "hub.log").read_text()[-4000:], flush=True)
 
 
 def rooms(peer):
+    RNS.loglevel = RNS.LOG_DEBUG  # the test server's side of any path request
     hub = Hub()
     guest = Guest(peer.identity, hub.address)
     try:
@@ -678,6 +688,7 @@ def rooms(peer):
     finally:
         guest.close()
         hub.stop()
+        RNS.loglevel = RNS.LOG_WARNING
 
 
 def main():
