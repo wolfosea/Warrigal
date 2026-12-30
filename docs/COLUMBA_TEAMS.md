@@ -238,6 +238,9 @@ network (workflow **Columba Teams phone test**):
 - Group locations on the map: share and stop sharing.
 - This phone as the group relay: a message left on it was collected by a second person.
 - Rename a group and change its icon.
+- Rooms against a real RRC hub (rrcd): join, chat both ways, password rooms, and reconnecting
+  after the hub restarts. Reconnecting failed in one run and passed in the next, so it can take a
+  few minutes; **Disconnect** then **Connect** tries again straight away.
 
 ## Not tested: check on real phones before relying on it
 

@@ -58,13 +58,14 @@ which **erases the app's identity and messages**.
 
 ## Tests
 
-All automated tests pass on 0.3.0, including all 19 checks of the virtual phone run: group
-messages, three people, locations, teams and the admin control centre, this phone as the group
-relay, rename and icon.
+On 0.4.0 the unit tests pass, and every check of the virtual phone run has passed: group
+messages, three people, locations, teams and the admin control centre, this phone as the offline
+message holder, rename, icon and Rooms against a real RRC hub. In the last full run of 20 checks,
+19 passed; reconnecting to a restarted hub failed once and passed when run again on its own.
 An ordinary server relay (LXMF 1.3.2) was tested with the app's libraries, outside the app,
 with its stamp cost set to 16.
 
-**Not tested:** LoRa and Bluetooth radios, two real phones, larger groups, a real out of
+**Not tested:** LoRa and Bluetooth radios, your own room hub, two real phones, larger groups, a real out of
 range delivery, a server relay from a real phone, battery use.
 
 ## Known limits
