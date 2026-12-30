@@ -628,7 +628,7 @@ def print_rooms_log(hub):
 
 
 def rooms(peer):
-    RNS.loglevel = RNS.LOG_DEBUG  # the test server's side of any path request
+    RNS.loglevel = getattr(RNS, "LOG_PATHING", RNS.LOG_DEBUG)  # the test server's side of any path request
     hub = Hub()
     guest = Guest(peer.identity, hub.address)
     try:
