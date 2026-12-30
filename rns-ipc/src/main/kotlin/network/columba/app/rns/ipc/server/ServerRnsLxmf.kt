@@ -196,6 +196,11 @@ internal class ServerRnsLxmf(
         impl.hubLink(request).getOrThrow()
     }
 
+    override fun signAsSelf(dataHex: String, cb: IRnsStringCallback) = dispatchNullableString(cb, scope) {
+        val data = dataHex.chunked(2).map { it.toInt(16).toByte() }.toByteArray()
+        impl.signAsSelf(data).getOrThrow().joinToString("") { "%02x".format(it) }
+    }
+
     override fun isRelayReachable(destHash: ByteArray, cb: IRnsStringCallback) = dispatchNullableString(cb, scope) {
         impl.isRelayReachable(destHash).getOrThrow().toString()
     }

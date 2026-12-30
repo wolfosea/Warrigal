@@ -4,6 +4,8 @@ import android.util.Log
 import androidx.room.withTransaction
 import network.columba.app.data.db.ColumbaDatabase
 import network.columba.app.data.db.entity.PeerIconEntity
+import network.columba.app.data.groups.GroupCatchupEntity
+import network.columba.app.data.groups.GroupRosterEntity
 import network.columba.app.data.groups.GroupEntity
 import network.columba.app.data.groups.GroupMemberEntity
 import network.columba.app.data.groups.GroupRules
@@ -19,6 +21,7 @@ import network.columba.app.rns.api.model.ReceivedMessage
 import network.columba.app.rns.host.persistence.LxmfSignatureVerifier
 import org.json.JSONArray
 import org.json.JSONObject
+import kotlin.random.Random
 
 /**
  * Handles every incoming LXMF message carrying a Columba Teams tag. Both the
@@ -64,7 +67,38 @@ class GroupInbound(
             Log.w(TAG, "Dropped tagged message with unverified signature")
             return Result.Consumed
         }
-        return if (type == GroupWire.TYPE_TEAM) team(incoming, data) else group(incoming, data)
+        return when (type) {
+            GroupWire.TYPE_TEAM -> team(incoming, data)
+            GroupWire.TYPE_GROUP_V1 -> needsUpdate(incoming, data)
+            else -> group(incoming, data)
+        }
+    }
+
+    /** Someone is still on the format before 0.5.0. Say so, at most once a day. */
+    private suspend fun needsUpdate(incoming: Incoming, data: String): Result {
+        val id = runCatching { JSONObject(data).getString("g") }.getOrNull() ?: return Result.Consumed
+        val dao = groups.dao()
+        val group = dao.group(id, incoming.identityHash)
+        val member = dao.members(id, incoming.identityHash).firstOrNull { it.memberHash == incoming.sender }
+        val day = System.currentTimeMillis() / DAY_MS
+        if (group != null) {
+            if (member == null || group.state != GroupRules.STATE_ACTIVE) return Result.Consumed
+            val who = member.name.ifEmpty { incoming.sender.take(8) }
+            val text = "$who needs updating: they are on an older Columba Teams, so what they send to this group is not shown."
+            val rowId = GroupWire.rowId(id, incoming.sender, "old-$day")
+            if (database.messageDao().messageExists(rowId, incoming.identityHash)) return Result.Consumed
+            save(incoming, id, group.name, rowId, text, incoming.message.timestamp, null)
+            return Result.Stored(incoming.identityHash, rowId, id, group.name, text)
+        }
+        if (!database.contactDao().contactExists(incoming.sender, incoming.identityHash)) return Result.Consumed
+        val name =
+            database.conversationDao().getConversation(incoming.sender, incoming.identityHash)?.peerName
+                ?: incoming.sender.take(8)
+        val text = "$name sent group traffic from an older Columba Teams. They need to update before you can share a group."
+        val rowId = GroupWire.rowId(incoming.sender, incoming.sender, "old-$day")
+        if (database.messageDao().messageExists(rowId, incoming.identityHash)) return Result.Consumed
+        save(incoming, incoming.sender, name, rowId, text, incoming.message.timestamp, null)
+        return Result.Stored(incoming.identityHash, rowId, incoming.sender, name, text)
     }
 
     /** The source address of an LXMF message means nothing without a good signature. */
@@ -87,6 +121,10 @@ class GroupInbound(
 
     private suspend fun group(incoming: Incoming, data: String): Result {
         val envelope = GroupWire.parse(data) ?: return Result.Consumed
+        if (envelope.kind == GroupWire.Kind.ROSTER && !signedByItsAdmin(envelope)) {
+            Log.w(TAG, "Dropped a roster with a bad signature")
+            return Result.Consumed
+        }
         val dao = groups.dao()
         val existing = dao.group(envelope.groupId, incoming.identityHash)
         if (existing == null && isSomeonesAddress(envelope, incoming)) {
@@ -99,16 +137,62 @@ class GroupInbound(
                 GroupRules.Known(group.state, group.adminHash, group.revision, members.map { it.memberHash }.toSet())
             }
         val isContact = database.contactDao().contactExists(incoming.sender, incoming.identityHash)
+        noteRevision(incoming, envelope, existing, members)
         return when (val decision = GroupRules.decide(envelope, incoming.sender, incoming.me, known, isContact)) {
             GroupRules.Decision.Invite -> saveRoster(incoming, envelope, GroupRules.STATE_INVITED, members)
             GroupRules.Decision.Update -> saveRoster(incoming, envelope, checkNotNull(existing).state, members)
-            GroupRules.Decision.Removed -> removed(incoming, checkNotNull(existing), envelope)
+            GroupRules.Decision.Removed -> {
+                keepRoster(incoming, envelope)
+                removed(incoming, checkNotNull(existing), envelope)
+            }
             GroupRules.Decision.Deliver -> deliver(incoming, envelope, checkNotNull(existing), members)
             is GroupRules.Decision.Ignore -> {
                 Log.d(TAG, "Ignored group traffic: ${decision.reason}")
                 Result.Consumed
             }
         }
+    }
+
+    /** The signature covers the roster bytes exactly as they arrived. */
+    private fun signedByItsAdmin(envelope: GroupWire.Envelope): Boolean {
+        val signed = envelope.signed ?: return false
+        val key = envelope.members.firstOrNull()?.publicKey ?: return false
+        return LxmfSignatureVerifier.signedBy(
+            GroupWire.unhex(key),
+            GroupWire.signingInput(signed.bytes),
+            signed.signature,
+        )
+    }
+
+    /**
+     * A current member who shows an older revision has missed a change. Queue
+     * the signed roster for them, at most once per revision every few hours.
+     * Members other than the admin wait first, so the admin can get there.
+     */
+    private suspend fun noteRevision(
+        incoming: Incoming,
+        envelope: GroupWire.Envelope,
+        group: GroupEntity?,
+        members: List<GroupMemberEntity>,
+    ) {
+        if (group == null || group.state != GroupRules.STATE_ACTIVE) return
+        if (envelope.kind == GroupWire.Kind.ROSTER || envelope.kind == GroupWire.Kind.LEAVE) return
+        if (members.none { it.memberHash == incoming.sender }) return
+        val dao = groups.dao()
+        if (envelope.revision >= group.revision) {
+            dao.cancelCatchup(group.groupId, incoming.identityHash, incoming.sender)
+            return
+        }
+        if (dao.roster(group.groupId, incoming.identityHash)?.revision != group.revision) return
+        val now = System.currentTimeMillis()
+        val last = dao.catchup(group.groupId, incoming.identityHash, incoming.sender)
+        if (last != null && last.revision == group.revision && (last.sentAt == 0L || now - last.sentAt < CATCHUP_GAP_MS)) {
+            return
+        }
+        val wait = if (group.adminHash == incoming.me) 0L else CATCHUP_WAIT_MS + Random.nextLong(CATCHUP_JITTER_MS)
+        dao.putCatchup(
+            GroupCatchupEntity(group.groupId, incoming.identityHash, incoming.sender, group.revision, now + wait),
+        )
     }
 
     /**
@@ -135,14 +219,16 @@ class GroupInbound(
         val name = envelope.name ?: "Group"
         val old = dao.group(envelope.groupId, incoming.identityHash)
         val oldName = old?.name
-        val joined = before.filter { it.joined }.map { it.memberHash }.toSet() + incoming.sender
+        // The admin signed it, though another member may have passed it on.
+        val admin = envelope.members.first()
+        val joined = before.filter { it.joined }.map { it.memberHash }.toSet() + admin.hash + incoming.sender
         groups.withTransaction {
             dao.putGroup(
                 GroupEntity(
                     envelope.groupId,
                     incoming.identityHash,
                     name,
-                    incoming.sender,
+                    admin.hash,
                     envelope.revision,
                     state,
                     relayMode = envelope.relay?.mode.orEmpty(),
@@ -159,14 +245,15 @@ class GroupInbound(
                         identityHash = incoming.identityHash,
                         memberHash = member.hash,
                         name = member.name,
-                        publicKey = member.publicKey.takeIf { matches(member.hash, it) }.orEmpty(),
+                        publicKey = member.publicKey,
                         joined = member.hash in joined,
                     ),
                 )
             }
         }
+        keepRoster(incoming, envelope)
         saveIcon(envelope)
-        val adminName = envelope.members.first { it.hash == incoming.sender }.name.ifEmpty { "A contact" }
+        val adminName = admin.name.ifEmpty { "A contact" }
         if (state != GroupRules.STATE_INVITED) {
             // The note is also what renames the chat in the list.
             if (oldName == null || oldName == name) return Result.Consumed
@@ -186,9 +273,12 @@ class GroupInbound(
         }
     }
 
-    /** A key is only kept if it really produces the address it is listed against. */
-    private fun matches(hash: String, publicKey: String): Boolean =
-        publicKey.isNotEmpty() && LxmfSignatureVerifier.senderHash(HexCodec.decodeStrict(publicKey)) == hash
+    private suspend fun keepRoster(incoming: Incoming, envelope: GroupWire.Envelope) {
+        val signed = checkNotNull(envelope.signed)
+        groups.dao().putRoster(
+            GroupRosterEntity(envelope.groupId, incoming.identityHash, envelope.revision, signed.bytes, signed.signature),
+        )
+    }
 
     private suspend fun removed(incoming: Incoming, group: GroupEntity, envelope: GroupWire.Envelope): Result {
         groups.dao().putGroup(group.copy(state = GroupRules.STATE_REMOVED, revision = envelope.revision))
@@ -369,6 +459,10 @@ class GroupInbound(
         private const val TAG = "GroupInbound"
         private const val MAX_PENDING_REQUESTS = 20
         private const val MAX_REPORT = 30_000
+        private const val DAY_MS = 24 * 60 * 60 * 1000L
+        private const val CATCHUP_GAP_MS = 6 * 60 * 60 * 1000L
+        private const val CATCHUP_WAIT_MS = 2 * 60 * 1000L
+        private const val CATCHUP_JITTER_MS = 8 * 60 * 1000L
 
         /** Key inside a stored message's fields holding the sender's address. */
         const val SENDER_KEY = "gs"

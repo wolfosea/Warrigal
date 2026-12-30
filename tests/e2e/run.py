@@ -537,8 +537,8 @@ def phone_relay(peer):
     open_group("Family")
     peer.mark()
     phone.tap("Group members")
-    phone.tap("Change relay")
-    phone.tap("This phone is the relay")
+    phone.tap("Change offline holder")
+    phone.tap("This phone holds messages")
     phone.shot("relay")
     phone.tap("Save")
     roster = peer.expect(
@@ -607,6 +607,14 @@ def join_room(name, password=None):
         phone.tap_field(1)
         phone.type_text(password)
     phone.tap("Join")
+
+
+def catch_up(peer):
+    """A message showing an old revision gets the admin's signed roster back."""
+    peer.mark()
+    peer.send("still on the old list", GROUP, {"k": "msg", "g": peer.group, "m": secrets.token_hex(16), "r": 0})
+    roster = peer.expect("the current roster", lambda e: is_group(e, "roster", peer.group), 120)
+    assert roster["verified"] and roster["data"]["r"] > 0, roster["data"]
 
 
 def say_in_room(text):
@@ -707,6 +715,7 @@ def main():
     step("group map, share and stop sharing location", lambda: locations(peer))
     step("the phone as the group relay", lambda: phone_relay(peer))
     step("rename the group and give it an icon", lambda: rename(peer))
+    step("someone behind is sent the signed member list", lambda: catch_up(peer))
     step("rooms: join, chat, password and reconnect", lambda: rooms(peer))
     step("leave one group and decline another", lambda: leave_and_decline(peer))
 

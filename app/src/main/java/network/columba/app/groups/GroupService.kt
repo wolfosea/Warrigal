@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.combine
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collect
@@ -22,7 +23,9 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import network.columba.app.data.db.dao.PeerIconDao
 import network.columba.app.data.db.entity.PeerIconEntity
+import network.columba.app.data.groups.GroupCatchupEntity
 import network.columba.app.data.groups.GroupDeliveryEntity
+import network.columba.app.data.groups.GroupRosterEntity
 import network.columba.app.data.groups.GroupEntity
 import network.columba.app.data.groups.GroupMemberEntity
 import network.columba.app.data.groups.GroupOutboxEntity
@@ -45,6 +48,7 @@ import network.columba.app.rns.host.groups.GroupInbound
 import network.columba.app.viewmodel.buildFieldsJson
 import org.json.JSONObject
 import java.io.File
+import java.util.Base64
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicBoolean
@@ -101,6 +105,7 @@ class GroupService
                 dao.observeNeedingBroadcast().collect { pending -> pending.forEach { rebroadcast(it) } }
             }
             keepRunning("relay") { watchRelay() }
+            keepRunning("catch up") { watchCatchups() }
             scope.launch { restoreMemberKeys() }
         }
 
@@ -183,7 +188,7 @@ class GroupService
                     )
                 if (updated.useRelay) stopFollowingOtherRelays(updated)
                 dao.putGroup(updated)
-                note(updated, "You changed the group relay.")
+                note(updated, "You changed the offline message holder.")
                 broadcastRoster(updated)
             }
 
@@ -250,7 +255,7 @@ class GroupService
                     rnsLxmf.isRelayReachable(HexCodec.decodeStrict(followed.relayServer)).getOrDefault(false)
             val target = GroupRelay.wanted(followed, isAdmin, serverReachable) ?: return
             if (rnsLxmf.getOutboundPropagationNode().getOrNull() != target) {
-                relayNodes.setManualRelayByHash(target, "${followed.name} relay")
+                relayNodes.setManualRelayByHash(target, "${followed.name} offline holder")
             }
         }
 
@@ -289,33 +294,81 @@ class GroupService
             broadcastRoster(updated, former)
         }
 
-        private suspend fun rebroadcast(group: GroupEntity) {
+        /** A member left, or the app was upgraded and the group has no signed roster yet. */
+        private suspend fun rebroadcast(pending: GroupEntity) {
             val me = me()
-            if (group.identityHash != me.identityHash) return
+            if (pending.identityHash != me.identityHash) return
+            var group = dao.group(pending.groupId, me.identityHash) ?: return
+            if (group.adminHash == me.destinationHash) {
+                // A first signed roster needs a new revision, or members would ignore it.
+                if (dao.roster(group.groupId, me.identityHash) == null) group = group.copy(revision = group.revision + 1)
+                dao.putGroup(group)
+                broadcastRoster(group)
+            }
             dao.putGroup(group.copy(needsBroadcast = false))
-            broadcastRoster(group.copy(needsBroadcast = false))
         }
 
+        /** The admin signs the member list and sends it to everyone. */
         private suspend fun broadcastRoster(group: GroupEntity, alsoTo: List<String> = emptyList()) {
             val me = me()
             val members = dao.members(group.groupId, group.identityHash)
-            val envelope =
+            // The admin goes first: that entry's key is what the signature is checked against.
+            val listed =
+                listOf(GroupWire.Member(me.destinationHash, me.name, me.publicKey)) +
+                    members.filter { it.memberHash != me.destinationHash }
+                        .map { GroupWire.Member(it.memberHash, it.name, it.publicKey) }
+            val contents =
                 GroupWire.Envelope(
                     kind = GroupWire.Kind.ROSTER,
                     groupId = group.groupId,
                     name = group.name,
                     revision = group.revision,
-                    members = members.map { GroupWire.Member(it.memberHash, it.name, it.publicKey) },
+                    members = listed,
                     relay =
-                        group.relayMode.takeIf { it != GroupRelay.NONE }
+                        group.relayMode.takeIf { it.isNotEmpty() && it != GroupRelay.NONE }
                             ?.let { GroupWire.Relay(it, group.relayServer, group.relayPhone) },
                     icon =
                         peerIcons.getIcon(group.groupId)
                             ?.let { GroupWire.Icon(it.iconName, it.foregroundColor, it.backgroundColor) },
                 )
+            val bytes = GroupWire.rosterBytes(contents)
+            val signature = rnsLxmf.signAsSelf(GroupWire.signingInput(bytes)).getOrThrow()
+            dao.putRoster(GroupRosterEntity(group.groupId, group.identityHash, group.revision, bytes, signature))
+            val envelope = contents.copy(signed = GroupWire.Signed(bytes, signature))
             val targets = members.map { it.memberHash } + alsoTo
             val rowId = GroupWire.rowId(group.groupId, me.destinationHash, "roster-${group.revision}")
             fanOut(group, rowId, envelope, "[Group update: ${group.name}]", null, targets)
+        }
+
+        /** Send the signed roster to members who have been seen using an older one. */
+        private suspend fun watchCatchups() {
+            dao.observePendingCatchups().collectLatest { pending ->
+                val next = pending.firstOrNull { it.identityHash == me().identityHash } ?: return@collectLatest
+                delay((next.dueAt - System.currentTimeMillis()).coerceAtLeast(0))
+                // Recorded before sending, so a failure cannot turn into a stream of retries.
+                // Recording it changes what is observed, which must not cancel the send.
+                withContext(NonCancellable) {
+                    dao.putCatchup(next.copy(sentAt = System.currentTimeMillis()))
+                    sendRosterTo(next)
+                }
+            }
+        }
+
+        private fun sendRosterTo(catchup: GroupCatchupEntity) {
+            scope.launch {
+                val group = dao.group(catchup.groupId, catchup.identityHash) ?: return@launch
+                val roster = dao.roster(catchup.groupId, catchup.identityHash) ?: return@launch
+                if (group.state != GroupRules.STATE_ACTIVE || roster.revision != group.revision) return@launch
+                val envelope =
+                    GroupWire.Envelope(
+                        kind = GroupWire.Kind.ROSTER,
+                        groupId = group.groupId,
+                        revision = roster.revision,
+                        signed = GroupWire.Signed(roster.bytes, roster.signature),
+                    )
+                val rowId = GroupWire.rowId(group.groupId, catchup.memberHash, "catchup-${roster.revision}-${newId()}")
+                fanOut(group, rowId, envelope, "[Group update: ${group.name}]", null, listOf(catchup.memberHash))
+            }
         }
 
         suspend fun accept(groupId: String) = respond(groupId, GroupWire.Kind.JOIN, GroupRules.STATE_ACTIVE)
@@ -447,11 +500,20 @@ class GroupService
             if (System.currentTimeMillis() - item.createdAt > RESEND_WINDOW_MS) return
             val data = item.attachmentPath?.let { File(it) }?.takeIf { it.exists() }?.readBytes()
             val attachment = data?.let { GroupAttachment(item.attachmentKind.orEmpty(), item.attachmentMeta.orEmpty(), it) }
+            val envelope = queued(item.envelope) ?: return
             sending.withLock {
-                sendCopy(delivery.copy(attempts = delivery.attempts + 1), item.envelope, item.content, attachment)
+                sendCopy(delivery.copy(attempts = delivery.attempts + 1), envelope, item.content, attachment)
             }
             refreshStatus(delivery.messageId, delivery.identityHash)
         }
+
+        /** An outbox entry as bytes. Entries queued before 0.5.0 are JSON; old rosters are not sent again. */
+        private fun queued(stored: String): ByteArray? =
+            if (stored.startsWith("{")) {
+                GroupWire.fromLegacy(stored)?.encode()
+            } else {
+                runCatching { Base64.getDecoder().decode(stored) }.getOrNull()
+            }
 
         private suspend fun fanOut(
             group: GroupEntity,
@@ -463,6 +525,7 @@ class GroupService
         ) {
             val me = me()
             val encoded = envelope.encode()
+            val stored = Base64.getEncoder().encodeToString(encoded)
             val path =
                 attachment?.let {
                     val directory = File(context.filesDir, "group_outbox").apply { mkdirs() }
@@ -473,7 +536,7 @@ class GroupService
                     rowId,
                     group.identityHash,
                     group.groupId,
-                    encoded,
+                    stored,
                     content,
                     path,
                     attachment?.kind,
@@ -493,7 +556,7 @@ class GroupService
 
         private suspend fun sendCopy(
             delivery: GroupDeliveryEntity,
-            envelope: String,
+            envelope: ByteArray,
             content: String,
             attachment: GroupAttachment?,
         ) {

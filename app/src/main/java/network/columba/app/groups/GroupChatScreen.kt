@@ -166,7 +166,7 @@ fun GroupChatScreen(groupId: String, name: String, onBack: () -> Unit, onShowLoc
                         ) {
                             Button(onClick = { viewModel.accept(groupId) }) {
                                 val relayed = state.group?.relayMode != GroupRelay.NONE
-                                Text(if (relayed) "Join and use its relay" else "Join group")
+                                Text(if (relayed) "Join and use its message holder" else "Join group")
                             }
                             OutlinedButton(onClick = { viewModel.leave(groupId) }) { Text("Decline") }
                         }
@@ -179,7 +179,7 @@ fun GroupChatScreen(groupId: String, name: String, onBack: () -> Unit, onShowLoc
                                     verticalAlignment = Alignment.CenterVertically,
                                 ) {
                                     Text(
-                                        "This group has a relay your phone isn't using.",
+                                        "This group has an offline message holder your phone isn't using.",
                                         Modifier.weight(1f),
                                         style = MaterialTheme.typography.bodySmall,
                                     )
@@ -489,7 +489,7 @@ private fun MessageActions(
 private fun statusLabel(status: String): String =
     when (status) {
         GroupRules.DELIVERED -> "delivered"
-        GroupRules.PROPAGATED -> "waiting on the relay"
+        GroupRules.PROPAGATED -> "waiting to be collected"
         GroupRules.FAILED -> "not reached"
         else -> "sending"
     }
@@ -591,13 +591,13 @@ private fun GroupInfoDialog(
                     }
                     item {
                         Text(
-                            "Relay: " + relayTitle(state.group?.relayMode.orEmpty()),
+                            "Offline messages: " + relayTitle(state.group?.relayMode.orEmpty()),
                             Modifier.padding(vertical = 8.dp),
                             style = MaterialTheme.typography.bodySmall,
                         )
                     }
                     if (state.isAdmin && active) {
-                        item { TextButton(onClick = { changingRelay = true }) { Text("Change relay") } }
+                        item { TextButton(onClick = { changingRelay = true }) { Text("Change offline holder") } }
                         item { TextButton(onClick = { adding = true }) { Text("Add a person") } }
                         item { TextButton(onClick = { renaming = true }) { Text("Rename group") } }
                         item { TextButton(onClick = { pickingIcon = true }) { Text("Change icon") } }

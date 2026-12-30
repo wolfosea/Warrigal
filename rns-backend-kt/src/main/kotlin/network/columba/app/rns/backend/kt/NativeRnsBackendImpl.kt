@@ -1272,6 +1272,12 @@ class NativeRnsBackendImpl(
             identity.toColumba()
         }
 
+    override suspend fun signAsSelf(data: ByteArray): Result<ByteArray> =
+        runCatching {
+            val identity = deliveryIdentity ?: error("Delivery identity not initialized")
+            identity.sign(data)
+        }
+
     override suspend fun getLxmfDestination(): Result<ColumbaDestination> =
         runCatching {
             val dest = deliveryDestination ?: error("Delivery destination not initialized")

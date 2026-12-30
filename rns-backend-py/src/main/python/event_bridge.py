@@ -2622,6 +2622,14 @@ def relay_reachable(dest_hash, timeout=20.0):
     return reachable
 
 
+def sign_as_self(router, data_hex):
+    """Columba Teams: sign a group roster with this phone's LXMF identity."""
+    destination = _local_lxmf_destination(router)
+    if destination is None or destination.identity is None:
+        raise RuntimeError("The network is still starting")
+    return destination.identity.sign(bytes.fromhex(data_hex)).hex()
+
+
 def hub_link_request(router, request_json):
     """Columba Teams Rooms: one call to the RRC hub link. See hub_link.py."""
     import hub_link

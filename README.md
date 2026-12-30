@@ -23,7 +23,7 @@ which **erases the app's identity and messages**.
 
 - **Group chats** in the normal Chats list: text, pictures, files, voice messages, reactions,
   delivery counts. The creator can add and remove people, rename the group and set its icon.
-- **Group relay choice:** none, a server, the leader's phone (for camping), or server with the
+- **Offline message holder** (holds messages for people who can't be reached; it does not save airtime): none, a server, the leader's phone (for camping), or server with the
   phone as backup.
 - **Group locations:** a pin in the group chat opens a map of the group; share yours with the
   whole group for a set time.
@@ -37,6 +37,7 @@ which **erases the app's identity and messages**.
 ## Guides
 
 - [Install, group chats, locations and team management](docs/COLUMBA_TEAMS.md)
+- [Group protocol](docs/GROUP_PROTOCOL.md): format, signing and checks
 - [Tester checklist](docs/TESTING.md): copy it, tick it, send it back
 - [What's next](docs/ROADMAP.md)
 

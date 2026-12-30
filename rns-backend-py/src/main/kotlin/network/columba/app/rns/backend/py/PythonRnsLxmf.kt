@@ -696,6 +696,15 @@ class PythonRnsLxmf(
             runtime.eventBridge.callAttr("hub_link_request", router, request).toString()
         }
 
+    override suspend fun signAsSelf(data: ByteArray): Result<ByteArray> =
+        pyResult {
+            val router = runtime.lxmRouter
+                ?: throw RnsException(RnsError.BackendNotReady)
+            val hex = data.joinToString("") { "%02x".format(it) }
+            val signed = runtime.eventBridge.callAttr("sign_as_self", router, hex).toString()
+            signed.chunked(2).map { it.toInt(16).toByte() }.toByteArray()
+        }
+
     override suspend fun isRelayReachable(destHash: ByteArray): Result<Boolean> =
         pyResult {
             runtime.eventBridge.callAttr("relay_reachable", destHash.toPyBytes())

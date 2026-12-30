@@ -41,6 +41,9 @@ dependencies {
 
     implementation(project(":domain"))
 
+    // Columba Teams group format.
+    implementation(libs.msgpack)
+
     // Hilt
     implementation(libs.hilt)
     ksp(libs.hilt.compiler)

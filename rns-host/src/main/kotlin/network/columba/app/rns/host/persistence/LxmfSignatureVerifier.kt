@@ -19,6 +19,10 @@ internal object LxmfSignatureVerifier {
         return Destination.hash(Hashes.truncatedHash(publicKey), "lxmf", "delivery").toHexString()
     }
 
+    /** Whether [signature] over [data] was made by the identity owning [publicKey]. */
+    fun signedBy(publicKey: ByteArray, data: ByteArray, signature: ByteArray): Boolean =
+        runCatching { Identity.fromPublicKey(publicKey).validate(signature, data) }.getOrDefault(false)
+
     /** Null means unusable evidence or an unrelated key, not a failed signature check. */
     @Suppress("ReturnCount") // Reject unusable evidence before making any authenticity claim.
     fun verify(

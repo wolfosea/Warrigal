@@ -112,6 +112,8 @@ internal class BoundRnsLxmf(
 
     override suspend fun hubLink(request: String): Result<String> = awaitBound().lxmf.hubLink(request)
 
+    override suspend fun signAsSelf(data: ByteArray): Result<ByteArray> = awaitBound().lxmf.signAsSelf(data)
+
     override suspend fun isRelayReachable(destHash: ByteArray): Result<Boolean> =
         awaitBound().lxmf.isRelayReachable(destHash)
 

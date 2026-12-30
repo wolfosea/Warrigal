@@ -160,6 +160,10 @@ interface RnsLxmf {
     suspend fun hubLink(request: String): Result<String> =
         Result.failure(UnsupportedOperationException("This backend cannot join rooms"))
 
+    /** Sign [data] with this phone's LXMF identity. Used for the group roster. */
+    suspend fun signAsSelf(data: ByteArray): Result<ByteArray> =
+        Result.failure(UnsupportedOperationException("This backend cannot sign"))
+
     /** Whether a link to the propagation node at [destHash] can be opened right now. */
     suspend fun isRelayReachable(destHash: ByteArray): Result<Boolean> =
         Result.failure(UnsupportedOperationException("This backend cannot test a relay"))

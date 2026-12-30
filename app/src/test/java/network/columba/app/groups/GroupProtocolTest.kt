@@ -39,27 +39,56 @@ class GroupProtocolTest {
     private fun known(state: String = GroupRules.STATE_ACTIVE) =
         GroupRules.Known(state, admin, 1, setOf(admin, me, other))
 
+    /** A roster as it would be parsed: signatures are checked by GroupInbound, not here. */
+    private fun signedRoster(envelope: GroupWire.Envelope): GroupWire.Envelope =
+        envelope.copy(signed = GroupWire.Signed(GroupWire.rosterBytes(envelope), ByteArray(GroupWire.SIGNATURE_BYTES)))
+
+    private fun keyed(seed: Int, name: String): GroupWire.Member {
+        val key = ByteArray(GroupWire.PUBLIC_KEY_BYTES) { (seed + it).toByte() }
+        return GroupWire.Member(GroupWire.address(key), name, GroupWire.hex(key))
+    }
+
+    private fun sent(revision: Int = 3) =
+        signedRoster(roster(revision).copy(members = listOf(keyed(1, "Dad"), GroupWire.Member(me, "Me", ""))))
+
     @Test
     fun envelopeRoundTrips() {
-        val sent = roster(3, admin, me)
-        assertEquals(sent, GroupWire.parse(sent.encode()))
+        val roster = sent()
+        assertEquals(roster, GroupWire.parse(roster.encode()))
+        listOf(
+            message().copy(revision = 4),
+            GroupWire.Envelope(GroupWire.Kind.JOIN, groupId, revision = 1),
+            GroupWire.Envelope(GroupWire.Kind.LEAVE, groupId),
+            GroupWire.Envelope(GroupWire.Kind.REACTION, groupId, target = "3".repeat(64), emoji = "👍", reactionOn = false),
+        ).forEach { assertEquals(it, GroupWire.parse(it.encode())) }
     }
 
     @Test
-    fun groupIconTravelsWithTheRosterAndJunkIsDropped() {
-        val sent = roster(3, admin, me).copy(icon = GroupWire.Icon("star", "FFFFFF", "1E88E5"))
-        assertEquals(sent, GroupWire.parse(sent.encode()))
-        val junk = sent.copy(icon = GroupWire.Icon("../x", "red", "1E88E5"))
-        assertNull(checkNotNull(GroupWire.parse(junk.encode())).icon)
+    fun groupIconAndRelayTravelWithTheRoster() {
+        val roster =
+            signedRoster(
+                sent().copy(
+                    icon = GroupWire.Icon("star", "FFFFFF", "1E88E5"),
+                    relay = GroupWire.Relay(GroupRelay.HYBRID, "a".repeat(32), "b".repeat(32)),
+                ),
+            )
+        assertEquals(roster, GroupWire.parse(roster.encode()))
     }
 
     @Test
-    fun relayChoiceTravelsWithTheRosterAndJunkIsDropped() {
-        val relay = GroupWire.Relay(GroupRelay.HYBRID, "a".repeat(32), "b".repeat(32))
-        val sent = roster(3, admin, me).copy(relay = relay)
-        assertEquals(sent, GroupWire.parse(sent.encode()))
-        val junk = sent.copy(relay = relay.copy(server = "not an address"))
-        assertNull(checkNotNull(GroupWire.parse(junk.encode())).relay)
+    fun aMemberWithAKeyIsSentWithoutTheAddress() {
+        val roster = sent()
+        val bytes = GroupWire.hex(checkNotNull(roster.signed).bytes)
+        assertFalse(bytes.contains(roster.members.first().hash))
+        assertTrue(bytes.contains(roster.members.first().publicKey))
+        assertEquals(roster.members, checkNotNull(GroupWire.parse(roster.encode())).members)
+    }
+
+    @Test
+    fun unsentCopiesFromTheOldFormatAreConverted() {
+        val old = """{"k":"msg","g":"$groupId","r":2,"m":"${"2".repeat(32)}"}"""
+        assertEquals(message().copy(revision = 2), GroupWire.fromLegacy(old))
+        assertNull(GroupWire.fromLegacy("""{"k":"roster","g":"$groupId","r":2}"""))
     }
 
     @Test
@@ -77,10 +106,10 @@ class GroupProtocolTest {
 
     @Test
     fun badEnvelopesAreRejected() {
-        assertNull(GroupWire.parse("not json"))
-        assertNull(GroupWire.parse("""{"k":"msg","g":"short","m":"${"2".repeat(32)}"}"""))
-        assertNull(GroupWire.parse("""{"k":"msg","g":"$groupId"}"""))
-        assertNull(GroupWire.parse("""{"k":"delete","g":"$groupId"}"""))
+        assertNull(GroupWire.parse("not hex"))
+        assertNull(GroupWire.parse("""{"k":"msg"}"""))
+        assertNull(GroupWire.parse(ByteArray(GroupWire.MAX_DATA_BYTES + 1)))
+        assertNull(GroupWire.parse(ByteArray(0)))
     }
 
     @Test
@@ -105,10 +134,22 @@ class GroupProtocolTest {
     }
 
     @Test
-    fun onlyTheAdminCanChangeAGroup() {
+    fun onlyTheAdminsRosterChangesAGroup() {
         val change = roster(2, admin, me, other, stranger)
         assertEquals(GroupRules.Decision.Update, GroupRules.decide(change, admin, me, known(), true))
-        assertTrue(GroupRules.decide(change, other, me, known(), true) is GroupRules.Decision.Ignore)
+        // Passed on by a member it still counts; from anyone else, or signed by anyone else, it does not.
+        assertEquals(GroupRules.Decision.Update, GroupRules.decide(change, other, me, known(), false))
+        assertTrue(GroupRules.decide(change, stranger, me, known(), true) is GroupRules.Decision.Ignore)
+        val takeover = roster(2, other, me, admin)
+        assertTrue(GroupRules.decide(takeover, other, me, known(), true) is GroupRules.Decision.Ignore)
+    }
+
+    @Test
+    fun comingBackAfterLeavingNeedsTheAdminThemselves() {
+        val again = roster(2, admin, me, other)
+        val left = known(GroupRules.STATE_LEFT)
+        assertEquals(GroupRules.Decision.Invite, GroupRules.decide(again, admin, me, left, true))
+        assertTrue(GroupRules.decide(again, other, me, left, true) is GroupRules.Decision.Ignore)
     }
 
     @Test

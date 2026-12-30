@@ -46,7 +46,7 @@ Group chats sit in your normal **Chats** list with your other conversations.
 
 1. Add each person to **Contacts** first, on both phones.
 2. On Chats, tap the **people icon** at the top, name the group and tick who is in it.
-3. Tap **Next** and choose the group relay (below), then **Create**.
+3. Tap **Next** and choose the offline message holder (below), then **Create**.
 4. They get an invitation in their Chats list and tap **Join group**.
 
 In a group:
@@ -58,32 +58,38 @@ In a group:
 |---|---|---|
 | ![](screenshots/groups/newgroup.png) | ![](screenshots/groups/added.png) | ![](screenshots/groups/renamed.png) |
 
-## Group relay: messages for people out of reach
+**Updating to 0.5.0:** everyone in a group must update together. An older version can't read
+the new format and shows group messages as private messages. Groups and messages are kept.
 
-**A group does not need a relay.** A relay (propagation node) only holds messages for
-someone who can't be reached right now.
+The member list is signed by the admin, so any member can pass the latest one to someone who
+missed a change, without the admin being in reach. Details: [GROUP_PROTOCOL.md](GROUP_PROTOCOL.md).
+
+## Offline message holder: messages for people out of reach
+
+**A group does not need one.** An offline message holder (a propagation node) only holds messages for
+someone who can't be reached right now, until they collect them. It doesn't save airtime.
 
 | Choice | Good for | What you lose |
 |---|---|---|
-| **No group relay** | Off grid, everyone in range | Someone out of reach gets it only when your phone hears them again (up to 5 tries over 7 days, app running) |
-| **Server relay** | Phones switched off or away, with internet | No use once you can't reach the server |
-| **This phone is the relay** | Camping, no internet | Others must reach your phone at some point. More battery, app must stay running |
+| **No offline message holder** | Off grid, everyone in range | Someone out of reach gets it only when your phone hears them again (up to 5 tries over 7 days, app running) |
+| **Server holds messages** | Phones switched off or away, with internet | No use once you can't reach the server |
+| **This phone holds messages** | Camping, no internet | Others must reach your phone at some point. More battery, app must stay running |
 | **Server, then this phone** | Both | Can take a minute or two to switch |
 
-- The creator chooses when making the group, and can change it later with **(i)**, **Change relay**.
-- Members: joining a group with a relay makes your phone use it for **all** your messages,
-  including one to one chats. The button says **Join and use its relay**. If the creator adds a
-  relay later, a **Use it** button appears in the group.
-- A phone has one relay at a time, so only one group can choose it. It also switches off
+- The creator chooses when making the group, and can change it later with **(i)**, **Change offline holder**.
+- Members: joining a group with a message holder makes your phone use it for **all** your messages,
+  including one to one chats. The button says **Join and use its message holder**. If the creator adds a
+  holder later, a **Use it** button appears in the group.
+- A phone has one message holder (Columba's settings call it the relay) at a time, so only one group can choose it. It also switches off
   Columba's automatic relay choice. You can change it back in **Settings**.
-- Choosing **No group relay** later leaves members' relay setting as it is.
-- The relay phone keeps up to 50 MB and can't read the messages in it.
+- Choosing **No offline message holder** later leaves members' setting as it is.
+- The holding phone keeps up to 50 MB and can't read the messages in it.
 
-![Choosing the group relay](screenshots/groups/grouprelay.png)
+![Choosing the offline message holder](screenshots/groups/grouprelay.png)
 
-### Setting up a server relay: lower its stamp cost
+### Setting up a server to hold messages: lower its stamp cost
 
-A relay asks each sender to do a little computing per message (the "stamp"). Columba still
+A propagation node asks each sender to do a little computing per message (the "stamp"). Columba still
 uses the older, slower stamp method, and current relay software asks for 22.5 by default.
 That is many minutes per message on a phone. Set it to 16 on your relay, in `~/.lxmd/config`:
 
@@ -96,7 +102,7 @@ propagation_stamp_cost_target = 16
 Restart `lxmd` afterwards. Tested with LXMF 1.3.2: at 16 the message was sent in seconds
 and collected by the recipient. The same applies to any public relay that uses the default.
 
-The phone relay works between Columba Teams phones. Apps on newer LXMF (some desktop and
+A phone holding messages works between Columba Teams phones. Apps on newer LXMF (some desktop and
 other apps) may have their messages rejected by it.
 
 ## Rooms
@@ -204,7 +210,8 @@ by accident. It is a child lock, not security: someone can still uninstall the a
 - Every member gets their own end to end encrypted LXMF copy. No group server.
 - Group and team messages are ignored unless the sender's signature verifies.
 - Invitations are only accepted from your contacts, and only after you tap Join.
-- Only members can post. Only the creator can change the member list.
+- Only members can post. Only the creator can change the member list: it carries their
+  signature, and a member can pass it on but not alter it.
 - Team settings are only taken from the admin you chose, newest first, within fixed ranges.
 
 ## Limits
@@ -236,7 +243,7 @@ network (workflow **Columba Teams phone test**):
 - Three people in one group, delivery count "2 of 2".
 - Leave a group, and decline an invitation.
 - Group locations on the map: share and stop sharing.
-- This phone as the group relay: a message left on it was collected by a second person.
+- This phone as the offline message holder: a message left on it was collected by a second person.
 - Rename a group and change its icon.
 - Rooms against a real RRC hub (rrcd): join, chat both ways, password rooms, and reconnecting
   after the hub restarts. Reconnecting failed in one run and passed in the next, so it can take a

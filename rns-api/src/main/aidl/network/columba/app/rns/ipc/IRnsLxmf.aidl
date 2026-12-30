@@ -90,6 +90,9 @@ oneway interface IRnsLxmf {
     // Rooms: JSON request and JSON answer for the link to an RRC hub.
     void hubLink(String request, in IRnsStringCallback cb);
 
+    // Hex signature of the hex data, made with this phone's LXMF identity.
+    void signAsSelf(String dataHex, in IRnsStringCallback cb);
+
     // "true" or "false".
     void isRelayReachable(in byte[] destHash, in IRnsStringCallback cb);
 

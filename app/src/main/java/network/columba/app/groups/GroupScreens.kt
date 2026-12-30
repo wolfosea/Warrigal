@@ -88,7 +88,7 @@ fun NewGroupDialog(
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
-                if (contacts.isEmpty()) Text("Add people to Contacts first. A group does not need a message relay.")
+                if (contacts.isEmpty()) Text("Add people to Contacts first. A group does not need an offline message holder.")
                 if (picked.size >= GroupWire.AIRTIME_WARNING_MEMBERS) {
                     Text(
                         "Large groups are slow on LoRa: every person gets their own copy.",

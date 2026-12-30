@@ -28,10 +28,10 @@ private const val HASH_LENGTH = 32
 
 fun relayTitle(mode: String): String =
     when (mode) {
-        GroupRelay.SERVER -> "Server relay"
-        GroupRelay.PHONE -> "Admin's phone is the relay"
+        GroupRelay.SERVER -> "Server holds messages"
+        GroupRelay.PHONE -> "Admin's phone holds messages"
         GroupRelay.HYBRID -> "Server, then admin's phone"
-        else -> "No group relay"
+        else -> "No offline message holder"
     }
 
 private fun explanation(mode: String): String =
@@ -60,9 +60,14 @@ fun GroupRelayDialog(
     val ready = !GroupRelay.usesServer(mode) || GroupWire.isHex(address, HASH_LENGTH)
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Group relay") },
+        title = { Text("Offline message holder") },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    "Holds messages for people who can't be reached, until they can collect them. " +
+                        "It doesn't save airtime.",
+                    style = MaterialTheme.typography.bodySmall,
+                )
                 GroupRelay.MODES.forEach { option ->
                     Row(Modifier.fillMaxWidth().selectable(selected = mode == option, onClick = { mode = option })) {
                         RadioButton(selected = mode == option, onClick = null, modifier = Modifier.padding(end = 8.dp))
@@ -76,7 +81,7 @@ fun GroupRelayDialog(
                     OutlinedTextField(
                         value = server,
                         onValueChange = { typed = it.take(HASH_LENGTH + 2) },
-                        label = { Text("Server relay address") },
+                        label = { Text("Server address (propagation node)") },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
                     )

@@ -41,6 +41,11 @@ object GroupRules {
         return if (open) Decision.Deliver else Decision.Ignore("group not joined")
     }
 
+    /**
+     * The caller has already checked the roster's signature against its first
+     * member, who is therefore the admin who signed it. [sender] is whoever
+     * delivered it, which for a group we hold may be any current member.
+     */
     private fun roster(
         envelope: GroupWire.Envelope,
         sender: String,
@@ -49,20 +54,25 @@ object GroupRules {
         senderIsContact: Boolean,
     ): Decision {
         val listed = envelope.members.map { it.hash }.toSet()
-        if (sender !in listed) return Decision.Ignore("admin missing from roster")
+        val signer = envelope.members.firstOrNull()?.hash ?: return Decision.Ignore("no admin")
         if (group == null) {
             return when {
+                sender != signer -> Decision.Ignore("a first invitation has to come from the admin")
                 !senderIsContact -> Decision.Ignore("invite from someone who is not a contact")
                 me !in listed -> Decision.Ignore("I am not invited")
                 else -> Decision.Invite
             }
         }
-        if (sender != group.adminHash) return Decision.Ignore("only the admin can change the group")
-        if (envelope.revision <= group.revision) return Decision.Ignore("old roster")
+        val fromAdmin = sender == group.adminHash
         return when {
+            signer != group.adminHash -> Decision.Ignore("not signed by this group's admin")
+            !fromAdmin && sender !in group.members -> Decision.Ignore("sender is not a member")
+            envelope.revision <= group.revision -> Decision.Ignore("old roster")
             me !in listed -> Decision.Removed
             group.state == STATE_ACTIVE || group.state == STATE_INVITED -> Decision.Update
-            else -> Decision.Invite
+            // Having left or been removed, coming back is a new invitation.
+            fromAdmin -> Decision.Invite
+            else -> Decision.Ignore("a new invitation has to come from the admin")
         }
     }
 

@@ -211,6 +211,12 @@ internal class ClientRnsLxmf(
         awaitNullableString { cb -> remote.hubLink(request, cb) } ?: error("No answer from the network service")
     }
 
+    override suspend fun signAsSelf(data: ByteArray): Result<ByteArray> = runCatching {
+        val hex = data.joinToString("") { "%02x".format(it) }
+        val signed = awaitNullableString { cb -> remote.signAsSelf(hex, cb) } ?: error("No answer from the network service")
+        signed.chunked(2).map { it.toInt(16).toByte() }.toByteArray()
+    }
+
     override suspend fun isRelayReachable(destHash: ByteArray): Result<Boolean> = runCatching {
         awaitNullableString { cb -> remote.isRelayReachable(destHash, cb) } == "true"
     }

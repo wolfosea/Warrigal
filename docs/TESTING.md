@@ -30,10 +30,10 @@ Version: ______  Phone and Android version: ______  Radio: ______  Date: ______
 - [ ] Voice or picture arrives. How long did it take? ______
 - [ ] Longest distance that worked: ______
 
-## Group relay
-- [ ] No relay: group works over radio with internet off
-- [ ] Server relay: turn a phone off, send, turn it on: the message arrives
-- [ ] This phone is the relay: member A out of reach, B sends, A later reaches the leader's phone and gets it
+## Offline message holder
+- [ ] No holder: group works over radio with internet off
+- [ ] Server holds messages: turn a phone off, send, turn it on: the message arrives
+- [ ] This phone holds messages: member A out of reach, B sends, A later reaches the leader's phone and gets it
 - [ ] Server then phone: turn internet off, members switch to the leader's phone within two minutes
 - [ ] Member added later sees the **Use it** button
 
@@ -49,6 +49,13 @@ Version: ______  Phone and Android version: ______  Radio: ______  Date: ______
 - [ ] Turn internet off and on: it reconnects and rejoins by itself
 - [ ] Leave a room, then Disconnect
 - [ ] Over LoRa only, if the hub is reachable: does it connect? ______
+
+## Updating to 0.5.0 (do all phones in a group together)
+- [ ] Old groups and messages are still there after updating
+- [ ] Admin opens the app first: members keep working without a new invitation
+- [ ] Text and reactions both ways after updating
+- [ ] A phone left on the old version: what does it show? ______
+- [ ] Rename the group while one member is off, then that member sends: they catch up
 
 ## Group locations
 - [ ] Pin icon appears in the group chat
