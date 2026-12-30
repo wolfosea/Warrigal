@@ -404,7 +404,7 @@ class TeamManager
             val existing = same ?: named
             val old = existing?.let { interfaces.entityToConfig(it) as? InterfaceConfig.TCPClient }
             val wanted =
-                (old ?: InterfaceConfig.TCPClient(name = SERVER_NAME, targetHost = server.host)).copy(
+                (old ?: InterfaceConfig.TCPClient(name = SERVER_NAME, targetHost = server.host, targetPort = server.port)).copy(
                     enabled = true,
                     targetHost = server.host,
                     targetPort = server.port,
