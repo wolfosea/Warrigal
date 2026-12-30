@@ -39,6 +39,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -88,7 +89,10 @@ private fun HubList(
                         "so this works over internet or Wi-Fi better than over LoRa.",
                 )
             }
-            item { NicknameField(state.nickname, manager::setNickname) }
+            item {
+                val ownName by manager.displayName.collectAsState("")
+                NicknameField(state.nickname.ifBlank { ownName.take(32) }, manager::setNickname)
+            }
             items(state.hubs, key = { it.address }) { hub ->
                 Card(Modifier.fillMaxWidth().clickable { manager.connect(hub.address) }) {
                     Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -144,7 +148,7 @@ private fun NicknameField(
         value = text,
         onValueChange = { text = it.take(32) },
         label = { Text("Your name in rooms") },
-        placeholder = { Text("Same as your display name") },
+        supportingText = { Text("Your app name is used unless you change it here.") },
         singleLine = true,
         trailingIcon = {
             if (text.trim() != saved) TextButton(onClick = { onSave(text) }) { Text("Save") }

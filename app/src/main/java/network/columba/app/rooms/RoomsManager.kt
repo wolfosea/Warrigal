@@ -12,9 +12,11 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
@@ -90,9 +92,19 @@ class RoomsManager
             mutableState.value = mutableState.value.copy(hubs = store.hubs())
         }
 
+        /** The name chosen when the app was set up, used in rooms unless another is saved. */
+        val displayName: Flow<String> = identities.activeIdentity.map { it?.displayName.orEmpty() }
+
         fun setNickname(nickname: String) {
             store.nickname = RrcSession.clean(nickname, MAX_NICK).trim()
-            if (store.nickname.isNotEmpty()) session?.nick = store.nickname
+            if (store.nickname.isNotEmpty()) {
+                session?.nick = store.nickname
+            } else {
+                scope.launch {
+                    val own = identities.getActiveIdentitySync()?.displayName.orEmpty()
+                    session?.nick = RrcSession.clean(own, MAX_NICK)
+                }
+            }
             mutableState.value = mutableState.value.copy(nickname = store.nickname)
         }
 

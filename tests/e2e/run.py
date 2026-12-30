@@ -643,6 +643,8 @@ def rooms(peer):
         guest.expect("the password being set", lambda e: e[1] == 21 and "mode for private" in str(e.get(6)))
 
         go_to("Rooms")
+        # Filled in from the app's own name (the default one, as this phone skipped setup).
+        has("Anonymous Peer", 20)
         phone.tap("Add a hub")
         phone.tap_field(0)
         phone.type_text(hub.address)
