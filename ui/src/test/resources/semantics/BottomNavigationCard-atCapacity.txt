@@ -1,4 +1,4 @@
-# expanded card at the five-tab ceiling (Chats, Voice, Announces, Contacts, Settings): the add-chip section still lists the two remaining shortcuts, disabled, under the 'remove one to add another' caption instead of 'Add a shortcut:'
+# expanded card at the five-tab ceiling (Chats, Voice, Announces, Contacts, Settings): the add-chip section still lists the three remaining shortcuts, disabled, under the 'remove one to add another' caption instead of 'Add a shortcut:'
 Printing with useUnmergedTree = 'false'
 Node
  |-Node, Tag: 'columba-ui-harness-window'
@@ -140,6 +140,14 @@ Node
           |-Node
           | Text = '[Remove a tab to add another]'
           | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+          |-Node
+          | Role = 'Checkbox'
+          | Selected = 'false'
+          | Shape = 'RoundedCornerShape(topStart = CornerSize(size = 8.0.dp), topEnd = CornerSize(size = 8.0.dp), bottomEnd = CornerSize(size = 8.0.dp), bottomStart = CornerSize(size = 8.0.dp))'
+          | Text = '[Rooms]'
+          | [Disabled]
+          | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, SetTextSubstitution, ShowTextSubstitution]
+          | MergeDescendants = 'true'
           |-Node
           | Role = 'Checkbox'
           | Selected = 'false'

@@ -152,7 +152,7 @@ class BottomNavigationCardSemanticsTest {
         assertSnapshot(
             "BottomNavigationCard-atCapacity",
             "expanded card at the five-tab ceiling (Chats, Voice, Announces, Contacts, Settings): the " +
-                "add-chip section still lists the two remaining shortcuts, disabled, under the " +
+                "add-chip section still lists the three remaining shortcuts, disabled, under the " +
                 "'remove one to add another' caption instead of 'Add a shortcut:'",
             tree,
         )

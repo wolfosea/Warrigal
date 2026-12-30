@@ -2,6 +2,8 @@ package network.columba.app.ui.screens.settings.cards
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -37,6 +39,7 @@ import network.columba.app.ui.components.CollapsibleSettingsCard
  * active; the add-chips disable at capacity, and the last editable tab cannot
  * be removed so the bar is never just Settings.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun BottomNavigationCard(
     isExpanded: Boolean,
@@ -111,7 +114,8 @@ fun BottomNavigationCard(
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            // Wraps, so large text does not squeeze the last chips to nothing.
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 available.forEach { tab ->
                     FilterChip(
                         selected = false,
