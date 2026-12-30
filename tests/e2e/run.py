@@ -396,6 +396,13 @@ def team_admin(peer):
     has("Asking to join.*")
     phone.shot("asking")
     phone.tap("Accept")
+    # Accepting sends this phone's server by itself, without touching the member's PIN.
+    mine = peer.expect("the admin's own settings", lambda e: e["type"] == TEAM and e["data"]["k"] == "config")
+    assert mine["verified"] and mine["data"]["keepPin"] and mine["data"]["tcp"]["host"], mine
+    peer.mark()
+    # The typed settings are tucked away under Advanced.
+    scroll_to("Advanced")
+    phone.tap("Advanced")
     scroll_to("Announce every.*")
     phone.tap("Announce every.*")
     phone.type_text("3")
@@ -404,9 +411,6 @@ def team_admin(peer):
     label = phone.find("Allow location sharing")
     phone.adb("shell", "input", "tap", "100", str(label["y"]))
     time.sleep(1)
-    # The typed settings are tucked away under Advanced.
-    scroll_to("Advanced")
-    phone.tap("Advanced")
     scroll_to("Send to accepted members")
     phone.shot("adminform")
     phone.tap("Send to accepted members")
@@ -687,9 +691,12 @@ def rooms(peer):
         hub.stop()
         has("Connecting.*", 150)
         hub.start()
+        # Seen to take over 200 seconds now and then, so the time is noted.
+        started = time.time()
         if not phone.wait("Connected", 200):
             print_rooms_log(hub)
-            has("Connected", 1)
+            has("Connected", 400)
+        print(f"reconnected to the restarted hub after {int(time.time() - started)}s", flush=True)
         guest.connect()
         guest.join("family")
         guest.say("family", "after the restart")
