@@ -280,7 +280,7 @@ class RnsConfigFileTest {
     // ---- announce ingress filter ([filter], RNS 1.6.0) ----------------------
 
     @Test
-    fun `filter default on emits required_only and all five built-in types`() {
+    fun `filter default on emits required_only and all the built-in types`() {
         val out = RnsConfigFile.build(cfg())
         assertTrue(out.contains("[filter]"))
         assertTrue(out.contains("required_only = Yes"))
@@ -288,6 +288,7 @@ class RnsConfigFileTest {
         for (aspect in listOf(
             "lxmf.delivery",
             "lxmf.propagation",
+            "rrc.hub",
             "nomadnetwork.node",
             "lxst.telephony",
             "rnstransport.discovery.interface",

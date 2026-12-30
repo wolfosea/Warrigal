@@ -28,23 +28,6 @@ _ids = itertools.count(1)
 _links = {}
 
 
-def _tap(hub):  # TEMPORARY: what reaches the phone from the test server
-    if getattr(RNS.Transport, "_hub_tap", False):
-        return
-    RNS.Transport._hub_tap = True
-    original = RNS.Transport.preprocess_inbound
-
-    def tapped(*args, **kwargs):
-        accepted = original(*args, **kwargs)
-        interface = kwargs.get("interface")
-        raw = kwargs.get("raw") or b""
-        if "10.0.2.2" in str(interface):
-            hub.note(f"tap len={len(raw)} flags={raw[0]:02x} hops={raw[1]} next={raw[2:6].hex()}/{raw[18:22].hex()} accepted={accepted}")
-        return accepted
-
-    RNS.Transport.preprocess_inbound = staticmethod(tapped)
-
-
 class _HubLink:
     def __init__(self, identity, hub_hash):
         self.identity = identity
@@ -66,7 +49,7 @@ class _HubLink:
                     pass
 
     def note(self, what):
-        RNS.log(f"hub_link {self.hub_hash.hex()[:8]}: {what}", RNS.LOG_WARNING)
+        RNS.log(f"hub_link {self.hub_hash.hex()[:8]}: {what}", RNS.LOG_NOTICE)
 
     def fail(self, reason):
         if not self.closed:
@@ -86,7 +69,6 @@ class _HubLink:
     def connect(self):
         try:
             deadline = time.time() + CONNECT_TIMEOUT
-            _tap(self)  # TEMPORARY
             if not RNS.Transport.has_path(self.hub_hash):
                 RNS.Transport.request_path(self.hub_hash)
             asked = time.time()
@@ -95,8 +77,6 @@ class _HubLink:
                 if self.closed:
                     return
                 if time.time() > deadline:
-                    online = [f"{i} online={i.online} rx={i.rxb}" for i in RNS.Transport.interfaces]
-                    self.note(f"identity known={identity is not None} path={RNS.Transport.has_path(self.hub_hash)} {online}")
                     self.fail("No path to the hub")
                     return
                 if time.time() - asked > PATH_RETRY:

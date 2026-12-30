@@ -161,6 +161,8 @@ internal object RnsConfigFile {
                 // and AutoInterface peering.
                 add("lxmf.delivery")
                 add("lxmf.propagation")
+                // Columba Teams Rooms: without its announce there is no path to a hub.
+                add("rrc.hub")
                 if (config.announceFilterAllowNodes) add("nomadnetwork.node")
                 if (config.announceFilterAllowCalls) add("lxst.telephony")
                 if (config.announceFilterAllowDiscovery) add("rnstransport.discovery.interface")

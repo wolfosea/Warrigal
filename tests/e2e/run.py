@@ -10,8 +10,6 @@ import time
 import traceback
 import zlib
 
-import RNS
-
 import phone
 from hub import Guest, Hub
 from peer import GROUP, TEAM, Peer
@@ -622,23 +620,10 @@ def print_rooms_log(hub):
     words = ("hub_link", "RoomsManager", "hubLink", "hub_link_request")
     lines = [line for line in phone.adb("logcat", "-d").splitlines() if any(word in line for word in words)]
     print("\n".join(lines[-60:]), flush=True)
-    wanted = bytes.fromhex(hub.address)
-    print(f"[server] path to the hub: {RNS.Transport.has_path(wanted)}", flush=True)
-    for i in RNS.Transport.interfaces:
-        print(f"[server] {i} mode={i.mode} out={i.OUT} rx={i.rxb} tx={i.txb} queued={len(getattr(i, 'announce_queue', []))}", flush=True)
     print((hub.home / "hub.log").read_text()[-4000:], flush=True)
 
 
 def rooms(peer):
-    RNS.loglevel = getattr(RNS, "LOG_PATHING", RNS.LOG_DEBUG)  # the test server's side of any path request
-    original = RNS.Transport.transmit
-
-    def tapped(interface, raw):  # TEMPORARY: what the test server sends to the phone
-        if "Client on" in str(interface):
-            print(f"[tx] {str(interface)[-7:]} len={len(raw)} flags={raw[0]:02x} hops={raw[1]} next={raw[2:6].hex()}/{raw[18:22].hex()}", flush=True)
-        return original(interface, raw)
-
-    RNS.Transport.transmit = staticmethod(tapped)
     hub = Hub()
     guest = Guest(peer.identity, hub.address)
     try:
@@ -698,7 +683,6 @@ def rooms(peer):
     finally:
         guest.close()
         hub.stop()
-        RNS.loglevel = RNS.LOG_WARNING
 
 
 def main():
