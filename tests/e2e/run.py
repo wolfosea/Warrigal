@@ -631,6 +631,14 @@ def print_rooms_log(hub):
 
 def rooms(peer):
     RNS.loglevel = getattr(RNS, "LOG_PATHING", RNS.LOG_DEBUG)  # the test server's side of any path request
+    original = RNS.Transport.transmit
+
+    def tapped(interface, raw):  # TEMPORARY: what the test server sends to the phone
+        if "Client on" in str(interface):
+            print(f"[tx] {str(interface)[-7:]} len={len(raw)} flags={raw[0]:02x} hops={raw[1]} next={raw[2:6].hex()}/{raw[18:22].hex()}", flush=True)
+        return original(interface, raw)
+
+    RNS.Transport.transmit = staticmethod(tapped)
     hub = Hub()
     guest = Guest(peer.identity, hub.address)
     try:
