@@ -59,7 +59,9 @@ In a group:
 | ![](screenshots/groups/newgroup.png) | ![](screenshots/groups/added.png) | ![](screenshots/groups/renamed.png) |
 
 **Updating to 0.5.0:** everyone in a group must update together. An older version can't read
-the new format and shows group messages as private messages. Groups and messages are kept.
+the new format and shows group messages as private messages. Groups and messages are kept when the
+new version installs over the old one, which needs the signing key below. If you have to uninstall,
+they are lost.
 
 The member list is signed by the admin, so any member can pass the latest one to someone who
 missed a change, without the admin being in reach. Details: [GROUP_PROTOCOL.md](GROUP_PROTOCOL.md).
@@ -245,6 +247,10 @@ network (workflow **Columba Teams phone test**):
 - Group locations on the map: share and stop sharing.
 - This phone as the offline message holder: a message left on it was collected by a second person.
 - Rename a group and change its icon.
+- A member showing an old member list is sent the admin's signed one.
+
+By unit tests only: forged, altered and malformed member lists are refused (the
+[test vectors](test-vectors/group_v2.json)), and groups saved by 0.4.0 survive the database upgrade.
 - Rooms against a real RRC hub (rrcd): join, chat both ways, password rooms, and reconnecting
   after the hub restarts. Reconnecting failed in one run and passed in the next, so it can take a
   few minutes; **Disconnect** then **Connect** tries again straight away.

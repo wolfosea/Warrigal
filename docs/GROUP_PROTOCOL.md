@@ -124,7 +124,7 @@ reached. It does not reduce the airtime used.
 `columba.group/1` (before 0.5.0) used JSON and is not accepted. A newer app shows a
 "needs updating" notice when it receives it. An older app cannot recognise version 2: it
 shows the text as a private message from the sender. **Everyone in a group has to update
-together.** Groups and messages already on a phone are kept, and each admin's phone sends a
+together.** Groups and messages survive an update installed over the old app, and each admin's phone sends a
 signed roster after updating.
 
 ## Sizes

@@ -104,7 +104,7 @@ jobs:
 
           Install \`columba-teams-$version-arm64.apk\`. It installs beside official Columba. $signing
 
-          **Everyone in a group must update together.** 0.5.0 changes the group message format: older versions can't read it, and will show group messages as private messages. Your groups and messages are kept. After updating, group admins should open the app once with a connection, so the new signed member list goes out.
+          **Everyone in a group must update together.** 0.5.0 changes the group message format: older versions can't read it, and will show group messages as private messages. Groups and messages are kept when the new version installs over the old one; if you have to uninstall first (see above) they are lost. After updating, group admins should open the app once with a connection, so the new signed member list goes out.
 
           Guide: https://github.com/$GITHUB_REPOSITORY/blob/columba-groups/docs/COLUMBA_TEAMS.md
           Source (MPL-2.0): https://github.com/$GITHUB_REPOSITORY/tree/$GITHUB_SHA"
