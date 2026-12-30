@@ -32,6 +32,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -120,7 +121,7 @@ private fun JoinTeamDialog(viewModel: ProfileViewModel, onDismiss: () -> Unit) {
 
 /** The only settings screen a team member sees. */
 @Composable
-fun TeamMemberSettingsScreen(onTheme: () -> Unit) {
+fun TeamMemberSettingsScreen(onTheme: () -> Unit, onConnectRadio: () -> Unit) {
     val viewModel: ProfileViewModel = hiltViewModel()
     val state by viewModel.state.collectAsStateWithLifecycle()
     val message by viewModel.message.collectAsStateWithLifecycle()
@@ -128,6 +129,8 @@ fun TeamMemberSettingsScreen(onTheme: () -> Unit) {
     Column(Modifier.fillMaxSize().padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Text("Settings", style = MaterialTheme.typography.headlineMedium)
         Button(onClick = onTheme, modifier = Modifier.fillMaxWidth()) { Text("Colours and theme") }
+        OutlinedButton(onClick = onConnectRadio, modifier = Modifier.fillMaxWidth()) { Text("Connect my radio") }
+        Text("It takes your team's radio settings by itself.", style = MaterialTheme.typography.bodySmall)
         HorizontalDivider()
         Text("This phone is managed by your team admin.")
         state.profile?.adminHash?.let { admin ->
@@ -179,6 +182,7 @@ fun TeamScreen(onBack: () -> Unit) {
     val message by viewModel.message.collectAsStateWithLifecycle()
     var joining by remember { mutableStateOf(false) }
     var managing by remember { mutableStateOf<String?>(null) }
+    var advanced by rememberSaveable { mutableStateOf(false) }
     val admin = state.profile?.mode == TeamManager.ADMIN
 
     Scaffold(topBar = { BackTopBar("Team", onBack) }) { padding ->
@@ -214,7 +218,17 @@ fun TeamScreen(onBack: () -> Unit) {
                     }
                 }
                 HorizontalDivider()
-                PushForm(enabled = team.any { it.confirmed }, onSend = viewModel::push) { viewModel.message.value = it }
+                Text(
+                    "Accepting someone sends them your radio and server settings, including any private " +
+                        "network name and passphrase. Tap Manage to see or change one person's interfaces.",
+                )
+                Button(onClick = viewModel::sendMine, enabled = team.any { it.confirmed }) {
+                    Text("Send my settings to everyone")
+                }
+                TextButton(onClick = { advanced = !advanced }) { Text(if (advanced) "Hide advanced" else "Advanced") }
+                if (advanced) {
+                    PushForm(enabled = team.any { it.confirmed }, onSend = viewModel::push) { viewModel.message.value = it }
+                }
             } else {
                 Button(onClick = { viewModel.choose(TeamManager.ADMIN) }) { Text("Become a team admin") }
                 OutlinedButton(onClick = { joining = true }) { Text("Join a team as a member") }

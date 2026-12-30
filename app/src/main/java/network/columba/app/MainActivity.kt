@@ -1931,6 +1931,7 @@ fun ColumbaNavigation(
                                 if (profileState.isMember) {
                                     network.columba.app.profile.TeamMemberSettingsScreen(
                                         onTheme = { navController.navigate("theme_management") },
+                                        onConnectRadio = { navController.navigate("rnode_wizard") },
                                     )
                                     return@appComposable
                                 }

@@ -176,6 +176,20 @@ Nothing is shared until a person taps Share on their own phone.
 3. Admin phone: tap **Team** on the Chats screen, check the address matches the member's
    phone, and tap **Accept**.
 
+**Radio and server settings**
+
+Accepting a member sends them your radio and server settings, including any private network
+name and passphrase, so both phones work together straight away. **Send my settings to
+everyone** does it again after you change yours. A member connects their own radio under
+**Settings → Connect my radio**, and it takes the team's settings. Typing settings in by hand is
+under **Advanced**.
+
+The first time, their phone has to be reachable, so join over internet or Wi-Fi: a radio on
+different settings can't hear yours.
+
+An RNode radio does not keep settings of its own. The app sends them each time it connects,
+which is why they are copied between phones.
+
 **Manage one member (control centre)**
 
 4. On the Team screen tap **Manage** next to the member, then **Get current settings**.
@@ -207,7 +221,7 @@ Further down the Team screen, fill in only the settings you want and tap
 
 **What an admin can't do:** read messages, see identity keys or passphrases, start sharing
 a location, grant Android permissions or pair Bluetooth. A new radio must still be paired
-on the member's phone.
+on the member's phone, with **Connect my radio**.
 
 **Safety nets:** the member's phone refuses any change that would leave no interface switched
 on, makes all of a change or none of it, and puts the old interfaces back if the new ones

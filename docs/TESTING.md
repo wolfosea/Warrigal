@@ -57,10 +57,16 @@ Version: ______  Phone and Android version: ______  Radio: ______  Date: ______
 - [ ] A phone left on the old version: what does it show? ______
 - [ ] Rename the group while one member is off, then that member sends: they catch up
 
-## Rooms: name and finding hubs (0.5.1)
+## Rooms: name and finding hubs (0.6.0)
 - [ ] Your app name is already filled in on the Rooms screen
 - [ ] Restart your hub with the phone connected: does it show under heard hubs? ______
 - [ ] Search finds a hub by name and by address
+
+## Team radios (0.6.0)
+- [ ] Accept a member over internet: their server connection appears by itself
+- [ ] Member taps **Settings → Connect my radio**: does it end up on the admin's settings? ______
+- [ ] With internet off, do the two radios hear each other? ______
+- [ ] A team PIN set earlier is still asked for after **Send my settings to everyone**
 
 ## Group locations
 - [ ] Pin icon appears in the group chat

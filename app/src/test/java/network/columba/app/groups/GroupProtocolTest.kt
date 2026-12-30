@@ -205,7 +205,9 @@ class GroupProtocolTest {
     @Test
     fun membersCannotOpenNetworkOrIdentityScreens() {
         assertTrue(blockedForMember("interface_management"))
-        assertTrue(blockedForMember("rnode_wizard?interfaceId={interfaceId}"))
+        // Members connect their own radio; the team's settings are then put on it.
+        assertFalse(blockedForMember("rnode_wizard?interfaceId={interfaceId}"))
+        assertTrue(blockedForMember("tcp_client_wizard"))
         assertTrue(blockedForMember("identity_manager?base32Key={base32Key}"))
         assertFalse(blockedForMember("theme_management"))
         assertFalse(blockedForMember("chats"))

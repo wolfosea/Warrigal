@@ -34,7 +34,6 @@ private val MEMBER_BLOCKED =
         "interface_stats",
         "discovered_interfaces",
         "tcp_client_wizard",
-        "rnode_wizard",
         "rnode_flasher",
         "pyxis_updater",
         "usb_device_action",

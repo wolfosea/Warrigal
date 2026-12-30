@@ -80,6 +80,18 @@ class ProfileViewModel
                 message.value = "Changes sent. This page updates when their phone answers."
             }
 
+        fun sendMine() =
+            attempt {
+                val mine = manager.mySettings()
+                message.value =
+                    if (mine == null) {
+                        "This phone has no radio or server to copy yet. Set one up first."
+                    } else {
+                        manager.push(mine, team.value)
+                        "Sent. Members' phones change when they can be reached."
+                    }
+            }
+
         fun push(config: TeamConfig) =
             attempt {
                 manager.push(config, team.value)

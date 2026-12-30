@@ -7,8 +7,12 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import network.columba.app.data.database.entity.InterfaceEntity
 import network.columba.app.data.groups.GroupWire
@@ -55,12 +59,20 @@ class TeamManager
         private val dao by lazy { GroupsDatabase.get(context).dao() }
         private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
         private val started = AtomicBoolean(false)
+        private val teamRadio by lazy { TeamRadioStore(context) }
+        private val radioLock = Mutex()
 
         val profile: Flow<ProfileEntity?> get() = dao.observeProfile()
         val team: Flow<List<TeamMemberEntity>> get() = dao.observeTeam()
 
         fun start() {
             if (!started.compareAndSet(false, true)) return
+            scope.launch {
+                interfaces.allInterfaceEntities
+                    .map { all -> all.filter { it.type == "RNode" }.map { it.id } }
+                    .distinctUntilChanged()
+                    .collect { runCatching { matchNewRadios() }.onFailure { Log.w(TAG, "Could not set up the radio", it) } }
+            }
             scope.launch {
                 dao.observeTeamInbox().collect { items ->
                     items.forEach { item ->
@@ -80,6 +92,7 @@ class TeamManager
                 require(adminHash != groups.me().destinationHash) { "That is your own address" }
                 val old = dao.profile()
                 val sameAdmin = old?.mode == MEMBER && old.adminHash == adminHash
+                if (!sameAdmin) teamRadio.clear()
                 dao.putProfile(
                     ProfileEntity(
                         mode = MEMBER,
@@ -101,13 +114,16 @@ class TeamManager
                 }
                 dao.putProfile(ProfileEntity(mode = INDIVIDUAL))
                 dao.clearTeamInbox(Long.MAX_VALUE)
+                teamRadio.clear()
                 true
             }
 
         suspend fun confirm(member: TeamMemberEntity) =
             withContext(Dispatchers.IO) {
-                dao.putTeamMember(member.copy(confirmed = true))
-                ask(member)
+                val accepted = member.copy(confirmed = true)
+                dao.putTeamMember(accepted)
+                mySettings()?.let { push(it, listOf(accepted)) }
+                ask(accepted)
             }
 
         /** Ask a member's phone what it is set to. It answers when it is next reachable. */
@@ -135,6 +151,48 @@ class TeamManager
         }
 
         suspend fun remove(memberHash: String) = withContext(Dispatchers.IO) { dao.removeTeamMember(memberHash) }
+
+        /**
+         * This phone's radio and server, for members to copy. Null when it has neither.
+         * A server only this phone or its own computer can reach is left out.
+         */
+        suspend fun mySettings(): TeamConfig? =
+            withContext(Dispatchers.IO) {
+                val all = interfaces.allInterfaceEntities.first().sortedByDescending { it.enabled }
+                val radio =
+                    all.filter { it.type == "RNode" }
+                        .firstNotNullOfOrNull { interfaces.entityToConfig(it) as? InterfaceConfig.RNode }
+                val server =
+                    all.filter { it.enabled && it.type == "TCPClient" }
+                        .mapNotNull { interfaces.entityToConfig(it) as? InterfaceConfig.TCPClient }
+                        .firstOrNull { it.targetHost != "localhost" && !it.targetHost.startsWith("127.") }
+                if (radio == null && server == null) return@withContext null
+                TeamConfig(
+                    sequence = System.currentTimeMillis(),
+                    keepPin = true,
+                    radio =
+                        radio?.let {
+                            TeamConfig.Radio(
+                                it.frequency,
+                                it.bandwidth,
+                                it.spreadingFactor,
+                                it.codingRate,
+                                it.txPower,
+                                it.networkName?.ifBlank { null },
+                                it.passphrase?.ifBlank { null },
+                            )
+                        },
+                    server =
+                        server?.let {
+                            TeamConfig.Server(
+                                it.targetHost,
+                                it.targetPort,
+                                it.networkName?.ifBlank { null },
+                                it.passphrase?.ifBlank { null },
+                            )
+                        },
+                ).takeIf { it.isValid() }
+            }
 
         suspend fun push(config: TeamConfig, members: List<TeamMemberEntity>) =
             withContext(Dispatchers.IO) {
@@ -195,8 +253,9 @@ class TeamManager
                 applyServer(it)
                 restart = true
             }
-            config.radio?.let { restart = applyRadio(it) || restart }
-            dao.putProfile(current.copy(lastSequence = config.sequence, exitPinHash = config.exitPinHash))
+            config.radio?.let { restart = keepRadio(it) || restart }
+            val pin = if (config.keepPin) current.exitPinHash else config.exitPinHash
+            dao.putProfile(current.copy(lastSequence = config.sequence, exitPinHash = pin))
             if (restart) interfaceConfig.applyInterfaceChanges().getOrThrow()
             send(admin, JSONObject().put("k", "ack").put("seq", config.sequence).toString(), "[Team settings applied]")
             report(admin, config.sequence, null)
@@ -333,14 +392,52 @@ class TeamManager
             send(admin, TeamControl.encode(report), "[Team phone settings]")
         }
 
+        /** Uses a connection the member already has to that server, rather than adding a second one. */
         private suspend fun applyServer(server: TeamConfig.Server) {
-            val wanted = InterfaceConfig.TCPClient(name = SERVER_NAME, targetHost = server.host, targetPort = server.port)
-            val existing = interfaces.allInterfaceEntities.first().firstOrNull { it.name == SERVER_NAME }
+            val all = interfaces.allInterfaceEntities.first()
+            val named = all.firstOrNull { it.name == SERVER_NAME }
+            val same =
+                all.filter { it.type == "TCPClient" }.firstOrNull { entity ->
+                    val config = interfaces.entityToConfig(entity) as? InterfaceConfig.TCPClient
+                    config?.targetHost == server.host && config.targetPort == server.port
+                }
+            val existing = same ?: named
+            val old = existing?.let { interfaces.entityToConfig(it) as? InterfaceConfig.TCPClient }
+            val wanted =
+                (old ?: InterfaceConfig.TCPClient(name = SERVER_NAME, targetHost = server.host)).copy(
+                    enabled = true,
+                    targetHost = server.host,
+                    targetPort = server.port,
+                    networkName = server.networkName ?: old?.networkName,
+                    passphrase = server.passphrase ?: old?.passphrase,
+                )
             if (existing == null) interfaces.insertInterface(wanted) else interfaces.updateInterface(existing.id, wanted)
         }
 
-        private suspend fun applyRadio(radio: TeamConfig.Radio): Boolean {
-            val radios = interfaces.allInterfaceEntities.first().filter { it.type == "RNode" }
+        private suspend fun keepRadio(radio: TeamConfig.Radio): Boolean =
+            radioLock.withLock {
+                teamRadio.radio = radio
+                val radios = interfaces.allInterfaceEntities.first().filter { it.type == "RNode" }
+                applyRadio(radio, radios)
+                teamRadio.matched = radios.map { it.id }.toSet()
+                radios.isNotEmpty()
+            }
+
+        /** A member has connected a radio since the settings arrived. */
+        private suspend fun matchNewRadios() =
+            radioLock.withLock {
+                if (dao.profile()?.mode != MEMBER) return@withLock
+                val radio = teamRadio.radio ?: return@withLock
+                val fresh =
+                    interfaces.allInterfaceEntities.first()
+                        .filter { it.type == "RNode" && it.id !in teamRadio.matched }
+                if (fresh.isEmpty()) return@withLock
+                applyRadio(radio, fresh)
+                teamRadio.matched = teamRadio.matched + fresh.map { it.id }
+                interfaceConfig.applyInterfaceChanges().getOrThrow()
+            }
+
+        private suspend fun applyRadio(radio: TeamConfig.Radio, radios: List<InterfaceEntity>) {
             radios.forEach { entity ->
                 val old = interfaces.entityToConfig(entity) as? InterfaceConfig.RNode ?: return@forEach
                 interfaces.updateInterface(
@@ -351,10 +448,11 @@ class TeamManager
                         spreadingFactor = radio.spreadingFactor,
                         codingRate = radio.codingRate,
                         txPower = radio.txPower,
+                        networkName = radio.networkName ?: old.networkName,
+                        passphrase = radio.passphrase ?: old.passphrase,
                     ),
                 )
             }
-            return radios.isNotEmpty()
         }
 
         companion object {

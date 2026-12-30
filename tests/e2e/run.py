@@ -404,6 +404,9 @@ def team_admin(peer):
     label = phone.find("Allow location sharing")
     phone.adb("shell", "input", "tap", "100", str(label["y"]))
     time.sleep(1)
+    # The typed settings are tucked away under Advanced.
+    scroll_to("Advanced")
+    phone.tap("Advanced")
     scroll_to("Send to accepted members")
     phone.shot("adminform")
     phone.tap("Send to accepted members")
