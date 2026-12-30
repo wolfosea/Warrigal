@@ -670,7 +670,9 @@ def rooms(peer):
         hub.stop()
         has("Connecting.*", 150)
         hub.start()
-        has("Connected", 200)
+        if not phone.wait("Connected", 200):
+            print_rooms_log(hub)
+            has("Connected", 1)
         guest.connect()
         guest.join("family")
         guest.say("family", "after the restart")
