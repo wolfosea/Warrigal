@@ -311,6 +311,14 @@ def reactions(peer):
 
 
 def background(peer):
+    try:
+        notify_in_background(peer)
+    finally:
+        # Bring the app back whatever happened, so one failure does not fail the next steps too.
+        phone.adb("shell", "monkey", "-p", phone.PACKAGE, "-c", "android.intent.category.LAUNCHER", "1")
+
+
+def notify_in_background(peer):
     open_group("Family")
     go_to("Chats")
     phone.adb("shell", "input", "keyevent", "KEYCODE_HOME")
