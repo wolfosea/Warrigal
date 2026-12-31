@@ -18,8 +18,13 @@ class GroupAirtimeTest {
     private fun size(text: String, icon: IconAppearance? = null) =
         GroupAirtime.contentSize(text, envelope, GroupWire.TYPE_GROUP, icon)
 
-    private fun method(text: String, attachment: Boolean = false, isText: Boolean = true, retried: Boolean = true) =
-        GroupAirtime.methodFor(isText, attachment, size(text), retried)
+    private fun method(
+        text: String,
+        attachment: Boolean = false,
+        isText: Boolean = true,
+        retried: Boolean = true,
+        linked: Boolean = true,
+    ) = GroupAirtime.methodFor(isText, attachment, size(text), retried, linked)
 
     /** The numbers LXMF itself reports for these messages; see the upstream pack(). */
     @Test
@@ -33,6 +38,11 @@ class GroupAirtimeTest {
     @Test
     fun shortTextsGoAsOnePacket() {
         assertEquals(DeliveryMethod.OPPORTUNISTIC, method("On my way"))
+    }
+
+    @Test
+    fun theFirstTextAfterStartingGoesOverALink() {
+        assertEquals(DeliveryMethod.DIRECT, method("On my way", linked = false))
     }
 
     @Test

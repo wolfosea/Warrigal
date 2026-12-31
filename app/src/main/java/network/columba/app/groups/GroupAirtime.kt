@@ -41,9 +41,19 @@ object GroupAirtime {
      * A short text goes as one packet (no link to set up). Anything with an attachment or
      * too long for a packet goes over a link. [packetsAreRetried] is false for a network
      * stack that sends a single packet only once.
+     *
+     * [linked] is false until a link to the member has worked since this app started or
+     * last changed networks. Until then they may still hold a dead link to this phone and
+     * try to reply on it. A new link replaces it; a single packet does not.
      */
-    fun methodFor(isText: Boolean, hasAttachment: Boolean, size: Int, packetsAreRetried: Boolean): DeliveryMethod =
-        if (isText && !hasAttachment && packetsAreRetried && size <= SINGLE_PACKET_MAX) {
+    fun methodFor(
+        isText: Boolean,
+        hasAttachment: Boolean,
+        size: Int,
+        packetsAreRetried: Boolean,
+        linked: Boolean,
+    ): DeliveryMethod =
+        if (isText && !hasAttachment && packetsAreRetried && linked && size <= SINGLE_PACKET_MAX) {
             DeliveryMethod.OPPORTUNISTIC
         } else {
             DeliveryMethod.DIRECT

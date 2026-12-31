@@ -371,7 +371,8 @@ def restart(peer):
     phone.tap("Message")
     phone.type_text("Phone is charged")
     phone.tap("Send")
-    peer.expect("a message sent after restarting the app", lambda e: e["content"] == "Phone is charged", 150)
+    first = peer.expect("a message sent after restarting the app", lambda e: e["content"] == "Phone is charged", 150)
+    assert not first["single_packet"], "the first text after a restart should open a link"
     peer.send("Great", GROUP, {"k": "msg", "g": peer.group, "m": secrets.token_hex(16), "r": 9})
     has("Great")
     phone.shot("restarted")

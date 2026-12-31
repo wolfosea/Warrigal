@@ -1,6 +1,8 @@
 package network.columba.app.groups
 
 import android.content.Context
+import android.net.ConnectivityManager
+import android.net.Network
 import android.util.Log
 import kotlin.coroutines.cancellation.CancellationException
 import network.columba.app.service.PropagationNodeManager
@@ -42,6 +44,7 @@ import network.columba.app.data.repository.IdentityRepository
 import network.columba.app.data.repository.Message
 import network.columba.app.domain.util.HexCodec
 import network.columba.app.rns.api.RnsCore
+import network.columba.app.rns.api.model.DeliveryMethod
 import network.columba.app.rns.api.RnsLxmf
 import network.columba.app.rns.api.model.DeliveryStatus
 import network.columba.app.rns.api.model.DeliveryStatusUpdate
@@ -98,6 +101,12 @@ class GroupService
         /** Delivery reports that arrived before we had recorded the send. */
         private val earlyStatus = ConcurrentHashMap<String, String>()
 
+        /** Members a link has worked to since the app started or changed networks. */
+        private val linked: MutableSet<String> = ConcurrentHashMap.newKeySet()
+
+        /** Sends over a link still awaiting their report, by message hash. */
+        private val linkSends = ConcurrentHashMap<String, String>()
+
         /** Watches delivery reports and returning members. Safe to call repeatedly. */
         fun start() {
             if (!started.compareAndSet(false, true)) return
@@ -111,6 +120,16 @@ class GroupService
             keepRunning("relay") { watchRelay() }
             keepRunning("catch up") { watchCatchups() }
             scope.launch { restoreMemberKeys() }
+            runCatching { watchNetwork() }.onFailure { Log.w(TAG, "Could not watch the network", it) }
+        }
+
+        /** A new network breaks open links. */
+        private fun watchNetwork() {
+            context.getSystemService(ConnectivityManager::class.java)?.registerDefaultNetworkCallback(
+                object : ConnectivityManager.NetworkCallback() {
+                    override fun onAvailable(network: Network) = linked.clear()
+                },
+            )
         }
 
         private fun keepRunning(label: String, block: suspend () -> Unit) {
@@ -566,6 +585,7 @@ class GroupService
         ) {
             val now = System.currentTimeMillis()
             val isText = runCatching { GroupWire.parse(envelope)?.kind == GroupWire.Kind.MESSAGE }.getOrDefault(false)
+            var overLink = false
             val result =
                 runCatching {
                     val source = rnsLxmf.getLxmfIdentity().getOrThrow()
@@ -585,7 +605,9 @@ class GroupService
                             hasAttachment = attachment != null,
                             size = GroupAirtime.contentSize(content, envelope, GroupWire.TYPE_GROUP, icon),
                             packetsAreRetried = !BuildConfig.FLAVOR.contains("kotlinBackend", ignoreCase = true),
+                            linked = delivery.memberHash in linked,
                         )
+                    overLink = method == DeliveryMethod.DIRECT
                     rnsLxmf.sendLxmfMessageWithMethod(
                         destinationHash = HexCodec.decodeStrict(delivery.memberHash),
                         content = content,
@@ -606,6 +628,9 @@ class GroupService
             result.exceptionOrNull()?.let { Log.w(TAG, "Could not send a group copy", it) }
             val sent = delivery.copy(lxmfHash = hash, status = status, lastAttempt = now)
             dao.putDelivery(sent)
+            if (overLink && hash.isNotEmpty()) {
+                if (status == GroupRules.DELIVERED) linked.add(delivery.memberHash) else linkSends[hash] = delivery.memberHash
+            }
             noteDelivered(sent)
         }
 
@@ -665,6 +690,8 @@ class GroupService
                     DeliveryStatus.FAILED -> GroupRules.FAILED
                     DeliveryStatus.PENDING, DeliveryStatus.RETRYING_PROPAGATED -> return
                 }
+            val overLink = linkSends.remove(update.messageHash)
+            if (status == GroupRules.DELIVERED) overLink?.let { linked.add(it) }
             val delivery = dao.deliveryByHash(update.messageHash)
             if (delivery == null) {
                 if (earlyStatus.size > MAX_EARLY_STATUS) earlyStatus.clear()

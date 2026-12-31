@@ -70,7 +70,8 @@ missed a change, without the admin being in reach. Details: [GROUP_PROTOCOL.md](
 
 - A text of up to about 190 letters goes to each member as a single packet, without setting up a link
   first. Longer texts and anything attached use a link, as before. Delivery reports, retries and the
-  offline message holder work the same way. (The Kotlin network stack, not used in the released
+  offline message holder work the same way. The first text to each member after the app starts or
+  changes network still uses a link, so they can reply to you. (The Kotlin network stack, not used in the released
   APK, always uses a link because it sends a single packet only once.)
 - **(i)** shows, for each member, when their phone last confirmed receiving something from yours, and how
   many hops away they are. It says **hops unknown** when there is no route. Messages only left at an
