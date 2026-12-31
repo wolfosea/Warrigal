@@ -2638,7 +2638,12 @@ def listen_for_hubs():
 
 
 def hub_link_request(router, request_json):
-    """Columba Teams Rooms: one call to the RRC hub link. See hub_link.py."""
+    """Columba Teams: one call to the RRC hub link (hub_link.py) or, for
+    operations starting "net_", to the network tools (network_tools.py)."""
+    if json.loads(request_json).get("op", "").startswith("net_"):
+        import network_tools
+
+        return network_tools.request(request_json)
     import hub_link
 
     destination = _local_lxmf_destination(router)
