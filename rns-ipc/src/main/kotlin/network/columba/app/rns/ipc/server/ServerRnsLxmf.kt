@@ -1,5 +1,7 @@
 package network.columba.app.rns.ipc.server
 
+import network.columba.app.rns.api.util.toHex
+import network.columba.app.rns.api.util.hexToBytes
 import android.os.Bundle
 import android.os.ParcelFileDescriptor
 import android.util.Log
@@ -197,8 +199,8 @@ internal class ServerRnsLxmf(
     }
 
     override fun signAsSelf(dataHex: String, cb: IRnsStringCallback) = dispatchNullableString(cb, scope) {
-        val data = dataHex.chunked(2).map { it.toInt(16).toByte() }.toByteArray()
-        impl.signAsSelf(data).getOrThrow().joinToString("") { "%02x".format(it) }
+        val data = dataHex.hexToBytes()
+        impl.signAsSelf(data).getOrThrow().toHex()
     }
 
     override fun isRelayReachable(destHash: ByteArray, cb: IRnsStringCallback) = dispatchNullableString(cb, scope) {

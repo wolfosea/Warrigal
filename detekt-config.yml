@@ -60,7 +60,7 @@ complexity:
     threshold: 5
   TooManyFunctions:
     active: true
-    excludes: ['**/columba/app/rooms/**', '**/columba/app/groups/**', '**/columba/app/profile/**', '**/app/data/groups/**', '**/rns/host/groups/**']
+    excludes: ['**/test/**', '**/androidTest/**', '**/columba/app/rooms/**', '**/columba/app/groups/**', '**/columba/app/profile/**', '**/app/data/groups/**', '**/rns/host/groups/**']
     thresholdInFiles: 15
     thresholdInClasses: 20
     thresholdInInterfaces: 25
@@ -94,7 +94,7 @@ performance:
     active: true
   SpreadOperator:
     active: true
-    excludes: ['**/columba/app/rooms/**', '**/columba/app/groups/**', '**/columba/app/profile/**', '**/app/data/groups/**', '**/rns/host/groups/**']
+    excludes: ['**/test/**', '**/androidTest/**', '**/columba/app/rooms/**', '**/columba/app/groups/**', '**/columba/app/profile/**', '**/app/data/groups/**', '**/rns/host/groups/**']
 
 potential-bugs:
   active: true

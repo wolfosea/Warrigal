@@ -1,5 +1,6 @@
 package network.columba.app.rns.ipc.client
 
+import network.columba.app.rns.api.util.hexToBytes
 import android.os.ParcelFileDescriptor
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -216,7 +217,7 @@ internal class ClientRnsLxmf(
     override suspend fun signAsSelf(data: ByteArray): Result<ByteArray> = attemptCatching {
         val hex = data.toHex()
         val signed = awaitNullableString { cb -> remote.signAsSelf(hex, cb) } ?: error("No answer from the network service")
-        signed.chunked(2).map { it.toInt(16).toByte() }.toByteArray()
+        signed.hexToBytes()
     }
 
     override suspend fun isRelayReachable(destHash: ByteArray): Result<Boolean> = attemptCatching {

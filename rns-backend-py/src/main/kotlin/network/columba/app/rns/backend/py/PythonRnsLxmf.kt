@@ -702,7 +702,7 @@ class PythonRnsLxmf(
                 ?: throw RnsException(RnsError.BackendNotReady)
             val hex = data.toHex()
             val signed = runtime.eventBridge.callAttr("sign_as_self", router, hex).toString()
-            signed.chunked(2).map { it.toInt(16).toByte() }.toByteArray()
+            signed.hexToBytes()
         }
 
     override suspend fun isRelayReachable(destHash: ByteArray): Result<Boolean> =
