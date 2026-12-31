@@ -182,7 +182,7 @@ def complete_onboarding(driver: AdbUiDriver, timeout: float = 90) -> None:
             return
         except LookupError:
             pass
-        for label in ("Not Now", "Skip"):
+        for label in ("Not Now", "Skip", "Individual"):
             try:
                 driver.tap(snapshot.require_text(label))
                 break
