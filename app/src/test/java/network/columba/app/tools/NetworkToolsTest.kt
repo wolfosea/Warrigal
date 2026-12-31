@@ -56,4 +56,11 @@ class NetworkToolsTest {
     fun `a failure shows the reason`() {
         assertEquals(listOf("No path found"), LinkTest.parse("""{"done":true,"stage":"Looking for a path","problem":"No path found"}""").lines())
     }
+
+    @Test
+    fun `interface names are cut down to what the user called them`() {
+        assertEquals("My hub", shortInterfaceName("TCPInterface[My hub/example.net:4242]"))
+        assertEquals("Auto Discovery", shortInterfaceName("AutoInterface[Auto Discovery]"))
+        assertEquals("plain", shortInterfaceName("plain"))
+    }
 }

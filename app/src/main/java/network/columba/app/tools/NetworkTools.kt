@@ -8,6 +8,14 @@ import org.json.JSONObject
 import javax.inject.Inject
 import kotlin.math.roundToInt
 
+/** "TCPInterface[My hub/host:4242]" as "My hub". Anything else is shown as it is. */
+fun shortInterfaceName(name: String): String =
+    name
+        .substringAfter('[', name)
+        .removeSuffix("]")
+        .substringBefore('/')
+        .ifBlank { name }
+
 /** One link test, as far as it has got. */
 data class LinkTest(
     val done: Boolean = false,
