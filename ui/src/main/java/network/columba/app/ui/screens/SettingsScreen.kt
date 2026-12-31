@@ -467,12 +467,6 @@ fun SettingsScreen(
                     sharedInstanceOnline = state.sharedInstanceOnline,
                 )
 
-                NetworkToolsSettingsCard(
-                    isExpanded = state.cardExpansionStates[SettingsCardId.NETWORK_TOOLS.name] ?: false,
-                    onExpandedChange = { onToggleCardExpanded(SettingsCardId.NETWORK_TOOLS, it) },
-                    onOpen = onNavigateToNetworkTools,
-                )
-
                 IdentityCard(
                     isExpanded = state.cardExpansionStates[SettingsCardId.IDENTITY.name] ?: false,
                     onExpandedChange = { onToggleCardExpanded(SettingsCardId.IDENTITY, it) },
@@ -768,6 +762,12 @@ fun SettingsScreen(
                     isExpanded = state.cardExpansionStates[SettingsCardId.SHARE_COLUMBA.name] ?: false,
                     onExpandedChange = { onToggleCardExpanded(SettingsCardId.SHARE_COLUMBA, it) },
                     onNavigateToApkSharing = onNavigateToApkSharing,
+                )
+
+                NetworkToolsSettingsCard(
+                    isExpanded = state.cardExpansionStates[SettingsCardId.NETWORK_TOOLS.name] ?: false,
+                    onExpandedChange = { onToggleCardExpanded(SettingsCardId.NETWORK_TOOLS, it) },
+                    onOpen = onNavigateToNetworkTools,
                 )
 
                 RNodeFlasherCard(
