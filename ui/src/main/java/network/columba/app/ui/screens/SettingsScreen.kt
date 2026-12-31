@@ -1,5 +1,11 @@
 package network.columba.app.ui.screens
 
+import network.columba.app.ui.components.CollapsibleSettingsCard
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
+import androidx.compose.material.icons.filled.NetworkCheck
+import androidx.compose.material.icons.Icons
 import android.Manifest
 import android.content.ClipData
 import android.content.ClipDescription
@@ -461,6 +467,12 @@ fun SettingsScreen(
                     sharedInstanceOnline = state.sharedInstanceOnline,
                 )
 
+                NetworkToolsSettingsCard(
+                    isExpanded = state.cardExpansionStates[SettingsCardId.NETWORK_TOOLS.name] ?: false,
+                    onExpandedChange = { onToggleCardExpanded(SettingsCardId.NETWORK_TOOLS, it) },
+                    onOpen = onNavigateToNetworkTools,
+                )
+
                 IdentityCard(
                     isExpanded = state.cardExpansionStates[SettingsCardId.IDENTITY.name] ?: false,
                     onExpandedChange = { onToggleCardExpanded(SettingsCardId.IDENTITY, it) },
@@ -746,10 +758,6 @@ fun SettingsScreen(
                     onBatteryProfileChange = { onSetBatteryProfile(it) },
                 )
 
-                OutlinedButton(onClick = onNavigateToNetworkTools, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(R.string.settings_network_tools))
-                }
-
                 DataMigrationCard(
                     isExpanded = state.cardExpansionStates[SettingsCardId.DATA_MIGRATION.name] ?: false,
                     onExpandedChange = { onToggleCardExpanded(SettingsCardId.DATA_MIGRATION, it) },
@@ -964,6 +972,32 @@ fun SettingsScreen(
                         },
                     ),
             )
+        }
+    }
+}
+
+/** Built like the other settings cards: collapsed to a title, opening to a description and a button. */
+@Composable
+private fun NetworkToolsSettingsCard(
+    isExpanded: Boolean,
+    onExpandedChange: (Boolean) -> Unit,
+    onOpen: () -> Unit,
+) {
+    CollapsibleSettingsCard(
+        title = stringResource(R.string.settings_network_tools),
+        icon = Icons.Default.NetworkCheck,
+        isExpanded = isExpanded,
+        onExpandedChange = onExpandedChange,
+    ) {
+        Text(
+            text = stringResource(R.string.settings_network_tools_description),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        OutlinedButton(onClick = onOpen, modifier = Modifier.fillMaxWidth()) {
+            Icon(Icons.Default.NetworkCheck, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(modifier = Modifier.width(8.dp))
+            Text(stringResource(R.string.settings_network_tools_open))
         }
     }
 }

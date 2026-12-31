@@ -735,7 +735,8 @@ def network_tools(peer):
         if phone.find("Network tools.*"):
             break
         phone.swipe_up()
-    phone.tap("Network tools.*")
+    phone.tap("Network tools")
+    phone.tap("Open network tools")
     has("Test a link", 30)
     peer.announce()
     has("Heard on your network", 30)

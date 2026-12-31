@@ -2423,7 +2423,9 @@
     <string name="nav_rooms">Rooms</string>
     <string name="chats_new_group">New group</string>
     <string name="contact_loc_test_link">Test link</string>
-    <string name="settings_network_tools">Network tools: neighbours and link tests</string>
+    <string name="settings_network_tools">Network tools</string>
+    <string name="settings_network_tools_description">See who is nearby and test a link: hops, round trip time and signal.</string>
+    <string name="settings_network_tools_open">Open network tools</string>
     <string name="nav_nomadnet">NomadNet</string>
     <string name="nav_settings">Settings</string>
 <string name="about_android_version">Android Version</string>
