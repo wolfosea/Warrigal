@@ -79,7 +79,7 @@ class _HubLink:
                 if self.closed:
                     return
                 if time.time() > deadline:
-                    self.fail("No path to the hub")
+                    self.fail("No path to the hub. If it just restarted, this can take a while")
                     return
                 if time.time() - asked > PATH_RETRY:
                     RNS.Transport.request_path(self.hub_hash)

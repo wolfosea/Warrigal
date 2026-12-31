@@ -222,7 +222,7 @@ class RoomsManager
                 Log.w(TAG, "Hub connection ended: $problem")
                 mutableState.value =
                     mutableState.value.copy(status = RoomsStatus.CONNECTING, problem = "$problem. Trying again.")
-                delay(RETRY_MS[minOf(failures, RETRY_MS.lastIndex)])
+                delay(RETRY_MS[minOf(failures, RETRY_MS.lastIndex)].coerceAtLeast(MIN_RETRY_MS))
                 failures++
             }
         }
@@ -324,6 +324,7 @@ class RoomsManager
             const val POLL_SECONDS = 1
             const val HELLO_RETRY_MS = 10_000L
             const val HELLO_TRIES = 3
-            val RETRY_MS = longArrayOf(5_000, 15_000, 30_000, 60_000)
+            const val MIN_RETRY_MS = 5_000L
+            val RETRY_MS = longArrayOf(MIN_RETRY_MS, 15_000, 30_000, 60_000)
         }
     }

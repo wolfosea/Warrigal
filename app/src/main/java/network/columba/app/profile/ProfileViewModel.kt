@@ -32,7 +32,7 @@ class ProfileViewModel
     ) : ViewModel() {
         val state: StateFlow<ProfileState> =
             manager.profile.map { ProfileState(true, it) }
-                .stateIn(viewModelScope, SharingStarted.Eagerly, ProfileState())
+                .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT), ProfileState())
         val team: StateFlow<List<TeamMemberEntity>> =
             manager.team.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT), emptyList())
         val contacts = MutableStateFlow<List<EnrichedContact>>(emptyList())

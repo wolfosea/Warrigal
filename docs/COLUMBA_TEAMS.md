@@ -137,8 +137,13 @@ Search finds hubs by name or address, and rooms on a hub by name or topic. Rooms
 listed if the hub lists them.
 
 A hub only shows by itself if it announces while your phone is connected. rrcd announces when
-it starts; to announce regularly, set `announce_period_s = 300.0` in its `rrcd.toml`. Anyone
-can run a hub and call it anything.
+it starts; to announce regularly, set `announce_period_s = 5400.0` (90 minutes) in its
+`rrcd.toml`. Anyone can run a hub and call it anything.
+
+**Don't announce more than once an hour.** By default a Reticulum relay (transport node) stops
+taking announcements from anything that announces more often than that. If such a hub then
+drops and comes back, the relay may not find it again for hours, and phones show "No path to
+the hub". Restarting the relay clears it.
 
 Your name in rooms is the name you gave the app, unless you change it on the Rooms screen.
 

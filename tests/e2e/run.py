@@ -147,9 +147,15 @@ def exchange(peer):
     peer.app_message = message["data"]["m"]
     assert message["type"] == GROUP and message["data"]["k"] == "msg" and message["data"]["g"] == group
     assert message["verified"]
-    assert message["single_packet"], "a short group text should arrive as one packet"
     has(".*1 of 1.*")
     phone.shot("delivered")
+    # The first text may open a link. Once that has worked, one packet is enough.
+    peer.mark()
+    phone.tap("Message")
+    phone.type_text("See you there")
+    phone.tap("Send")
+    short = peer.expect("a second group message", lambda e: e["content"] == "See you there")
+    assert short["single_packet"], "a short group text should arrive as one packet"
     phone.back()
 
 

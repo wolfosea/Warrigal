@@ -126,6 +126,10 @@ class Peer:
                 "[reticulum]\n  enable_transport = True\n  share_instance = No\n"
                 "[interfaces]\n  [[Test server]]\n    type = TCPServerInterface\n"
                 "    interface_enabled = True\n    listen_ip = 0.0.0.0\n    listen_port = 4242\n"
+                # The test hub announces every few seconds. Left at its default, this
+                # server would stop taking them, and could not find the hub again
+                # after a restart (see "Rooms" in docs/COLUMBA_TEAMS.md).
+                "    announce_rate_target = 1\n"
             )
         RNS.Reticulum(config, loglevel=RNS.LOG_WARNING)
 

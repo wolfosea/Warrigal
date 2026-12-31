@@ -39,7 +39,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -50,7 +49,10 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.delay
 import java.text.DateFormat
 import java.util.Date
@@ -80,11 +82,14 @@ private fun HubList(
     var adding by rememberSaveable { mutableStateOf(false) }
     var removing by rememberSaveable { mutableStateOf<String?>(null) }
     var search by rememberSaveable { mutableStateOf("") }
-    val heard by manager.heard.collectAsState()
-    LaunchedEffect(manager) {
-        while (true) {
-            manager.refreshHeard()
-            delay(HEARD_REFRESH_MS)
+    val heard by manager.heard.collectAsStateWithLifecycle()
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    LaunchedEffect(manager, lifecycle) {
+        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            while (true) {
+                manager.refreshHeard()
+                delay(HEARD_REFRESH_MS)
+            }
         }
     }
     val saved = state.hubs.filter { HubDiscovery.matches(search, it.name, it.address) }
@@ -105,7 +110,7 @@ private fun HubList(
                 )
             }
             item {
-                val ownName by manager.displayName.collectAsState("")
+                val ownName by manager.displayName.collectAsStateWithLifecycle("")
                 NicknameField(state.nickname.ifBlank { ownName.take(32) }, manager::setNickname)
             }
             if (state.hubs.size + heard.size > 1) item { SearchField(search, "Search hubs") { search = it } }
