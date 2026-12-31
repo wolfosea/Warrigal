@@ -16,13 +16,13 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Badge
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -46,6 +46,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -56,6 +57,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.delay
 import java.text.DateFormat
 import java.util.Date
+import network.columba.app.ui.components.ScrollableAlertDialog
 
 private const val HEARD_REFRESH_MS = 5_000L
 private const val PRIVACY =
@@ -162,7 +164,7 @@ private fun HubList(
         }
     }
     removing?.let { address ->
-        AlertDialog(
+        ScrollableAlertDialog(
             onDismissRequest = { removing = null },
             title = { Text("Remove this hub?") },
             text = { Text("Its address and saved room passwords are forgotten on this phone.") },
@@ -236,7 +238,7 @@ private fun AddHubDialog(
     var typed by rememberSaveable { mutableStateOf("") }
     var name by rememberSaveable { mutableStateOf("") }
     val address = RoomsStore.address(typed)
-    AlertDialog(
+    ScrollableAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("Add a hub") },
         text = {
@@ -362,7 +364,7 @@ private fun JoinDialog(
 ) {
     var room by rememberSaveable { mutableStateOf(preset) }
     var key by rememberSaveable { mutableStateOf("") }
-    AlertDialog(
+    ScrollableAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("Join a room") },
         text = {
@@ -374,6 +376,7 @@ private fun JoinDialog(
                     label = { Text("Password (if it has one)") },
                     singleLine = true,
                     visualTransformation = PasswordVisualTransformation(),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                 )
             }
         },

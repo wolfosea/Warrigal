@@ -19,6 +19,7 @@ import kotlinx.coroutines.launch
 import network.columba.app.data.db.dao.PeerIconDao
 import network.columba.app.data.db.dao.ReceivedLocationDao
 import network.columba.app.data.db.entity.PeerIconEntity
+import network.columba.app.domain.util.attempt
 import network.columba.app.repository.SettingsRepository
 import network.columba.app.data.groups.GroupDeliveryEntity
 import network.columba.app.data.groups.GroupEntity
@@ -127,7 +128,7 @@ class GroupsViewModel
         }
 
         suspend fun loraMembers(groupId: String): Pair<Int, Int> =
-            runCatching { service.loraMembers(groupId) }.getOrDefault(0 to 0)
+            attempt { service.loraMembers(groupId) }.getOrDefault(0 to 0)
 
         /** Silences notifications for the group on screen and clears its unread count. */
         fun opened(groupId: String, newest: String?) {
@@ -142,7 +143,7 @@ class GroupsViewModel
 
         private fun attempt(block: suspend () -> Unit) {
             viewModelScope.launch {
-                runCatching { block() }.onFailure {
+                attempt { block() }.onFailure {
                     Log.w(TAG, "Group action failed", it)
                     error.value = it.message ?: "That did not work"
                 }

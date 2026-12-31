@@ -700,7 +700,7 @@ class PythonRnsLxmf(
         pyResult {
             val router = runtime.lxmRouter
                 ?: throw RnsException(RnsError.BackendNotReady)
-            val hex = data.joinToString("") { "%02x".format(it) }
+            val hex = data.toHex()
             val signed = runtime.eventBridge.callAttr("sign_as_self", router, hex).toString()
             signed.chunked(2).map { it.toInt(16).toByte() }.toByteArray()
         }

@@ -37,6 +37,7 @@ import androidx.compose.ui.window.DialogProperties
 import network.columba.app.data.groups.TeamControl
 import network.columba.app.data.groups.TeamMemberEntity
 import network.columba.app.groups.BackTopBar
+import network.columba.app.ui.components.ScrollableAlertDialog
 import org.json.JSONObject
 import java.text.DateFormat
 import java.util.Date
@@ -272,7 +273,7 @@ private fun AddInterface(onDismiss: () -> Unit, onAdd: (TeamControl.Op.Add) -> U
     var type by remember { mutableStateOf<TeamControl.InterfaceType?>(null) }
     val chosen = type
     if (chosen == null) {
-        AlertDialog(
+        ScrollableAlertDialog(
             onDismissRequest = onDismiss,
             title = { Text("Add interface") },
             text = {

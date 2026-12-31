@@ -15,7 +15,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.HorizontalDivider
@@ -44,6 +43,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import network.columba.app.data.groups.TeamConfig
 import network.columba.app.groups.BackTopBar
 import network.columba.app.groups.ErrorDialog
+import network.columba.app.ui.components.ScrollableAlertDialog
 
 private const val ADMIN_CAN_CHANGE =
     "Your admin will be able to see and change your connections (servers, radio, Bluetooth and Wi-Fi) " +
@@ -84,7 +84,7 @@ private fun JoinTeamDialog(viewModel: ProfileViewModel, onDismiss: () -> Unit) {
     var address by remember { mutableStateOf("") }
     val contacts by viewModel.contacts.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) { viewModel.loadContacts() }
-    AlertDialog(
+    ScrollableAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("Join a team") },
         text = {
@@ -142,7 +142,7 @@ fun TeamMemberSettingsScreen(onTheme: () -> Unit, onConnectRadio: () -> Unit) {
     if (leaving) {
         var pin by remember { mutableStateOf("") }
         val needsPin = state.profile?.exitPinHash != null
-        AlertDialog(
+        ScrollableAlertDialog(
             onDismissRequest = { leaving = false },
             title = { Text("Leave the team?") },
             text = {

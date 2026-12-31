@@ -1,5 +1,6 @@
 package network.columba.app.data.groups
 
+import network.columba.app.domain.util.HexCodec
 import org.json.JSONException
 import org.json.JSONObject
 import org.msgpack.core.MessagePack
@@ -41,7 +42,6 @@ object GroupWire {
     private val ROSTER_PURPOSE = "columba.group/2 roster\u0000".toByteArray(Charsets.UTF_8)
 
     private val ICON_NAME = Regex("[a-z0-9-]{1,64}")
-    private val COLOUR = Regex("[0-9A-Fa-f]{6}")
 
     // Envelope keys.
     private const val KIND = 0
@@ -385,7 +385,7 @@ object GroupWire {
 
     fun isHex(value: String, length: Int): Boolean = value.length == length && value.all { it in '0'..'9' || it in 'a'..'f' }
 
-    fun hex(bytes: ByteArray): String = bytes.joinToString("") { "%02x".format(it) }
+    fun hex(bytes: ByteArray): String = HexCodec.encode(bytes)
 
     fun unhex(value: String): ByteArray {
         require(value.length % 2 == 0)

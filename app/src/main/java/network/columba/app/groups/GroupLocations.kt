@@ -171,7 +171,7 @@ fun GroupLocationsScreen(
             ) {
                 items(state.others, key = { it.memberHash }) { member ->
                     val at = state.seen[member.memberHash]
-                    val when_ =
+                    val seenText =
                         if (at == null) {
                             "not sharing"
                         } else {
@@ -180,7 +180,7 @@ fun GroupLocationsScreen(
                     AssistChip(
                         enabled = at != null,
                         onClick = { mapViewModel.focusOnContact(member.memberHash) },
-                        label = { Text("${member.name.ifEmpty { member.memberHash.take(8) }} · $when_") },
+                        label = { Text("${member.name.ifEmpty { member.memberHash.take(8) }} · $seenText") },
                     )
                 }
             }
