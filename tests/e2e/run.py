@@ -727,6 +727,25 @@ def rooms(peer):
         hub.stop()
 
 
+def network_tools(peer):
+    go_to("Settings")
+    for _ in range(15):
+        if phone.find("Network tools.*"):
+            break
+        phone.swipe_up()
+    phone.tap("Network tools.*")
+    has("Test a link", 30)
+    peer.announce()
+    has("Heard on your network", 30)
+    phone.tap_field(0)
+    phone.type_text(peer.hex)
+    phone.back()  # closes the keyboard
+    phone.tap("Test")
+    has("Round trip.*", 90)
+    has("Path: .*")
+    phone.shot("networktools")
+
+
 def main():
     peer = Peer()
     step("install, start and choose Individual", install, needed=True)
@@ -750,6 +769,7 @@ def main():
     step("someone behind is sent the signed member list", lambda: catch_up(peer))
     step("rooms: join, chat, password and reconnect", lambda: rooms(peer))
     step("leave one group and decline another", lambda: leave_and_decline(peer))
+    step("network tools: test a link to the contact", lambda: network_tools(peer))
 
 
 if __name__ == "__main__":
