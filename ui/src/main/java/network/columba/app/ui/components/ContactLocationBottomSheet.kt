@@ -179,7 +179,7 @@ fun ContactLocationBottomSheet(
 
             if (onTestLink != null) {
                 Spacer(modifier = Modifier.height(8.dp))
-                OutlinedButton(onClick = onTestLink, modifier = Modifier.fillMaxWidth()) { Text("Test link") }
+                OutlinedButton(onClick = onTestLink, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.contact_loc_test_link)) }
             }
 
             // Remove marker button (only for stale/expired markers)
