@@ -59,11 +59,13 @@ which **erases the app's identity and messages**.
 
 ## Tests
 
-On 0.6.0 the unit tests pass and 20 of the 21 checks of the virtual phone run passed: group
-messages, teams (including an admin's settings being sent on accepting a member), this phone as
-the offline message holder, and Rooms against a real RRC hub. The Rooms check fails at its last
-part: **the app does not always reconnect to a hub that has restarted**, and in one run had not
-after 10 minutes.
+On 0.8.0 the unit and style checks pass, and a virtual phone run passed all 22 checks. Other runs
+of the same code each failed a check that passed on a rerun. One of those is not explained: a
+message to a three-person group reached both people but showed as delivered to neither.
+
+A room hub should announce no more than about once an hour
+(`announce_period_s = 5400.0` in `rrcd.toml`), or relays can lose track of it after a restart.
+See [Rooms](docs/COLUMBA_TEAMS.md).
 An ordinary server relay (LXMF 1.3.2) was tested with the app's libraries, outside the app,
 with its stamp cost set to 16.
 
