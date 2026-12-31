@@ -68,6 +68,14 @@ Version: ______  Phone and Android version: ______  Radio: ______  Date: ______
 - [ ] With internet off, do the two radios hear each other? ______
 - [ ] A team PIN set earlier is still asked for after **Send my settings to everyone**
 
+## Single packets, delivery details and large files
+- [ ] Over radio only: a short text arrives and shows delivered
+- [ ] Over radio only: a short text to someone switched off reaches them later through the message holder
+- [ ] Both ways with a phone still on 0.6.0
+- [ ] (i) shows a last delivery time and a sensible hop count for each member
+- [ ] A photo sent over radio arrives, and is small
+- [ ] A large file over radio asks first; "Don't send" sends nothing
+
 ## Group locations
 - [ ] Pin icon appears in the group chat
 - [ ] Share my location, others see you on the group map

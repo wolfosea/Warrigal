@@ -88,10 +88,15 @@ import network.columba.app.ui.model.loadImageData
 import network.columba.app.ui.model.parseAudioAttachment
 import network.columba.app.ui.model.parseReactionsJson
 import network.columba.app.util.ImageUtils
+import network.columba.app.ui.model.ImageCompressionPreset
+import android.text.format.DateUtils
 import org.json.JSONObject
 
 /** Pictures go to every member separately, so keep them small. */
 private const val GROUP_IMAGE_BYTES = 128 * 1024L
+
+/** A send held back until the sender agrees to put a large file on the radio. */
+private class LoRaWarning(val size: Int, val sure: Int, val maybe: Int, val send: () -> Unit)
 private val REACTIONS = listOf("👍", "❤️", "😂", "😮", "😢", "🙏")
 
 private fun senderOf(message: Message, myHash: String): String =
@@ -186,7 +191,10 @@ fun GroupChatScreen(groupId: String, name: String, onBack: () -> Unit, onShowLoc
                                     TextButton(onClick = { viewModel.followRelay(groupId) }) { Text("Use it") }
                                 }
                             }
-                            Composer { text, attachment -> viewModel.send(groupId, text, attachment) }
+                            Composer(
+                                loraMembers = { viewModel.loraMembers(groupId) },
+                                onSend = { text, attachment -> viewModel.send(groupId, text, attachment) },
+                            )
                         }
                     null -> Unit
                     else -> Text("You are no longer in this group.", Modifier.padding(16.dp))
@@ -212,10 +220,13 @@ fun GroupChatScreen(groupId: String, name: String, onBack: () -> Unit, onShowLoc
             onDismiss = { selected = null },
         )
     }
+    val hops by viewModel.hops.collectAsStateWithLifecycle()
     if (showInfo) {
+        LaunchedEffect(state.members) { viewModel.loadHops(state.members.map { it.memberHash }) }
         GroupInfoDialog(
             state = state,
             contacts = contacts,
+            hops = hops,
             onAdd = { viewModel.addMember(groupId, it) },
             onRemove = { viewModel.removeMember(groupId, it) },
             onCustomise = { newName, icon -> viewModel.customise(groupId, newName, icon) },
@@ -332,7 +343,10 @@ private fun displayName(context: Context, uri: Uri): String =
 
 @Composable
 @Suppress("LongMethod")
-private fun Composer(onSend: (String, GroupAttachment?) -> Unit) {
+private fun Composer(
+    loraMembers: suspend () -> Pair<Int, Int>,
+    onSend: (String, GroupAttachment?) -> Unit,
+) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var text by remember { mutableStateOf("") }
@@ -340,6 +354,20 @@ private fun Composer(onSend: (String, GroupAttachment?) -> Unit) {
     var problem by remember { mutableStateOf<String?>(null) }
     val recorder = remember { VoiceMessageRecorder(context, scope) }
     DisposableEffect(Unit) { onDispose { recorder.close() } }
+    var warning by remember { mutableStateOf<LoRaWarning?>(null) }
+
+    /** Sends at once, unless a large file would go over LoRa. */
+    fun sendAttachment(message: String, attachment: GroupAttachment) {
+        scope.launch {
+            val (sure, maybe) =
+                if (attachment.data.size > GroupAirtime.LARGE_OVER_LORA) loraMembers() else 0 to 0
+            if (sure + maybe == 0) {
+                onSend(message, attachment)
+            } else {
+                warning = LoRaWarning(attachment.data.size, sure, maybe) { onSend(message, attachment) }
+            }
+        }
+    }
 
     fun startRecording() {
         runCatching { recorder.start() }
@@ -352,7 +380,7 @@ private fun Composer(onSend: (String, GroupAttachment?) -> Unit) {
         val result = runCatching { recorder.stop() }.getOrNull() ?: return
         scope.launch {
             val bytes = withContext(Dispatchers.IO) { result.file.readBytes() }
-            onSend("", GroupAttachment(GroupAttachment.AUDIO, LxmfFields.AM_OPUS_OGG.toString(), bytes))
+            sendAttachment("", GroupAttachment(GroupAttachment.AUDIO, LxmfFields.AM_OPUS_OGG.toString(), bytes))
         }
     }
 
@@ -364,12 +392,20 @@ private fun Composer(onSend: (String, GroupAttachment?) -> Unit) {
         rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
             if (uri != null) {
                 scope.launch {
+                    // Smaller again when anyone would get it over the radio.
+                    val (sure, maybe) = loraMembers()
                     val image =
-                        withContext(Dispatchers.IO) { ImageUtils.compressImage(context, uri, GROUP_IMAGE_BYTES.toInt()) }
+                        withContext(Dispatchers.IO) {
+                            if (sure + maybe > 0) {
+                                ImageUtils.compressImageWithPreset(context, uri, ImageCompressionPreset.LOW)?.compressedImage
+                            } else {
+                                ImageUtils.compressImage(context, uri, GROUP_IMAGE_BYTES.toInt())
+                            }
+                        }
                     if (image == null) {
                         problem = "Could not read that picture"
                     } else {
-                        onSend(text, GroupAttachment(GroupAttachment.IMAGE, image.format, image.data))
+                        sendAttachment(text, GroupAttachment(GroupAttachment.IMAGE, image.format, image.data))
                         text = ""
                     }
                 }
@@ -398,7 +434,7 @@ private fun Composer(onSend: (String, GroupAttachment?) -> Unit) {
                     if (picked == null) {
                         problem = "Files up to 1 MB only"
                     } else {
-                        onSend(text, GroupAttachment(GroupAttachment.FILE, picked.first, picked.second))
+                        sendAttachment(text, GroupAttachment(GroupAttachment.FILE, picked.first, picked.second))
                         text = ""
                     }
                 }
@@ -439,6 +475,33 @@ private fun Composer(onSend: (String, GroupAttachment?) -> Unit) {
         }
     }
     problem?.let { ErrorDialog(it) { problem = null } }
+    warning?.let { held ->
+        AlertDialog(
+            onDismissRequest = { warning = null },
+            title = { Text("Large file over LoRa") },
+            text = {
+                val who =
+                    if (held.sure > 0) {
+                        "${held.sure + held.maybe} people may get it over LoRa"
+                    } else {
+                        "It may cross LoRa to ${held.maybe} people"
+                    }
+                Text(
+                    "This is ${held.size / 1024} KB. $who, each with their own copy. " +
+                        "It can take many minutes and block other messages on the radio.",
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        warning = null
+                        held.send()
+                    },
+                ) { Text("Send anyway") }
+            },
+            dismissButton = { TextButton(onClick = { warning = null }) { Text("Don't send") } },
+        )
+    }
 }
 
 @Composable
@@ -499,6 +562,7 @@ private fun statusLabel(status: String): String =
 private fun GroupInfoDialog(
     state: GroupChatState,
     contacts: List<EnrichedContact>,
+    hops: Map<String, Int?>,
     onAdd: (EnrichedContact) -> Unit,
     onRemove: (String) -> Unit,
     onCustomise: (String, GroupWire.Icon?) -> Unit,
@@ -583,7 +647,16 @@ private fun GroupInfoDialog(
                                     "invited".takeIf { !member.joined },
                                 )
                             val suffix = if (tags.isEmpty()) "" else " (${tags.joinToString()})"
-                            Text(member.name + suffix, Modifier.weight(1f).padding(vertical = 8.dp))
+                            Column(Modifier.weight(1f).padding(vertical = 8.dp)) {
+                                Text(member.name + suffix)
+                                if (member.memberHash != state.myHash) {
+                                    Text(
+                                        memberLink(state.lastDelivered[member.memberHash], member.memberHash, hops),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
+                            }
                             if (state.isAdmin && active && member.memberHash != state.myHash) {
                                 TextButton(onClick = { onRemove(member.memberHash) }) { Text("Remove") }
                             }
@@ -606,6 +679,16 @@ private fun GroupInfoDialog(
             }
         },
     )
+}
+
+/** "Last delivery 5 minutes ago · 2 hops". */
+private fun memberLink(deliveredAt: Long?, memberHash: String, hops: Map<String, Int?>): String {
+    val delivered =
+        deliveredAt?.let {
+            "Last delivery " + DateUtils.getRelativeTimeSpanString(it, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS)
+        } ?: "No delivery recorded"
+    val distance = if (memberHash in hops) GroupAirtime.hopText(hops[memberHash]) else "checking hops"
+    return "$delivered · $distance"
 }
 
 @Composable

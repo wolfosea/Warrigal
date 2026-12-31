@@ -25,6 +25,7 @@ import network.columba.app.data.db.dao.PeerIconDao
 import network.columba.app.data.db.entity.PeerIconEntity
 import network.columba.app.data.groups.GroupCatchupEntity
 import network.columba.app.data.groups.GroupDeliveryEntity
+import network.columba.app.data.groups.GroupMemberDeliveryEntity
 import network.columba.app.data.groups.GroupRosterEntity
 import network.columba.app.data.groups.GroupEntity
 import network.columba.app.data.groups.GroupMemberEntity
@@ -32,6 +33,9 @@ import network.columba.app.data.groups.GroupOutboxEntity
 import network.columba.app.data.groups.GroupRules
 import network.columba.app.data.groups.GroupWire
 import network.columba.app.data.groups.GroupsDatabase
+import network.columba.app.BuildConfig
+import network.columba.app.repository.InterfaceRepository
+import network.columba.app.rns.api.model.InterfaceConfig
 import network.columba.app.data.repository.ContactRepository
 import network.columba.app.data.repository.ConversationRepository
 import network.columba.app.data.repository.IdentityRepository
@@ -39,7 +43,6 @@ import network.columba.app.data.repository.Message
 import network.columba.app.domain.util.HexCodec
 import network.columba.app.rns.api.RnsCore
 import network.columba.app.rns.api.RnsLxmf
-import network.columba.app.rns.api.model.DeliveryMethod
 import network.columba.app.rns.api.model.DeliveryStatus
 import network.columba.app.rns.api.model.DeliveryStatusUpdate
 import network.columba.app.rns.api.model.IconAppearance
@@ -84,6 +87,7 @@ class GroupService
         private val identities: IdentityRepository,
         private val peerIcons: PeerIconDao,
         private val relayNodes: PropagationNodeManager,
+        private val interfaces: InterfaceRepository,
     ) {
         private val dao by lazy { GroupsDatabase.get(context).dao() }
         private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -561,6 +565,7 @@ class GroupService
             attachment: GroupAttachment?,
         ) {
             val now = System.currentTimeMillis()
+            val isText = runCatching { GroupWire.parse(envelope)?.kind == GroupWire.Kind.MESSAGE }.getOrDefault(false)
             val result =
                 runCatching {
                     val source = rnsLxmf.getLxmfIdentity().getOrThrow()
@@ -573,17 +578,25 @@ class GroupService
                     if (attachment?.kind == GroupAttachment.AUDIO) {
                         fields[LxmfFields.FIELD_AUDIO] = listOf(attachment.meta.toInt(), attachment.data)
                     }
+                    val icon = me().icon
+                    val method =
+                        GroupAirtime.methodFor(
+                            isText = isText,
+                            hasAttachment = attachment != null,
+                            size = GroupAirtime.contentSize(content, envelope, GroupWire.TYPE_GROUP, icon),
+                            packetsAreRetried = !BuildConfig.FLAVOR.contains("kotlinBackend", ignoreCase = true),
+                        )
                     rnsLxmf.sendLxmfMessageWithMethod(
                         destinationHash = HexCodec.decodeStrict(delivery.memberHash),
                         content = content,
                         sourceIdentity = source,
-                        deliveryMethod = DeliveryMethod.DIRECT,
+                        deliveryMethod = method,
                         tryPropagationOnFail = true,
                         imageData = attachment?.data.takeIf { attachment?.kind == GroupAttachment.IMAGE },
                         imageFormat = attachment?.meta.takeIf { attachment?.kind == GroupAttachment.IMAGE },
                         fileAttachments =
                             attachment?.takeIf { it.kind == GroupAttachment.FILE }?.let { listOf(it.meta to it.data) },
-                        iconAppearance = me().icon,
+                        iconAppearance = icon,
                         extraFields = fields,
                     ).getOrThrow()
                 }
@@ -591,8 +604,45 @@ class GroupService
             val status =
                 if (result.isFailure) GroupRules.FAILED else earlyStatus.remove(hash) ?: GroupRules.PENDING
             result.exceptionOrNull()?.let { Log.w(TAG, "Could not send a group copy", it) }
-            dao.putDelivery(delivery.copy(lxmfHash = hash, status = status, lastAttempt = now))
+            val sent = delivery.copy(lxmfHash = hash, status = status, lastAttempt = now)
+            dao.putDelivery(sent)
+            noteDelivered(sent)
         }
+
+        /** Only a confirmation from the member's own phone counts, not the message holder. */
+        private suspend fun noteDelivered(delivery: GroupDeliveryEntity) {
+            if (delivery.status != GroupRules.DELIVERED) return
+            val groupId = dao.outbox(delivery.messageId, delivery.identityHash)?.groupId ?: return
+            dao.putMemberDelivery(
+                GroupMemberDeliveryEntity(groupId, delivery.identityHash, delivery.memberHash, System.currentTimeMillis()),
+            )
+        }
+
+        /** Hops to each member, null where the network has no route. */
+        suspend fun hopsTo(memberHashes: List<String>): Map<String, Int?> =
+            withContext(Dispatchers.IO) {
+                memberHashes.associateWith { hash ->
+                    runCatching { GroupAirtime.knownHops(rnsCore.getHopCount(HexCodec.decodeStrict(hash))) }.getOrNull()
+                }
+            }
+
+        /** How many members a send would reach over LoRa, for certain and possibly. */
+        suspend fun loraMembers(groupId: String): Pair<Int, Int> =
+            withContext(Dispatchers.IO) {
+                val me = me()
+                val radios =
+                    interfaces.enabledInterfaces.first().filterIsInstance<InterfaceConfig.RNode>().map { it.name }
+                val routes =
+                    dao.members(groupId, me.identityHash)
+                        .filter { it.memberHash != me.destinationHash }
+                        .map {
+                            val destination = HexCodec.decodeStrict(it.memberHash)
+                            val nextHop = runCatching { rnsCore.getNextHopInterfaceName(destination) }.getOrNull()
+                            val hops = runCatching { rnsCore.getHopCount(destination) }.getOrNull()
+                            GroupAirtime.loraFor(nextHop, hops, radios)
+                        }
+                routes.count { it == GroupAirtime.LoRa.YES } to routes.count { it == GroupAirtime.LoRa.POSSIBLE }
+            }
 
         /** Location updates go straight to each member, so their keys must be known first. */
         suspend fun prepareMembers(memberHashes: List<String>) =
@@ -622,6 +672,7 @@ class GroupService
                 return
             }
             dao.putDelivery(delivery.copy(status = status))
+            noteDelivered(delivery.copy(status = status))
             refreshStatus(delivery.messageId, delivery.identityHash)
         }
 

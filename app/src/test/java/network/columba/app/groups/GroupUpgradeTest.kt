@@ -5,7 +5,9 @@ import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import network.columba.app.data.groups.GroupMemberDeliveryEntity
 import network.columba.app.data.groups.GroupWire
 import network.columba.app.data.groups.GroupsDatabase
 import org.json.JSONObject
@@ -70,6 +72,8 @@ class GroupUpgradeTest {
             assertEquals(false, upgraded.dao().group("g2", "me")?.needsBroadcast)
             assertEquals("Dad", upgraded.dao().members("g1", "me").single().name)
             assertNull(upgraded.dao().roster("g1", "me"))
+            upgraded.dao().putMemberDelivery(GroupMemberDeliveryEntity("g1", "me", "mum", 5))
+            assertEquals(5L, upgraded.dao().observeMemberDeliveries("g1", "me").first().single().deliveredAt)
             upgraded.close()
         }
 

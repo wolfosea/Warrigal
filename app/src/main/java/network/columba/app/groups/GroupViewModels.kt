@@ -35,6 +35,8 @@ import javax.inject.Inject
 data class GroupChatState(
     val group: GroupEntity? = null,
     val members: List<GroupMemberEntity> = emptyList(),
+    /** When each member last confirmed receiving something from this phone. */
+    val lastDelivered: Map<String, Long> = emptyMap(),
     val messages: List<Message> = emptyList(),
     val deliveries: Map<String, List<GroupDeliveryEntity>> = emptyMap(),
     val icons: Map<String, PeerIconEntity> = emptyMap(),
@@ -113,7 +115,19 @@ class GroupsViewModel
                     val sharing = state.members.count { it.memberHash != state.myHash && it.memberHash in seen }
                     state.copy(showLocations = on || sharing > 0, sharingCount = sharing)
                 }.combine(peerIcons.observeIcon(groupId)) { state, icon -> state.copy(groupIcon = icon) }
+                    .combine(dao.observeMemberDeliveries(groupId, id)) { state, times ->
+                        state.copy(lastDelivered = times.associate { it.memberHash to it.deliveredAt })
+                    }
             }
+
+        val hops = MutableStateFlow<Map<String, Int?>>(emptyMap())
+
+        fun loadHops(members: List<String>) {
+            viewModelScope.launch { hops.value = service.hopsTo(members) }
+        }
+
+        suspend fun loraMembers(groupId: String): Pair<Int, Int> =
+            runCatching { service.loraMembers(groupId) }.getOrDefault(0 to 0)
 
         /** Silences notifications for the group on screen and clears its unread count. */
         fun opened(groupId: String, newest: String?) {

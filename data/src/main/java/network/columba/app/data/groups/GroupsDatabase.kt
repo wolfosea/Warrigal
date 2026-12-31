@@ -55,6 +55,15 @@ data class GroupDeliveryEntity(
     val lastAttempt: Long,
 )
 
+/** When a member's phone last confirmed it received something from this one. */
+@Entity(tableName = "group_member_delivery", primaryKeys = ["groupId", "identityHash", "memberHash"])
+data class GroupMemberDeliveryEntity(
+    val groupId: String,
+    val identityHash: String,
+    val memberHash: String,
+    val deliveredAt: Long,
+)
+
 /** What is needed to send an outgoing group message again. */
 @Entity(tableName = "group_outbox", primaryKeys = ["messageId", "identityHash"])
 data class GroupOutboxEntity(
@@ -179,6 +188,12 @@ interface GroupDao {
     suspend fun failedFor(memberHash: String): List<GroupDeliveryEntity>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun putMemberDelivery(delivery: GroupMemberDeliveryEntity)
+
+    @Query("SELECT * FROM group_member_delivery WHERE groupId = :groupId AND identityHash = :identityHash")
+    fun observeMemberDeliveries(groupId: String, identityHash: String): Flow<List<GroupMemberDeliveryEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun putOutbox(item: GroupOutboxEntity)
 
     @Query("SELECT * FROM group_outbox WHERE messageId = :messageId AND identityHash = :identityHash")
@@ -254,8 +269,9 @@ interface GroupDao {
         TeamInboxEntity::class,
         GroupRosterEntity::class,
         GroupCatchupEntity::class,
+        GroupMemberDeliveryEntity::class,
     ],
-    version = 4,
+    version = 5,
     exportSchema = false,
 )
 abstract class GroupsDatabase : RoomDatabase() {
@@ -301,8 +317,19 @@ abstract class GroupsDatabase : RoomDatabase() {
                 }
             }
 
+        private val ADD_MEMBER_DELIVERY =
+            object : Migration(4, 5) {
+                override fun migrate(db: SupportSQLiteDatabase) {
+                    db.execSQL(
+                        "CREATE TABLE IF NOT EXISTS `group_member_delivery` (`groupId` TEXT NOT NULL, " +
+                            "`identityHash` TEXT NOT NULL, `memberHash` TEXT NOT NULL, `deliveredAt` INTEGER NOT NULL, " +
+                            "PRIMARY KEY(`groupId`, `identityHash`, `memberHash`))",
+                    )
+                }
+            }
+
         /** Public so the upgrade can be tested against a real version 3 database. */
-        val MIGRATIONS = arrayOf(ADD_RELAY, ADD_MEMBER_STATE, ADD_SIGNED_ROSTERS)
+        val MIGRATIONS = arrayOf(ADD_RELAY, ADD_MEMBER_STATE, ADD_SIGNED_ROSTERS, ADD_MEMBER_DELIVERY)
 
         fun get(context: Context): GroupsDatabase =
             instance ?: synchronized(this) {
