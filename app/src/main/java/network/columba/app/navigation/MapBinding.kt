@@ -37,6 +37,7 @@ internal fun MapBinding(
     onPermissionCardDismissed: () -> Unit,
     // Set for a group's map, address to name: only these people are shown, under those names.
     groupMembers: Map<String, String>? = null,
+    onTestLink: ((destinationHash: String) -> Unit)? = null,
 ) {
     val mapState by mapViewModel.state.collectAsStateWithLifecycle()
     val contacts by mapViewModel.contacts.collectAsStateWithLifecycle()
@@ -104,6 +105,7 @@ internal fun MapBinding(
                 setMapStylePreference = mapViewModel::setMapStylePreference,
             ),
         onNavigateToConversation = onNavigateToConversation,
+        onTestLink = onTestLink,
         onNavigateToOfflineMaps = onNavigateToOfflineMaps,
         onNavigateToRNodeWizardWithParams = onNavigateToRNodeWizardWithParams,
         focusLatitude = focusLatitude,

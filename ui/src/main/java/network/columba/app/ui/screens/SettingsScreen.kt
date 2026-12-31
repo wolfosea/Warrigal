@@ -79,6 +79,7 @@ import network.columba.app.ui.screens.settings.cards.MapSourcesCard
 import network.columba.app.ui.screens.settings.cards.MessageDeliveryRetrievalCard
 import network.columba.app.ui.screens.settings.cards.NetworkCard
 import network.columba.app.ui.screens.settings.cards.NotificationSettingsCard
+import network.columba.app.ui.screens.settings.cards.NetworkToolsCard
 import network.columba.app.ui.screens.settings.cards.PrivacyCard
 import network.columba.app.ui.screens.settings.cards.RNodeFlasherCard
 import network.columba.app.ui.screens.settings.cards.ShareColumbaCard
@@ -208,6 +209,7 @@ fun SettingsScreen(
     onNavigateToFlasher: () -> Unit = {},
     onNavigateToPyxisUpdater: () -> Unit = {},
     onNavigateToApkSharing: () -> Unit = {},
+    onNavigateToNetworkTools: () -> Unit = {},
     onNavigateToBlockedUsers: () -> Unit = {},
     onNavigateToAnnounceFilter: () -> Unit = {},
 ) {
@@ -742,6 +744,8 @@ fun SettingsScreen(
                     batteryProfile = state.batteryProfile,
                     onBatteryProfileChange = { onSetBatteryProfile(it) },
                 )
+
+                NetworkToolsCard(onOpen = onNavigateToNetworkTools)
 
                 DataMigrationCard(
                     isExpanded = state.cardExpansionStates[SettingsCardId.DATA_MIGRATION.name] ?: false,

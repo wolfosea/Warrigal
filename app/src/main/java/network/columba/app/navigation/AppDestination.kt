@@ -99,6 +99,7 @@ enum class AppDestination(
     ),
     MIGRATION("migration"),
     APK_SHARING("apk_sharing"),
+    NETWORK_TOOLS("network_tools?target={target}", "network_tools?target=0123456789abcdef0123456789abcdef"),
     MY_IDENTITY("my_identity"),
     NETWORK_STATUS("network_status"),
     QR_SCANNER("qr_scanner"),

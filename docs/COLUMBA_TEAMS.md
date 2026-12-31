@@ -122,6 +122,19 @@ and collected by the recipient. The same applies to any public relay that uses t
 A phone holding messages works between Columba Teams phones. Apps on newer LXMF (some desktop and
 other apps) may have their messages rejected by it.
 
+## Network tools
+
+**Settings → Network tools**, or **Test link** on a person on the map.
+
+- **Heard on your network** lists who has announced themselves. **Neighbours only** shows those
+  one hop away. You can search, filter by the interface they were heard on, and add a contact.
+- **Test** shows the number of hops, the interface used and the round-trip time. It only times
+  addresses that take messages.
+- **Signal (RSSI and SNR)** shows only when the answer arrived by radio, and is for the last
+  hop into your phone's radio. Reticulum does not tell you the rest of the route.
+- **Send it over** tries one interface. It changes your route to that address until the address
+  is next announced.
+
 ## Rooms
 
 Public, club or family chat rooms on a hub, using RRC (Reticulum Relay Chat). The

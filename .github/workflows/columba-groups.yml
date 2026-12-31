@@ -33,7 +33,7 @@ jobs:
           chmod +x gradlew
           ./gradlew :app:testNoSentryPythonBackendDebugUnitTest \
             --tests 'network.columba.app.groups.*' --tests 'network.columba.app.profile.*' \
-            --tests 'network.columba.app.rooms.*' --tests 'network.columba.app.navigation.NavTabTest' --stacktrace
+            --tests 'network.columba.app.rooms.*' --tests 'network.columba.app.tools.*' --tests 'network.columba.app.navigation.NavTabTest' --stacktrace
       # With the four signing secrets set, updates install over the old app.
       # Without them a throwaway key is made for this build only, so the next
       # build needs the app uninstalled first.

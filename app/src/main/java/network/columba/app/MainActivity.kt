@@ -1665,6 +1665,7 @@ fun ColumbaNavigation(
                                 arguments = listOf(navArgument("groupId") { type = NavType.StringType }),
                             ) { backStackEntry ->
                                 network.columba.app.groups.GroupLocationsScreen(
+                                    onTestLink = { navController.navigate("network_tools?target=$it") },
                                     groupId = backStackEntry.arguments?.getString("groupId").orEmpty(),
                                     onBack = { navController.popBackStack() },
                                     onNavigateToConversation = { destinationHash ->
@@ -1761,6 +1762,7 @@ fun ColumbaNavigation(
                             appComposable(AppDestination.MAP) {
                                 DoubleBackToExitHandler(Screen.Map.route)
                                 MapBinding(
+                                    onTestLink = { navController.navigate("network_tools?target=$it") },
                                     mapViewModel = mapViewModel,
                                     onNavigateToConversation = { destinationHash ->
                                         // Navigate to messaging screen with the contact
@@ -1890,6 +1892,7 @@ fun ColumbaNavigation(
                                     )
 
                                 MapBinding(
+                                    onTestLink = { navController.navigate("network_tools?target=$it") },
                                     mapViewModel = mapViewModel,
                                     onNavigateToConversation = { destinationHash ->
                                         val encodedHash = Uri.encode(destinationHash)
@@ -2095,6 +2098,7 @@ fun ColumbaNavigation(
                                     onNavigateToApkSharing = {
                                         navController.navigate("apk_sharing")
                                     },
+                                    onNavigateToNetworkTools = { navController.navigate("network_tools") },
                                     onNavigateToAnnounces = { filterType ->
                                         val route =
                                             if (filterType != null) {
@@ -2972,6 +2976,16 @@ fun ColumbaNavigation(
                                             popUpTo(0) { inclusive = true }
                                         }
                                     },
+                                )
+                            }
+
+                            appComposable(
+                                AppDestination.NETWORK_TOOLS,
+                                arguments = listOf(navArgument("target") { defaultValue = "" }),
+                            ) { entry ->
+                                network.columba.app.tools.NetworkToolsScreen(
+                                    target = entry.arguments?.getString("target"),
+                                    onBack = { navController.popBackStack() },
                                 )
                             }
 

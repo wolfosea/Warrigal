@@ -229,6 +229,7 @@ fun MapScreen(
     state: MapUiState,
     actions: MapActions,
     onNavigateToConversation: (destinationHash: String) -> Unit = {},
+    onTestLink: ((destinationHash: String) -> Unit)? = null,
     onNavigateToOfflineMaps: () -> Unit = {},
     onNavigateToRNodeWizardWithParams: (
         frequency: Long?,
@@ -1681,6 +1682,13 @@ fun MapScreen(
                 selectedMarker = null
             },
             sheetState = contactLocationSheetState,
+            onTestLink =
+                onTestLink?.let { test ->
+                    {
+                        selectedMarker = null
+                        test(marker.destinationHash)
+                    }
+                },
         )
     }
 

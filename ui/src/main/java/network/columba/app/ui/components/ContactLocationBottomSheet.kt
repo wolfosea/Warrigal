@@ -70,6 +70,7 @@ fun ContactLocationBottomSheet(
     onSendMessage: () -> Unit,
     onRemoveMarker: () -> Unit = {},
     sheetState: SheetState,
+    onTestLink: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val distanceText = formatDistanceAndDirection(userLocation, marker.latitude, marker.longitude)
@@ -174,6 +175,11 @@ fun ContactLocationBottomSheet(
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(stringResource(R.string.contact_loc_message))
                 }
+            }
+
+            if (onTestLink != null) {
+                Spacer(modifier = Modifier.height(8.dp))
+                OutlinedButton(onClick = onTestLink, modifier = Modifier.fillMaxWidth()) { Text("Test link") }
             }
 
             // Remove marker button (only for stale/expired markers)

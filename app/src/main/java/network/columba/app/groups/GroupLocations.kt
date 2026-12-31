@@ -124,6 +124,7 @@ fun GroupLocationsScreen(
     onBack: () -> Unit,
     onNavigateToConversation: (String) -> Unit,
     onNavigateToOfflineMaps: () -> Unit,
+    onTestLink: (destinationHash: String) -> Unit,
 ) {
     val viewModel: GroupLocationsViewModel = hiltViewModel()
     // Its own map model, so filtering and camera moves leave the main map alone.
@@ -189,6 +190,7 @@ fun GroupLocationsScreen(
                     mapViewModel = mapViewModel,
                     onNavigateToConversation = onNavigateToConversation,
                     onNavigateToOfflineMaps = onNavigateToOfflineMaps,
+                    onTestLink = onTestLink,
                     onNavigateToRNodeWizardWithParams = { _, _, _, _ -> },
                     permissionSheetDismissed = sheetDismissed,
                     onPermissionSheetDismissed = { sheetDismissed = true },
