@@ -22,6 +22,7 @@ import network.columba.app.data.groups.TeamConfig
 import network.columba.app.data.groups.TeamControl
 import network.columba.app.data.groups.TeamMemberEntity
 import network.columba.app.domain.util.HexCodec
+import network.columba.app.domain.util.attempt
 import network.columba.app.groups.GroupService
 import network.columba.app.repository.InterfaceRepository
 import network.columba.app.repository.SettingsRepository
@@ -71,12 +72,12 @@ class TeamManager
                 interfaces.allInterfaceEntities
                     .map { all -> all.filter { it.type == "RNode" }.map { it.id } }
                     .distinctUntilChanged()
-                    .collect { runCatching { matchNewRadios() }.onFailure { Log.w(TAG, "Could not set up the radio", it) } }
+                    .collect { attempt { matchNewRadios() }.onFailure { Log.w(TAG, "Could not set up the radio", it) } }
             }
             scope.launch {
                 dao.observeTeamInbox().collect { items ->
                     items.forEach { item ->
-                        runCatching { apply(item.body) }.onFailure { Log.w(TAG, "Could not apply team settings", it) }
+                        attempt { apply(item.body) }.onFailure { Log.w(TAG, "Could not apply team settings", it) }
                         dao.clearTeamInbox(item.sequence)
                     }
                 }
@@ -110,7 +111,7 @@ class TeamManager
                 val current = dao.profile() ?: return@withContext true
                 if (current.exitPinHash != null && TeamConfig.pinHash(pin) != current.exitPinHash) return@withContext false
                 current.adminHash?.let {
-                    runCatching { send(it, JSONObject().put("k", "leave").toString(), "[Left the team]") }
+                    attempt { send(it, JSONObject().put("k", "leave").toString(), "[Left the team]") }
                 }
                 dao.putProfile(ProfileEntity(mode = INDIVIDUAL))
                 dao.clearTeamInbox(Long.MAX_VALUE)
@@ -224,7 +225,7 @@ class TeamManager
             val current = dao.profile() ?: return
             val admin = current.adminHash ?: return
             if (current.mode != MEMBER) return
-            val request = runCatching { JSONObject(body) }.getOrNull() ?: return
+            val request = attempt { JSONObject(body) }.getOrNull() ?: return
             when (request.optString("k")) {
                 // Only answers, so it does not move lastSequence: changes still on their way must count.
                 "ask" -> {
@@ -266,7 +267,7 @@ class TeamManager
             if (control.sequence <= current.lastSequence) return
             dao.putProfile(current.copy(lastSequence = control.sequence))
             val failure =
-                runCatching {
+                attempt {
                     TeamControl.settingsProblem(control.settings)?.let { throw IllegalArgumentException(it) }
                     val before = interfaces.allInterfaceEntities.first()
                     val plan = TeamControl.plan(before.map { it.toIface() }, control.ops)
@@ -286,7 +287,7 @@ class TeamManager
                     if (restartForSettings || !plan.isEmpty) {
                         interfaceConfig.applyInterfaceChanges().onFailure {
                             restore(before, plan, addedIds)
-                            throw IllegalStateException("The new interfaces would not start, so the old ones were put back")
+                            error("The new interfaces would not start, so the old ones were put back")
                         }
                     }
                 }.exceptionOrNull()

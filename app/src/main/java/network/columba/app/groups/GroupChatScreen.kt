@@ -2,6 +2,7 @@
 
 package network.columba.app.groups
 
+import network.columba.app.domain.util.attempt
 import network.columba.app.ui.components.IconPickerDialog
 import network.columba.app.data.groups.GroupWire
 import android.Manifest
@@ -24,7 +25,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
@@ -41,7 +41,6 @@ import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Stop
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -82,6 +81,7 @@ import network.columba.app.data.repository.Message
 import network.columba.app.rns.api.util.LxmfFields
 import network.columba.app.rns.host.groups.GroupInbound
 import network.columba.app.ui.components.ProfileIcon
+import network.columba.app.ui.components.ScrollableAlertDialog
 import network.columba.app.ui.model.loadFileAttachmentData
 import network.columba.app.ui.model.loadFileAttachmentMetadata
 import network.columba.app.ui.model.loadImageData
@@ -103,7 +103,7 @@ private fun senderOf(message: Message, myHash: String): String =
     if (message.isFromMe) {
         myHash
     } else {
-        message.fieldsJson?.let { runCatching { JSONObject(it).optString(GroupInbound.SENDER_KEY) }.getOrNull() }.orEmpty()
+        message.fieldsJson?.let { attempt { JSONObject(it).optString(GroupInbound.SENDER_KEY) }.getOrNull() }.orEmpty()
     }
 
 @Composable
@@ -162,7 +162,7 @@ fun GroupChatScreen(groupId: String, name: String, onBack: () -> Unit, onShowLoc
             }
         },
         bottomBar = {
-            Box(Modifier.navigationBarsPadding().imePadding()) {
+            Box(Modifier.navigationBarsPadding()) {
                 when (state.group?.state) {
                     GroupRules.STATE_INVITED ->
                         Row(
@@ -370,14 +370,14 @@ private fun Composer(
     }
 
     fun startRecording() {
-        runCatching { recorder.start() }
+        attempt { recorder.start() }
             .onSuccess { recording = true }
             .onFailure { problem = "Could not start recording" }
     }
 
     fun finishRecording() {
         recording = false
-        val result = runCatching { recorder.stop() }.getOrNull() ?: return
+        val result = attempt { recorder.stop() }.getOrNull() ?: return
         scope.launch {
             val bytes = withContext(Dispatchers.IO) { result.file.readBytes() }
             sendAttachment("", GroupAttachment(GroupAttachment.AUDIO, LxmfFields.AM_OPUS_OGG.toString(), bytes))
@@ -476,7 +476,7 @@ private fun Composer(
     }
     problem?.let { ErrorDialog(it) { problem = null } }
     warning?.let { held ->
-        AlertDialog(
+        ScrollableAlertDialog(
             onDismissRequest = { warning = null },
             title = { Text("Large file over LoRa") },
             text = {
@@ -513,7 +513,7 @@ private fun MessageActions(
     onDismiss: () -> Unit,
 ) {
     val deliveries = state.deliveries[message.id].orEmpty()
-    AlertDialog(
+    ScrollableAlertDialog(
         onDismissRequest = onDismiss,
         confirmButton = { TextButton(onClick = onDismiss) { Text("Close") } },
         dismissButton = {
@@ -619,7 +619,7 @@ private fun GroupInfoDialog(
             onDismiss = { pickingIcon = false },
         )
     }
-    AlertDialog(
+    ScrollableAlertDialog(
         onDismissRequest = onDismiss,
         confirmButton = { TextButton(onClick = onDismiss) { Text("Close") } },
         dismissButton = { if (active) TextButton(onClick = onLeave) { Text("Leave group") } },
@@ -698,7 +698,7 @@ private fun RenameGroupDialog(
     onSave: (String) -> Unit,
 ) {
     var name by remember { mutableStateOf(current) }
-    AlertDialog(
+    ScrollableAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("Rename group") },
         text = {

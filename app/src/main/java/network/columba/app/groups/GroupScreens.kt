@@ -13,7 +13,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -34,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import network.columba.app.data.groups.GroupRelay
 import network.columba.app.data.groups.GroupWire
 import network.columba.app.data.model.EnrichedContact
+import network.columba.app.ui.components.ScrollableAlertDialog
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -49,7 +49,7 @@ fun BackTopBar(title: String, onBack: () -> Unit, actions: @Composable () -> Uni
 
 @Composable
 fun ErrorDialog(message: String, onDismiss: () -> Unit) {
-    AlertDialog(
+    ScrollableAlertDialog(
         onDismissRequest = onDismiss,
         confirmButton = { TextButton(onClick = onDismiss) { Text("OK") } },
         text = { Text(message) },
@@ -76,7 +76,7 @@ fun NewGroupDialog(
         )
         return
     }
-    AlertDialog(
+    ScrollableAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("New group") },
         text = {

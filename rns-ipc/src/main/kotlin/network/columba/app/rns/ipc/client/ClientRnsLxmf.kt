@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.withContext
+import network.columba.app.domain.util.attempt
 import network.columba.app.rns.api.RnsError
 import network.columba.app.rns.api.RnsException
 import network.columba.app.rns.api.RnsLxmf
@@ -24,6 +25,7 @@ import network.columba.app.rns.api.model.MessageReceipt
 import network.columba.app.rns.api.model.PropagationState
 import network.columba.app.rns.api.model.ReceivedMessage
 import network.columba.app.rns.api.model.TransferProgressUpdate
+import network.columba.app.rns.api.util.toHex
 import network.columba.app.rns.ipc.AttachmentBlob
 import network.columba.app.rns.ipc.BundleKeys
 import network.columba.app.rns.ipc.FieldsBlob
@@ -203,21 +205,21 @@ internal class ClientRnsLxmf(
         Unit
     }
 
-    override suspend fun setRelayHosting(enabled: Boolean): Result<String?> = runCatching {
+    override suspend fun setRelayHosting(enabled: Boolean): Result<String?> = attempt {
         awaitNullableString { cb -> remote.setRelayHosting(enabled, cb) }
     }
 
-    override suspend fun hubLink(request: String): Result<String> = runCatching {
+    override suspend fun hubLink(request: String): Result<String> = attempt {
         awaitNullableString { cb -> remote.hubLink(request, cb) } ?: error("No answer from the network service")
     }
 
-    override suspend fun signAsSelf(data: ByteArray): Result<ByteArray> = runCatching {
-        val hex = data.joinToString("") { "%02x".format(it) }
+    override suspend fun signAsSelf(data: ByteArray): Result<ByteArray> = attempt {
+        val hex = data.toHex()
         val signed = awaitNullableString { cb -> remote.signAsSelf(hex, cb) } ?: error("No answer from the network service")
         signed.chunked(2).map { it.toInt(16).toByte() }.toByteArray()
     }
 
-    override suspend fun isRelayReachable(destHash: ByteArray): Result<Boolean> = runCatching {
+    override suspend fun isRelayReachable(destHash: ByteArray): Result<Boolean> = attempt {
         awaitNullableString { cb -> remote.isRelayReachable(destHash, cb) } == "true"
     }
 

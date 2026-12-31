@@ -17,6 +17,7 @@ import network.columba.app.data.repository.ConversationRepository
 import network.columba.app.data.repository.Message
 import network.columba.app.domain.model.SignatureStatus
 import network.columba.app.domain.util.HexCodec
+import network.columba.app.domain.util.attempt
 import network.columba.app.rns.api.model.ReceivedMessage
 import network.columba.app.rns.host.persistence.LxmfSignatureVerifier
 import org.json.JSONArray
@@ -76,7 +77,7 @@ class GroupInbound(
 
     /** Someone is still on the format before 0.5.0. Say so, at most once a day. */
     private suspend fun needsUpdate(incoming: Incoming, data: String): Result {
-        val id = runCatching { JSONObject(data).getString("g") }.getOrNull() ?: return Result.Consumed
+        val id = attempt { JSONObject(data).getString("g") }.getOrNull() ?: return Result.Consumed
         val dao = groups.dao()
         val group = dao.group(id, incoming.identityHash)
         val member = dao.members(id, incoming.identityHash).firstOrNull { it.memberHash == incoming.sender }
@@ -413,7 +414,7 @@ class GroupInbound(
     }
 
     private suspend fun team(incoming: Incoming, data: String): Result {
-        val body = runCatching { JSONObject(data) }.getOrNull() ?: return Result.Consumed
+        val body = attempt { JSONObject(data) }.getOrNull() ?: return Result.Consumed
         val dao = groups.dao()
         val profile = dao.profile() ?: return Result.Consumed
         val key = incoming.message.publicKey?.let { HexCodec.encode(it) }.orEmpty()

@@ -5,6 +5,7 @@ import android.net.ConnectivityManager
 import android.net.Network
 import android.util.Log
 import kotlin.coroutines.cancellation.CancellationException
+import network.columba.app.domain.util.attempt
 import network.columba.app.service.PropagationNodeManager
 import network.columba.app.data.model.EnrichedContact
 import network.columba.app.data.groups.GroupRelay
@@ -120,7 +121,7 @@ class GroupService
             keepRunning("relay") { watchRelay() }
             keepRunning("catch up") { watchCatchups() }
             scope.launch { restoreMemberKeys() }
-            runCatching { watchNetwork() }.onFailure { Log.w(TAG, "Could not watch the network", it) }
+            attempt { watchNetwork() }.onFailure { Log.w(TAG, "Could not watch the network", it) }
         }
 
         /** A new network breaks open links. */
@@ -135,7 +136,7 @@ class GroupService
         private fun keepRunning(label: String, block: suspend () -> Unit) {
             scope.launch {
                 while (true) {
-                    runCatching { block() }.onFailure { Log.w(TAG, "Group $label watcher stopped", it) }
+                    attempt { block() }.onFailure { Log.w(TAG, "Group $label watcher stopped", it) }
                     delay(RESTART_DELAY_MS)
                 }
             }
@@ -241,7 +242,7 @@ class GroupService
                 }.map { it.copy(revision = 0, needsBroadcast = false) }
             }.distinctUntilChanged().collectLatest { groups ->
                 while (true) {
-                    val result = runCatching { relayTick(groups) }
+                    val result = attempt { relayTick(groups) }
                     result.exceptionOrNull()?.let {
                         if (it is CancellationException) throw it
                         Log.w(TAG, "Could not update the relay", it)
@@ -535,7 +536,7 @@ class GroupService
             if (stored.startsWith("{")) {
                 GroupWire.fromLegacy(stored)?.encode()
             } else {
-                runCatching { Base64.getDecoder().decode(stored) }.getOrNull()
+                attempt { Base64.getDecoder().decode(stored) }.getOrNull()
             }
 
         private suspend fun fanOut(
@@ -584,10 +585,10 @@ class GroupService
             attachment: GroupAttachment?,
         ) {
             val now = System.currentTimeMillis()
-            val isText = runCatching { GroupWire.parse(envelope)?.kind == GroupWire.Kind.MESSAGE }.getOrDefault(false)
+            val isText = attempt { GroupWire.parse(envelope)?.kind == GroupWire.Kind.MESSAGE }.getOrDefault(false)
             var overLink = false
             val result =
-                runCatching {
+                attempt {
                     val source = rnsLxmf.getLxmfIdentity().getOrThrow()
                     introduce(delivery.memberHash)
                     val fields =
@@ -647,7 +648,7 @@ class GroupService
         suspend fun hopsTo(memberHashes: List<String>): Map<String, Int?> =
             withContext(Dispatchers.IO) {
                 memberHashes.associateWith { hash ->
-                    runCatching { GroupAirtime.knownHops(rnsCore.getHopCount(HexCodec.decodeStrict(hash))) }.getOrNull()
+                    attempt { GroupAirtime.knownHops(rnsCore.getHopCount(HexCodec.decodeStrict(hash))) }.getOrNull()
                 }
             }
 
@@ -662,8 +663,8 @@ class GroupService
                         .filter { it.memberHash != me.destinationHash }
                         .map {
                             val destination = HexCodec.decodeStrict(it.memberHash)
-                            val nextHop = runCatching { rnsCore.getNextHopInterfaceName(destination) }.getOrNull()
-                            val hops = runCatching { rnsCore.getHopCount(destination) }.getOrNull()
+                            val nextHop = attempt { rnsCore.getNextHopInterfaceName(destination) }.getOrNull()
+                            val hops = attempt { rnsCore.getHopCount(destination) }.getOrNull()
                             GroupAirtime.loraFor(nextHop, hops, radios)
                         }
                 routes.count { it == GroupAirtime.LoRa.YES } to routes.count { it == GroupAirtime.LoRa.POSSIBLE }
@@ -671,7 +672,7 @@ class GroupService
 
         /** Location updates go straight to each member, so their keys must be known first. */
         suspend fun prepareMembers(memberHashes: List<String>) =
-            withContext(Dispatchers.IO) { memberHashes.forEach { runCatching { introduce(it) } } }
+            withContext(Dispatchers.IO) { memberHashes.forEach { attempt { introduce(it) } } }
 
         /** Members need not know each other, so give the network stack the key from the roster. */
         private suspend fun introduce(memberHash: String) {
@@ -729,7 +730,7 @@ class GroupService
 
         /** After a restart the network stack needs members' keys before it can send or verify. */
         private suspend fun restoreMemberKeys() {
-            runCatching {
+            attempt {
                 delay(RESTART_DELAY_MS)
                 val keys =
                     dao.allMembers()

@@ -297,7 +297,7 @@ fun ChatsScreen(
                     if (effectiveSegment == ChatsSegment.TEXT) {
                     if (onNewGroup != null) {
                         IconButton(onClick = onNewGroup) {
-                            Icon(imageVector = Icons.Default.GroupAdd, contentDescription = "New group")
+                            Icon(imageVector = Icons.Default.GroupAdd, contentDescription = stringResource(R.string.chats_new_group))
                         }
                     }
                     // QR Code button

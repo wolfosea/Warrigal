@@ -2,6 +2,8 @@
 // Protocol handling ported from Eridanus (torlando-tech), MPL-2.0.
 package network.columba.app.rooms
 
+import network.columba.app.domain.util.HexCodec
+
 /** One line in a room: a message, or something the hub said about the room. */
 data class RoomLine(
     val id: String,
@@ -256,6 +258,6 @@ class RrcSession(
                 .filter { it == '\n' || !(it.isISOControl() || it in '\u202A'..'\u202E' || it in '\u2066'..'\u2069') }
                 .take(max)
 
-        fun hex(bytes: ByteArray): String = bytes.joinToString("") { "%02x".format(it) }
+        fun hex(bytes: ByteArray): String = HexCodec.encode(bytes)
     }
 }
