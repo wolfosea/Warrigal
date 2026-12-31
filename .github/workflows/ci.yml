@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [ network-tools, fix-rooms-and-checks, main, 'v[0-9].[0-9]+.x', 'release/**' ]
+    branches: [ main, 'v[0-9].[0-9]+.x', 'release/**' ]
   pull_request:
     branches: [ main, 'v[0-9].[0-9]+.x', 'release/**' ]
 
