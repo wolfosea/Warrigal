@@ -19,7 +19,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import network.columba.app.domain.util.attempt
+import network.columba.app.domain.util.attemptCatching
 import network.columba.app.rns.api.RnsError
 import network.columba.app.rns.api.RnsException
 import network.columba.app.rns.api.model.AnnounceEvent
@@ -1274,7 +1274,7 @@ class NativeRnsBackendImpl(
         }
 
     override suspend fun signAsSelf(data: ByteArray): Result<ByteArray> =
-        attempt {
+        attemptCatching {
             val identity = deliveryIdentity ?: error("Delivery identity not initialized")
             identity.sign(data)
         }

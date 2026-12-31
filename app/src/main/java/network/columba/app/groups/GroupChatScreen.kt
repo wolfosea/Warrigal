@@ -2,7 +2,7 @@
 
 package network.columba.app.groups
 
-import network.columba.app.domain.util.attempt
+import network.columba.app.domain.util.attemptCatching
 import network.columba.app.ui.components.IconPickerDialog
 import network.columba.app.data.groups.GroupWire
 import android.Manifest
@@ -103,7 +103,7 @@ private fun senderOf(message: Message, myHash: String): String =
     if (message.isFromMe) {
         myHash
     } else {
-        message.fieldsJson?.let { attempt { JSONObject(it).optString(GroupInbound.SENDER_KEY) }.getOrNull() }.orEmpty()
+        message.fieldsJson?.let { attemptCatching { JSONObject(it).optString(GroupInbound.SENDER_KEY) }.getOrNull() }.orEmpty()
     }
 
 @Composable
@@ -370,14 +370,14 @@ private fun Composer(
     }
 
     fun startRecording() {
-        attempt { recorder.start() }
+        attemptCatching { recorder.start() }
             .onSuccess { recording = true }
             .onFailure { problem = "Could not start recording" }
     }
 
     fun finishRecording() {
         recording = false
-        val result = attempt { recorder.stop() }.getOrNull() ?: return
+        val result = attemptCatching { recorder.stop() }.getOrNull() ?: return
         scope.launch {
             val bytes = withContext(Dispatchers.IO) { result.file.readBytes() }
             sendAttachment("", GroupAttachment(GroupAttachment.AUDIO, LxmfFields.AM_OPUS_OGG.toString(), bytes))

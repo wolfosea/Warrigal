@@ -15,7 +15,7 @@ import network.columba.app.data.groups.TeamConfig
 import network.columba.app.data.groups.TeamControl
 import network.columba.app.data.groups.TeamMemberEntity
 import network.columba.app.data.model.EnrichedContact
-import network.columba.app.domain.util.attempt
+import network.columba.app.domain.util.attemptCatching
 import network.columba.app.groups.GroupService
 import javax.inject.Inject
 
@@ -48,7 +48,7 @@ class ProfileViewModel
 
         private fun attempt(block: suspend () -> Unit) {
             viewModelScope.launch {
-                attempt { block() }.onFailure {
+                attemptCatching { block() }.onFailure {
                     Log.w("ProfileViewModel", "Profile action failed", it)
                     message.value = it.message ?: "That did not work"
                 }

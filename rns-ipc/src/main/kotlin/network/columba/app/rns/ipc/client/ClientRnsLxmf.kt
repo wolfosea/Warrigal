@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.withContext
-import network.columba.app.domain.util.attempt
+import network.columba.app.domain.util.attemptCatching
 import network.columba.app.rns.api.RnsError
 import network.columba.app.rns.api.RnsException
 import network.columba.app.rns.api.RnsLxmf
@@ -205,21 +205,21 @@ internal class ClientRnsLxmf(
         Unit
     }
 
-    override suspend fun setRelayHosting(enabled: Boolean): Result<String?> = attempt {
+    override suspend fun setRelayHosting(enabled: Boolean): Result<String?> = attemptCatching {
         awaitNullableString { cb -> remote.setRelayHosting(enabled, cb) }
     }
 
-    override suspend fun hubLink(request: String): Result<String> = attempt {
+    override suspend fun hubLink(request: String): Result<String> = attemptCatching {
         awaitNullableString { cb -> remote.hubLink(request, cb) } ?: error("No answer from the network service")
     }
 
-    override suspend fun signAsSelf(data: ByteArray): Result<ByteArray> = attempt {
+    override suspend fun signAsSelf(data: ByteArray): Result<ByteArray> = attemptCatching {
         val hex = data.toHex()
         val signed = awaitNullableString { cb -> remote.signAsSelf(hex, cb) } ?: error("No answer from the network service")
         signed.chunked(2).map { it.toInt(16).toByte() }.toByteArray()
     }
 
-    override suspend fun isRelayReachable(destHash: ByteArray): Result<Boolean> = attempt {
+    override suspend fun isRelayReachable(destHash: ByteArray): Result<Boolean> = attemptCatching {
         awaitNullableString { cb -> remote.isRelayReachable(destHash, cb) } == "true"
     }
 
