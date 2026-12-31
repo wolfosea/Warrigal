@@ -1,8 +1,19 @@
 <p align="center"><img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="128" alt="Columba Teams icon"></p>
 
-# Columba Teams
+# Columba Teams: Reticulum group chat for off-grid, secure messaging
 
-**Family and team group chat over Reticulum, on internet, 4G and LoRa radio, in one Android app.**
+**Reticulum group chat for Android: off-grid messaging over LoRa radio and Bluetooth, or over
+4G and internet, with team locations on a map.**
+
+Made for adventures and expeditions, families and camping trips, farms and properties, and
+businesses and volunteer crews that need to message each other and see where people are.
+
+- **Group chats** over Reticulum and LXMF: text, pictures, files and voice messages
+- **Off grid:** works over LoRa radios (RNode), with no phone coverage needed between radios
+- **Secure:** private and group messages are end-to-end encrypted (public Rooms are not)
+- **Locate team members:** share your location with a group and see each other on a map
+- **Team admin:** set up and manage your team's phones
+- **Radio tools:** neighbour search and link tests with signal strength (RSSI and SNR)
 
 An unofficial fork of [Columba](https://github.com/torlando-tech/columba) by torlando-tech, not
 endorsed by the original project. It adds group chats, group locations and team setup, and
@@ -16,8 +27,8 @@ installs beside official Columba. Everything Columba does still works.
 **[Latest release](https://github.com/wolfosea/columba-teams/releases)**: take the newest
 `columba-teams-…-arm64.apk`. Android 7 or newer. The x86_64 file is for emulators only.
 
-These builds are signed with a temporary key, so to update you must uninstall first,
-which **erases the app's identity and messages**.
+Builds from 0.7.0 are signed with this project's own key, so updates install over the top, from
+inside the app.
 
 ## What's added to Columba
 
