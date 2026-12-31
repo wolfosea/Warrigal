@@ -150,6 +150,7 @@ class Peer:
             "audio": len(fields[7][1]) if 7 in fields else 0,
             "position": position(fields[2]) if 2 in fields else None,
             "cease": bool(0xFD in fields and umsgpack.unpackb(fields[0xFD]).get("cease")),
+            "single_packet": message.method == LXMF.LXMessage.OPPORTUNISTIC,
         }
         print(f"[peer] received {entry}", flush=True)
         self.inbox.append(entry)

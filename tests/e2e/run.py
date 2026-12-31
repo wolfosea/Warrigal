@@ -147,6 +147,7 @@ def exchange(peer):
     peer.app_message = message["data"]["m"]
     assert message["type"] == GROUP and message["data"]["k"] == "msg" and message["data"]["g"] == group
     assert message["verified"]
+    assert message["single_packet"], "a short group text should arrive as one packet"
     has(".*1 of 1.*")
     phone.shot("delivered")
     phone.back()
