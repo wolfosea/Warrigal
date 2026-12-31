@@ -118,6 +118,8 @@ def add_contact(peer):
 
 
 def create_group(peer):
+    peer.announce()  # so the new contact is listed by name rather than by address
+    time.sleep(5)
     go_to("Chats")
     phone.tap("New group")
     phone.tap("Group name")
