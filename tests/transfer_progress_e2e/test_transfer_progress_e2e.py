@@ -18,7 +18,7 @@ import pytest
 from ui_driver import AdbUiDriver, UiSnapshot
 
 
-PKG = "network.columba.app.debug"
+PKG = "io.github.wolfosea.columbagroups.debug"
 ACTIVITY = f"{PKG}/network.columba.app.MainActivity"
 RECEIVER = f"{PKG}/network.columba.app.test.TestReceiver"
 FILE_NAME = "columba-progress-e2e.bin"

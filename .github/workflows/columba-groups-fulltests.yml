@@ -41,3 +41,9 @@ jobs:
       - run: |
           chmod +x gradlew
           ./gradlew ${{ matrix.tasks }} --continue --max-workers=4
+      - name: Show what failed
+        if: failure()
+        run: |
+          for f in */build/test-results/*/*.xml; do
+            if grep -q "<failure " "$f"; then echo "== $f"; grep -A40 "<failure " "$f" | head -60; fi
+          done
