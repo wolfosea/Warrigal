@@ -31,6 +31,8 @@ import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -79,7 +81,6 @@ import network.columba.app.ui.screens.settings.cards.MapSourcesCard
 import network.columba.app.ui.screens.settings.cards.MessageDeliveryRetrievalCard
 import network.columba.app.ui.screens.settings.cards.NetworkCard
 import network.columba.app.ui.screens.settings.cards.NotificationSettingsCard
-import network.columba.app.ui.screens.settings.cards.NetworkToolsCard
 import network.columba.app.ui.screens.settings.cards.PrivacyCard
 import network.columba.app.ui.screens.settings.cards.RNodeFlasherCard
 import network.columba.app.ui.screens.settings.cards.ShareColumbaCard
@@ -745,7 +746,9 @@ fun SettingsScreen(
                     onBatteryProfileChange = { onSetBatteryProfile(it) },
                 )
 
-                NetworkToolsCard(onOpen = onNavigateToNetworkTools)
+                OutlinedButton(onClick = onNavigateToNetworkTools, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.settings_network_tools))
+                }
 
                 DataMigrationCard(
                     isExpanded = state.cardExpansionStates[SettingsCardId.DATA_MIGRATION.name] ?: false,
