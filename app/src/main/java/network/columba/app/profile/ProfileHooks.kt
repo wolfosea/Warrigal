@@ -1,5 +1,8 @@
 package network.columba.app.profile
 
+import androidx.compose.material3.MaterialTheme
+import network.columba.app.ui.theme.onActionContainer
+import network.columba.app.ui.theme.actionContainer
 import network.columba.app.groups.NewGroupDialog
 import network.columba.app.groups.GroupsViewModel
 import network.columba.app.groups.ErrorDialog
@@ -90,6 +93,8 @@ fun ChatsWithGroups(
         }
         if (state.loaded && !state.isMember) {
             SmallFloatingActionButton(
+                containerColor = MaterialTheme.colorScheme.actionContainer,
+                contentColor = MaterialTheme.colorScheme.onActionContainer,
                 onClick = onTeam,
                 modifier = Modifier.align(Alignment.BottomStart).padding(16.dp),
             ) { Text("Team", Modifier.padding(horizontal = 12.dp)) }

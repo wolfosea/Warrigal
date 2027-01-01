@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: MPL-2.0
 package network.columba.app.map
 
+import network.columba.app.ui.theme.onActionContainer
+import network.columba.app.ui.theme.actionContainer
+import androidx.compose.foundation.layout.statusBarsPadding
 import network.columba.app.ui.theme.Ph
 import android.Manifest
 import android.annotation.SuppressLint
@@ -144,7 +147,8 @@ fun WardriveMapScreen(
             if (granted) sharing = true
         }
 
-    Box(Modifier.fillMaxSize()) {
+    // Below the clock: the page puts its own title right at its top edge.
+    Box(Modifier.fillMaxSize().statusBarsPadding()) {
         AndroidView(
             modifier = Modifier.fillMaxSize(),
             factory = { viewContext ->
@@ -209,6 +213,8 @@ fun WardriveMapScreen(
                     else -> askLocation.launch(Manifest.permission.ACCESS_FINE_LOCATION)
                 }
             },
+            containerColor = MaterialTheme.colorScheme.actionContainer,
+            contentColor = MaterialTheme.colorScheme.onActionContainer,
             icon = {
                 Icon(if (state.isSharing) Ph.LocationOff else Ph.ShareLocation, contentDescription = null)
             },

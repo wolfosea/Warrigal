@@ -1,5 +1,7 @@
 package network.columba.app.ui.screens
 
+import network.columba.app.ui.theme.onActionContainer
+import network.columba.app.ui.theme.actionContainer
 import network.columba.app.ui.theme.Ph
 import android.content.Context
 import android.widget.Toast
@@ -635,6 +637,8 @@ fun ChatsScreen(
 
             if (!isRooms) {
             FloatingActionButton(
+                containerColor = MaterialTheme.colorScheme.actionContainer,
+                contentColor = MaterialTheme.colorScheme.onActionContainer,
                 onClick = if (isVoiceSegment) onNewCallClick else onNewMessageClick,
                 modifier =
                     Modifier

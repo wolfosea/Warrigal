@@ -310,8 +310,15 @@ private val ColorScheme.isWarrigal: Boolean
 internal val ColorScheme.header: Color
     get() = if (isWarrigal) surfaceContainer else primaryContainer
 
+/** Round action buttons: Warrigal's are the accent; other themes keep their primary container. */
+val ColorScheme.actionContainer: Color
+    get() = if (isWarrigal) primary else primaryContainer
+
+val ColorScheme.onActionContainer: Color
+    get() = if (isWarrigal) onPrimary else onPrimaryContainer
+
 /** The colours inside a message you sent: the accent, with everything on it in the on-accent colour. */
-internal fun ColorScheme.forSentBubble(): ColorScheme =
+fun ColorScheme.forSentBubble(): ColorScheme =
     if (!isWarrigal) {
         this
     } else {

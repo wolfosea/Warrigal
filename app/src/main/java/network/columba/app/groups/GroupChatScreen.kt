@@ -2,6 +2,7 @@
 
 package network.columba.app.groups
 
+import network.columba.app.ui.theme.forSentBubble
 import network.columba.app.ui.theme.Ph
 import network.columba.app.domain.util.attemptCatching
 import network.columba.app.ui.components.IconPickerDialog
@@ -261,33 +262,36 @@ private fun MessageBubble(
                 modifier = Modifier.padding(end = 8.dp),
             )
         }
-        Surface(
-            shape = MaterialTheme.shapes.large,
-            color =
-                if (mine) {
-                    MaterialTheme.colorScheme.primaryContainer
-                } else {
-                    MaterialTheme.colorScheme.surfaceVariant
-                },
-            modifier = Modifier.widthIn(max = 300.dp).combinedClickable(onClick = onLongPress, onLongClick = onLongPress),
-        ) {
-            Column(Modifier.padding(10.dp)) {
-                if (!mine) Text(state.nameOf(sender), style = MaterialTheme.typography.labelMedium)
-                Attachments(message, player)
-                if (message.content.isNotBlank()) Text(message.content)
-                val reactions = parseReactionsJson(message.reactionsJson)
-                if (reactions.isNotEmpty()) {
-                    Text(reactions.joinToString("  ") { "${it.emoji} ${it.senderHashes.size}" })
-                }
-                val sent = state.deliveries[message.id].orEmpty()
-                if (mine && sent.isNotEmpty()) {
-                    val delivered = sent.count { it.status == GroupRules.DELIVERED }
-                    val failed = sent.count { it.status == GroupRules.FAILED }
-                    val suffix = if (failed > 0) " · $failed failed" else ""
-                    Text(
-                        "✓ $delivered of ${sent.size}$suffix",
-                        style = MaterialTheme.typography.labelSmall,
-                    )
+        val base = MaterialTheme.colorScheme
+        MaterialTheme(colorScheme = if (mine) base.forSentBubble() else base) {
+            Surface(
+                shape = MaterialTheme.shapes.large,
+                color =
+                    if (mine) {
+                        MaterialTheme.colorScheme.primaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.surfaceVariant
+                    },
+                modifier = Modifier.widthIn(max = 300.dp).combinedClickable(onClick = onLongPress, onLongClick = onLongPress),
+            ) {
+                Column(Modifier.padding(10.dp)) {
+                    if (!mine) Text(state.nameOf(sender), style = MaterialTheme.typography.labelMedium)
+                    Attachments(message, player)
+                    if (message.content.isNotBlank()) Text(message.content)
+                    val reactions = parseReactionsJson(message.reactionsJson)
+                    if (reactions.isNotEmpty()) {
+                        Text(reactions.joinToString("  ") { "${it.emoji} ${it.senderHashes.size}" })
+                    }
+                    val sent = state.deliveries[message.id].orEmpty()
+                    if (mine && sent.isNotEmpty()) {
+                        val delivered = sent.count { it.status == GroupRules.DELIVERED }
+                        val failed = sent.count { it.status == GroupRules.FAILED }
+                        val suffix = if (failed > 0) " · $failed failed" else ""
+                        Text(
+                            "✓ $delivered of ${sent.size}$suffix",
+                            style = MaterialTheme.typography.labelSmall,
+                        )
+                    }
                 }
             }
         }
