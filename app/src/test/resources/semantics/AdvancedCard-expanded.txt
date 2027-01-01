@@ -46,7 +46,7 @@ Node
           | Actions = [OnClick, OnFillData, RequestFocus]
           | MergeDescendants = 'true'
           |-Node
-          | Text = '[Make Columba available as a shared RNS instance so other apps on this device (Sideband, rnsd, …) can route through Columba's transport. Requires a service restart to take effect. If another app is already hosting a shared instance on this device, Columba will join it as a client instead — see the Shared Instance banner.]'
+          | Text = '[Make Warrigal available as a shared RNS instance so other apps on this device (Sideband, rnsd, …) can route through Warrigal's transport. Requires a service restart to take effect. If another app is already hosting a shared instance on this device, Warrigal will join it as a client instead — see the Shared Instance banner.]'
           | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
           |-Node
           | Text = '[Filter Announces]'
@@ -61,7 +61,7 @@ Node
           | Actions = [OnClick, OnFillData, RequestFocus]
           | MergeDescendants = 'true'
           |-Node
-          | Text = '[Drop Reticulum announces Columba never uses before any further processing, saving battery on busy networks. Requires a restart to apply.]'
+          | Text = '[Drop Reticulum announces Warrigal never uses before any further processing, saving battery on busy networks. Requires a restart to apply.]'
           | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
           |-Node, Tag: 'announce_filter_options'
           | Focused = 'false'
@@ -98,5 +98,5 @@ Node
           | Actions = [OnClick, OnFillData, RequestFocus]
           | MergeDescendants = 'true'
           |-Node
-            Text = '[Start the mesh service automatically after the phone reboots, so messages keep arriving without opening Columba. Turn this off if you prefer to start the node yourself; it also stays off after you use Stop.]'
+            Text = '[Start the mesh service automatically after the phone reboots, so messages keep arriving without opening Warrigal. Turn this off if you prefer to start the node yourself; it also stays off after you use Stop.]'
             Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]

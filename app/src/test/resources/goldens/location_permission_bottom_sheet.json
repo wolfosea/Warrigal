@@ -1,8 +1,8 @@
 [
   "Close sheet",
   "Drag handle",
-  "How Columba uses your location",
-  "Columba collects your device's location (precise or approximate, depending on what you grant) to:\n\n• Show your position on the map\n• Calculate distance and direction to contacts\n• Share your location with contacts you choose, for as long as you choose\n• Power Group Tracker: automatically send your location to the group host you choose, who may share it with your group\n• Choose an area for offline maps\n• Sort nearby interfaces by distance\n\nGroup Tracker and active Location Sharing sessions can also keep sending while the app is closed or not in use. When Group Tracker is on, Columba also receives locations shared by your group. Location is encrypted and sent only to the contacts or group host you choose. It is never stored on a central server. You can stop sharing at any time.\n",
+  "How Warrigal uses your location",
+  "Warrigal collects your device's location (precise or approximate, depending on what you grant) to:\n\n• Show your position on the map\n• Calculate distance and direction to contacts\n• Share your location with contacts you choose, for as long as you choose\n• Power Group Tracker: automatically send your location to the group host you choose, who may share it with your group\n• Choose an area for offline maps\n• Sort nearby interfaces by distance\n\nGroup Tracker and active Location Sharing sessions can also keep sending while the app is closed or not in use. When Group Tracker is on, Warrigal also receives locations shared by your group. Location is encrypted and sent only to the contacts or group host you choose. It is never stored on a central server. You can stop sharing at any time.\n",
   "Not Now",
   "Agree and continue",
   "Drag handle"

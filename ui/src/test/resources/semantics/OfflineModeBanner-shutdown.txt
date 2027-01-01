@@ -1,4 +1,4 @@
-# SHUTDOWN, not restarting: 'Columba is offline' copy plus the Reconnect button
+# SHUTDOWN, not restarting: 'Warrigal is offline' copy plus the Reconnect button
 Printing with useUnmergedTree = 'false'
 Node
  |-Node

@@ -119,7 +119,7 @@ class ThemeSelectionCardSemanticsTest {
             AURORA.displayName,
         )
         assertSelectedChipCount(tree, EXPECTED_SELECTED_CHIPS_IN_PRESET_STATES)
-        assertChipCount(tree, 11) // 3 mode + 8 built-in, no custom section composed
+        assertChipCount(tree, 12) // 3 mode + 9 built-in, no custom section composed
         assertSnapshot(
             "ThemeSelectionCard-expandedLightPreset",
             "expanded card, forced light appearance, built-in Vibrant selected and no custom themes: " +
@@ -167,7 +167,7 @@ class ThemeSelectionCardSemanticsTest {
             resText(PresetTheme.VIBRANT.descriptionRes),
         )
         assertSelectedChipCount(tree, EXPECTED_SELECTED_CHIPS_IN_PRESET_STATES)
-        assertChipCount(tree, 13) // 3 mode + 8 built-in + 2 custom
+        assertChipCount(tree, 14) // 3 mode + 9 built-in + 2 custom
         assertSnapshot(
             "ThemeSelectionCard-expandedDarkCustomSelected",
             "expanded card, forced dark appearance, the custom theme 'Aurora' selected with 'Aurora' " +
@@ -208,7 +208,7 @@ class ThemeSelectionCardSemanticsTest {
         )
         assertTreeLacksContent(tree, AURORA.description, resText(R.string.collapsible_card_expand))
         assertSelectedChipCount(tree, EXPECTED_SELECTED_CHIPS_IN_PRESET_STATES)
-        assertChipCount(tree, 12) // 3 mode + 8 built-in + 1 custom
+        assertChipCount(tree, 13) // 3 mode + 9 built-in + 1 custom
         val namedAppearances =
             countOccurrences(tree, resText(R.string.settings_theme_light_mode)) +
                 countOccurrences(tree, resText(R.string.settings_theme_dark_mode))

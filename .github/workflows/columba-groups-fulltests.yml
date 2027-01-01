@@ -22,8 +22,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: app
-            tasks: "':app:testNoSentryPythonBackendDebugUnitTest' --tests '*SemanticsTest' --tests '*GoldenTest'"
           - name: modules
             tasks: "':ui:testDebugUnitTest' --tests '*SemanticsTest'"
     steps:

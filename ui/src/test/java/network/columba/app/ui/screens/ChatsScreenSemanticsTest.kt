@@ -229,7 +229,7 @@ class ChatsScreenSemanticsTest {
                 "ContentDescription = '[Sync messages]'",
                 "ContentDescription = '[QR Code]'",
                 "ContentDescription = '[New message]'",
-                "Text = '[Voice]'",
+                "Text = '[Calls]'",
                 "Selected = 'true'",
             )
 

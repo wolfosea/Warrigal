@@ -39,7 +39,7 @@ Node
     |     |-Node
     |     | Shape = 'RoundedCornerShape(topStart = CornerSize(size = 50.0%), topEnd = CornerSize(size = 50.0%), bottomEnd = CornerSize(size = 50.0%), bottomStart = CornerSize(size = 50.0%))'
     |     |-Node
-    |     | Text = '[Torlando - Columba]'
+    |     | Text = '[Torlando - Warrigal]'
     |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
     |     |-Node
     |     | Text = '[abababab… · just now]'

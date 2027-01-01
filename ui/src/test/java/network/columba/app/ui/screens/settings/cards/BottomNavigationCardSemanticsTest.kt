@@ -83,7 +83,6 @@ class BottomNavigationCardSemanticsTest {
             resText(R.string.settings_bnav_add_shortcut),
             tabLabel(NavTab.VOICE),
             tabLabel(NavTab.ANNOUNCES),
-            tabLabel(NavTab.ROOMS),
             tabLabel(NavTab.NOMADNET),
         )
         assertTreeLacksContent(

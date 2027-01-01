@@ -1,4 +1,4 @@
-# expanded card with isSharedInstance true and sharedInstanceOnline false (Columba fell back to its own instance): the configure-interfaces copy is back and the tree is byte-identical to NetworkCard-expanded.txt apart from this header
+# expanded card with isSharedInstance true and sharedInstanceOnline false (Warrigal fell back to its own instance): the configure-interfaces copy is back and the tree is byte-identical to NetworkCard-expanded.txt apart from this header
 Printing with useUnmergedTree = 'false'
 Node
  |-Node, Tag: 'columba-ui-harness-window'
