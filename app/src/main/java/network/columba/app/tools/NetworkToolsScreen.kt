@@ -103,6 +103,7 @@ private fun LazyListScope.testTab(
     item { TestCard(state, viewModel) }
     state.test?.takeIf { it.hops != null }?.let { test -> item { ResultCard(test) } }
     if (state.history.isNotEmpty()) item { HistoryCard(state, viewModel::setRange, viewModel::clearHistory) }
+    item { Section("Keep pinging") { PingControls(state, viewModel) } }
     item { Filters(state, viewModel::setFilter) }
     if (state.shown.isEmpty()) item { NothingFound() }
     items(state.shown, key = { it.address }) { node -> NodeCard(node, viewModel) }
@@ -159,7 +160,6 @@ private fun PingControls(
         OutlinedButton(onClick = { viewModel.stopPinging(watch.address) }, modifier = Modifier.fillMaxWidth()) { Text("Stop") }
         return
     }
-    Text("Keep pinging", style = MaterialTheme.typography.labelLarge)
     ChipRow {
         PingEvery.entries.forEach {
             FilterChip(selected = state.every == it, onClick = { viewModel.setEvery(it) }, label = { Text("Every " + it.label) })
@@ -234,7 +234,6 @@ private fun TestCard(
         }
         state.test?.problem?.let { Text(it, color = MaterialTheme.colorScheme.error) }
         state.message?.let { Text(it) }
-        PingControls(state, viewModel)
     }
 }
 
