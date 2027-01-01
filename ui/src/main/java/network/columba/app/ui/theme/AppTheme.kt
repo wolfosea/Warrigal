@@ -449,7 +449,7 @@ private val expressiveLightScheme =
     )
 
 // Warrigal's own theme: gold and ochre on black.
-private val SpinifexGold = Color(0xFFF0B429)
+private val SpinifexGold = Color(0xFFC29A52)
 private val SpinifexOchre = Color(0xFFD96C34)
 private val SpinifexStar = Color(0xFFE6F0FF)
 private val SpinifexText = Color(0xFFF2E8DC)
