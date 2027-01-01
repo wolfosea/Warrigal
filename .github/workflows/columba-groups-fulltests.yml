@@ -23,7 +23,7 @@ jobs:
       matrix:
         include:
           - name: app
-            tasks: "':app:testNoSentryPythonBackendDebugUnitTest' --tests '*GoldenTest'"
+            tasks: "':app:testNoSentryPythonBackendDebugUnitTest' --tests 'network.columba.app.navigation.NavTabTest'"
           - name: modules
             tasks: "':ui:testDebugUnitTest' --tests '*SemanticsTest'"
     steps:
@@ -40,10 +40,11 @@ jobs:
           python-version: '3.11'
       - run: |
           chmod +x gradlew
+          rm -f ui/src/test/resources/semantics/*.txt
           ./gradlew ${{ matrix.tasks }} --continue --max-workers=4 -PrecordTexts=true
         env:
           JAVA_TOOL_OPTIONS: -DrecordTexts=true
       - if: always()
         run: |
-          git status --porcelain -- '*/src/test/resources' | awk '{print $2}' | tar czf recorded.tgz -T -
+          git status --porcelain -- '*/src/test/resources' | grep -v '^ D' | awk '{print $2}' | tar czf recorded.tgz -T -
           echo RECORDED-BEGIN; base64 -w 200 recorded.tgz | sed 's/^/REC:/'; echo RECORDED-END
