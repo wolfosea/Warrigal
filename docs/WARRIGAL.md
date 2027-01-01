@@ -1,18 +1,18 @@
-# Columba Teams
+# Warrigal
 
-A fork of Columba with group chat and three ways to set up a phone. It installs
+Reticulum Chat, based on Columba, with group chat and three ways to set up a phone. It installs
 beside official Columba under its own app ID.
 
 ## Install
 
-1. Open [Releases](https://github.com/wolfosea/columba-teams/releases) and take the newest one.
-2. Install the `arm64` APK (the x86_64 one is for emulators).
-3. Force stop official Columba while you test, so they don't both use the radio.
-4. Make a **new identity** in Columba Teams. Do not import your Columba one.
-5. Set up your radio and server as you did in Columba.
+1. Open [Releases](https://github.com/wolfosea/Warrigal/releases/latest).
+2. Install the `arm64` APK. Over Columba Teams, your identity, messages and groups are kept.
+3. If official Columba is also installed, force stop it so they don't both use the radio.
+4. New to it: make a **new identity**. Do not import one that official Columba is still using.
+5. Set up your radio and server.
 6. Choose **Individual**, **Team member** or **Team admin**.
 
-Everyone in a group needs Columba Teams.
+Everyone in a group needs Warrigal (or Columba Teams 0.5.0 or newer).
 
 ![Choosing a profile](screenshots/groups/chooser.png)
 
@@ -104,13 +104,13 @@ propagation_stamp_cost_target = 16
 Restart `lxmd` afterwards. Tested with LXMF 1.3.2: at 16 the message was sent in seconds
 and collected by the recipient. The same applies to any public relay that uses the default.
 
-A phone holding messages works between Columba Teams phones. Apps on newer LXMF (some desktop and
+A phone holding messages works between Warrigal phones. Apps on newer LXMF (some desktop and
 other apps) may have their messages rejected by it.
 
 ## Rooms
 
-Public, club or family chat rooms on a hub, using RRC (Reticulum Relay Chat). The
-**Rooms** button is in the middle of the bottom bar.
+Public, club or family chat rooms on a hub, using RRC (Reticulum Relay Chat). They are under
+**Chats**, then **Rooms**.
 
 1. **Rooms** lists hubs your phone has heard announce themselves. Tap **Connect** on one, or
    **Add a hub** and paste its address (32 letters and numbers).
@@ -141,9 +141,6 @@ Rooms are different from groups:
 | Works well over LoRa only | Text does | Usually not |
 
 Use groups for the family when camping; use rooms to meet other people.
-
-If you customised your bottom bar before this version, add Rooms under
-**Settings → Bottom Navigation**. You can also remove it there.
 
 A team admin can add a hub and room to a member's phone under **Manage**. The
 member types the room password.

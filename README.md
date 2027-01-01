@@ -1,23 +1,22 @@
-<p align="center"><img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="128" alt="Columba Teams icon"></p>
+<p align="center"><img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="128" alt="Warrigal icon"></p>
 
-# Columba Teams
+# Warrigal
 
-**Family and team group chat over Reticulum, on internet, 4G and LoRa radio, in one Android app.**
+**Reticulum Chat. Messages, groups, rooms and calls on internet, 4G and LoRa radio, in one Android app.**
 
-An unofficial fork of [Columba](https://github.com/torlando-tech/columba) by torlando-tech, not
-endorsed by the original project. It adds group chats, group locations and team setup, and
-installs beside official Columba. Everything Columba does still works.
+Warrigal is based on [Columba](https://github.com/torlando-tech/columba) by torlando-tech and is
+not endorsed by the original project. It adds group chats, group locations, team setup and network
+tools, and installs beside official Columba.
 
-> **Test build.** Checked on a virtual phone only, not yet on real phones or radios.
-> Please don't rely on it for safety yet.
+> Checked by automated tests and on a virtual phone. LoRa, Bluetooth and real phones have had
+> little testing, so please don't rely on it for safety yet.
 
 ## Download
 
-**[Latest release](https://github.com/wolfosea/columba-teams/releases)**: take the newest
-`columba-teams-…-arm64.apk`. Android 7 or newer. The x86_64 file is for emulators only.
+**[Latest release](https://github.com/wolfosea/Warrigal/releases/latest)**: take
+`warrigal-…-arm64.apk`. Android 7 or newer.
 
-These builds are signed with a temporary key, so to update you must uninstall first,
-which **erases the app's identity and messages**.
+If you have Columba Teams, install Warrigal over the top. Your identity, messages and groups are kept.
 
 ## What's added to Columba
 
@@ -29,21 +28,21 @@ which **erases the app's identity and messages**.
   whole group for a set time.
 - **Three profiles** chosen on first start: Individual, Team admin, Team member.
 - **Control centre:** the admin sees and changes each member's interfaces and app settings.
-- **Rooms:** public, club and family chat rooms on an RRC hub, from a button in the middle of
-  the bottom bar. Reconnects by itself.
+- **Rooms:** public, club and family chat rooms on an RRC hub, under **Chats, Rooms**. Reconnects by itself.
 - No group server: each member gets their own end to end encrypted LXMF copy.
-- New name and a pastel green icon.
+- **Network tools**, history graphs and a team map.
+- Its own look: Spinifex Gold theme and dingo logo.
 
 ## Guides
 
-- [Install, group chats, locations and team management](docs/COLUMBA_TEAMS.md)
+- [Install, group chats, locations and team management](docs/WARRIGAL.md)
 - [Group protocol](docs/GROUP_PROTOCOL.md): format, signing and checks
 - [Tester checklist](docs/TESTING.md): copy it, tick it, send it back
 - [What's next](docs/ROADMAP.md)
 
 ## Quick start
 
-1. Install, make a new identity, set up your radio or server as in Columba.
+1. Install, make a new identity, set up your radio or server.
 2. Choose **Individual**, **Team member** or **Team admin**.
 3. Add each person to **Contacts**, on both phones.
 4. On Chats, tap the **people icon**, name the group, pick people. They tap **Join group**.
@@ -55,7 +54,7 @@ which **erases the app's identity and messages**.
 3. Admin phone: **Team** button, check the address, **Accept**.
 4. Tap **Manage** to see and change that phone's interfaces and settings.
 
-[Full steps and what the admin can and can't change](docs/COLUMBA_TEAMS.md#teams-setting-up-and-managing-other-phones)
+[Full steps and what the admin can and can't change](docs/WARRIGAL.md#teams-setting-up-and-managing-other-phones)
 
 ## Tests
 

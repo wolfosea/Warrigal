@@ -1,4 +1,4 @@
-# Columba Teams: tester checklist
+# Warrigal: tester checklist
 
 Copy this, tick what worked, note what didn't, and send it back.
 **Do not include passphrases, identity keys, room passwords or your location.**
