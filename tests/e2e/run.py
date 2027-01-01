@@ -667,7 +667,8 @@ def rooms(peer):
         guest.say("private", "/mode private +k sesame")
         guest.expect("the password being set", lambda e: e[1] == 21 and "mode for private" in str(e.get(6)))
 
-        go_to("Rooms")
+        go_to("Chats")
+        phone.tap("Rooms")
         # Filled in from the app's own name (the default one, as this phone skipped setup).
         has("Anonymous Peer", 20)
         # The test hub announces every few seconds, so it shows up by itself.
@@ -724,6 +725,7 @@ def rooms(peer):
         phone.tap("Back")
         phone.tap("Disconnect")
         has("Add a hub")
+        phone.tap("Messages")
     finally:
         guest.close()
         hub.stop()

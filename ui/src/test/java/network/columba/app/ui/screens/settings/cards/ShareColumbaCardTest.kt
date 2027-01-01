@@ -42,7 +42,7 @@ class ShareColumbaCardTest {
             }
         }
 
-        composeTestRule.onNodeWithText("Share Columba").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Share Warrigal").assertIsDisplayed()
     }
 
     @Test
@@ -58,7 +58,7 @@ class ShareColumbaCardTest {
         }
 
         composeTestRule
-            .onNodeWithText("Share the Columba app with someone nearby.", substring = true)
+            .onNodeWithText("Share the Warrigal app with someone nearby.", substring = true)
             .assertIsDisplayed()
     }
 
@@ -74,7 +74,7 @@ class ShareColumbaCardTest {
             }
         }
 
-        composeTestRule.onNodeWithText("Share Columba APK").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Share Warrigal APK").assertIsDisplayed()
     }
 
     @Test
@@ -89,7 +89,7 @@ class ShareColumbaCardTest {
             }
         }
 
-        composeTestRule.onNodeWithText("Share Columba APK").assertDoesNotExist()
+        composeTestRule.onNodeWithText("Share Warrigal APK").assertDoesNotExist()
     }
 
     @Test
@@ -105,7 +105,7 @@ class ShareColumbaCardTest {
             }
         }
 
-        composeTestRule.onNodeWithText("Share Columba APK").performClick()
+        composeTestRule.onNodeWithText("Share Warrigal APK").performClick()
         assertTrue(navigated)
     }
 
@@ -122,7 +122,7 @@ class ShareColumbaCardTest {
             }
         }
 
-        composeTestRule.onNodeWithText("Share Columba").performClick()
+        composeTestRule.onNodeWithText("Share Warrigal").performClick()
         assertEquals(true, expandedValue)
     }
 
@@ -219,7 +219,7 @@ class ShareColumbaCardTest {
 
     /**
      * The action belongs to the card body, not to the header's clickable region
-     * (`CollapsibleSettingsCard.kt:85-104` versus `ShareColumbaCard.kt:38-49`): tapping "Share Columba APK"
+     * (`CollapsibleSettingsCard.kt:85-104` versus `ShareColumbaCard.kt:38-49`): tapping "Share Warrigal APK"
      * navigates and nothing else. An extraction that moved the button inside the clickable header — or made
      * the card one tap target — would still navigate, and would silently start collapsing the card every time
      * somebody shares the APK.

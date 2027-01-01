@@ -1189,7 +1189,7 @@ class MigrationImporter
                 settingsRepository.importAllPreferences(settings.preferences)
 
                 // Handle theme preference remapping for custom themes
-                val themePreferenceEntry = settings.preferences.find { it.key == "app_theme" }
+                val themePreferenceEntry = settings.preferences.find { it.key == "app_theme_warrigal" }
                 if (themePreferenceEntry != null) {
                     remapThemePreference(themePreferenceEntry.value, themeIdMap)
                 }

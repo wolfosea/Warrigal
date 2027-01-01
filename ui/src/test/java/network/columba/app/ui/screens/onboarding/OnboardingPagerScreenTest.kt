@@ -105,7 +105,7 @@ class OnboardingPagerScreenTest {
         // Given/When/Then - Welcome page content is displayed
         bothVariants { crashReportingAvailable ->
             renderFixture(crashReportingAvailable)
-            composeTestRule.onNodeWithText("Welcome to Columba").assertIsDisplayed()
+            composeTestRule.onNodeWithText("Welcome to Warrigal").assertIsDisplayed()
         }
     }
 
@@ -179,7 +179,7 @@ class OnboardingPagerScreenTest {
             // The dots are rendered as Box elements with CircleShape, so we verify indirectly
             // by checking the welcome page is on page 0 of the variant's total pages
             renderFixture(crashReportingAvailable)
-            composeTestRule.onNodeWithText("Welcome to Columba").assertIsDisplayed()
+            composeTestRule.onNodeWithText("Welcome to Warrigal").assertIsDisplayed()
         }
     }
 
@@ -190,7 +190,7 @@ class OnboardingPagerScreenTest {
         bothVariants { crashReportingAvailable ->
             renderFixture(crashReportingAvailable, currentPage = 0)
             // Page 0 is WelcomePage
-            composeTestRule.onNodeWithText("Welcome to Columba").assertIsDisplayed()
+            composeTestRule.onNodeWithText("Welcome to Warrigal").assertIsDisplayed()
         }
     }
 
@@ -385,7 +385,7 @@ class OnboardingPagerScreenTest {
             renderFixture(crashReportingAvailable, isLoading = true)
 
             // When loading, the welcome text should NOT be displayed
-            composeTestRule.onNodeWithText("Welcome to Columba").assertDoesNotExist()
+            composeTestRule.onNodeWithText("Welcome to Warrigal").assertDoesNotExist()
         }
     }
 

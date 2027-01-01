@@ -19,7 +19,7 @@ import java.util.concurrent.RejectedExecutionException
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
- * Lightweight HTTP server that serves the Columba APK file for local sharing.
+ * Lightweight HTTP server that serves the Warrigal APK file for local sharing.
  *
  * When started, it binds to a random available port and serves the APK file
  * at the path `/columba.apk`. The server runs on the caller's coroutine scope
@@ -324,7 +324,7 @@ class ApkSharingServer(
     private fun buildDownloadPageHtml(): String {
         val iconTag =
             iconBase64?.let {
-                """<img class="icon" src="data:image/png;base64,$it" alt="Columba">"""
+                """<img class="icon" src="data:image/png;base64,$it" alt="Warrigal">"""
             } ?: ""
 
         return """
@@ -333,7 +333,7 @@ class ApkSharingServer(
             <head>
                 <meta charset="utf-8">
                 <meta name="viewport" content="width=device-width, initial-scale=1">
-                <title>Download Columba</title>
+                <title>Download Warrigal</title>
                 <style>
                     body {
                         font-family: -apple-system, system-ui, sans-serif;
@@ -380,8 +380,8 @@ class ApkSharingServer(
             <body>
                 <div class="card">
                     $iconTag
-                    <h1>Columba</h1>
-                    <p>Tap the button below to download the Columba messenger APK.</p>
+                    <h1>Warrigal</h1>
+                    <p>Tap the button below to download the Warrigal messenger APK.</p>
                     <a class="btn" href="/columba.apk">Download APK</a>
                     <p class="note">After downloading, open the file to install.<br>
                     You may need to enable "Install from unknown sources".</p>

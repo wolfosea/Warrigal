@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="preset_theme_spinifex_label">Spinifex Gold</string>
+    <string name="preset_theme_spinifex_desc">Warrigal\'s gold and ochre on black</string>
     <string name="preset_theme_vibrant_label">Vibrant</string>
     <string name="preset_theme_vibrant_desc">Purple-pink gradient matching the app icon</string>
     <string name="preset_theme_dynamic_label">Dynamic</string>
@@ -68,9 +70,9 @@
     <string name="offline_banner_reconnect">Reconnect</string>
     <string name="offline_banner_reconnecting">Reconnecting\u2026</string>
     <string name="offline_banner_reconnecting_description">Reconnecting in progress</string>
-    <string name="offline_banner_shutdown">Columba is offline</string>
+    <string name="offline_banner_shutdown">Warrigal is offline</string>
     <string name="service_restart_banner">Restarting Reticulum service\u2026</string>
-    <string name="perm_denied_default_message">Bluetooth permissions have been denied. To use BLE features in Columba, please grant Bluetooth permissions in your device settings.\n\nWithout these permissions, Columba cannot discover or connect to nearby devices via Bluetooth.</string>
+    <string name="perm_denied_default_message">Bluetooth permissions have been denied. To use BLE features in Warrigal, please grant Bluetooth permissions in your device settings.\n\nWithout these permissions, Warrigal cannot discover or connect to nearby devices via Bluetooth.</string>
     <string name="perm_denied_open_settings">Open Settings</string>
     <string name="perm_denied_title">Permissions Required</string>
     <!-- Wave 1A component migration (harness issues 001-015, 041-045 helpers); :app copies intentionally kept -->
@@ -122,11 +124,11 @@
     <string name="discovered_filter_other">Other</string>
     <string name="tile_download_cancelled_cleanup">Cancelled. Incomplete file may need manual cleanup.</string>
     <string name="bg_location_title">Background Location</string>
-    <string name="bg_location_body">"Columba collects location data to enable Group Tracker and active Location Sharing sessions even when the app is closed or not in use.\n\nGroup Tracker automatically sends your location to the group host you choose at the interval you set so your group can see it. Active Location Sharing sessions keep sending to the contacts you chose for the duration you set. You can stop either at any time.\n\nOn the next screen, choose \"Allow all the time\" to enable this. If you don't want background sharing, choose \"While using the app\" or \"Don't allow\"."</string>
+    <string name="bg_location_body">"Warrigal collects location data to enable Group Tracker and active Location Sharing sessions even when the app is closed or not in use.\n\nGroup Tracker automatically sends your location to the group host you choose at the interval you set so your group can see it. Active Location Sharing sessions keep sending to the contacts you chose for the duration you set. You can stop either at any time.\n\nOn the next screen, choose \"Allow all the time\" to enable this. If you don't want background sharing, choose \"While using the app\" or \"Don't allow\"."</string>
     <string name="bg_location_not_now">Not Now</string>
     <string name="bg_location_continue">Continue</string>
     <string name="ble_perm_title">Bluetooth Permissions Required</string>
-    <string name="ble_perm_rationale">Columba uses Bluetooth Low Energy (BLE) to communicate with nearby devices in a mesh network.\n\nTo enable this functionality, we need the following permissions:\n\n• Bluetooth Scan: To discover nearby Reticulum peers\n• Bluetooth Connect: To establish connections with peers\n• Bluetooth Advertise: To broadcast your presence to other devices\n\nThese permissions allow Columba to create a decentralized, off-grid communication network.\n\nOn Android 11 and older, Android also requires the Location permission to scan for Bluetooth devices. Columba uses the permission to discover nearby peers. The same permission also enables the map, distance to contacts, Location Sharing, Group Tracker, and offline-map setup; each feature explains its use before accessing location.</string>
+    <string name="ble_perm_rationale">Warrigal uses Bluetooth Low Energy (BLE) to communicate with nearby devices in a mesh network.\n\nTo enable this functionality, we need the following permissions:\n\n• Bluetooth Scan: To discover nearby Reticulum peers\n• Bluetooth Connect: To establish connections with peers\n• Bluetooth Advertise: To broadcast your presence to other devices\n\nThese permissions allow Warrigal to create a decentralized, off-grid communication network.\n\nOn Android 11 and older, Android also requires the Location permission to scan for Bluetooth devices. Warrigal uses the permission to discover nearby peers. The same permission also enables the map, distance to contacts, Location Sharing, Group Tracker, and offline-map setup; each feature explains its use before accessing location.</string>
     <string name="ble_perm_not_now">Not Now</string>
     <string name="ble_ctrl_grant_permissions">Grant Permissions</string>
     <string name="attach_panel_choose_photos">Choose photos</string>
@@ -199,7 +201,7 @@
     <string name="pyxis_update_package_choose">Choose package</string>
     <string name="pyxis_update_package_choose_another">Choose another package</string>
     <string name="pyxis_update_verify_title">Verify your update package</string>
-    <string name="pyxis_update_verify_body">Columba verifies the package format and SHA-256 hashes, but Pyxis packages are not cryptographically signed. Install only firmware you trust, whether you downloaded it, received it as an attachment, or built it yourself.</string>
+    <string name="pyxis_update_verify_body">Warrigal verifies the package format and SHA-256 hashes, but Pyxis packages are not cryptographically signed. Install only firmware you trust, whether you downloaded it, received it as an attachment, or built it yourself.</string>
     <string name="pyxis_update_usb_device_title">USB device</string>
     <string name="pyxis_update_usb_refresh">Refresh USB devices</string>
     <string name="pyxis_update_usb_connect_prompt">Connect the T-Deck Plus to this phone with a USB OTG data cable, then refresh.</string>
@@ -213,7 +215,7 @@
     <string name="pyxis_update_flash_usb">Flash Pyxis over USB</string>
     <string name="pyxis_update_usb_description">USB recovery flashing works without Wi-Fi or internet access.</string>
     <string name="pyxis_update_confirm_title">Install this Pyxis update?</string>
-    <string name="pyxis_update_confirm_body">The package format, image hashes, target hardware, and flash layout were verified. Columba cannot verify who created the package, so continue only if you trust its contents. The updater writes only OTA metadata and the application slot; NVS and LittleFS are preserved.</string>
+    <string name="pyxis_update_confirm_body">The package format, image hashes, target hardware, and flash layout were verified. Warrigal cannot verify who created the package, so continue only if you trust its contents. The updater writes only OTA metadata and the application slot; NVS and LittleFS are preserved.</string>
     <string name="pyxis_update_install">Install</string>
     <string name="pyxis_update_failed_title">Pyxis update failed</string>
     <string name="pyxis_update_ok">OK</string>
@@ -743,7 +745,7 @@
     <string name="new_message_no_connected_interfaces">No interfaces are connected right now.</string>
     <string name="new_message_connected_interfaces_unavailable">Connected interfaces are unavailable.</string>
     <string name="crash_reporting_title">Crash Reports</string>
-    <string name="crash_reporting_privacy_description">With your permission, Columba sends crash types, code locations, app versions and coarse memory diagnostics to Sentry. Message contents, contacts, keys and peer identifiers are excluded. Sentry receives your network IP when reports are uploaded. Off by default; change this anytime in Settings → Advanced.</string>
+    <string name="crash_reporting_privacy_description">With your permission, Warrigal sends crash types, code locations, app versions and coarse memory diagnostics to Sentry. Message contents, contacts, keys and peer identifiers are excluded. Sentry receives your network IP when reports are uploaded. Off by default; change this anytime in Settings → Advanced.</string>
     <string name="interface_paste_config">Paste configuration</string>
     <string name="interface_paste_config_description">Import interfaces copied from rns.fyi, rns.recipes or a friend</string>
     <string name="copy_interface_config">Copy config</string>
@@ -795,7 +797,7 @@
     <string name="settings_threads_title">Threads</string>
     <string name="settings_threads_description">Group conversations with a contact into topic threads: a thread switcher in the message header, expanding cards in the chat list, and a searchable thread sheet. Experimental \u2014 off by default.</string>
     <string name="settings_advanced_autostart_title">Start on boot</string>
-    <string name="settings_advanced_autostart_description">Start the mesh service automatically after the phone reboots, so messages keep arriving without opening Columba. Turn this off if you prefer to start the node yourself; it also stays off after you use Stop.</string>
+    <string name="settings_advanced_autostart_description">Start the mesh service automatically after the phone reboots, so messages keep arriving without opening Warrigal. Turn this off if you prefer to start the node yourself; it also stays off after you use Stop.</string>
     <string name="thread_open_thread">Open thread</string>
     <string name="thread_pill_switch">Switch thread: %1$s</string>
     <string name="thread_pill_switch_unread">Switch thread: %1$s, %2$d unread</string>
@@ -863,8 +865,8 @@
     <string name="nomadnet_identify_always_subtitle">Automatically identify when browsing this site</string>
     <string name="nomadnet_identify_button">Identify</string>
     <string name="selected">Selected</string>
-    <string name="chats_segment_text">Text</string>
-    <string name="chats_segment_voice">Voice</string>
+    <string name="chats_segment_text">Messages</string>
+    <string name="chats_segment_voice">Calls</string>
     <string name="call_history_loading">Loading call history</string>
     <string name="call_history_empty_title">No calls yet</string>
     <string name="call_history_empty_body">Voice calls will appear here after an attempt is accepted.</string>
@@ -1084,8 +1086,8 @@
     <string name="contacts_identity_not_found_retry">Identity not found - tap to retry</string>
     <string name="contacts_identity_not_found_title">Identity Not Found</string>
     <string name="contacts_identity_or_address">Identity or Address</string>
-    <string name="contacts_identity_pending_body">This contact was added with only their address. Columba is searching the network for their full identity. Once found, you\'ll be able to send messages.</string>
-    <string name="contacts_identity_unresolved_body">Columba couldn\'t find this contact\'s identity on the network after 24 hours. They may be offline or using a different address. You can retry the search or remove this contact.</string>
+    <string name="contacts_identity_pending_body">This contact was added with only their address. Warrigal is searching the network for their full identity. Once found, you\'ll be able to send messages.</string>
+    <string name="contacts_identity_unresolved_body">Warrigal couldn\'t find this contact\'s identity on the network after 24 hours. They may be offline or using a different address. You can retry the search or remove this contact.</string>
     <string name="contacts_loading">Loading contacts...</string>
     <string name="contacts_lxma_placeholder">lxma://... or 32-char hash</string>
     <string name="contacts_manual_entry">Manual Entry</string>
@@ -1137,9 +1139,9 @@
     <string name="settings_network_manage_interfaces">Manage Interfaces</string>
     <string name="settings_network_ble_connections">BLE Connections</string>
 
-    <string name="settings_share_columba_title">Share Columba</string>
-    <string name="settings_share_columba_description">Share the Columba app with someone nearby. The other person scans a QR code to download and install the app directly from your phone.</string>
-    <string name="settings_share_columba_apk">Share Columba APK</string>
+    <string name="settings_share_columba_title">Share Warrigal</string>
+    <string name="settings_share_columba_description">Share the Warrigal app with someone nearby. The other person scans a QR code to download and install the app directly from your phone.</string>
+    <string name="settings_share_columba_apk">Share Warrigal APK</string>
     <string name="settings_map_title">Map</string>
     <string name="settings_map_description">Configure how map tiles are fetched. Offline maps take priority when available.</string>
     <string name="settings_map_sources">Sources</string>
@@ -1184,30 +1186,30 @@
     <string name="settings_announce_announcing">Announcing...</string>
     <string name="settings_announce_error_cd">Error</string>
     <string name="settings_announce_success_cd">Success</string>
-    <string name="settings_shared_conflict_body">You enabled Share Instance in Advanced settings, but another app on this device (e.g., Sideband) is already hosting a shared Reticulum instance on TCP 37428. Columba has joined it as a client. To host from Columba instead, disable sharing in the other app and restart Columba.</string>
+    <string name="settings_shared_conflict_body">You enabled Share Instance in Advanced settings, but another app on this device (e.g., Sideband) is already hosting a shared Reticulum instance on TCP 37428. Warrigal has joined it as a client. To host from Warrigal instead, disable sharing in the other app and restart Warrigal.</string>
     <plurals name="settings_announce_interval">
         <item quantity="one">Announce Interval: %1$d hour</item>
         <item quantity="other">Announce Interval: %1$d hours</item>
     </plurals>
     <string name="settings_shared_header_connected">Connected to Shared Instance</string>
     <string name="settings_shared_header_hosting">Hosting Shared Instance</string>
-    <string name="settings_shared_header_own">Using Columba\'s Own Instance</string>
+    <string name="settings_shared_header_own">Using Warrigal\'s Own Instance</string>
     <string name="settings_shared_header_gone">Shared Instance No Longer Available</string>
     <string name="settings_shared_header_conflict">Sharing Conflict — Another App is Hosting</string>
-    <string name="settings_shared_client_body">Another app (e.g., Sideband) is managing the Reticulum network on this device. Columba is using that connection.</string>
-    <string name="settings_shared_hosting_body">Other RNS apps on this device can connect to Columba\'s transport via the shared instance on TCP 37428. Disable Share Instance in Advanced settings and restart Reticulum to stop hosting.</string>
-    <string name="settings_shared_own_body">Columba is running its own Reticulum instance. Toggle off to use a shared instance if available.</string>
-    <string name="settings_shared_gone_body">The shared Reticulum instance (e.g., Sideband) is no longer available. Columba has automatically restarted with its own network interfaces.</string>
+    <string name="settings_shared_client_body">Another app (e.g., Sideband) is managing the Reticulum network on this device. Warrigal is using that connection.</string>
+    <string name="settings_shared_hosting_body">Other RNS apps on this device can connect to Warrigal\'s transport via the shared instance on TCP 37428. Disable Share Instance in Advanced settings and restart Reticulum to stop hosting.</string>
+    <string name="settings_shared_own_body">Warrigal is running its own Reticulum instance. Toggle off to use a shared instance if available.</string>
+    <string name="settings_shared_gone_body">The shared Reticulum instance (e.g., Sideband) is no longer available. Warrigal has automatically restarted with its own network interfaces.</string>
     <string name="settings_shared_gone_note">Your messages will continue to be sent and received. If the shared instance becomes available again, you can switch back to it from Settings.</string>
     <string name="settings_shared_hint_none">No shared instance available</string>
     <string name="settings_shared_hint_restart">Service will restart automatically</string>
     <string name="settings_shared_bullet_interfaces">• Network interfaces are managed by the other app</string>
-    <string name="settings_shared_bullet_ble">• BLE connections to other Columba users require Columba\'s own instance</string>
-    <string name="settings_shared_bullet_privacy">• Your identities and messages remain private to Columba</string>
+    <string name="settings_shared_bullet_ble">• BLE connections to other Warrigal or Columba users require Warrigal\'s own instance</string>
+    <string name="settings_shared_bullet_privacy">• Your identities and messages remain private to Warrigal</string>
     <string name="settings_shared_cd_mode">Instance Mode</string>
     <string name="settings_shared_copy_config">Copy access configuration</string>
     <string name="settings_shared_save">Save</string>
-    <string name="settings_shared_use_own">Use Columba\'s own instance</string>
+    <string name="settings_shared_use_own">Use Warrigal\'s own instance</string>
     <string name="settings_shared_rpc_key_label">RPC Key (from Sideband → Connectivity)</string>
     <string name="settings_shared_rpc_key_placeholder">Paste config or key...</string>
     <string name="settings_shared_rpc_key_hint">Paste full config or just the hex key</string>
@@ -1248,7 +1250,7 @@
     <string name="settings_migration_title">Data Migration</string>
     <string name="settings_crash_optin_enable">Enable</string>
     <string name="settings_crash_optin_not_now">Not now</string>
-    <string name="settings_crash_optin_title">Help improve Columba?</string>
+    <string name="settings_crash_optin_title">Help improve Warrigal?</string>
     <string name="settings_notif_card_title">Notifications</string>
     <string name="settings_theme_builtin_themes">Built-in Themes</string>
     <string name="settings_theme_custom_themes_button">Custom Themes</string>
@@ -1262,10 +1264,10 @@
     <string name="theme_mode_system">System</string>
     <string name="theme_mode_title">Theme Mode</string>
     <string name="theme_selection_description">Choose your preferred color theme. Theme mode follows your system settings by default and can be overridden below.</string>
-    <string name="settings_battery_exempted_hint">Battery optimization exemption granted. Columba can run more reliably in the background during deep idle.</string>
-    <string name="settings_battery_not_exempted_hint">Android battery optimization is still enabled. The battery profile above reduces background work, but Android may still delay or kill background networking unless Columba is exempted.</string>
+    <string name="settings_battery_exempted_hint">Battery optimization exemption granted. Warrigal can run more reliably in the background during deep idle.</string>
+    <string name="settings_battery_not_exempted_hint">Android battery optimization is still enabled. The battery profile above reduces background work, but Android may still delay or kill background networking unless Warrigal is exempted.</string>
     <string name="settings_battery_open_manual">Open Battery Settings Manually</string>
-    <string name="settings_battery_profile_hint">Choose how aggressively Columba should run native Reticulum in the background. Changes apply immediately.</string>
+    <string name="settings_battery_profile_hint">Choose how aggressively Warrigal should run native Reticulum in the background. Changes apply immediately.</string>
     <string name="settings_battery_request_exemption">Request Exemption</string>
     <string name="settings_battery_title">Battery &amp; Background</string>
     <string name="settings_battery_view_settings">View Battery Settings</string>
@@ -1332,7 +1334,7 @@
     <string name="flasher_label_serial">Serial</string>
     <string name="flasher_label_status">Status</string>
     <string name="flasher_manual_selection_hint">If your device wasn\'t detected automatically, you can manually select the board type in the next step.</string>
-    <string name="flasher_microreticulum_info">microReticulum runs an embedded Reticulum transport stack on the device itself. It operates as a standalone transport node and will not pair with Columba as a radio interface.\n\nAfter flashing, you will be prompted to configure the radio parameters for transport mode.</string>
+    <string name="flasher_microreticulum_info">microReticulum runs an embedded Reticulum transport stack on the device itself. It operates as a standalone transport node and will not pair with Warrigal as a radio interface.\n\nAfter flashing, you will be prompted to configure the radio parameters for transport mode.</string>
     <string name="flasher_no_firmware_available">No firmware available. Connect to the internet to download.</string>
     <string name="flasher_no_usb_devices">No USB devices found</string>
     <string name="flasher_no_usb_devices_hint">Connect an RNode device via USB and tap refresh</string>
@@ -1487,7 +1489,7 @@
     <string name="identity_base32_key_label">Base32 Key</string>
     <string name="identity_ble_connections">BLE Connections</string>
     <string name="identity_ble_permissions_required">Bluetooth permissions required</string>
-    <string name="identity_ble_shared_disabled">BLE connections are not available while using a shared Reticulum instance. Only Columba\'s own instance can initiate Bluetooth LE connections.</string>
+    <string name="identity_ble_shared_disabled">BLE connections are not available while using a shared Reticulum instance. Only Warrigal\'s own instance can initiate Bluetooth LE connections.</string>
     <string name="about_check_for_updates">Check for Updates</string>
     <string name="app_lock_no_credential">No screen lock is set on this device. Set one up to use App Lock.</string>
     <string name="app_lock_open_security_settings">Open Security Settings</string>
@@ -1558,7 +1560,7 @@
     <string name="identity_display_name_identity">Display Name &amp; Identity</string>
     <string name="identity_display_name_saved">Display name saved successfully</string>
     <string name="identity_done_action">DONE</string>
-    <string name="identity_empty_body">Create your first identity to start using Columba, or import an existing identity from a backup file.</string>
+    <string name="identity_empty_body">Create your first identity to start using Warrigal, or import an existing identity from a backup file.</string>
     <string name="identity_error_sending_announce">Error sending announce</string>
     <string name="identity_export_as_file">Export as File</string>
     <string name="identity_fetching_service_status">Fetching service status...</string>
@@ -1594,7 +1596,7 @@
     <string name="identity_interface_offline">Interface Offline</string>
     <string name="identity_interface_offline_desc">This interface is currently offline and not passing traffic.</string>
     <string name="identity_interface_offline_hint">Check that the device is powered on, in range, and properly configured.</string>
-    <string name="identity_key_export_desc">This key can be imported in Sideband or another Columba instance.</string>
+    <string name="identity_key_export_desc">This key can be imported in Sideband or another Warrigal instance.</string>
     <string name="identity_key_title">Identity Key</string>
     <string name="identity_last_used">Last used: %1$s</string>
     <string name="identity_leave_empty_default">Leave empty to use default</string>
@@ -2015,7 +2017,7 @@
     <string name="offline_maps_update_title">Update Offline Map</string>
     <string name="rnode_wizard_default">Default</string>
     <string name="welcome_anonymous_peer">Anonymous Peer</string>
-    <string name="welcome_app_name">Columba</string>
+    <string name="welcome_app_name">Warrigal</string>
     <string name="welcome_change_later">You can change this later in Settings</string>
     <string name="welcome_choose_name">Choose Your Display Name</string>
     <string name="welcome_continue">Continue</string>
@@ -2025,7 +2027,7 @@
     <string name="welcome_restore_backup">Restore from backup</string>
     <string name="welcome_skip">Skip</string>
     <string name="welcome_subtitle">Secure mesh messaging over Reticulum</string>
-    <string name="welcome_title">Welcome to Columba</string>
+    <string name="welcome_title">Welcome to Warrigal</string>
     <string name="flasher_title_board_type">Board Type</string>
     <string name="flasher_title_configure_transport">Configure Transport</string>
     <string name="flasher_title_custom_firmware">Custom Firmware</string>
@@ -2223,8 +2225,8 @@
     <string name="validation_pubkey_length">Invalid public key length (expected %1$d characters, got %2$d)</string>
     <string name="validation_pubkey_not_hex">Public key must contain only hexadecimal characters (0-9, a-f)</string>
     <string name="validation_unknown_config_param">Unknown configuration parameter: %1$s</string>
-    <string name="location_permission_rationale">"Columba collects your device's location (precise or approximate, depending on what you grant) to:\n\n• Show your position on the map\n• Calculate distance and direction to contacts\n• Share your location with contacts you choose, for as long as you choose\n• Power Group Tracker: automatically send your location to the group host you choose, who may share it with your group\n• Choose an area for offline maps\n• Sort nearby interfaces by distance\n\nGroup Tracker and active Location Sharing sessions can also keep sending while the app is closed or not in use. When Group Tracker is on, Columba also receives locations shared by your group. Location is encrypted and sent only to the contacts or group host you choose. It is never stored on a central server. You can stop sharing at any time.\n"</string>
-    <string name="location_precise_rationale">"Columba collects your precise location to share accurate positions with the contacts or group host you choose.\n\nWithout precise access, shared positions are approximate and can be off by a kilometre or more. You can still use Columba with approximate location.\n\nThe same Location permission also enables the map, distance to contacts, Location Sharing, Group Tracker, and offline-map setup. Each feature explains its use when you enable it."</string>
+    <string name="location_permission_rationale">"Warrigal collects your device's location (precise or approximate, depending on what you grant) to:\n\n• Show your position on the map\n• Calculate distance and direction to contacts\n• Share your location with contacts you choose, for as long as you choose\n• Power Group Tracker: automatically send your location to the group host you choose, who may share it with your group\n• Choose an area for offline maps\n• Sort nearby interfaces by distance\n\nGroup Tracker and active Location Sharing sessions can also keep sending while the app is closed or not in use. When Group Tracker is on, Warrigal also receives locations shared by your group. Location is encrypted and sent only to the contacts or group host you choose. It is never stored on a central server. You can stop sharing at any time.\n"</string>
+    <string name="location_precise_rationale">"Warrigal collects your precise location to share accurate positions with the contacts or group host you choose.\n\nWithout precise access, shared positions are approximate and can be off by a kilometre or more. You can still use Warrigal with approximate location.\n\nThe same Location permission also enables the map, distance to contacts, Location Sharing, Group Tracker, and offline-map setup. Each feature explains its use when you enable it."</string>
     <string name="file_read_could_not_open">Could not open file</string>
     <plurals name="thread_replies_count">
         <item quantity="one">%1$d reply</item>
@@ -2241,7 +2243,7 @@
     <string name="messaging_sync_requesting">Requesting messages...</string>
     <string name="messaging_sync_tap_to_fetch">Tap to fetch from relay</string>
     <string name="thread_offscreen_placeholder">Thread started from a missing message</string>
-    <string name="loc_perm_title">How Columba uses your location</string>
+    <string name="loc_perm_title">How Warrigal uses your location</string>
     <string name="loc_perm_not_now">Not Now</string>
     <string name="loc_perm_enable_location">Agree and continue</string>
 
@@ -2263,8 +2265,8 @@
 <string name="onboarding_continue">Continue</string>
 <string name="onboarding_skip">Skip</string>
 <string name="onboarding_anonymous_peer">Anonymous Peer</string>
-<string name="onboarding_welcome_app_name">Columba</string>
-<string name="onboarding_welcome_title">Welcome to Columba</string>
+<string name="onboarding_welcome_app_name">Warrigal</string>
+<string name="onboarding_welcome_title">Welcome to Warrigal</string>
 <string name="onboarding_welcome_subtitle">A private messenger that requires:</string>
 <string name="onboarding_welcome_no_phone">No phone number</string>
 <string name="onboarding_welcome_no_email">No email address</string>
@@ -2282,7 +2284,7 @@
 <string name="onboarding_connect_perm_granted">Permissions granted</string>
 <string name="onboarding_connect_helper">You can configure these later in Settings</string>
 <string name="onboarding_perms_title">Stay Connected</string>
-<string name="onboarding_perms_subtitle">Columba can notify you when:</string>
+<string name="onboarding_perms_subtitle">Warrigal can notify you when:</string>
 <string name="onboarding_perms_feat_messages">New messages arrive</string>
 <string name="onboarding_perms_feat_call">A voice call comes in</string>
 <string name="onboarding_perms_feat_announce">A nearby peer announces (when enabled in Settings)</string>
@@ -2290,7 +2292,7 @@
 <string name="onboarding_perms_notif_desc">Get alerts for messages and calls</string>
 <string name="onboarding_perms_battery_title">Unrestricted Battery</string>
 <string name="onboarding_perms_battery_desc">Receive messages even when phone is idle</string>
-<string name="onboarding_perms_battery_secondary">Prevents Android from pausing Columba</string>
+<string name="onboarding_perms_battery_secondary">Prevents Android from pausing Warrigal</string>
 <string name="onboarding_perms_granted_cd">Granted</string>
 <string name="onboarding_perms_enable">Enable</string>
 <string name="onboarding_crash_title">Help Us Improve</string>
@@ -2314,10 +2316,10 @@
 <string name="onboarding_complete_share_chooser">Share identity</string>
 <string name="onboarding_message_privacy_title">Message privacy</string>
 <string name="onboarding_message_privacy_body">Message text otherwise shows on your lock screen and in Android\'s notification history. Choose what new-message notifications reveal.</string>
-    <string name="settings_advanced_filter_description">Drop Reticulum announces Columba never uses before any further processing, saving battery on busy networks. Requires a restart to apply.</string>
+    <string name="settings_advanced_filter_description">Drop Reticulum announces Warrigal never uses before any further processing, saving battery on busy networks. Requires a restart to apply.</string>
     <string name="settings_advanced_filter_options">Filter Options</string>
     <string name="settings_advanced_restart_pending">Change pending — restart Reticulum to apply.</string>
-    <string name="settings_advanced_share_description">Make Columba available as a shared RNS instance so other apps on this device (Sideband, rnsd, …) can route through Columba\'s transport. Requires a service restart to take effect. If another app is already hosting a shared instance on this device, Columba will join it as a client instead — see the Shared Instance banner.</string>
+    <string name="settings_advanced_share_description">Make Warrigal available as a shared RNS instance so other apps on this device (Sideband, rnsd, …) can route through Warrigal\'s transport. Requires a service restart to take effect. If another app is already hosting a shared instance on this device, Warrigal will join it as a client instead — see the Shared Instance banner.</string>
     <string name="settings_advanced_share_title">Share Instance</string>
     <string name="settings_advanced_title">Advanced</string>
     <string name="settings_advanced_transport_description">Forward traffic for the mesh network. When disabled, this device will only handle its own traffic and won\'t relay messages for other peers. It\'s generally not recommended for mobile devices to be transport nodes. They are less likely to maintain a fixed position in the network, and thus can negatively impact multihop routing. Enabling this will increase data usage and battery drain. However, in a BLE-only mesh, it\'s required for multi-hop messaging.</string>
@@ -2416,7 +2418,7 @@
 
     <string name="settings_voice_title">Voice Call Permissions</string>
     <string name="nav_chats">Chats</string>
-    <string name="nav_voice">Voice</string>
+    <string name="nav_voice">Calls</string>
     <string name="nav_announces">Announces</string>
     <string name="nav_contacts">Contacts</string>
     <string name="nav_map">Map</string>
@@ -2430,7 +2432,7 @@
 <string name="about_android_version">Android Version</string>
 <string name="about_api_level">API Level</string>
 <string name="about_app_information">App Information</string>
-<string name="about_app_name">Columba</string>
+<string name="about_app_name">Warrigal</string>
 <string name="about_attr_compose">Jetpack Compose</string>
 <string name="about_attr_lxmf">LXMF by Mark Qvist</string>
 <string name="about_attr_material">Material Design 3</string>
@@ -2451,7 +2453,7 @@
 <string name="about_include_prereleases">Include pre-releases</string>
 <string name="about_license">MPL 2.0</string>
 <string name="about_links_resources">Links &amp; Resources</string>
-<string name="about_logo_cd">Columba Logo</string>
+<string name="about_logo_cd">Warrigal Logo</string>
 <string name="about_lxmf">LXMF</string>
 <string name="about_lxst">LXST</string>
 <string name="about_manufacturer">Manufacturer</string>
@@ -2460,7 +2462,7 @@
 <string name="about_report_issue">Report an Issue</string>
 <string name="about_reticulum">Reticulum</string>
 <string name="about_reticulum_link">About Reticulum</string>
-<string name="about_tagline">Native Android messaging app using Bluetooth LE, TCP, or RNode (LoRa) over LXMF and Reticulum</string>
+<string name="about_tagline">Reticulum Chat. Based on Columba.</string>
 <string name="about_title">About</string>
 <string name="about_up_to_date">Up to date (v%1$s)</string>
 <string name="about_update_available">Update available: %1$s</string>
@@ -2475,7 +2477,7 @@
 <string name="app_lock_relock_60m">60 min</string>
 <string name="app_lock_relock_immediately">Immediately</string>
 <string name="app_lock_relock_never">Never</string>
-<string name="location_group_tracker_rationale">"Group Tracker automatically sends your location to the group host you choose so your group can see where each other is. It can keep sending while the app is closed or not in use, at the interval you set.\n\nWhen Group Tracker is on, Columba also receives locations shared by your group. Your location is encrypted and sent to your group host; that host may share it with your group. You can stop Group Tracker at any time.\n\nThe same Location permission also enables the map, distance to contacts, Location Sharing, and offline-map setup. Each feature explains its use when you enable it."</string>
+<string name="location_group_tracker_rationale">"Group Tracker automatically sends your location to the group host you choose so your group can see where each other is. It can keep sending while the app is closed or not in use, at the interval you set.\n\nWhen Group Tracker is on, Warrigal also receives locations shared by your group. Your location is encrypted and sent to your group host; that host may share it with your group. You can stop Group Tracker at any time.\n\nThe same Location permission also enables the map, distance to contacts, Location Sharing, and offline-map setup. Each feature explains its use when you enable it."</string>
 <string name="location_group_tracker_title">How Group Tracker uses your location</string>
 <string name="settings_access_config_copied">Access configuration copied to clipboard</string>
 <string name="settings_bnav_add_shortcut">Add a shortcut:</string>
@@ -2786,7 +2788,7 @@
     <string name="qr_scanner_title">Scan QR Code</string>
     <string name="qr_scanner_turn_off_flash">Turn off flash</string>
     <string name="qr_scanner_turn_on_flash">Turn on flash</string>
-    <string name="camera_permission_rationale">"Columba needs camera access to:\n• Scan QR codes to add contacts\n• Read identity information from QR codes\n\nYour camera is only used for QR code scanning and no photos are stored.\n"</string>
+    <string name="camera_permission_rationale">"Warrigal needs camera access to:\n• Scan QR codes to add contacts\n• Read identity information from QR codes\n\nYour camera is only used for QR code scanning and no photos are stored.\n"</string>
     <string name="apk_sharing_alt_share_desc">Use Bluetooth, Nearby Share, or any other installed sharing app.</string>
     <string name="apk_sharing_apk_size">APK size: %1$.1f MB</string>
     <string name="apk_sharing_grant_permission">Grant Permission</string>
@@ -2810,10 +2812,10 @@
     <string name="apk_sharing_starting_server">Starting sharing server...</string>
     <string name="apk_sharing_step">Step %1$d: %2$s</string>
     <string name="apk_sharing_step_connect_hotspot">Scan to connect to hotspot</string>
-    <string name="apk_sharing_step_download">Scan to download Columba</string>
+    <string name="apk_sharing_step_download">Scan to download Warrigal</string>
     <string name="apk_sharing_via_hotspot">Share via Hotspot</string>
     <string name="apk_sharing_via_wifi">Share via WiFi</string>
-    <string name="location_hotspot_rationale">Android requires the Location permission to create a Wi-Fi hotspot on this device. Columba uses the permission to start the hotspot and does not read or share your location for this feature. The same permission also enables the map, distance to contacts, Location Sharing, Group Tracker, and offline-map setup; each feature explains its use when you enable it.</string>
+    <string name="location_hotspot_rationale">Android requires the Location permission to create a Wi-Fi hotspot on this device. Warrigal uses the permission to start the hotspot and does not read or share your location for this feature. The same permission also enables the map, distance to contacts, Location Sharing, Group Tracker, and offline-map setup; each feature explains its use when you enable it.</string>
     <string name="location_hotspot_title">Location for Wi-Fi Hotspot</string>
     <string name="community_slot_desc_default">⚠️ Avoid - Meshtastic interference</string>
     <string name="community_slot_desc_nova">⚠️ Avoid - Northern Virginia Meshtastic mesh</string>
@@ -2932,7 +2934,7 @@
     <string name="iface_mgmt_select_type">Select Interface Type</string>
     <string name="iface_mgmt_title">Network Interfaces</string>
     <string name="iface_mgmt_type_auto_desc">Automatically discover peers on local network</string>
-    <string name="iface_mgmt_type_ble_desc">Direct connection to Columba users and Linux ble-reticulum devices</string>
+    <string name="iface_mgmt_type_ble_desc">Direct connection to Warrigal or Columba users and Linux ble-reticulum devices</string>
     <string name="iface_mgmt_type_rnode_desc">Connects to separate RNode hardware via BLE or Bluetooth Classic</string>
     <string name="iface_mgmt_type_tcp_client_desc">Connect to a remote Reticulum transport node</string>
     <string name="iface_mgmt_type_tcp_server_desc">Accept incoming connections from other Reticulum nodes</string>
@@ -3052,7 +3054,7 @@
     <string name="offline_map_download_toast_style_warning_http_note">%1$s Note: HTTP was auto-disabled and must be re-enabled before retrying.</string>
     <string name="offline_map_download_use_current_location">Use Current Location</string>
     <string name="offline_map_download_zoom_range_title">Zoom Range</string>
-    <string name="offline_map_location_rationale">Columba uses your location once to center the offline-map download area on your current position. For offline maps, the location is not shared. The same Location permission also enables the map, distance to contacts, Location Sharing, and Group Tracker; each feature explains its use when you enable it.</string>
+    <string name="offline_map_location_rationale">Warrigal uses your location once to center the offline-map download area on your current position. For offline maps, the location is not shared. The same Location permission also enables the map, distance to contacts, Location Sharing, and Group Tracker; each feature explains its use when you enable it.</string>
     <string name="offline_map_location_title">Location for Offline Maps</string>
     <string name="offline_map_no_results">No results found</string>
 </resources>

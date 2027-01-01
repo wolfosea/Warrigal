@@ -121,7 +121,7 @@ class SettingsViewModel
             MutableStateFlow(
                 SettingsState(
                     // Start with default theme - actual theme loads asynchronously in loadSettings()
-                    selectedTheme = PresetTheme.VIBRANT,
+                    selectedTheme = PresetTheme.SPINIFEX,
                 ),
             )
         val state: StateFlow<SettingsState> = _state.asStateFlow()
@@ -594,7 +594,7 @@ class SettingsViewModel
                             isLoading = false,
                             identityHash = preservedIdentityHash,
                             destinationHash = preservedDestinationHash,
-                            selectedTheme = PresetTheme.VIBRANT,
+                            selectedTheme = PresetTheme.SPINIFEX,
                         )
                 }
             }

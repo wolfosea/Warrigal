@@ -8,7 +8,7 @@ Node
     | Role = 'RadioButton'
     | Selected = 'false'
     | Shape = 'RoundedCornerShape(topStart = CornerSize(size = 0.0.dp), topEnd = CornerSize(size = 50.0%), bottomEnd = CornerSize(size = 50.0%), bottomStart = CornerSize(size = 0.0.dp))'
-    | Text = '[Voice]'
+    | Text = '[Calls]'
     | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
     | MergeDescendants = 'true'
     |-Node
@@ -16,6 +16,6 @@ Node
       Role = 'RadioButton'
       Selected = 'true'
       Shape = 'RoundedCornerShape(topStart = CornerSize(size = 50.0%), topEnd = CornerSize(size = 0.0.dp), bottomEnd = CornerSize(size = 0.0.dp), bottomStart = CornerSize(size = 50.0%))'
-      Text = '[Text]'
+      Text = '[Messages]'
       Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
       MergeDescendants = 'true'

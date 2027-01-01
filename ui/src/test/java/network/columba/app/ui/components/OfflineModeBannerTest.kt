@@ -72,7 +72,7 @@ class OfflineModeBannerTest {
             )
         }
 
-        composeRule.onNodeWithText("Columba is offline").assertIsDisplayed()
+        composeRule.onNodeWithText("Warrigal is offline").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("Reconnecting in progress").assertDoesNotExist()
 
         composeRule.onNodeWithText("Reconnect").performClick()
@@ -92,7 +92,7 @@ class OfflineModeBannerTest {
         }
 
         composeRule.onNodeWithText("Connection error").assertIsDisplayed()
-        composeRule.onNodeWithText("Columba is offline").assertDoesNotExist()
+        composeRule.onNodeWithText("Warrigal is offline").assertDoesNotExist()
 
         composeRule.onNodeWithText("Reconnect").performClick()
 
@@ -128,7 +128,7 @@ class OfflineModeBannerTest {
         }
 
         composeRule.onNodeWithText("Reconnect").assertDoesNotExist()
-        composeRule.onNodeWithText("Columba is offline").assertDoesNotExist()
+        composeRule.onNodeWithText("Warrigal is offline").assertDoesNotExist()
     }
 
     @Test
@@ -143,6 +143,6 @@ class OfflineModeBannerTest {
         }
 
         composeRule.onNodeWithText("Reconnect").assertDoesNotExist()
-        composeRule.onNodeWithText("Columba is offline").assertDoesNotExist()
+        composeRule.onNodeWithText("Warrigal is offline").assertDoesNotExist()
     }
 }

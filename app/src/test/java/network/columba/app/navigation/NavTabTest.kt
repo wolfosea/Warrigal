@@ -30,6 +30,16 @@ class NavTabTest {
     }
 
     @Test
+    fun `a saved Rooms tab becomes NomadNet`() {
+        assertEquals(
+            listOf(NavTab.CHATS, NavTab.CONTACTS, NavTab.NOMADNET, NavTab.MAP, NavTab.SETTINGS),
+            NavTab.sanitize("chats,contacts,rooms,map,settings"),
+        )
+        assertEquals(listOf(NavTab.NOMADNET, NavTab.SETTINGS), NavTab.sanitize("nomadnet,rooms"))
+        assertFalse(NavTab.ROOMS in NavTab.CONFIGURABLE)
+    }
+
+    @Test
     fun `sanitize always appends pinned settings last`() {
         assertEquals(
             listOf(NavTab.CHATS, NavTab.CONTACTS, NavTab.SETTINGS),

@@ -117,9 +117,9 @@ class CrashReportingOptInDialogTest {
     }
 
     private companion object {
-        const val TITLE = "Help improve Columba?"
+        const val TITLE = "Help improve Warrigal?"
         const val BODY =
-            "With your permission, Columba sends crash types, code locations, app versions and " +
+            "With your permission, Warrigal sends crash types, code locations, app versions and " +
                 "coarse memory diagnostics to Sentry. Message contents, contacts, keys and peer " +
                 "identifiers are excluded. Sentry receives your network IP when reports are " +
                 "uploaded. Off by default; change this anytime in Settings → Advanced."

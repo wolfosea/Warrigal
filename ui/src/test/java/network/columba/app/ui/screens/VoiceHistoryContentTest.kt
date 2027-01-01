@@ -296,7 +296,7 @@ class VoiceHistoryContentTest {
         composeRule.setContent {
             ChatsSegmentSelector(selected = ChatsSegment.TEXT, onSelected = { tapped = it })
         }
-        composeRule.onNodeWithText("Voice").performClick()
+        composeRule.onNodeWithText("Calls").performClick()
         assertEquals(ChatsSegment.VOICE, tapped)
     }
 

@@ -45,7 +45,7 @@ class WelcomePageTest {
         }
 
         // Then
-        composeTestRule.onNodeWithContentDescription("Columba").assertIsDisplayed()
+        composeTestRule.onNodeWithContentDescription("Warrigal").assertIsDisplayed()
     }
 
     @Test
@@ -59,7 +59,7 @@ class WelcomePageTest {
         }
 
         // Then
-        composeTestRule.onNodeWithText("Welcome to Columba").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Welcome to Warrigal").assertIsDisplayed()
     }
 
     @Test
@@ -315,8 +315,8 @@ class WelcomePageTest {
         }
 
         // Then - verify all major UI elements are present
-        composeTestRule.onNodeWithContentDescription("Columba").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Welcome to Columba").assertIsDisplayed()
+        composeTestRule.onNodeWithContentDescription("Warrigal").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Welcome to Warrigal").assertIsDisplayed()
         composeTestRule.onNodeWithText("A private messenger that requires:").assertIsDisplayed()
         composeTestRule.onNodeWithText("No phone number").assertIsDisplayed()
         composeTestRule.onNodeWithText("No email address").assertIsDisplayed()

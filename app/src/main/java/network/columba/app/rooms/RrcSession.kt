@@ -67,7 +67,7 @@ class RrcSession(
         RrcWire.encode(
             RrcWire.T_HELLO,
             self,
-            body = mapOf(0 to "Columba Teams", 1 to "1", 2 to mapOf(0 to true, 1 to true)),
+            body = mapOf(0 to "Warrigal", 1 to "1", 2 to mapOf(0 to true, 1 to true)),
             nick = nick,
         )
 

@@ -59,6 +59,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -191,8 +192,19 @@ fun ChatsScreen(
     // Conversations that are group chats, and how to start one.
     groupIds: Set<String> = emptySet(),
     onNewGroup: (() -> Unit)? = null,
+    // The Rooms view lives in :app; without it the Rooms segment is not offered.
+    roomsContent: (@Composable () -> Unit)? = null,
+    // The app's own name at the top, in place of "Chats".
+    brandTitle: String? = null,
+    brandSubtitle: String? = null,
 ) {
-    val effectiveSegment = if (voiceOnly) ChatsSegment.VOICE else selectedSegment
+    val effectiveSegment =
+        when {
+            voiceOnly -> ChatsSegment.VOICE
+            selectedSegment == ChatsSegment.ROOMS && roomsContent == null -> ChatsSegment.TEXT
+            else -> selectedSegment
+        }
+    val isRooms = effectiveSegment == ChatsSegment.ROOMS
     var isSearching by remember { mutableStateOf(false) }
 
     // M3: back collapses the search surface before it can pop the tab. The
@@ -274,11 +286,16 @@ fun ChatsScreen(
     Scaffold(
         topBar = {
             Column {
+                if (isRooms) {
+                    TopAppBar(title = { Text(brandTitle ?: stringResource(R.string.chats_title)) })
+                } else {
                 SearchableTopAppBar(
-                title = stringResource(
-                    if (voiceOnly) R.string.chats_segment_voice else R.string.chats_title,
-                ),
-                subtitle = null,
+                title =
+                    when {
+                        voiceOnly -> stringResource(R.string.chats_segment_voice)
+                        else -> brandTitle ?: stringResource(R.string.chats_title)
+                    },
+                subtitle = brandSubtitle.takeUnless { voiceOnly },
                 isSearching = isSearching,
                 searchQuery = if (effectiveSegment == ChatsSegment.TEXT) searchQuery else voiceSearchQuery,
                 onSearchQueryChange = {
@@ -358,9 +375,16 @@ fun ChatsScreen(
                     }
                 },
             )
+                }
                 if (!voiceOnly) {
                     ChatsSegmentSelector(
-                        selected = selectedSegment,
+                        selected = effectiveSegment,
+                        segments =
+                            if (roomsContent == null) {
+                                listOf(ChatsSegment.TEXT, ChatsSegment.VOICE)
+                            } else {
+                                ChatsSegment.entries
+                            },
                         onSelected = {
                             onSegmentSelected(it)
                             isSearching = false
@@ -371,7 +395,7 @@ fun ChatsScreen(
                 // query outlives the bar in the view model (and survives process
                 // death for the voice segment), so surface it as a removable
                 // chip next to the list it filters.
-                if (!isSearching) {
+                if (!isSearching && !isRooms) {
                     val activeQuery =
                         if (effectiveSegment == ChatsSegment.TEXT) searchQuery else voiceSearchQuery
                     SearchFilterSummary(
@@ -399,7 +423,11 @@ fun ChatsScreen(
         // layout (the Contacts FAB lands in the top bar too), so overlay
         // it manually in the bottom corner, clear of the bottom bar.
         Box(modifier = Modifier.fillMaxSize()) {
-            if (isVoiceSegment) {
+            if (isRooms) {
+                Box(Modifier.fillMaxSize().padding(paddingValues).consumeWindowInsets(paddingValues)) {
+                    roomsContent?.invoke()
+                }
+            } else if (isVoiceSegment) {
                 VoiceHistoryContent(
                     state = voiceHistoryState,
                     onRecordClick = onRecordClick,
@@ -621,6 +649,7 @@ fun ChatsScreen(
         }
         }
 
+            if (!isRooms) {
             FloatingActionButton(
                 onClick = if (isVoiceSegment) onNewCallClick else onNewMessageClick,
                 modifier =
@@ -639,6 +668,8 @@ fun ChatsScreen(
                         ),
                 )
             }
+            }
+
         }
 
         if (showClearCallHistoryDialog) {

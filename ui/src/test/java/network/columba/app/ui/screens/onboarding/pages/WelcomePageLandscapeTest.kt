@@ -58,7 +58,7 @@ class WelcomePageLandscapeTest {
         getStarted.performScrollTo()
         assertWithinWindow(getStarted)
 
-        val title = composeRule.onNodeWithText("Welcome to Columba")
+        val title = composeRule.onNodeWithText("Welcome to Warrigal")
         title.performScrollTo()
         assertWithinWindow(title)
     }

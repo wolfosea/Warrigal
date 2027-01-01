@@ -51,7 +51,7 @@ jobs:
             export KEY_PASSWORD="$KEYSTORE_PASSWORD"
             keytool -genkeypair -keystore "$RUNNER_TEMP/throwaway.jks" -alias "$KEY_ALIAS" \
               -storepass "$KEYSTORE_PASSWORD" -keypass "$KEY_PASSWORD" \
-              -keyalg RSA -keysize 2048 -validity 30 -dname "CN=Columba Teams test build"
+              -keyalg RSA -keysize 2048 -validity 30 -dname "CN=Warrigal test build"
             export KEYSTORE_FILE="$(base64 -w0 "$RUNNER_TEMP/throwaway.jks")"
           fi
           version=$(cat .github/columba-groups-version)
@@ -91,26 +91,26 @@ jobs:
           version=$(cat .github/columba-groups-version)
           tag="v$version"
           mkdir out
-          cp "$(find apk -name '*arm64*.apk' | head -1)" "out/columba-teams-$version-arm64.apk"
-          cp "$(find apk -name '*x86_64*.apk' | head -1)" "out/columba-teams-$version-x86_64-emulator.apk"
+          cp "$(find apk -name '*arm64*.apk' | head -1)" "out/warrigal-$version-arm64.apk"
           (cd out && sha256sum *.apk > SHA256SUMS.txt)
-          cp docs/TESTING.md out/TESTING-CHECKLIST.md
-          if [ "$SIGNED" = true ]; then
-            signing="Signed with this fork's own key, so later versions install over the top."
-          else
-            signing="**Signed with a temporary key.** To move to a later build you must uninstall first, which erases the app's identity and messages."
+          # An official release must be signed with the real key, or updates
+          # could not install over it.
+          if [ "$SIGNED" != true ]; then
+            echo "::error::No signing key. Not publishing."
+            exit 1
           fi
-          notes="**Test build of Columba Teams**, an unofficial fork of Columba. It has passed checks on a virtual phone only, not on real phones or radios.
+          notes="**Warrigal**, Reticulum Chat. Messages, group chats, rooms and voice calls over Reticulum, with a team map and network tools. Based on [Columba](https://github.com/torlando-tech/columba).
 
-          Install \`columba-teams-$version-arm64.apk\`. It installs beside official Columba. $signing
+          Install \`warrigal-$version-arm64.apk\`. If you have Columba Teams, install it over the top: your identity, messages and groups are kept. It installs beside official Columba.
 
-          **Everyone in a group must update together.** 0.5.0 changed the group message format: older versions can't read it, and will show group messages as private messages. Groups and messages are kept when the new version installs over the old one; if you have to uninstall first (see above) they are lost. After updating, group admins should open the app once with a connection, so the new signed member list goes out.
+          **Everyone in a group should update.** Versions older than 0.5.0 can't read group messages.
 
-          Guide: https://github.com/$GITHUB_REPOSITORY/blob/columba-groups/docs/COLUMBA_TEAMS.md
+          **What has been checked:** automated tests and a virtual phone. Radios (LoRa and Bluetooth) and real phones have had little testing.
+
           Source (MPL-2.0): https://github.com/$GITHUB_REPOSITORY/tree/$GITHUB_SHA"
           if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release create "$tag" out/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-              --prerelease --title "Columba Teams $version (test)" --notes "$notes"
+              --latest --title "Warrigal $version" --notes "$notes"
           elif [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
             gh release upload "$tag" out/* --repo "$GITHUB_REPOSITORY" --clobber
             gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --notes "$notes"

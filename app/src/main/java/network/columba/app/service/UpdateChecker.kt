@@ -20,7 +20,7 @@ class UpdateChecker
         companion object {
             private const val TAG = "UpdateChecker"
             private const val OWNER = "wolfosea" // this fork, never official Columba builds
-            private const val REPO = "columba-teams"
+            private const val REPO = "Warrigal"
             private const val TIMEOUT_MS = 10_000
         }
 
@@ -79,7 +79,7 @@ class UpdateChecker
             connection.readTimeout = TIMEOUT_MS
             connection.setRequestProperty("Accept", "application/vnd.github+json")
             connection.setRequestProperty("X-GitHub-Api-Version", "2022-11-28")
-            connection.setRequestProperty("User-Agent", "Columba/${BuildConfig.VERSION_NAME}")
+            connection.setRequestProperty("User-Agent", "Warrigal/${BuildConfig.VERSION_NAME}")
             try {
                 val responseCode = connection.responseCode
                 if (responseCode != HttpURLConnection.HTTP_OK) {

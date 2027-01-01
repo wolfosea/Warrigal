@@ -9,7 +9,7 @@
     <string name="codec_profile_latency_ultra_low">Ultra Low Latency</string>
 
     <!-- app_name is defined per build type in app/build.gradle.kts via resValue
-         (release: "Columba", debug: "columbatest") so debug + release builds can
+         (release: "Warrigal", debug: "columbatest") so debug + release builds can
          coexist on a phone with distinct launcher labels. -->
 
     <!-- Incoming call screen -->
@@ -351,9 +351,9 @@
     <string name="validation_identity_input_format">"Invalid format. Enter either:\n• Full identity: lxma://hash:pubkey\n• Destination hash: 32 hexadecimal characters"</string>
     <string name="validation_interface_name_duplicate">An interface with this name already exists</string>
     <!-- Permission rationales -->
-    <string name="camera_permission_rationale">"Columba needs camera access to:\n• Scan QR codes to add contacts\n• Read identity information from QR codes\n\nYour camera is only used for QR code scanning and no photos are stored.\n"</string>
-    <string name="location_permission_rationale">"Columba collects your device's location (precise or approximate, depending on what you grant) to:\n\n• Show your position on the map\n• Calculate distance and direction to contacts\n• Share your location with contacts you choose, for as long as you choose\n• Power Group Tracker: automatically send your location to the group host you choose, who may share it with your group\n• Choose an area for offline maps\n• Sort nearby interfaces by distance\n\nGroup Tracker and active Location Sharing sessions can also keep sending while the app is closed or not in use. When Group Tracker is on, Columba also receives locations shared by your group. Location is encrypted and sent only to the contacts or group host you choose. It is never stored on a central server. You can stop sharing at any time.\n"</string>
-    <string name="location_precise_rationale">"Columba collects your precise location to share accurate positions with the contacts or group host you choose.\n\nWithout precise access, shared positions are approximate and can be off by a kilometre or more. You can still use Columba with approximate location.\n\nThe same Location permission also enables the map, distance to contacts, Location Sharing, Group Tracker, and offline-map setup. Each feature explains its use when you enable it."</string>
+    <string name="camera_permission_rationale">"Warrigal needs camera access to:\n• Scan QR codes to add contacts\n• Read identity information from QR codes\n\nYour camera is only used for QR code scanning and no photos are stored.\n"</string>
+    <string name="location_permission_rationale">"Warrigal collects your device's location (precise or approximate, depending on what you grant) to:\n\n• Show your position on the map\n• Calculate distance and direction to contacts\n• Share your location with contacts you choose, for as long as you choose\n• Power Group Tracker: automatically send your location to the group host you choose, who may share it with your group\n• Choose an area for offline maps\n• Sort nearby interfaces by distance\n\nGroup Tracker and active Location Sharing sessions can also keep sending while the app is closed or not in use. When Group Tracker is on, Warrigal also receives locations shared by your group. Location is encrypted and sent only to the contacts or group host you choose. It is never stored on a central server. You can stop sharing at any time.\n"</string>
+    <string name="location_precise_rationale">"Warrigal collects your precise location to share accurate positions with the contacts or group host you choose.\n\nWithout precise access, shared positions are approximate and can be off by a kilometre or more. You can still use Warrigal with approximate location.\n\nThe same Location permission also enables the map, distance to contacts, Location Sharing, Group Tracker, and offline-map setup. Each feature explains its use when you enable it."</string>
     <!-- FileUtils / ImageUtils -->
     <!-- LocalHotspotManager -->
     <string name="hotspot_error_policy">Hotspot is not allowed by device policy</string>
@@ -644,7 +644,7 @@
     <string name="identity_dismiss">Dismiss</string>
     <string name="identity_error_sending_announce">Error sending announce</string>
     <string name="identity_ble_connections">BLE Connections</string>
-    <string name="identity_ble_shared_disabled">BLE connections are not available while using a shared Reticulum instance. Only Columba\'s own instance can initiate Bluetooth LE connections.</string>
+    <string name="identity_ble_shared_disabled">BLE connections are not available while using a shared Reticulum instance. Only Warrigal\'s own instance can initiate Bluetooth LE connections.</string>
     <string name="identity_loading_connections">Loading connections...</string>
     <string name="identity_bluetooth_on">Bluetooth is turned on</string>
     <string name="identity_no_active_ble_connections">No active BLE connections</string>
@@ -691,9 +691,9 @@
     <string name="settings_theme_dark_mode">Dark mode</string>
     <string name="settings_theme_light_mode">Light mode</string>
     <!-- i18n ticket 17: settings cards — share, migration, identity, network -->
-    <string name="settings_share_columba_title">Share Columba</string>
-    <string name="settings_share_columba_description">Share the Columba app with someone nearby. The other person scans a QR code to download and install the app directly from your phone.</string>
-    <string name="settings_share_columba_apk">Share Columba APK</string>
+    <string name="settings_share_columba_title">Share Warrigal</string>
+    <string name="settings_share_columba_description">Share the Warrigal app with someone nearby. The other person scans a QR code to download and install the app directly from your phone.</string>
+    <string name="settings_share_columba_apk">Share Warrigal APK</string>
     <string name="settings_network_title">Network</string>
     <string name="settings_network_status_description">Monitor your Reticulum network status, active interfaces, BLE connections, and connection diagnostics.</string>
     <string name="settings_network_interfaces_shared_hint">Interface management is disabled while using a shared system instance.</string>
@@ -726,14 +726,14 @@
     <string name="settings_advanced_transport_title">Transport Node</string>
     <string name="settings_advanced_transport_description">Forward traffic for the mesh network. When disabled, this device will only handle its own traffic and won\'t relay messages for other peers. It\'s generally not recommended for mobile devices to be transport nodes. They are less likely to maintain a fixed position in the network, and thus can negatively impact multihop routing. Enabling this will increase data usage and battery drain. However, in a BLE-only mesh, it\'s required for multi-hop messaging.</string>
     <string name="settings_advanced_share_title">Share Instance</string>
-    <string name="settings_advanced_share_description">Make Columba available as a shared RNS instance so other apps on this device (Sideband, rnsd, …) can route through Columba\'s transport. Requires a service restart to take effect. If another app is already hosting a shared instance on this device, Columba will join it as a client instead — see the Shared Instance banner.</string>
+    <string name="settings_advanced_share_description">Make Warrigal available as a shared RNS instance so other apps on this device (Sideband, rnsd, …) can route through Warrigal\'s transport. Requires a service restart to take effect. If another app is already hosting a shared instance on this device, Warrigal will join it as a client instead — see the Shared Instance banner.</string>
     <string name="settings_advanced_restart_pending">Change pending — restart Reticulum to apply.</string>
     <string name="settings_advanced_restarting">Restarting…</string>
     <string name="settings_advanced_restart">Restart</string>
 
     <!-- RNS 1.6.0 announce ingress filter (Settings → Advanced → Filter Options) -->
     <string name="settings_advanced_filter_title">Filter Announces</string>
-    <string name="settings_advanced_filter_description">Drop Reticulum announces Columba never uses before any further processing, saving battery on busy networks. Requires a restart to apply.</string>
+    <string name="settings_advanced_filter_description">Drop Reticulum announces Warrigal never uses before any further processing, saving battery on busy networks. Requires a restart to apply.</string>
     <string name="settings_advanced_filter_options">Filter Options</string>
     <string name="settings_announce_title">Auto Announce</string>
     <string name="settings_announce_custom">Custom</string>
@@ -745,18 +745,18 @@
     <string name="settings_shared_header_hosting">Hosting Shared Instance</string>
     <string name="settings_shared_header_gone">Shared Instance No Longer Available</string>
     <string name="settings_shared_header_connected">Connected to Shared Instance</string>
-    <string name="settings_shared_header_own">Using Columba\'s Own Instance</string>
-    <string name="settings_shared_conflict_body">You enabled Share Instance in Advanced settings, but another app on this device (e.g., Sideband) is already hosting a shared Reticulum instance on TCP 37428. Columba has joined it as a client. To host from Columba instead, disable sharing in the other app and restart Columba.</string>
-    <string name="settings_shared_hosting_body">Other RNS apps on this device can connect to Columba\'s transport via the shared instance on TCP 37428. Disable Share Instance in Advanced settings and restart Reticulum to stop hosting.</string>
+    <string name="settings_shared_header_own">Using Warrigal\'s Own Instance</string>
+    <string name="settings_shared_conflict_body">You enabled Share Instance in Advanced settings, but another app on this device (e.g., Sideband) is already hosting a shared Reticulum instance on TCP 37428. Warrigal has joined it as a client. To host from Warrigal instead, disable sharing in the other app and restart Warrigal.</string>
+    <string name="settings_shared_hosting_body">Other RNS apps on this device can connect to Warrigal\'s transport via the shared instance on TCP 37428. Disable Share Instance in Advanced settings and restart Reticulum to stop hosting.</string>
     <string name="settings_shared_copy_config">Copy access configuration</string>
-    <string name="settings_shared_gone_body">The shared Reticulum instance (e.g., Sideband) is no longer available. Columba has automatically restarted with its own network interfaces.</string>
+    <string name="settings_shared_gone_body">The shared Reticulum instance (e.g., Sideband) is no longer available. Warrigal has automatically restarted with its own network interfaces.</string>
     <string name="settings_shared_gone_note">Your messages will continue to be sent and received. If the shared instance becomes available again, you can switch back to it from Settings.</string>
-    <string name="settings_shared_client_body">Another app (e.g., Sideband) is managing the Reticulum network on this device. Columba is using that connection.</string>
-    <string name="settings_shared_own_body">Columba is running its own Reticulum instance. Toggle off to use a shared instance if available.</string>
+    <string name="settings_shared_client_body">Another app (e.g., Sideband) is managing the Reticulum network on this device. Warrigal is using that connection.</string>
+    <string name="settings_shared_own_body">Warrigal is running its own Reticulum instance. Toggle off to use a shared instance if available.</string>
     <string name="settings_shared_bullet_interfaces">• Network interfaces are managed by the other app</string>
-    <string name="settings_shared_bullet_privacy">• Your identities and messages remain private to Columba</string>
-    <string name="settings_shared_bullet_ble">• BLE connections to other Columba users require Columba\'s own instance</string>
-    <string name="settings_shared_use_own">Use Columba\'s own instance</string>
+    <string name="settings_shared_bullet_privacy">• Your identities and messages remain private to Warrigal</string>
+    <string name="settings_shared_bullet_ble">• BLE connections to other Warrigal or Columba users require Warrigal\'s own instance</string>
+    <string name="settings_shared_use_own">Use Warrigal\'s own instance</string>
     <string name="settings_shared_hint_none">No shared instance available</string>
     <string name="settings_shared_hint_restart">Service will restart automatically</string>
     <string name="settings_shared_rpc_key_label">RPC Key (from Sideband → Connectivity)</string>
@@ -830,7 +830,7 @@
     <!-- Offline map download wizard (OfflineMapDownloadScreen) -->
     <string name="offline_map_download_use_current_location">Use Current Location</string>
     <string name="offline_map_location_title">Location for Offline Maps</string>
-    <string name="offline_map_location_rationale">Columba uses your location once to center the offline-map download area on your current position. For offline maps, the location is not shared. The same Location permission also enables the map, distance to contacts, Location Sharing, and Group Tracker; each feature explains its use when you enable it.</string>
+    <string name="offline_map_location_rationale">Warrigal uses your location once to center the offline-map download area on your current position. For offline maps, the location is not shared. The same Location permission also enables the map, distance to contacts, Location Sharing, and Group Tracker; each feature explains its use when you enable it.</string>
     <string name="offline_map_download_latitude">Latitude</string>
     <string name="offline_map_download_longitude">Longitude</string>
     <string name="offline_map_download_err_lon_range">Must be between -180 and 180</string>
@@ -861,7 +861,7 @@
     <string name="settings_threads_title">Threads</string>
     <string name="settings_threads_description">Group conversations with a contact into topic threads: a thread switcher in the message header, expanding cards in the chat list, and a searchable thread sheet. Experimental \u2014 off by default.</string>
     <string name="settings_advanced_autostart_title">Start on boot</string>
-    <string name="settings_advanced_autostart_description">Start the mesh service automatically after the phone reboots, so messages keep arriving without opening Columba. Turn this off if you prefer to start the node yourself; it also stays off after you use Stop.</string>
+    <string name="settings_advanced_autostart_description">Start the mesh service automatically after the phone reboots, so messages keep arriving without opening Warrigal. Turn this off if you prefer to start the node yourself; it also stays off after you use Stop.</string>
 
     <!-- Threads UX delta: header pill, searchable sheet, archive/selection, titles -->
 

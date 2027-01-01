@@ -64,14 +64,17 @@ private const val PRIVACY =
     "Rooms are not private. Whoever runs the hub can read them, and people there can see your name and address."
 
 @Composable
-fun RoomsScreen(viewModel: RoomsViewModel = hiltViewModel()) {
+fun RoomsScreen(
+    showTitle: Boolean = true,
+    viewModel: RoomsViewModel = hiltViewModel(),
+) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val manager = viewModel.manager
     val room = state.rooms.firstOrNull { it.name == state.openRoom }
     when {
         room != null -> RoomChat(room, state, manager)
         state.hub != null -> HubView(state, manager)
-        else -> HubList(state, manager)
+        else -> HubList(state, manager, showTitle)
     }
 }
 
@@ -80,6 +83,7 @@ fun RoomsScreen(viewModel: RoomsViewModel = hiltViewModel()) {
 private fun HubList(
     state: RoomsState,
     manager: RoomsManager,
+    showTitle: Boolean,
 ) {
     var adding by rememberSaveable { mutableStateOf(false) }
     var removing by rememberSaveable { mutableStateOf<String?>(null) }
@@ -99,7 +103,7 @@ private fun HubList(
         heard.filter { found ->
             state.hubs.none { it.address == found.address } && HubDiscovery.matches(search, found.name, found.address)
         }
-    Scaffold(topBar = { TopAppBar(title = { Text("Rooms") }) }) { padding ->
+    Scaffold(topBar = { if (showTitle) TopAppBar(title = { Text("Rooms") }) }) { padding ->
         LazyColumn(
             modifier = Modifier.fillMaxSize().padding(padding),
             contentPadding = PaddingValues(16.dp),

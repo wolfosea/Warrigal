@@ -147,8 +147,8 @@ class SettingsRepository
             val LAST_SERVICE_STATUS = stringPreferencesKey("last_service_status")
 
             // Theme preference
-            val THEME_PREFERENCE = stringPreferencesKey("app_theme")
-            val THEME_MODE_PREFERENCE = stringPreferencesKey("theme_mode")
+            val THEME_PREFERENCE = stringPreferencesKey("app_theme_warrigal")
+            val THEME_MODE_PREFERENCE = stringPreferencesKey("theme_mode_warrigal")
 
             // Shared instance preferences
             val PREFER_OWN_INSTANCE = booleanPreferencesKey("prefer_own_instance")
@@ -957,7 +957,7 @@ class SettingsRepository
 
         /**
          * Flow of the selected app theme.
-         * Defaults to VIBRANT if not set or if the stored value is invalid.
+         * Defaults to SPINIFEX if not set or if the stored value is invalid.
          * Loads custom themes from database when needed.
          */
         val themePreferenceFlow: Flow<AppTheme> =
@@ -966,7 +966,7 @@ class SettingsRepository
                     preferences[PreferencesKeys.THEME_PREFERENCE]
                 }.flatMapLatest { themeIdentifier ->
                     if (themeIdentifier == null) {
-                        flowOf(PresetTheme.VIBRANT)
+                        flowOf(PresetTheme.SPINIFEX)
                     } else {
                         parseThemeIdentifierFlow(themeIdentifier)
                     }
@@ -985,7 +985,7 @@ class SettingsRepository
                         try {
                             PresetTheme.valueOf(presetName)
                         } catch (e: IllegalArgumentException) {
-                            PresetTheme.VIBRANT
+                            PresetTheme.SPINIFEX
                         }
                     flowOf(theme)
                 }
@@ -998,10 +998,10 @@ class SettingsRepository
                             .getThemeByIdFlow(themeId)
                             .map { themeData ->
                                 themeData?.let { customThemeDataToAppTheme(it) }
-                                    ?: PresetTheme.VIBRANT
+                                    ?: PresetTheme.SPINIFEX
                             }
                     } else {
-                        flowOf(PresetTheme.VIBRANT)
+                        flowOf(PresetTheme.SPINIFEX)
                     }
                 }
                 else -> {
@@ -1010,7 +1010,7 @@ class SettingsRepository
                         try {
                             PresetTheme.valueOf(identifier)
                         } catch (e: IllegalArgumentException) {
-                            PresetTheme.VIBRANT
+                            PresetTheme.SPINIFEX
                         }
                     flowOf(theme)
                 }
@@ -1049,7 +1049,7 @@ class SettingsRepository
         val themeModeFlow: Flow<ThemeMode> =
             context.dataStore.data
                 .map { preferences ->
-                    ThemeMode.fromIdentifier(preferences[PreferencesKeys.THEME_MODE_PREFERENCE])
+                    ThemeMode.fromIdentifier(preferences[PreferencesKeys.THEME_MODE_PREFERENCE] ?: ThemeMode.DARK.name)
                 }
 
         /**

@@ -434,7 +434,7 @@ class IdentityManagerScreenTest {
         render(uiState = IdentityManagerUiState.ExportTextReady("GEZGDERY7GNXMRPC2ZRW"))
         composeRule.onNodeWithText("Identity Key").assertIsDisplayed()
         composeRule
-            .onNodeWithText("This key can be imported in Sideband or another Columba instance.")
+            .onNodeWithText("This key can be imported in Sideband or another Warrigal instance.")
             .assertIsDisplayed()
         composeRule.onNodeWithText("GEZGDERY7GNXMRPC2ZRW").assertIsDisplayed()
 
