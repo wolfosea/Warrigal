@@ -61,10 +61,10 @@ enum class NavTab(
         const val MAX_TABS = 5
 
         /** Bar layout shown before the user configures anything. */
-        val DEFAULT: List<NavTab> = listOf(CHATS, CONTACTS, ROOMS, MAP, SETTINGS)
+        val DEFAULT: List<NavTab> = listOf(CHATS, CONTACTS, NOMADNET, MAP, SETTINGS)
 
         /** All tabs the user may toggle in the settings card (Settings is pinned). */
-        val CONFIGURABLE: List<NavTab> = entries.filter { it != SETTINGS }
+        val CONFIGURABLE: List<NavTab> = entries.filter { it != SETTINGS && it != ROOMS }
 
         fun fromId(id: String): NavTab? = entries.firstOrNull { it.id == id }
 
@@ -93,6 +93,8 @@ enum class NavTab(
                     ?.split(',')
                     ?.map { it.trim() }
                     ?.mapNotNull { fromId(it) }
+                    // Rooms now sit inside Chats; a saved Rooms tab becomes NomadNet.
+                    ?.map { if (it == ROOMS) NOMADNET else it }
                     ?.distinct()
                     .orEmpty()
             if (parsed.isEmpty()) return DEFAULT

@@ -64,19 +64,24 @@ fun ChatsSegmentSelector(
     selected: ChatsSegment,
     onSelected: (ChatsSegment) -> Unit,
     modifier: Modifier = Modifier,
+    segments: List<ChatsSegment> = listOf(ChatsSegment.TEXT, ChatsSegment.VOICE),
 ) {
     SingleChoiceSegmentedButtonRow(
         modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
     ) {
-        ChatsSegment.entries.forEachIndexed { index, segment ->
+        segments.forEachIndexed { index, segment ->
             SegmentedButton(
                 selected = selected == segment,
                 onClick = { onSelected(segment) },
-                shape = SegmentedButtonDefaults.itemShape(index, ChatsSegment.entries.size),
+                shape = SegmentedButtonDefaults.itemShape(index, segments.size),
             ) {
                 Text(
                     stringResource(
-                        if (segment == ChatsSegment.TEXT) R.string.chats_segment_text else R.string.chats_segment_voice,
+                        when (segment) {
+                            ChatsSegment.TEXT -> R.string.chats_segment_text
+                            ChatsSegment.ROOMS -> R.string.nav_rooms
+                            ChatsSegment.VOICE -> R.string.chats_segment_voice
+                        },
                     ),
                 )
             }

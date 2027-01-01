@@ -15,7 +15,7 @@ import androidx.core.view.WindowCompat
 @Composable
 fun ColumbaTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    selectedTheme: AppTheme = PresetTheme.VIBRANT,
+    selectedTheme: AppTheme = PresetTheme.SPINIFEX,
     content: @Composable () -> Unit,
 ) {
     val colorScheme =

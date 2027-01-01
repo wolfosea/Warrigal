@@ -234,12 +234,12 @@ android {
             // app_name lives on the flavor (not the release buildType) so each
             // backend gets its own label. The debug buildType still overrides
             // this with "columbatest" for instrumentation.
-            resValue("string", "app_name", "Columba (Kotlin)")
+            resValue("string", "app_name", "Warrigal (Kotlin)")
             buildConfigField("String", "RNS_IMPL", "\"kotlin\"")
         }
         create("pythonBackend") {
             dimension = "rnsImpl"
-            resValue("string", "app_name", "Columba Teams")
+            resValue("string", "app_name", "Warrigal")
             buildConfigField("String", "RNS_IMPL", "\"python\"")
         }
     }
@@ -308,7 +308,7 @@ android {
     buildTypes {
         release {
             // app_name is set per rnsImpl flavor (pythonBackend -> "Columba",
-            // kotlinBackend -> "Columba (Kotlin)") rather than here, so the two
+            // kotlinBackend -> "Warrigal (Kotlin)") rather than here, so the two
             // backends get distinct launcher labels in release builds.
             isMinifyEnabled = true
             proguardFiles(
@@ -324,7 +324,7 @@ android {
         debug {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
-            resValue("string", "app_name", "Columba Teams test")
+            resValue("string", "app_name", "Warrigal test")
             // en-XA pseudo-locale: surfaces missed hardcoded strings and
             // truncation on long translations (i18n migration verification).
             isPseudoLocalesEnabled = true

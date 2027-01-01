@@ -96,6 +96,9 @@ internal fun ContactsBinding(
             val encodedName = Uri.encode(peerName)
             navController.navigate("messaging/$encodedHash/$encodedName")
         },
+        onCallContact = { destinationHash ->
+            navController.navigate("voice_call/${Uri.encode(destinationHash)}")
+        },
         contactsState = contactsState,
         contactCount = contactCount,
         searchQuery = searchQuery,

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="chats_segment_text">نصوص</string>
-    <string name="chats_segment_voice">صوتية</string>
+    <string name="chats_segment_text">الرسائل</string>
+    <string name="chats_segment_voice">المكالمات</string>
     <string name="call_history_empty_title">لا توجد مكالمات بعد</string>
     <string name="call_history_empty_body">ستظهر المكالمات الصوتية هنا بعد إجراء مكالمة ناجحة.</string>
     <string name="call_history_error_title">تعذّر تحميل سجل المكالمات</string>
@@ -297,8 +297,8 @@
     <string name="contacts_remove_from_contacts">إزالة من جهات الاتصال</string>
     <string name="contacts_searching_identity_title">جارٍ البحث عن الهوية</string>
     <string name="contacts_identity_not_found_title">لم يُعثر على الهوية</string>
-    <string name="contacts_identity_pending_body">أُضيفت جهة الاتصال هذه بعنوانها فقط. يبحث Columba في الشبكة عن هويتها الكاملة. وبمجرد العثور عليها، ستتمكن من إرسال الرسائل.</string>
-    <string name="contacts_identity_unresolved_body">لم يتمكن Columba من العثور على هوية جهة الاتصال هذه في الشبكة بعد 24 ساعة. قد تكون غير متصلة أو تستخدم عنوانًا مختلفًا. يمكنك إعادة البحث أو إزالة جهة الاتصال.</string>
+    <string name="contacts_identity_pending_body">أُضيفت جهة الاتصال هذه بعنوانها فقط. يبحث Warrigal في الشبكة عن هويتها الكاملة. وبمجرد العثور عليها، ستتمكن من إرسال الرسائل.</string>
+    <string name="contacts_identity_unresolved_body">لم يتمكن Warrigal من العثور على هوية جهة الاتصال هذه في الشبكة بعد 24 ساعة. قد تكون غير متصلة أو تستخدم عنوانًا مختلفًا. يمكنك إعادة البحث أو إزالة جهة الاتصال.</string>
     <string name="contacts_search_again_now">ابحث مرة أخرى الآن</string>
     <string name="contacts_retry_search_now">إعادة البحث</string>
     <string name="onboarding_back">رجوع</string>
@@ -316,8 +316,8 @@
     <string name="onboarding_iface_lora_name">راديو LoRa</string>
     <string name="onboarding_iface_lora_desc">شبكة متداخلة بعيدة المدى عبر عتاد RNode</string>
     <string name="onboarding_iface_lora_secondary">يتطلب عتادًا خارجيًا - اضبطه من الإعدادات</string>
-    <string name="onboarding_welcome_app_name">Columba</string>
-    <string name="onboarding_welcome_title">مرحبًا بك في Columba</string>
+    <string name="onboarding_welcome_app_name">Warrigal</string>
+    <string name="onboarding_welcome_title">مرحبًا بك في Warrigal</string>
     <string name="onboarding_welcome_subtitle">تطبيق مراسلة خاص لا يتطلب:</string>
     <string name="onboarding_welcome_no_phone">رقم هاتف</string>
     <string name="onboarding_welcome_no_email">عنوان بريد إلكتروني</string>
@@ -335,7 +335,7 @@
     <string name="onboarding_connect_perm_granted">تم منح الأذونات</string>
     <string name="onboarding_connect_helper">يمكنك ضبط هذه الخيارات لاحقًا من الإعدادات</string>
     <string name="onboarding_perms_title">ابقَ على اتصال</string>
-    <string name="onboarding_perms_subtitle">يمكن لـ Columba إشعارك عندما:</string>
+    <string name="onboarding_perms_subtitle">يمكن لـ Warrigal إشعارك عندما:</string>
     <string name="onboarding_perms_feat_messages">تصل رسائل جديدة</string>
     <string name="onboarding_perms_feat_call">تصل مكالمة صوتية</string>
     <string name="onboarding_perms_feat_announce">يعلن طرف قريب عن نفسه (عند تفعيله في الإعدادات)</string>
@@ -343,7 +343,7 @@
     <string name="onboarding_perms_notif_desc">احصل على تنبيهات الرسائل والمكالمات</string>
     <string name="onboarding_perms_battery_title">بطارية غير مقيّدة</string>
     <string name="onboarding_perms_battery_desc">استقبل الرسائل حتى عندما يكون الهاتف خاملًا</string>
-    <string name="onboarding_perms_battery_secondary">يمنع أندرويد من إيقاف Columba مؤقتًا</string>
+    <string name="onboarding_perms_battery_secondary">يمنع أندرويد من إيقاف Warrigal مؤقتًا</string>
     <string name="onboarding_perms_granted_cd">تم المنح</string>
     <string name="onboarding_crash_title">ساعدنا على التحسين</string>
     <string name="onboarding_crash_toggle_helper">يمكنك تغيير ذلك في أي وقت من الإعدادات ← متقدم</string>
@@ -587,9 +587,9 @@
     <string name="theme_edit">تعديل</string>
     <string name="theme_more_options">خيارات أخرى</string>
     <string name="about_title">حول</string>
-    <string name="about_logo_cd">شعار Columba</string>
-    <string name="about_app_name">Columba</string>
-    <string name="about_tagline">تطبيق مراسلة أصلي لأندرويد يعمل عبر بلوتوث LE أو TCP أو RNode (LoRa) فوق LXMF وReticulum</string>
+    <string name="about_logo_cd">شعار Warrigal</string>
+    <string name="about_app_name">Warrigal</string>
+    <string name="about_tagline">Reticulum Chat. مبني على Columba.</string>
     <string name="about_app_information">معلومات التطبيق</string>
     <string name="about_version">الإصدار</string>
     <string name="about_build_number">رقم البناء</string>
@@ -663,4 +663,6 @@
     <string name="message_privacy_level_name_only_desc">تعرض الإشعارات اسم المرسل دون نص الرسالة أبدًا.</string>
     <string name="message_privacy_level_none_name">بلا اسم ولا رسالة</string>
     <string name="message_privacy_level_none_desc">تقول الإشعارات فقط إن رسالة وصلت.</string>
+<string name="preset_theme_spinifex_label">ذهب السبينيفكس</string>
+<string name="preset_theme_spinifex_desc">ألوان Warrigal الذهبية والمغرة على الأسود</string>
 </resources>

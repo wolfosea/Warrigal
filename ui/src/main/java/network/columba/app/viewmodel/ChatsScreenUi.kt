@@ -13,6 +13,7 @@ data class ChatsState(
 
 enum class ChatsSegment {
     TEXT,
+    ROOMS,
     VOICE,
 }
 

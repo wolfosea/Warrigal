@@ -8,7 +8,7 @@ package network.columba.app.util
 
 fun formatForClipboard(info: SystemInfo): String =
     buildString {
-        appendLine("Columba ${info.appVersion} (${info.appBuildCode})")
+        appendLine("Warrigal ${info.appVersion} (${info.appBuildCode})")
         appendLine("Build: ${info.gitCommitHash} (${info.buildDate})")
         appendLine("Android ${info.androidVersion} (API ${info.apiLevel})")
         appendLine("Device: ${info.deviceModel} by ${info.manufacturer}")
@@ -34,7 +34,7 @@ fun formatForClipboard(info: SystemInfo): String =
 fun formatForBugReport(info: SystemInfo): String =
     buildString {
         appendLine("### System Information")
-        appendLine("- **Columba**: ${info.appVersion} (${info.appBuildCode})")
+        appendLine("- **Warrigal**: ${info.appVersion} (${info.appBuildCode})")
         appendLine("- **Build**: ${info.gitCommitHash} (${info.buildDate})")
         appendLine("- **Build Type**: ${info.buildType}")
         appendLine("- **Android**: ${info.androidVersion} (API ${info.apiLevel})")

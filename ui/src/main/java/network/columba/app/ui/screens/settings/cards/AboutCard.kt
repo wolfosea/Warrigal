@@ -68,7 +68,7 @@ fun AboutCard(
         ) {
             // Logo and Header
             Image(
-                painter = painterResource(id = R.drawable.ic_launcher_foreground),
+                painter = painterResource(id = R.drawable.warrigal_icon),
                 contentDescription = stringResource(R.string.about_logo_cd),
                 modifier = Modifier.size(108.dp),
             )

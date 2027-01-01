@@ -106,7 +106,7 @@ data class SettingsState(
     val iconForegroundColor: String? = null,
     // Hex RGB e.g., "1E88E5"
     val iconBackgroundColor: String? = null,
-    val selectedTheme: AppTheme = PresetTheme.VIBRANT,
+    val selectedTheme: AppTheme = PresetTheme.SPINIFEX,
     val customThemes: List<AppTheme> = emptyList(),
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val isRestarting: Boolean = false,

@@ -55,8 +55,8 @@ class ChatsSegmentSelectorTest {
             ChatsSegmentSelector(selected = ChatsSegment.TEXT, onSelected = {})
         }
 
-        composeRule.onNodeWithText("Text").assertIsSelected()
-        composeRule.onNodeWithText("Voice").assertIsNotSelected()
+        composeRule.onNodeWithText("Messages").assertIsSelected()
+        composeRule.onNodeWithText("Calls").assertIsNotSelected()
     }
 
     /** The same rendering from the other caller state, so neither orientation is a default that happens to pass. */
@@ -66,8 +66,8 @@ class ChatsSegmentSelectorTest {
             ChatsSegmentSelector(selected = ChatsSegment.VOICE, onSelected = {})
         }
 
-        composeRule.onNodeWithText("Voice").assertIsSelected()
-        composeRule.onNodeWithText("Text").assertIsNotSelected()
+        composeRule.onNodeWithText("Calls").assertIsSelected()
+        composeRule.onNodeWithText("Messages").assertIsNotSelected()
     }
 
     /**
@@ -81,8 +81,8 @@ class ChatsSegmentSelectorTest {
             ChatsSegmentSelector(selected = ChatsSegment.TEXT, onSelected = {})
         }
 
-        val textLeft = composeRule.onNodeWithText("Text").getBoundsInRoot().left
-        val voiceLeft = composeRule.onNodeWithText("Voice").getBoundsInRoot().left
+        val textLeft = composeRule.onNodeWithText("Messages").getBoundsInRoot().left
+        val voiceLeft = composeRule.onNodeWithText("Calls").getBoundsInRoot().left
 
         assertTrue(
             "TEXT segment must be laid out first: its left edge ($textLeft) should be left of VOICE " +
@@ -102,7 +102,7 @@ class ChatsSegmentSelectorTest {
             ChatsSegmentSelector(selected = ChatsSegment.TEXT, onSelected = { reported += it })
         }
 
-        composeRule.onNodeWithText("Text").performClick()
+        composeRule.onNodeWithText("Messages").performClick()
 
         assertEquals(listOf(ChatsSegment.TEXT), reported)
     }

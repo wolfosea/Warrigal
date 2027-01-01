@@ -567,7 +567,7 @@ fun saveImageToGallery(
             put(android.provider.MediaStore.Images.Media.MIME_TYPE, "image/webp")
             put(
                 android.provider.MediaStore.Images.Media.RELATIVE_PATH,
-                "Pictures/Columba",
+                "Pictures/Warrigal",
             )
         }
     val uri = resolver.insert(android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)

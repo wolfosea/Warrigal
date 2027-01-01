@@ -5,8 +5,8 @@
 
     <!-- Splash screen theme for Android 12+ -->
     <style name="Theme.Columba.Splash" parent="Theme.SplashScreen">
-        <item name="android:windowSplashScreenBackground">#C471ED</item>
-        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="android:windowSplashScreenBackground">#000000</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_art</item>
         <item name="postSplashScreenTheme">@style/Theme.Columba</item>
     </style>
 </resources>

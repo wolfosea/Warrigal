@@ -29,6 +29,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Campaign
 import androidx.compose.material.icons.filled.CheckCircle
@@ -140,6 +141,8 @@ fun ContactsScreen(
     onDeepLinkContactProcessed: () -> Unit = {},
     onNavigateToConversation: (destinationHash: String) -> Unit = {},
     onStartChat: (destinationHash: String, peerName: String) -> Unit = { _, _ -> },
+    // Shows a phone button on each contact that can be called.
+    onCallContact: ((destinationHash: String) -> Unit)? = null,
     // Precomputed state: the ViewModels stay :app-resident and are collected at
     // the navigation call site (plan §2 commit 1 — state+callbacks seam).
     contactsState: ContactsState,
@@ -576,6 +579,7 @@ fun ContactsScreen(
                                 }
                                 item(key = "relay_${relay.destinationHash}") {
                                     ContactListItemWithMenu(
+                                        onCall = onCallContact,
                                         contact = relay,
                                         nowMillis = timestampTick,
                                         onClick = {
@@ -620,6 +624,7 @@ fun ContactsScreen(
                                     key = { contact -> "pinned_${contact.destinationHash.lowercase()}" },
                                 ) { contact ->
                                     ContactListItemWithMenu(
+                                        onCall = onCallContact,
                                         contact = contact,
                                         nowMillis = timestampTick,
                                         onClick = {
@@ -673,6 +678,7 @@ fun ContactsScreen(
                                     key = { contact -> "all_${contact.destinationHash.lowercase()}" },
                                 ) { contact ->
                                     ContactListItemWithMenu(
+                                        onCall = onCallContact,
                                         contact = contact,
                                         nowMillis = timestampTick,
                                         onClick = {
@@ -988,6 +994,7 @@ private fun ContactListItemWithMenu(
     onRemove: () -> Unit,
     onLocateOnMap: () -> Unit = {},
     getContactLocation: suspend (String) -> Pair<Double, Double>? = { null },
+    onCall: ((String) -> Unit)? = null,
 ) {
     val hapticFeedback = LocalHapticFeedback.current
     var showMenu by remember { mutableStateOf(false) }
@@ -1008,6 +1015,7 @@ private fun ContactListItemWithMenu(
             nowMillis = nowMillis,
             onClick = onClick,
             onPinClick = onPinToggle,
+            onCallClick = onCall?.let { call -> { call(contact.destinationHash) } },
             onLongPress = {
                 hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
                 showMenu = true
@@ -1054,6 +1062,7 @@ fun ContactListItem(
     onClick: () -> Unit,
     onPinClick: () -> Unit,
     onLongPress: () -> Unit = {},
+    onCallClick: (() -> Unit)? = null,
 ) {
     // Determine if contact is pending or unresolved
     val context = LocalContext.current
@@ -1288,6 +1297,16 @@ fun ContactListItem(
                     modifier = Modifier.size(16.dp),
                     tint = badgeColor.copy(alpha = textAlpha),
                 )
+            }
+
+            if (isActive && onCallClick != null) {
+                IconButton(onClick = onCallClick) {
+                    Icon(
+                        imageVector = Icons.Default.Call,
+                        contentDescription = stringResource(R.string.messaging_voice_call),
+                        tint = MaterialTheme.colorScheme.primary,
+                    )
+                }
             }
 
             // Pin button (or retry button for unresolved)

@@ -59,6 +59,9 @@ internal fun ChatsBinding(
     ChatsScreen(
         groupIds = groupIds,
         onNewGroup = onNewGroup,
+        brandTitle = "WARRIGAL",
+        brandSubtitle = "Reticulum Chat",
+        roomsContent = { network.columba.app.rooms.RoomsScreen(showTitle = false) },
         onChatClick = { destinationHash, peerName ->
             val encodedHash = Uri.encode(destinationHash)
             val encodedName = Uri.encode(peerName)

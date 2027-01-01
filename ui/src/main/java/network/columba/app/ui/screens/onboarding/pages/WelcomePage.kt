@@ -3,7 +3,6 @@ package network.columba.app.ui.screens.onboarding.pages
 import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -13,7 +12,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -23,8 +21,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -53,32 +49,11 @@ fun WelcomePage(
     ) {
         Spacer(modifier = Modifier.weight(1f))
 
-        // App icon: adaptive launcher background + foreground, circle-clipped.
-        // The gradient background fills the circle. The foreground vector bakes in
-        // both the adaptive-icon safe-zone padding and an internal scaleX/Y=0.65,
-        // so we apply a visual scale (no layout impact) to make the logo read at
-        // launcher scale.
-        Box(
-            modifier =
-                Modifier
-                    .size(120.dp)
-                    .clip(CircleShape),
-            contentAlignment = Alignment.Center,
-        ) {
-            Image(
-                painter = painterResource(id = R.drawable.ic_launcher_background),
-                contentDescription = null,
-                modifier = Modifier.fillMaxSize(),
-            )
-            Image(
-                painter = painterResource(id = R.drawable.ic_launcher_foreground),
-                contentDescription = stringResource(R.string.onboarding_welcome_app_name),
-                modifier =
-                    Modifier
-                        .fillMaxSize()
-                        .scale(1.55f),
-            )
-        }
+        Image(
+            painter = painterResource(id = R.drawable.warrigal_logo),
+            contentDescription = stringResource(R.string.onboarding_welcome_app_name),
+            modifier = Modifier.size(width = 180.dp, height = 200.dp),
+        )
 
         Spacer(modifier = Modifier.height(24.dp))
 
