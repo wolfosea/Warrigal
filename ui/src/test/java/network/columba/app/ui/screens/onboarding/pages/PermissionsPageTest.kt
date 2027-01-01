@@ -76,7 +76,7 @@ class PermissionsPageTest {
         }
 
         // Then
-        composeTestRule.onNodeWithText("Columba can notify you when:").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Warrigal can notify you when:").assertIsDisplayed()
     }
 
     // ========== Feature Items Tests ==========
@@ -295,7 +295,7 @@ class PermissionsPageTest {
         }
 
         // Then - scroll to make visible
-        composeTestRule.onNodeWithText("Prevents Android from pausing Columba").performScrollTo().assertIsDisplayed()
+        composeTestRule.onNodeWithText("Prevents Android from pausing Warrigal").performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -623,7 +623,7 @@ class PermissionsPageTest {
 
         // Then - All key elements should be displayed (scroll for off-screen elements)
         composeTestRule.onNodeWithText("Stay Connected").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Columba can notify you when:").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Warrigal can notify you when:").assertIsDisplayed()
         composeTestRule.onNodeWithText("New messages arrive").performScrollTo().assertIsDisplayed()
         composeTestRule.onNodeWithText("A voice call comes in").performScrollTo().assertIsDisplayed()
         composeTestRule.onNodeWithText("A nearby peer announces (when enabled in Settings)").performScrollTo().assertIsDisplayed()
@@ -631,7 +631,7 @@ class PermissionsPageTest {
         composeTestRule.onNodeWithText("Get alerts for messages and calls").performScrollTo().assertIsDisplayed()
         composeTestRule.onNodeWithText("Unrestricted Battery").performScrollTo().assertIsDisplayed()
         composeTestRule.onNodeWithText("Receive messages even when phone is idle").performScrollTo().assertIsDisplayed()
-        composeTestRule.onNodeWithText("Prevents Android from pausing Columba").performScrollTo().assertIsDisplayed()
+        composeTestRule.onNodeWithText("Prevents Android from pausing Warrigal").performScrollTo().assertIsDisplayed()
         composeTestRule.onNodeWithText("Back").performScrollTo().assertIsDisplayed()
         composeTestRule.onNodeWithText("Continue").performScrollTo().assertIsDisplayed()
     }

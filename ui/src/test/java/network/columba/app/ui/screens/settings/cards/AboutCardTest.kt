@@ -96,7 +96,7 @@ class AboutCardTest {
             }
         }
 
-        composeTestRule.onNodeWithContentDescription("Columba Logo").assertExists()
+        composeTestRule.onNodeWithContentDescription("Warrigal Logo").assertExists()
     }
 
     @Test
@@ -113,7 +113,7 @@ class AboutCardTest {
             }
         }
 
-        composeTestRule.onNodeWithText("Columba").assertExists()
+        composeTestRule.onNodeWithText("Warrigal").assertExists()
     }
 
     @Test
@@ -277,7 +277,7 @@ class AboutCardTest {
         }
 
         // If we get here without crashing, the test passes
-        composeTestRule.onNodeWithText("Columba").assertExists()
+        composeTestRule.onNodeWithText("Warrigal").assertExists()
     }
 
     @Test
@@ -295,7 +295,7 @@ class AboutCardTest {
         }
 
         // Should still render the basic structure
-        composeTestRule.onNodeWithText("Columba").assertExists()
+        composeTestRule.onNodeWithText("Warrigal").assertExists()
         composeTestRule.onNodeWithText("Copy System Info").assertExists()
     }
 
@@ -320,7 +320,7 @@ class AboutCardTest {
             }
         }
 
-        composeTestRule.onNodeWithText("Columba").assertExists()
+        composeTestRule.onNodeWithText("Warrigal").assertExists()
     }
 
     @Test
@@ -339,7 +339,7 @@ class AboutCardTest {
             }
         }
 
-        composeTestRule.onNodeWithText("Columba").assertExists()
+        composeTestRule.onNodeWithText("Warrigal").assertExists()
     }
 
     @Test
@@ -393,7 +393,7 @@ class AboutCardTest {
         }
 
         // Should still render basic structure without crashing
-        composeTestRule.onNodeWithText("Columba").assertExists()
+        composeTestRule.onNodeWithText("Warrigal").assertExists()
         composeTestRule.onNodeWithText("Copy System Info").assertExists()
     }
 

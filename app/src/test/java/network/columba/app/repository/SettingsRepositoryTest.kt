@@ -1737,10 +1737,10 @@ class SettingsRepositoryTest {
     // ========== Theme Mode Tests ==========
 
     @Test
-    fun themeModeFlow_defaultsToSystemWhenUnset() =
+    fun themeModeFlow_defaultsToDarkWhenUnset() =
         runTest {
             val mode = repository.themeModeFlow.first()
-            assertEquals(ThemeMode.SYSTEM, mode)
+            assertEquals(ThemeMode.DARK, mode)
         }
 
     @Test

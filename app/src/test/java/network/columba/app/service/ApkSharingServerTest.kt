@@ -120,7 +120,7 @@ class ApkSharingServerTest {
                 assertEquals("text/html; charset=utf-8", conn.contentType)
                 val body = conn.inputStream.bufferedReader().readText()
                 assertTrue("Page should contain download link", body.contains("/columba.apk"))
-                assertTrue("Page should contain Columba title", body.contains("Columba"))
+                assertTrue("Page should contain Warrigal title", body.contains("Warrigal"))
             } finally {
                 conn.disconnect()
             }
