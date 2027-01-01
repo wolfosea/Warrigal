@@ -22,8 +22,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: app
-            tasks: "':app:testNoSentryPythonBackendDebugUnitTest' --tests 'network.columba.app.navigation.NavTabTest'"
           - name: modules
             tasks: "':ui:testDebugUnitTest' --tests '*SemanticsTest'"
     steps:
@@ -46,5 +44,5 @@ jobs:
           JAVA_TOOL_OPTIONS: -DrecordTexts=true
       - if: always()
         run: |
-          git status --porcelain -- '*/src/test/resources' | grep -v '^ D' | awk '{print $2}' | tar czf recorded.tgz -T -
+          git status --porcelain -- ui/src/test/resources | grep -v '^ D' | awk '{print $2}' | tar czf recorded.tgz -T -
           echo RECORDED-BEGIN; base64 -w 200 recorded.tgz | sed 's/^/REC:/'; echo RECORDED-END
