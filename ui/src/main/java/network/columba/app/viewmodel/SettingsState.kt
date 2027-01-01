@@ -20,7 +20,6 @@ import network.columba.app.ui.theme.ThemeMode
  */
 enum class SettingsCardId {
     NETWORK,
-    NETWORK_TOOLS,
     IDENTITY,
     PRIVACY,
     NOTIFICATIONS,

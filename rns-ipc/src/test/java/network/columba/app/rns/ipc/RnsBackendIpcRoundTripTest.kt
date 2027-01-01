@@ -932,6 +932,7 @@ private class FakeRnsNomadnet : RnsNomadnet {
         path: String,
         formDataJson: String?,
         timeoutSeconds: Float,
+        maxBytes: Long,
     ): Result<NomadnetPageResult> = Result.failure(NotImplementedError())
     override suspend fun cancelNomadnetPageRequest() {}
     override suspend fun requestNomadnetMedia(

@@ -56,7 +56,6 @@ class NomadNetBrowserViewModel
     ) : ViewModel() {
         companion object {
             private const val TAG = "NomadNetBrowserVM"
-            private const val PAGE_TIMEOUT_SECONDS = 60f
             private const val MAX_HISTORY_SIZE = 50
         }
 
@@ -277,6 +276,7 @@ class NomadNetBrowserViewModel
                 scope = viewModelScope,
                 currentNodeHash = { currentNodeHash },
                 formFields = { _formFields.value },
+                limits = { settingsRepository.pageLimitsFlow.first() },
             )
         }
 
@@ -657,12 +657,14 @@ class NomadNetBrowserViewModel
             startStatusCollection(epoch)
             viewModelScope.launch(Dispatchers.IO) {
                 try {
+                    val limits = settingsRepository.pageLimitsFlow.first()
                     val result =
                         nomadnet.requestNomadnetPage(
                             destinationHash = nodeHash,
                             path = path,
                             formDataJson = formDataJson,
-                            timeoutSeconds = PAGE_TIMEOUT_SECONDS,
+                            timeoutSeconds = limits.timeoutSeconds.toFloat(),
+                            maxBytes = limits.maxBytesOrNone,
                         )
 
                     stopStatusCollection(epoch)
@@ -731,11 +733,13 @@ class NomadNetBrowserViewModel
             _downloadState.value = DownloadState(isActive = true, fileName = path.substringAfterLast("/"))
             viewModelScope.launch(Dispatchers.IO) {
                 try {
+                    // A download is a file, not a page: it gets twice the time and no size cap.
+                    val limits = settingsRepository.pageLimitsFlow.first()
                     val result =
                         nomadnet.requestNomadnetPage(
                             destinationHash = nodeHash,
                             path = path,
-                            timeoutSeconds = PAGE_TIMEOUT_SECONDS * 2,
+                            timeoutSeconds = limits.timeoutSeconds * 2f,
                         )
 
                     stopProgressCollection(downloadEpoch)
@@ -1047,7 +1051,7 @@ class NomadNetBrowserViewModel
             stopProgressCollection()
             pageImageLoader.cancelAll()
             // Cancel any in-flight Python page request so the IO thread isn't blocked
-            // for up to PAGE_TIMEOUT_SECONDS after the user navigates away.
+            // for up to the page timeout after the user navigates away.
             // Use NonCancellable because viewModelScope is already cancelled at this point.
             CoroutineScope(Dispatchers.IO + NonCancellable).launch {
                 try {
@@ -1324,11 +1328,13 @@ class NomadNetBrowserViewModel
             val fetchStartedAt = System.nanoTime()
             viewModelScope.launch(Dispatchers.IO) {
                 try {
+                    val limits = settingsRepository.pageLimitsFlow.first()
                     val result =
                         nomadnet.requestNomadnetPage(
                             destinationHash = nodeHash,
                             path = path,
-                            timeoutSeconds = PAGE_TIMEOUT_SECONDS,
+                            timeoutSeconds = limits.timeoutSeconds.toFloat(),
+                            maxBytes = limits.maxBytesOrNone,
                         )
 
                     stopStatusCollection(epoch)

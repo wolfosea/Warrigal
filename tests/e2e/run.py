@@ -735,17 +735,20 @@ def network_tools(peer):
         if phone.find("Network tools.*"):
             break
         phone.swipe_up()
+    phone.tap("Network")
+    for _ in range(5):
+        if phone.find("Network tools"):
+            break
+        phone.swipe_up()
     phone.tap("Network tools")
-    phone.tap("Open network tools")
-    has("Test a link", 30)
     peer.announce()
-    has("Heard on your network", 30)
+    has("Test a link", 30)
     phone.tap_field(0)
     phone.type_text(peer.hex)
     phone.back()  # closes the keyboard
     phone.tap("Test")
-    has("Round trip.*", 90)
-    has("Path: .*")
+    has("There and back", 90)
+    has("Hops")
     phone.shot("networktools")
 
 

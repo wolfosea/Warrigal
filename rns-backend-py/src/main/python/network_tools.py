@@ -10,6 +10,7 @@ interfaces do not report any.
 
 import itertools
 import json
+import os
 import threading
 import time
 
@@ -19,6 +20,17 @@ PATH_TIMEOUT = 30.0
 LINK_TIMEOUT = 45.0
 EXPIRE_SETTLE = 6.0
 MAX_TESTS = 20
+MAX_NODES = 300
+PROBE_TIMEOUT = 45.0
+PROBE_SIZE = 16
+
+# Destination names this tool can recognise, and what each one is.
+KINDS = (
+    ("rnstransport.probe", "radio"),
+    ("nomadnetwork.node", "page"),
+    ("lxmf.delivery", "person"),
+    ("lxmf.propagation", "holder"),
+)
 
 _lock = threading.Lock()
 _ids = itertools.count(1)
@@ -32,6 +44,52 @@ def _interfaces():
         if getattr(interface, "online", False) and getattr(interface, "OUT", False):
             found[str(interface)] = interface
     return found
+
+
+def _identify(dest):
+    """What an address is, and its identity: (kind, aspect name, identity)."""
+    identity = RNS.Identity.recall(dest)
+    if identity is not None:
+        for name, kind in KINDS:
+            app, *aspects = name.split(".")
+            if RNS.Destination.hash(identity, app, *aspects) == dest:
+                return kind, name, identity
+    return "other", None, identity
+
+
+def _nodes():
+    """Everything Reticulum currently has a route to, closest first."""
+    nodes = []
+    for dest, entry in list(RNS.Transport.path_table.items()):
+        try:
+            kind, _, identity = _identify(dest)
+            name = None
+            app_data = RNS.Identity.recall_app_data(dest)
+            if kind == "page" and app_data:
+                name = app_data.decode("utf-8", "replace")[:40]
+            nodes.append(
+                {
+                    "dest": dest.hex(),
+                    "kind": kind,
+                    "name": name,
+                    "owner": identity.hash.hex() if identity is not None else None,
+                    "hops": RNS.Transport.hops_to(dest),
+                    "interface": str(RNS.Transport.next_hop_interface(dest)),
+                    "seen": float(entry[0]),
+                }
+            )
+        except Exception:  # noqa: BLE001 - one odd entry must not hide the rest
+            continue
+    nodes.sort(key=lambda node: (node["hops"], -node["seen"]))
+    return nodes[:MAX_NODES]
+
+
+def _optional(read):
+    """A figure that not every interface or Reticulum version reports."""
+    try:
+        return read()
+    except Exception:  # noqa: BLE001
+        return None
 
 
 class _Test:
@@ -64,7 +122,8 @@ class _Test:
 
     def _find_path(self):
         interface = None
-        if self.wanted is not None:
+        # Already routed the way asked for: no need to search again and add traffic.
+        if self.wanted is not None and not self._path_via_wanted():
             interface = _interfaces().get(self.wanted)
             if interface is None:
                 self.note(problem=f"{self.wanted} is not connected")
@@ -89,35 +148,70 @@ class _Test:
         return True
 
     def _run(self):
+        started = time.time()
         if not self._find_path():
             return
+        self.note(lookup=time.time() - started)
+        next_hop = _optional(lambda: RNS.Transport.next_hop(self.dest))
+        interface = RNS.Transport.next_hop_interface(self.dest)
+        kind, name, identity = _identify(self.dest)
         self.note(
             hops=RNS.Transport.hops_to(self.dest),
-            interface=str(RNS.Transport.next_hop_interface(self.dest)),
+            interface=str(interface),
+            bitrate=getattr(interface, "bitrate", None),
+            relay=next_hop.hex() if next_hop and next_hop != self.dest else None,
+            kind=kind,
             stage="Timing the round trip",
         )
-        identity = RNS.Identity.recall(self.dest)
-        destination = None
-        if identity is not None:
-            destination = RNS.Destination(
-                identity, RNS.Destination.OUT, RNS.Destination.SINGLE, "lxmf", "delivery"
-            )
-        if destination is None or destination.hash != self.dest:
-            self.note(problem="Only the path can be tested: this address does not take messages")
+        if name is None:
+            self.note(problem="A path is known, but this kind of address cannot be timed")
             return
+        app, *aspects = name.split(".")
+        destination = RNS.Destination(
+            identity, RNS.Destination.OUT, RNS.Destination.SINGLE, app, *aspects
+        )
+        if kind == "radio":
+            self._probe(destination)
+        else:
+            self._link(destination)
+
+    def _probe(self, destination):
+        """Send a small packet and time its proof, as rnprobe does."""
+        receipt = RNS.Packet(destination, os.urandom(PROBE_SIZE)).send()
+        end = time.time() + PROBE_TIMEOUT
+        while receipt.status != RNS.PacketReceipt.DELIVERED:
+            if receipt.status == RNS.PacketReceipt.FAILED or time.time() > end:
+                self.note(problem="A path is known, but there was no answer")
+                return
+            time.sleep(0.1)
+        proof = receipt.proof_packet
+        self.note(
+            rtt=receipt.get_rtt(),
+            rssi=getattr(proof, "rssi", None),
+            snr=getattr(proof, "snr", None),
+            quality=getattr(proof, "q", None),
+        )
+
+    def _link(self, destination):
+        """Open a link, which measures the round trip, and close it again."""
         link = RNS.Link(destination)
         link.track_phy_stats(True)
+        started = time.time()
         try:
-            end = time.time() + LINK_TIMEOUT
+            end = started + LINK_TIMEOUT
             while link.status != RNS.Link.ACTIVE:
                 if link.status == RNS.Link.CLOSED or time.time() > end:
                     self.note(problem="A path is known, but there was no answer")
                     return
                 time.sleep(0.1)
             self.note(
+                connect=time.time() - started,
                 rtt=link.rtt,
                 rssi=link.get_rssi(),
                 snr=link.get_snr(),
+                quality=_optional(link.get_q),
+                mtu=_optional(link.get_mtu),
+                speed=_optional(lambda: link.establishment_rate * 8),
             )
         finally:
             link.teardown()
@@ -129,6 +223,8 @@ def request(request_json):
     op = body.get("op")
     if op == "net_interfaces":
         return json.dumps({"interfaces": sorted(_interfaces())})
+    if op == "net_nodes":
+        return json.dumps({"nodes": _nodes()})
     if op == "net_test":
         test = _Test(bytes.fromhex(body["dest"]), body.get("interface") or None)
         test_id = next(_ids)

@@ -35,9 +35,10 @@ internal class ServerRnsNomadnet(
         path: String,
         formDataJson: String?,
         timeoutSeconds: Float,
+        maxBytes: Long,
         cb: IRnsResultCallback,
     ) = dispatch(cb, scope) {
-        val page = impl.requestNomadnetPage(destinationHash, path, formDataJson, timeoutSeconds).getOrThrow()
+        val page = impl.requestNomadnetPage(destinationHash, path, formDataJson, timeoutSeconds, maxBytes).getOrThrow()
         Bundle().apply { putParcelable(BundleKeys.PAGE, page) }
     }
 

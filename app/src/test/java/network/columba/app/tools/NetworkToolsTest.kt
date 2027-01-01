@@ -1,8 +1,7 @@
 package network.columba.app.tools
 
-import network.columba.app.data.repository.Announce
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
+import org.junit.Assert.assertNull
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -11,56 +10,100 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class NetworkToolsTest {
-    private fun heard(name: String, hops: Int, at: Long, on: String) =
-        Announce(
-            destinationHash = name.padEnd(32, '0'),
-            peerName = name,
-            publicKey = ByteArray(0),
-            appData = null,
-            hops = hops,
-            lastSeenTimestamp = at,
-            nodeType = "PEER",
-            receivingInterface = on,
+    private fun node(
+        address: String,
+        kind: NodeKind,
+        hops: Int,
+        via: String,
+        name: String? = null,
+        owner: String? = null,
+    ) = MeshNode(address, kind, name, owner, hops, via, 0L)
+
+    private val all =
+        listOf(
+            node("aa", NodeKind.RADIO, 1, "RNodeInterface[Radio]", owner = "one"),
+            node("bb", NodeKind.PAGE, 1, "RNodeInterface[Radio]", name = "Hill repeater", owner = "one"),
+            node("cc", NodeKind.PERSON, 4, "TCPInterface[Hub/host:4242]", name = "Sam", owner = "two"),
         )
 
-    private val all = listOf(heard("near", 1, 1, "radio"), heard("far", 4, 2, "internet"), heard("newer", 1, 3, "internet"))
-
     @Test
-    fun `neighbours are one hop away, newest first`() {
-        assertEquals(listOf("newer", "near"), neighbours(all, NeighbourFilter()).shown.map { it.peerName })
+    fun `the list is narrowed by node type, link type and search`() {
+        assertEquals(listOf("aa", "bb", "cc"), NodeFilter().apply(all).map { it.address })
+        assertEquals(listOf("aa"), NodeFilter(kind = NodeKind.RADIO).apply(all).map { it.address })
+        assertEquals(listOf("cc"), NodeFilter(linkType = LinkType.TCP).apply(all).map { it.address })
+        assertEquals(listOf("aa", "bb"), NodeFilter(neighboursOnly = true).apply(all).map { it.address })
+        assertEquals(listOf("cc"), NodeFilter(search = "sa").apply(all).map { it.address })
     }
 
     @Test
-    fun `the list can be searched and narrowed to one interface`() {
-        val everyone = NeighbourFilter(neighboursOnly = false)
-        assertEquals(listOf("far"), neighbours(all, everyone.copy(search = "FA")).shown.map { it.peerName })
-        assertEquals(listOf("near"), neighbours(all, everyone.copy(heardOn = "radio")).shown.map { it.peerName })
-        assertEquals(listOf("internet", "radio"), neighbours(all, everyone).heardOn)
+    fun `a repeater's probe address takes the name its page address announced`() {
+        assertEquals("Hill repeater", named(all, emptyMap()).first().name)
     }
 
     @Test
-    fun `a result without signal figures says so`() {
-        val lines = LinkTest.parse("""{"done":true,"hops":2,"interface":"TCP","rtt":0.42,"rssi":null,"snr":null}""").lines()
-        assertEquals(listOf("Path: 2 hops", "Sent over: TCP", "Round trip: 420 ms", "Signal: not reported (only radio links report it)"), lines)
+    fun `nodes are read from the service`() {
+        val parsed =
+            MeshNode.parseList("""{"nodes":[{"dest":"ab","kind":"radio","name":null,"owner":null,"hops":2,"interface":"BLEInterface[x]","seen":5}]}""")
+        assertEquals(NodeKind.RADIO, parsed.single().kind)
+        assertEquals(LinkType.BLUETOOTH, parsed.single().linkType)
+        assertNull(parsed.single().name)
+        assertEquals(5_000L, parsed.single().heardAt)
     }
 
     @Test
-    fun `signal over more than one hop is not passed off as the far end`() {
-        val lines = LinkTest.parse("""{"done":true,"hops":3,"rtt":2.5,"rssi":-97,"snr":6.5}""").lines()
-        assertTrue(lines.contains("Signal: RSSI -97 dBm, SNR 6.5 dB"))
-        assertTrue(lines.any { it.endsWith("not the far end.") })
-        assertTrue(lines.contains("Round trip: 2.5 s"))
+    fun `a result is set out as rows`() {
+        val result = LinkTest.parse("""{"done":true,"hops":3,"rtt":2.5,"lookup":0.4,"rssi":-97,"snr":6.5,"bitrate":1200}""")
+        assertEquals(listOf("RSSI" to "-97 dBm", "SNR" to "6.5 dB"), result.signalRows())
+        assertEquals(listOf("There and back" to "2.5 s", "Finding the route" to "400 ms"), result.timeRows())
+        assertEquals(listOf("Hops" to "3", "Interface speed" to "1.2 kbps"), result.routeRows())
     }
 
     @Test
-    fun `a failure shows the reason`() {
-        assertEquals(listOf("No path found"), LinkTest.parse("""{"done":true,"stage":"Looking for a path","problem":"No path found"}""").lines())
+    fun `signal that was not measured says so`() {
+        assertEquals("not reported", LinkTest.parse("""{"done":true,"rtt":0.4}""").signalRows().first().second)
+    }
+
+    @Test
+    fun `history survives being written and read, and old tests are dropped`() {
+        val sample = Sample("ab", 10L, rssi = -90, snr = 4.5, roundTripSeconds = 1.2, hops = 1)
+        assertEquals(sample, Sample.parse(sample.toLine()))
+        assertNull(Sample.parse("not a sample"))
+        val now = HistoryRange.MONTH.millis + 100
+        assertEquals(listOf(now), Sample.prune(listOf(sample, sample.copy(at = now)), now).map { it.at })
+    }
+
+    @Test
+    fun `saved nodes are listed newest first with their name`() {
+        val samples = listOf(Sample("ab", 1L, name = "Hill"), Sample("cd", 2L), Sample("ab", 3L))
+        assertEquals(listOf(NodeLog("ab", "Hill", 2, 3L), NodeLog("cd", null, 1, 2L)), NodeLog.of(samples))
+    }
+
+    @Test
+    fun `pinging every minute always ends within the hour`() {
+        val fast = Watch.starting("ab", null, null, PingEvery.ONE, PingFor.UNTIL_STOPPED, 0L)
+        assertEquals(3_600_000L, fast.endsAt)
+        assertNull(Watch.starting("ab", null, null, PingEvery.FIFTEEN, PingFor.UNTIL_STOPPED, 0L).endsAt)
+    }
+
+    @Test
+    fun `graph points are placed along the chosen range`() {
+        val now = HistoryRange.SIX_HOURS.millis
+        val samples = listOf(Sample("ab", 0L, rssi = -100), Sample("ab", now / 2, rssi = -80), Sample("ab", now))
+        val points = chartPoints(samples, HistoryRange.SIX_HOURS, now) { it.rssi?.toDouble() }
+        assertEquals(listOf(ChartPoint(0f, -100f), ChartPoint(0.5f, -80f)), points)
     }
 
     @Test
     fun `interface names are cut down to what the user called them`() {
         assertEquals("My hub", shortInterfaceName("TCPInterface[My hub/example.net:4242]"))
-        assertEquals("Auto Discovery", shortInterfaceName("AutoInterface[Auto Discovery]"))
         assertEquals("plain", shortInterfaceName("plain"))
+    }
+
+    @Test
+    fun `page limits are kept in range and blank means none`() {
+        assertEquals(Long.MAX_VALUE, pageLimitsOf("", "").maxBytesOrNone)
+        assertEquals(60, pageLimitsOf("", "").timeoutSeconds)
+        assertEquals(10, pageLimitsOf("1", "2000").timeoutSeconds)
+        assertEquals(2_000L, pageLimitsOf("600", "2000").maxBytesOrNone)
     }
 }

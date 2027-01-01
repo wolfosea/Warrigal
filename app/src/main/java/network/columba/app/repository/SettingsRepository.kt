@@ -22,6 +22,7 @@ import androidx.datastore.preferences.preferencesDataStore
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
+import network.columba.app.nomadnet.PageLimits
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
@@ -217,6 +218,8 @@ class SettingsRepository
 
             // Image compression preferences
             val IMAGE_COMPRESSION_PRESET = stringPreferencesKey("image_compression_preset")
+            val PAGE_TIMEOUT_SECONDS = intPreferencesKey("nomadnet_page_timeout_seconds")
+            val PAGE_MAX_BYTES = intPreferencesKey("nomadnet_page_max_bytes")
 
             // Map source preferences
             val MAP_SOURCE_HTTP_ENABLED = booleanPreferencesKey("map_source_http_enabled")
@@ -319,6 +322,27 @@ class SettingsRepository
                     prefs.unregisterOnSharedPreferenceChangeListener(listener)
                 }
             }.distinctUntilChanged()
+
+        // NomadNet page limits
+
+        val pageLimitsFlow: Flow<PageLimits> by lazy {
+            context.dataStore.data
+                .map { preferences ->
+                    PageLimits(
+                        timeoutSeconds =
+                            preferences[PreferencesKeys.PAGE_TIMEOUT_SECONDS] ?: PageLimits.DEFAULT_TIMEOUT_SECONDS,
+                        maxBytes = preferences[PreferencesKeys.PAGE_MAX_BYTES] ?: 0,
+                    )
+                }.distinctUntilChanged()
+        }
+
+        suspend fun setPageLimits(limits: PageLimits) {
+            context.dataStore.edit { preferences ->
+                preferences[PreferencesKeys.PAGE_TIMEOUT_SECONDS] =
+                    limits.timeoutSeconds.coerceIn(PageLimits.MIN_TIMEOUT_SECONDS, PageLimits.MAX_TIMEOUT_SECONDS)
+                preferences[PreferencesKeys.PAGE_MAX_BYTES] = limits.maxBytes.coerceAtLeast(0)
+            }
+        }
 
         // App lock settings
 

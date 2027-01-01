@@ -2099,6 +2099,7 @@ fun ColumbaNavigation(
                                         navController.navigate("apk_sharing")
                                     },
                                     onNavigateToNetworkTools = { navController.navigate("network_tools") },
+                                    onNavigateToPageLoading = { navController.navigate("page_loading") },
                                     onNavigateToAnnounces = { filterType ->
                                         val route =
                                             if (filterType != null) {
@@ -2985,6 +2986,12 @@ fun ColumbaNavigation(
                             ) { entry ->
                                 network.columba.app.tools.NetworkToolsScreen(
                                     target = entry.arguments?.getString("target"),
+                                    onBack = { navController.popBackStack() },
+                                )
+                            }
+
+                            appComposable(AppDestination.PAGE_LOADING) {
+                                network.columba.app.tools.PageLimitsScreen(
                                     onBack = { navController.popBackStack() },
                                 )
                             }

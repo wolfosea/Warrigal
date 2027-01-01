@@ -2525,7 +2525,9 @@ class NativeRnsBackendImpl(
         path: String,
         formDataJson: String?,
         timeoutSeconds: Float,
-    ): Result<network.columba.app.rns.api.model.NomadnetPageResult> = nomadNetHandler.requestNomadnetPage(destinationHash, path, formDataJson, timeoutSeconds)
+        maxBytes: Long,
+    ): Result<network.columba.app.rns.api.model.NomadnetPageResult> =
+        nomadNetHandler.requestNomadnetPage(destinationHash, path, formDataJson, timeoutSeconds, maxBytes)
 
     override suspend fun cancelNomadnetPageRequest() {
         nomadNetHandler.nomadnetCancelled = true

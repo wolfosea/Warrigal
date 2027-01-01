@@ -29,9 +29,10 @@ internal class ClientRnsNomadnet(
         path: String,
         formDataJson: String?,
         timeoutSeconds: Float,
+        maxBytes: Long,
     ): Result<NomadnetPageResult> = runCatching {
         val bundle = awaitResult { cb ->
-            remote.requestNomadnetPage(destinationHash, path, formDataJson, timeoutSeconds, cb)
+            remote.requestNomadnetPage(destinationHash, path, formDataJson, timeoutSeconds, maxBytes, cb)
         }
         bundle.classLoader = NomadnetPageResult::class.java.classLoader
         @Suppress("DEPRECATION")

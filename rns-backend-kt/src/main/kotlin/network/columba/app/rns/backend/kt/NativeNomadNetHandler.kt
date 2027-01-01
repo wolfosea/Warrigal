@@ -111,6 +111,7 @@ internal class NativeNomadNetHandler(
         path: String,
         formDataJson: String?,
         timeoutSeconds: Float,
+        maxBytes: Long = Long.MAX_VALUE,
     ): Result<network.columba.app.rns.api.model.NomadnetPageResult> =
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
             runCatching {
@@ -140,12 +141,14 @@ internal class NativeNomadNetHandler(
                     link.teardown()
                     if (reusedActiveLink) {
                         Log.i(TAG, "NomadNet: request failed on cached link, retrying with fresh link")
-                        return@runCatching requestNomadnetPage(destinationHash, path, formDataJson, timeoutSeconds / 2)
+                        return@runCatching requestNomadnetPage(destinationHash, path, formDataJson, timeoutSeconds / 2, maxBytes)
                             .getOrThrow()
                     }
                     error(response.error ?: "Page request timed out")
                 }
                 val data = response.bytes
+                // reticulum-kt has no size limit of its own, so this one applies once it has arrived.
+                check(data.size <= maxBytes) { "Page is ${data.size} bytes, over your $maxBytes byte limit" }
 
                 requestStatusFlow.value = "complete"
                 downloadProgressFlow.value = 1f

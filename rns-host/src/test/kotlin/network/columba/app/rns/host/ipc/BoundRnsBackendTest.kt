@@ -802,7 +802,7 @@ class BoundRnsBackendTest {
     }
 
     private class StubRnsNomadnet : RnsNomadnet {
-        override suspend fun requestNomadnetPage(destinationHash: String, path: String, formDataJson: String?, timeoutSeconds: Float): Result<NomadnetPageResult> = error("not used")
+        override suspend fun requestNomadnetPage(destinationHash: String, path: String, formDataJson: String?, timeoutSeconds: Float, maxBytes: Long): Result<NomadnetPageResult> = error("not used")
         override suspend fun cancelNomadnetPageRequest() {}
         override suspend fun requestNomadnetMedia(
             destinationHash: String,

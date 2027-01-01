@@ -24,6 +24,8 @@ interface RnsNomadnet {
      * @param path Path on the host (default `"/page/index.mu"`).
      * @param formDataJson Optional JSON-encoded form data for POST-style page requests.
      * @param timeoutSeconds Hard deadline for the round-trip.
+     * @param maxBytes Largest response to accept. A larger one fails, on the Python
+     *   backend before it is downloaded. No limit by default.
      * @return Result containing [NomadnetPageResult] (page content or downloaded file metadata).
      */
     suspend fun requestNomadnetPage(
@@ -31,6 +33,7 @@ interface RnsNomadnet {
         path: String = "/page/index.mu",
         formDataJson: String? = null,
         timeoutSeconds: Float = 45f,
+        maxBytes: Long = Long.MAX_VALUE,
     ): Result<NomadnetPageResult>
 
     /** Cancel an in-flight [requestNomadnetPage]. No-op if no request is active. */

@@ -30,6 +30,7 @@ class PartialManager(
     private val scope: CoroutineScope,
     private val currentNodeHash: () -> String,
     private val formFields: () -> Map<String, String>,
+    private val limits: suspend () -> PageLimits = { PageLimits() },
 ) {
     data class PartialState(
         val url: String,
@@ -44,7 +45,6 @@ class PartialManager(
 
     companion object {
         private const val TAG = "PartialManager"
-        private const val PARTIAL_TIMEOUT_SECONDS = 30f
         private const val MAX_CONCURRENT_FETCHES = 2
         private const val MAX_CONSECUTIVE_ERRORS = 3
         private const val DEFAULT_PATH = "/page/index.mu"
@@ -210,12 +210,14 @@ class PartialManager(
 
                     val formDataJson = buildFormDataJson(allowedFields)
 
+                    val pageLimits = limits()
                     val result =
                         protocol.requestNomadnetPage(
                             destinationHash = nodeHash,
                             path = path,
                             formDataJson = formDataJson,
-                            timeoutSeconds = PARTIAL_TIMEOUT_SECONDS,
+                            timeoutSeconds = pageLimits.timeoutSeconds.toFloat(),
+                            maxBytes = pageLimits.maxBytesOrNone,
                         )
 
                     result.fold(

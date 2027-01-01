@@ -18,6 +18,7 @@ oneway interface IRnsNomadnet {
         String path,
         in @nullable String formDataJson,
         float timeoutSeconds,
+        long maxBytes,
         in IRnsResultCallback cb);
 
     void cancelNomadnetPageRequest(in IRnsResultCallback cb);

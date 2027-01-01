@@ -78,6 +78,7 @@ class NomadNetBrowserViewModelTest {
         imageCache = mockk()
         settingsRepository = mockk()
         rnsCore = mockk()
+        every { settingsRepository.pageLimitsFlow } returns flowOf(network.columba.app.nomadnet.PageLimits())
         // RNS is already READY in these tests; the re-READY sync collector sees
         // no transition and does nothing, so a static flow is enough.
         every { rnsCore.networkStatus } returns MutableStateFlow(NetworkStatus.READY)

@@ -27,12 +27,14 @@ internal class BoundRnsNomadnet(
         path: String,
         formDataJson: String?,
         timeoutSeconds: Float,
+        maxBytes: Long,
     ): Result<NomadnetPageResult> =
         awaitBound().nomadnet.requestNomadnetPage(
             destinationHash,
             path,
             formDataJson,
             timeoutSeconds,
+            maxBytes,
         )
 
     override suspend fun cancelNomadnetPageRequest() {

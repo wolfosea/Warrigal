@@ -7,8 +7,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bluetooth
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.NetworkCheck
 import androidx.compose.material.icons.filled.Sensors
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -43,6 +45,8 @@ fun NetworkCard(
     onViewStatus: () -> Unit,
     onManageInterfaces: () -> Unit,
     onBleConnections: () -> Unit = {},
+    onNetworkTools: () -> Unit = {},
+    onPageLoading: () -> Unit = {},
     isSharedInstance: Boolean = false,
     sharedInstanceOnline: Boolean = true,
 ) {
@@ -124,6 +128,18 @@ fun NetworkCard(
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(stringResource(R.string.settings_network_ble_connections))
+        }
+
+        OutlinedButton(onClick = onNetworkTools, modifier = Modifier.fillMaxWidth()) {
+            Icon(Icons.Default.NetworkCheck, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(modifier = Modifier.width(8.dp))
+            Text(stringResource(R.string.settings_network_tools))
+        }
+
+        OutlinedButton(onClick = onPageLoading, modifier = Modifier.fillMaxWidth()) {
+            Icon(Icons.Default.Timer, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(modifier = Modifier.width(8.dp))
+            Text(stringResource(R.string.settings_network_page_loading))
         }
     }
 }

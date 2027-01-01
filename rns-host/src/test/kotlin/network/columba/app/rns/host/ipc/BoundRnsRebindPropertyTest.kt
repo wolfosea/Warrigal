@@ -506,6 +506,7 @@ class BoundRnsRebindPropertyTest {
             path: String,
             formDataJson: String?,
             timeoutSeconds: Float,
+            maxBytes: Long,
         ): Result<NomadnetPageResult> = error("not used")
         override suspend fun cancelNomadnetPageRequest() = Unit
         override suspend fun requestNomadnetMedia(

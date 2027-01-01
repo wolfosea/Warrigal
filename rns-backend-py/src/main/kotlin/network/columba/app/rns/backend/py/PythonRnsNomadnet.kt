@@ -57,6 +57,7 @@ class PythonRnsNomadnet(
         const val RECEIPT_READY = 4L
 
         const val DEFAULT_PATH = "/page/index.mu"
+        const val PERCENT = 100
 
         /** Poll cadence for link establishment / receipt progress. */
         const val POLL_INTERVAL_MS = 250L
@@ -212,6 +213,7 @@ class PythonRnsNomadnet(
         path: String,
         formDataJson: String?,
         timeoutSeconds: Float,
+        maxBytes: Long,
     ): Result<NomadnetPageResult> =
         pyResult {
             runtime.requireRunning()
@@ -237,8 +239,8 @@ class PythonRnsNomadnet(
                 val link = establishLink(
                     destinationHash, nodeIdentity, timeoutSeconds, generation, requestDeadlineMs,
                 )
-                val handle = sendPageRequest(link, safePath, formDataJson, timeoutSeconds)
-                val result = awaitResponse(handle, safePath, timeoutSeconds, generation, requestDeadlineMs)
+                val handle = sendPageRequest(link, safePath, formDataJson, timeoutSeconds, maxBytes)
+                val result = awaitResponse(handle, safePath, timeoutSeconds, generation, requestDeadlineMs, maxBytes)
                 _nomadnetRequestStatusFlow.value = "complete"
                 _nomadnetDownloadProgressFlow.value = 1f
                 result
@@ -504,6 +506,7 @@ class PythonRnsNomadnet(
         safePath: String,
         formDataJson: String?,
         timeoutSeconds: Float,
+        maxBytes: Long = Long.MAX_VALUE,
     ): PageRequestHandle {
         val requestData = parseFormData(formDataJson)
         _nomadnetRequestStatusFlow.value = "requesting"
@@ -524,6 +527,8 @@ class PythonRnsNomadnet(
             failedCallback,
             null,
             timeoutSeconds.toDouble(),
+            // RNS refuses a larger response when it is announced, before downloading it.
+            maxBytes.takeIf { it < Long.MAX_VALUE },
         )
         if (receipt == null || receipt.toString() == "False") {
             throw RnsException(
@@ -554,6 +559,7 @@ class PythonRnsNomadnet(
         timeoutSeconds: Float,
         generation: Int,
         requestDeadlineMs: Long,
+        maxBytes: Long = Long.MAX_VALUE,
     ): NomadnetPageResult {
         val (receipt, capture) = handle
         _nomadnetRequestStatusFlow.value = "receiving"
@@ -573,7 +579,7 @@ class PythonRnsNomadnet(
             if (capture["done"]?.toJava(Boolean::class.javaObjectType) == true) {
                 capture["error"]?.toString()?.takeIf { it.isNotEmpty() && it != "None" }?.let {
                     throw RnsException(
-                        RnsError.Generic("NomadNet request for $safePath failed: $it", null),
+                        RnsError.Generic("NomadNet request for $safePath failed: $it" + sizeNote(maxBytes), null),
                     )
                 }
                 val response = capture["response_bytes"]?.toJava(ByteArray::class.java)
@@ -605,15 +611,23 @@ class PythonRnsNomadnet(
             // marked the receipt FAILED via a non-callback code path).
             if (receipt["status"]?.toJava(Long::class.javaObjectType) == RECEIPT_FAILED) {
                 throw RnsException(
-                    RnsError.Generic("NomadNet request for $safePath failed", null),
+                    RnsError.Generic("NomadNet request for $safePath failed" + sizeNote(maxBytes), null),
                 )
             }
             delay(POLL_INTERVAL_MS)
         }
+        val received = ((receipt["progress"]?.toJava(Float::class.javaObjectType) ?: 0f) * PERCENT).toInt()
         throw RnsException(
-            RnsError.Generic("NomadNet request for $safePath timed out", null),
+            RnsError.Generic(
+                "NomadNet request for $safePath timed out after ${timeoutSeconds.toInt()} s with $received% received. " +
+                    "You can allow longer in Settings, Network, Page loading",
+                null,
+            ),
         )
     }
+
+    private fun sizeNote(maxBytes: Long): String =
+        if (maxBytes < Long.MAX_VALUE) ". It may be over your $maxBytes byte page limit" else ""
 
     /**
      * A `/file/` response carries metadata (a dict with `{name, ...}`
