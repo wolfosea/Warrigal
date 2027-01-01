@@ -52,7 +52,7 @@ class LocationPermissionBottomSheetSemanticsTest {
         val tree = sheetTree()
         assertSnapshot(
             name = "LocationPermissionBottomSheet-default",
-            state = "Default: title 'How Columba uses your location', default rationale body, Not Now and 'Agree and continue' buttons",
+            state = "Default: title 'How Warrigal uses your location', default rationale body, Not Now and 'Agree and continue' buttons",
             tree = tree,
         )
         assertSnapshotHasContent(
@@ -153,7 +153,7 @@ val trees = (0 until count).map { collection[it].snapshotTree() }
     }
 
     private companion object {
-        const val TITLE = "How Columba uses your location"
+        const val TITLE = "How Warrigal uses your location"
         const val NOT_NOW_LABEL = "Not Now"
         const val AGREE_LABEL = "Agree and continue"
     }

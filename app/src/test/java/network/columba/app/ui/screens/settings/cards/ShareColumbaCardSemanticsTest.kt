@@ -34,11 +34,11 @@ import java.io.File
  * what is rendered), so the two goldens below are the whole state space rather than a sample of it. What is
  * worth pinning is not the size of that space but three properties an extraction could silently lose:
  *
- *  - **The title is a strict prefix of the action label.** `settings_share_columba_title` is "Share Columba"
- *    and `settings_share_columba_apk` is "Share Columba APK" (`strings.xml:2557,2559`), so any substring
+ *  - **The title is a strict prefix of the action label.** `settings_share_columba_title` is "Share Warrigal"
+ *    and `settings_share_columba_apk` is "Share Warrigal APK" (`strings.xml:2557,2559`), so any substring
  *    read of the tree passes the title claim on the button alone. The assertions therefore use whole-`Text`
  *    node matching ([assertTreeHasExactText] / [assertTreeLacksExactText]), which is also what makes the
- *    collapsed card's absence claims safe: "no Share Columba APK" cannot be satisfied by the title.
+ *    collapsed card's absence claims safe: "no Share Warrigal APK" cannot be satisfied by the title.
  *  - **Collapsed means uncomposed.** The body lives inside the `AnimatedVisibility` of
  *    `CollapsibleSettingsCard.kt:136-145`, which does not compose its content while hidden. So the
  *    description and the action are absent from the collapsed tree rather than merely outside the frame, and
@@ -85,9 +85,9 @@ class ShareColumbaCardSemanticsTest {
         assertTreeLacksExactText(tree, resText(R.string.collapsible_card_expand))
         assertContentDescriptions(tree, resText(R.string.collapsible_card_collapse))
         assertSnapshot(
-            "ShareColumbaCard-expanded",
+            "ShareWarrigalCard-expanded",
             "expanded card: header icon, title and the 'Collapse' chevron, then the description paragraph " +
-                "and the full-width 'Share Columba APK' action (whose own icon carries no content " +
+                "and the full-width 'Share Warrigal APK' action (whose own icon carries no content " +
                 "description) as the card's last row",
             tree,
         )
@@ -109,9 +109,9 @@ class ShareColumbaCardSemanticsTest {
         assertTreeLacksContent(tree, description(), resText(R.string.collapsible_card_collapse))
         assertContentDescriptions(tree, resText(R.string.collapsible_card_expand))
         assertSnapshot(
-            "ShareColumbaCard-collapsed",
+            "ShareWarrigalCard-collapsed",
             "collapsed card: header icon, title and the 'Expand' chevron only; the description paragraph " +
-                "and the 'Share Columba APK' action are uncomposed, not off-screen",
+                "and the 'Share Warrigal APK' action are uncomposed, not off-screen",
             tree,
         )
     }

@@ -179,7 +179,7 @@ class IdentityScreenSemanticsTest {
         /** Online RNode (stats chevron), offline TCP (tap-for-details), failed Serial. */
         val INTERFACES =
             listOf(
-                InterfaceInfo(name = "RNode LoRa", type = "ColumbaRNodeInterface", online = true),
+                InterfaceInfo(name = "RNode LoRa", type = "WarrigalRNodeInterface", online = true),
                 InterfaceInfo(name = "TCP Client", type = "TCPClientInterface", online = false),
                 InterfaceInfo(name = "Serial Port", type = "SerialInterface", online = false, error = "EACCES"),
             )

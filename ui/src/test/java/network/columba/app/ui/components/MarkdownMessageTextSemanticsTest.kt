@@ -62,13 +62,13 @@ class MarkdownMessageTextSemanticsTest {
 
     @Test
     fun snapshot_richInlineText() {
-        showMarkdown("**Bold text** and *italic text* and a [Columba site](https://columba.network) and `inline code`.")
+        showMarkdown("**Bold text** and *italic text* and a [Warrigal site](https://columba.network) and `inline code`.")
 
         val tree = markdownTree()
         // Emphasis leaves no trace in the semantics tree (it is a span style), but the
         // link does: the renderer emits a child node whose only properties are the
         // link marker and its OnClick action.
-        expects(tree, "Bold text", "italic text", "Columba site", "inline code", "Actions = [OnClick, RequestFocus]")
+        expects(tree, "Bold text", "italic text", "Warrigal site", "inline code", "Actions = [OnClick, RequestFocus]")
         assertTrue(
             "markdown syntax markers leaked into the rendered text: $tree",
             !tree.contains("**") && !tree.contains("`"),

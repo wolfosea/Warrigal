@@ -45,10 +45,10 @@ class OfflineModeBannerSemanticsTest {
         val tree = rootTree()
         assertSnapshot(
             name = "OfflineModeBanner-shutdown",
-            state = "SHUTDOWN, not restarting: 'Columba is offline' copy plus the Reconnect button",
+            state = "SHUTDOWN, not restarting: 'Warrigal is offline' copy plus the Reconnect button",
             tree = tree,
         )
-        assertTreeHasContent(tree, "Columba is offline", "Reconnect", "Role = 'Button'")
+        assertTreeHasContent(tree, "Warrigal is offline", "Reconnect", "Role = 'Button'")
         assertTreeLacksContent(tree, "Reconnecting", "Connection error")
     }
 
@@ -62,7 +62,7 @@ class OfflineModeBannerSemanticsTest {
             tree = tree,
         )
         assertTreeHasContent(tree, "Connection error", "Reconnect", "Role = 'Button'")
-        assertTreeLacksContent(tree, "Columba is offline", "Reconnecting in progress")
+        assertTreeLacksContent(tree, "Warrigal is offline", "Reconnecting in progress")
     }
 
     @Test
@@ -75,7 +75,7 @@ class OfflineModeBannerSemanticsTest {
             tree = tree,
         )
         assertTreeHasContent(tree, "Reconnecting…", "Reconnecting in progress", "ProgressBarRangeInfo")
-        assertTreeLacksContent(tree, "Role = 'Button'", "Columba is offline")
+        assertTreeLacksContent(tree, "Role = 'Button'", "Warrigal is offline")
     }
 
     private fun renderBanner(

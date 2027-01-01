@@ -86,9 +86,9 @@ class SharedInstanceBannerCardSemanticsTest {
         )
         assertSnapshot(
             "SharedInstanceBannerCard-ownInstanceWithSharedOnline",
-            "expanded banner on Columba's own instance with a shared instance online: 'Using Columba's Own " +
+            "expanded banner on Warrigal's own instance with a shared instance online: 'Using Warrigal's Own " +
                 "Instance' header with the mode icon and collapse chevron, the own-instance body, the 'Use " +
-                "Columba's own instance' row with a live (enabled) Switch, and the restart hint — no bullets, " +
+                "Warrigal's own instance' row with a live (enabled) Switch, and the restart hint — no bullets, " +
                 "no RPC key row",
             tree,
         )
@@ -115,7 +115,7 @@ class SharedInstanceBannerCardSemanticsTest {
         assertTreeLacksContent(tree, resText(R.string.settings_shared_hint_restart))
         assertSnapshot(
             "SharedInstanceBannerCard-ownInstanceWithSharedOffline",
-            "expanded banner on Columba's own instance with no shared instance available: same layout as " +
+            "expanded banner on Warrigal's own instance with no shared instance available: same layout as " +
                 "SharedInstanceBannerCard-ownInstanceWithSharedOnline but the Switch is disabled " +
                 "(isSharedInstanceToggleEnabled is false) and the hint reads 'No shared instance available'",
             tree,
@@ -155,7 +155,7 @@ class SharedInstanceBannerCardSemanticsTest {
         assertSnapshot(
             "SharedInstanceBannerCard-clientInstance",
             "expanded banner while connected to a shared instance with that instance online: 'Connected to " +
-                "Shared Instance' header, the client body, the three bullets, the 'Use Columba's own " +
+                "Shared Instance' header, the client body, the three bullets, the 'Use Warrigal's own " +
                 "instance' row (Switch present, unchecked, enabled), the restart hint, and the RPC key label " +
                 "with an empty field (placeholder text), a disabled 'Save' button and the paste hint",
             tree,
@@ -292,7 +292,7 @@ class SharedInstanceBannerCardSemanticsTest {
         )
         assertSnapshot(
             "SharedInstanceBannerCard-hostingInstance",
-            "expanded banner while Columba hosts the shared instance: 'Hosting Shared Instance' header, the " +
+            "expanded banner while Warrigal hosts the shared instance: 'Hosting Shared Instance' header, the " +
                 "hosting body and the 'Copy access configuration' button, with no toggle row and no RPC key " +
                 "row",
             tree,

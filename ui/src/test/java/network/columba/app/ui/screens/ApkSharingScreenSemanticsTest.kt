@@ -160,7 +160,7 @@ class ApkSharingScreenSemanticsTest {
                 isServerRunning = true,
                 downloadUrl = "http://192.168.43.1:8080",
                 sharingMode = SharingMode.HOTSPOT,
-                hotspotSsid = "ColumbaShare",
+                hotspotSsid = "WarrigalShare",
                 hotspotPassword = "hunter2hunter2",
             ),
             qrCount = 2,

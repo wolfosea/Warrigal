@@ -168,7 +168,7 @@ class NetworkCardSemanticsTest {
         assertTreeLacksContent(tree, resText(R.string.settings_network_interfaces_shared_hint))
         assertSnapshot(
             "NetworkCard-sharedInstanceOffline",
-            "expanded card with isSharedInstance true and sharedInstanceOnline false (Columba fell back " +
+            "expanded card with isSharedInstance true and sharedInstanceOnline false (Warrigal fell back " +
                 "to its own instance): the configure-interfaces copy is back and the tree is byte-identical " +
                 "to NetworkCard-expanded.txt apart from this header",
             tree,

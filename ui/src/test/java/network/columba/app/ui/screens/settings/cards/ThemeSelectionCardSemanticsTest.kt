@@ -459,7 +459,7 @@ class ThemeSelectionCardSemanticsTest {
          * Monochrome, OLED Black, Expressive. Literal on purpose — read the count off the enum and a
          * preset could be dropped without a test noticing.
          */
-        private const val PRESET_CHIP_COUNT = 8
+        private const val PRESET_CHIP_COUNT = 9
 
         /**
          * Two user-created themes, with ids and text that appear nowhere in the app's resources, so a

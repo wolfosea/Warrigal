@@ -671,7 +671,7 @@ class PeerSearchScreenSemanticsTest {
         val LXMF_ANNOUNCE =
             Announce(
                 destinationHash = "11aa22bb33cc44dd55ee66ff77001122",
-                peerName = "Torlando - Columba",
+                peerName = "Torlando - Warrigal",
                 publicKey = ByteArray(16),
                 appData = null,
                 hops = 2,

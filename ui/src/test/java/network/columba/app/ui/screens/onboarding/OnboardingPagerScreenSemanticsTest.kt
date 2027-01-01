@@ -271,7 +271,7 @@ class OnboardingPagerScreenSemanticsTest {
 
     private companion object {
         /** Title, the page's way forward, and the top bar's way out. */
-        val WELCOME_LABELS = listOf("Welcome to Columba", "Get Started", "Skip")
+        val WELCOME_LABELS = listOf("Welcome to Warrigal", "Get Started", "Skip")
 
         /** Every interface the flow can enable, in the order the page offers them. */
         val CONNECTIVITY_LABELS = listOf("Local WiFi", "Bluetooth LE", "Internet (TCP)")

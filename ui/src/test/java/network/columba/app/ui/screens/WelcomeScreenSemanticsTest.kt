@@ -71,7 +71,7 @@ class WelcomeScreenSemanticsTest {
         assertSnapshot(
             name = "WelcomeScreen-anonymousForm",
             state =
-                "fresh install with no display name typed: 'Welcome to Columba' branding over the " +
+                "fresh install with no display name typed: 'Welcome to Warrigal' branding over the " +
                     "'Choose Your Display Name' card (empty field with the 'Anonymous Peer' " +
                     "placeholder), then the three exits — 'Continue as Anonymous Peer', 'Skip' and " +
                     "'Restore from backup' — and the 'change this later' footer",

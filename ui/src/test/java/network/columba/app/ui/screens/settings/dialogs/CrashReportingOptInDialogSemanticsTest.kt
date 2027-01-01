@@ -52,7 +52,7 @@ class CrashReportingOptInDialogSemanticsTest {
         val tree = composeRule.snapshotAllWindows()
         assertSnapshot(
             name = "CrashReportingOptInDialog-default",
-            state = "One-time consent prompt: title 'Help improve Columba?', full Sentry privacy " +
+            state = "One-time consent prompt: title 'Help improve Warrigal?', full Sentry privacy " +
                 "description, Enable and Not now text buttons",
             tree = tree,
         )
@@ -125,7 +125,7 @@ class CrashReportingOptInDialogSemanticsTest {
     }
 
     private companion object {
-        const val TITLE = "Help improve Columba?"
+        const val TITLE = "Help improve Warrigal?"
         const val BODY_FRAGMENT = "Message contents, contacts, keys and peer identifiers are excluded"
         const val ENABLE_LABEL = "Enable"
         const val NOT_NOW_LABEL = "Not now"

@@ -55,7 +55,7 @@ class WelcomePageSemanticsTest {
         )
         assertTreeHasContent(
             tree,
-            "Welcome to Columba",
+            "Welcome to Warrigal",
             "No phone number",
             "No email address",
             "No sign-up or accounts",

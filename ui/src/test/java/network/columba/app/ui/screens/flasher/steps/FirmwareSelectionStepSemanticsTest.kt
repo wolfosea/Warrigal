@@ -137,7 +137,7 @@ class FirmwareSelectionStepSemanticsTest {
             state =
                 "the microReticulum source selected: the source card plus the tertiary info card " +
                     "explaining that the image runs an embedded Reticulum stack and will not pair " +
-                    "with Columba, above the unchanged board/band/version stack",
+                    "with Warrigal, above the unchanged board/band/version stack",
             content =
                 listOf(
                     "About microReticulum",
