@@ -448,6 +448,29 @@ private val expressiveLightScheme =
         onError = Color.White,
     )
 
+/** Screen headers: Warrigal's are near black; other themes use their primary container. */
+internal val ColorScheme.header: Color
+    get() = if (primary == SpinifexGold) surfaceContainer else primaryContainer
+
+/** The colours inside a message you sent: Warrigal's are gold with everything on them black. */
+internal fun ColorScheme.forSentBubble(): ColorScheme =
+    if (primary != SpinifexGold) {
+        this
+    } else {
+        copy(
+            primary = Color.Black,
+            onPrimary = SpinifexGold,
+            primaryContainer = SpinifexGold,
+            onPrimaryContainer = Color.Black,
+            secondary = Color.Black,
+            onSurface = Color.Black,
+            onSurfaceVariant = Color.Black,
+            surfaceContainerHigh = Color(0x22000000),
+            surfaceContainerHighest = Color(0x22000000),
+            outline = Color(0x99000000),
+        )
+    }
+
 // Warrigal's own theme: gold and ochre on black.
 private val SpinifexGold = Color(0xFFC29A52)
 private val SpinifexOchre = Color(0xFFD96C34)
@@ -466,8 +489,9 @@ private val spinifexDarkScheme =
         onPrimaryContainer = SpinifexText,
         secondary = SpinifexOchre,
         onSecondary = Color.Black,
-        secondaryContainer = SpinifexLine,
-        onSecondaryContainer = SpinifexText,
+        // Selected buttons and tabs are gold with black on them.
+        secondaryContainer = SpinifexGold,
+        onSecondaryContainer = Color.Black,
         tertiary = SpinifexStar,
         onTertiary = Color.Black,
         background = Color.Black,

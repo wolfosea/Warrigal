@@ -2,6 +2,7 @@
 
 package network.columba.app.ui.screens
 
+import network.columba.app.ui.theme.header
 import android.app.Activity
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -254,7 +255,7 @@ fun InterfaceManagementScreen(
                 },
                 colors =
                     TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.primaryContainer,
+                        containerColor = MaterialTheme.colorScheme.header,
                         titleContentColor = MaterialTheme.colorScheme.onSecondaryContainer,
                     ),
             )

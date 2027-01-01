@@ -2,6 +2,7 @@
 
 package network.columba.app.ui.screens
 
+import network.columba.app.ui.theme.header
 import android.content.Context
 import android.widget.Toast
 import androidx.compose.foundation.clickable
@@ -199,7 +200,7 @@ fun DiscoveredInterfacesScreen(
                 },
                 colors =
                     TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.primaryContainer,
+                        containerColor = MaterialTheme.colorScheme.header,
                         titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
                     ),
             )

@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens
 
+import network.columba.app.ui.theme.header
 import network.columba.app.ui.components.CollapsibleSettingsCard
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.size
@@ -403,7 +404,7 @@ fun SettingsScreen(
                 title = { Text(stringResource(R.string.settings_title)) },
                 colors =
                     TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.primaryContainer,
+                        containerColor = MaterialTheme.colorScheme.header,
                         titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
                     ),
             )

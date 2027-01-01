@@ -282,6 +282,7 @@ import java.util.Date
 import java.util.Locale
 import network.columba.app.ui.components.SignatureStatusChip
 import network.columba.app.ui.theme.OnWarningContainer
+import network.columba.app.ui.theme.forSentBubble
 import network.columba.app.ui.theme.WarningContainer
 
 private const val URL_ANNOTATION_TAG = "url"
@@ -2856,301 +2857,308 @@ fun MessageBubble(
                     }
                 } else {
                     // Regular message with bubble
-                    Box {
-                        Surface(
-                            shape =
-                                RoundedCornerShape(
-                                    topStart = 20.dp,
-                                    topEnd = 20.dp,
-                                    bottomStart = if (isFromMe) 20.dp else 4.dp,
-                                    bottomEnd = if (isFromMe) 4.dp else 20.dp,
-                                ),
-                            color =
-                                if (isFromMe) {
-                                    MaterialTheme.colorScheme.primaryContainer
-                                } else {
-                                    MaterialTheme.colorScheme.surfaceContainerHigh
-                                },
-                            shadowElevation = 1.dp,
-                            modifier =
-                                Modifier
-                                    .widthIn(max = bubbleMaxWidth)
-                                    .drawWithCache {
-                                        val width = this.size.width.toInt()
-                                        // Cap the recorded snapshot at the GPU-safe height. A full-height
-                                        // capture of a very tall bubble can exceed the hardware texture
-                                        // limit and fail silently, leaving the reaction overlay blank.
-                                        val captureHeight =
-                                            min(
-                                                this.size.height.toInt(),
-                                                OVERLAY_MAX_CAPTURE_HEIGHT_PX,
-                                            )
-                                        onDrawWithContent {
-                                            graphicsLayer.record(
-                                                size =
-                                                    androidx.compose.ui.unit
-                                                        .IntSize(width, captureHeight),
-                                            ) {
-                                                this@onDrawWithContent.drawContent()
-                                            }
-                                            drawContent()
-                                        }
-                                    }.onGloballyPositioned { coordinates ->
-                                        bubbleX = coordinates.positionInRoot().x
-                                        bubbleY = coordinates.positionInRoot().y
-                                        bubbleWidth = coordinates.size.width
-                                        bubbleHeight = coordinates.size.height
-                                    }.scale(scale) // Apply scale animation after bitmap capture
-                                    .combinedClickable(
-                                        onClick = {},
-                                        onLongClick = {
-                                            hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
-                                            scope.launch {
-                                                val bitmap = captureBubbleSnapshot(graphicsLayer)
-                                                val capturedHeight =
-                                                    min(bubbleHeight, OVERLAY_MAX_CAPTURE_HEIGHT_PX)
-                                                onLongPress(message.id, isFromMe, message.status == "failed", bitmap, bubbleX, bubbleY, bubbleWidth, capturedHeight)
-                                            }
-                                        },
-                                        // Disable ripple - we use scale animation instead
-                                        indication = null,
-                                        interactionSource = interactionSource,
+                    val base = MaterialTheme.colorScheme
+                    MaterialTheme(
+                        colorScheme = if (isFromMe) base.forSentBubble() else base,
+                        typography = MaterialTheme.typography,
+                        shapes = MaterialTheme.shapes,
+                    ) {
+                        Box {
+                            Surface(
+                                shape =
+                                    RoundedCornerShape(
+                                        topStart = 20.dp,
+                                        topEnd = 20.dp,
+                                        bottomStart = if (isFromMe) 20.dp else 4.dp,
+                                        bottomEnd = if (isFromMe) 4.dp else 20.dp,
                                     ),
-                        ) {
-                            // PERFORMANCE: Use pre-decoded image from MessageUi to avoid expensive
-                            // decoding during composition (critical for smooth scrolling)
-                            val imageBitmap = message.decodedImage
-                            val imageData = message.imageData
-                            val isAnimated = message.isAnimatedImage
-
-                            Column(
+                                color =
+                                    if (isFromMe) {
+                                        MaterialTheme.colorScheme.primaryContainer
+                                    } else {
+                                        MaterialTheme.colorScheme.surfaceContainerHigh
+                                    },
+                                shadowElevation = 1.dp,
                                 modifier =
-                                    Modifier.padding(
-                                        horizontal = 16.dp,
-                                        vertical = 10.dp,
-                                    ),
-                            ) {
-                                // Display reply preview if this message is a reply
-                                message.replyPreview?.let { replyPreview ->
-                                    ReplyPreviewBubble(
-                                        replyPreview = replyPreview,
-                                        isFromMe = isFromMe,
-                                        onClick = { onReplyPreviewClick(replyPreview.messageId) },
-                                    )
-                                    Spacer(modifier = Modifier.height(8.dp))
-                                }
-
-                                // Display image attachment if present (LXMF field 6 = IMAGE)
-                                // Use Coil AsyncImage for animated GIFs, static Image for regular images
-                                if (isAnimated && imageData != null) {
-                                    // Animated GIF - use Coil for animated rendering
-                                    AsyncImage(
-                                        model =
-                                            ImageRequest
-                                                .Builder(context)
-                                                .data(imageData)
-                                                .crossfade(true)
-                                                .build(),
-                                        imageLoader = AnimatedImageLoader.getInstance(context),
-                                        contentDescription = stringResource(R.string.messaging_animated_image_attachment),
-                                        modifier =
-                                            Modifier
-                                                .widthIn(max = imageMaxWidth)
-                                                .clip(RoundedCornerShape(12.dp))
-                                                .clickable { showFullscreenImage = true },
-                                        contentScale = ContentScale.FillWidth,
-                                    )
-                                    Spacer(modifier = Modifier.height(8.dp))
-                                } else if (imageBitmap != null) {
-                                    // Static image - use pre-decoded bitmap for efficiency
-                                    Image(
-                                        bitmap = imageBitmap,
-                                        contentDescription = stringResource(R.string.messaging_image_attachment),
-                                        modifier =
-                                            Modifier
-                                                .widthIn(max = imageMaxWidth)
-                                                .clip(RoundedCornerShape(12.dp))
-                                                .clickable { showFullscreenImage = true },
-                                        contentScale = ContentScale.FillWidth,
-                                    )
-                                    Spacer(modifier = Modifier.height(8.dp))
-                                } else if (isImageLoading) {
-                                    // Image is loading - show placeholder
-                                    Box(
-                                        modifier =
-                                            Modifier
-                                                .size(100.dp)
-                                                .clip(RoundedCornerShape(12.dp))
-                                                .background(MaterialTheme.colorScheme.surfaceVariant),
-                                        contentAlignment = Alignment.Center,
-                                    ) {
-                                        CircularProgressIndicator(
-                                            modifier = Modifier.size(24.dp),
-                                            strokeWidth = 2.dp,
-                                        )
-                                    }
-                                    Spacer(modifier = Modifier.height(8.dp))
-                                } else if (message.hasImageAttachment) {
-                                    // Image was expected but not available (file missing)
-                                    Box(
-                                        modifier =
-                                            Modifier
-                                                .size(100.dp)
-                                                .clip(RoundedCornerShape(12.dp))
-                                                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
-                                                .clickable { showMissingImageInfo = true },
-                                        contentAlignment = Alignment.Center,
-                                    ) {
-                                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                            Icon(
-                                                imageVector = Icons.Default.BrokenImage,
-                                                contentDescription = stringResource(R.string.messaging_image_unavailable),
-                                                modifier = Modifier.size(32.dp),
-                                                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
-                                            )
-                                            Spacer(modifier = Modifier.height(4.dp))
-                                            Text(
-                                                stringResource(R.string.messaging_not_available),
-                                                style = MaterialTheme.typography.labelSmall,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
-                                            )
-                                        }
-                                    }
-                                    Spacer(modifier = Modifier.height(8.dp))
-                                }
-
-                                // Missing image info dialog
-                                if (showMissingImageInfo) {
-                                    ScrollableAlertDialog(
-                                        onDismissRequest = { showMissingImageInfo = false },
-                                        icon = {
-                                            Icon(
-                                                imageVector = Icons.Default.BrokenImage,
-                                                contentDescription = null,
-                                            )
-                                        },
-                                        title = { Text(stringResource(R.string.messaging_image_not_available_title)) },
-                                        text = {
-                                            Text(
-                                                stringResource(R.string.messaging_image_not_available_body),
-                                            )
-                                        },
-                                        confirmButton = {
-                                            TextButton(onClick = { showMissingImageInfo = false }) {
-                                                Text(stringResource(R.string.messaging_ok))
-                                            }
-                                        },
-                                    )
-                                }
-
-                                // Fullscreen image dialog - show when clicked and image is available
-                                val hasDisplayableImage = imageBitmap != null || (isAnimated && imageData != null)
-                                if (showFullscreenImage && hasDisplayableImage) {
-                                    if (isAnimated && imageData != null) {
-                                        // For animated GIFs, show fullscreen with Coil
-                                        FullscreenAnimatedImageDialog(
-                                            imageData = imageData,
-                                            onDismiss = { showFullscreenImage = false },
-                                            onShowOptions = {
-                                                showFullscreenImage = false
-                                                onImageOptionsTap(message.id, true)
-                                            },
-                                        )
-                                    } else if (imageBitmap != null) {
-                                        FullscreenImageDialog(
-                                            bitmap = imageBitmap,
-                                            onDismiss = { showFullscreenImage = false },
-                                            onShowOptions = {
-                                                showFullscreenImage = false
-                                                onImageOptionsTap(message.id, false)
-                                            },
-                                        )
-                                    }
-                                }
-
-                                message.audioAttachment?.let { audio ->
-                                    DisposableEffect(message.id, audio) {
-                                        if (audio.isPlayable) onVoiceMetadataNeeded(audio)
-                                        onDispose { onVoiceMetadataCancelled(message.id) }
-                                    }
-                                    VoiceMessageBubble(
-                                        title = stringResource(R.string.message_voice_bubble_title),
-                                        state =
-                                            if (audio.isPlayable) {
-                                                voicePlayerState
-                                            } else {
-                                                VoiceMessagePlayerState(error = "unsupported")
-                                            },
-                                        onToggle = onVoiceToggle,
-                                        durationMillis = audio.durationMs?.toInt() ?: voiceMetadata?.durationMs,
-                                        waveformLevels = voiceMetadata?.waveformLevels.orEmpty(),
-                                    )
-                                    Spacer(
-                                        modifier =
-                                            Modifier.height(
-                                                if (message.hasFileAttachments || message.content.isNotBlank()) 8.dp else 4.dp,
-                                            ),
-                                    )
-                                }
-
-                                // Display file attachments if present (LXMF field 5 = FILE_ATTACHMENTS)
-                                if (message.hasFileAttachments) {
-                                    message.fileAttachments.forEach { fileAttachment ->
-                                        FileAttachmentCard(
-                                            attachment = fileAttachment,
-                                            onTap = {
-                                                onFileAttachmentTap(
-                                                    message.id,
-                                                    fileAttachment.index,
-                                                    fileAttachment.filename,
+                                    Modifier
+                                        .widthIn(max = bubbleMaxWidth)
+                                        .drawWithCache {
+                                            val width = this.size.width.toInt()
+                                            // Cap the recorded snapshot at the GPU-safe height. A full-height
+                                            // capture of a very tall bubble can exceed the hardware texture
+                                            // limit and fail silently, leaving the reaction overlay blank.
+                                            val captureHeight =
+                                                min(
+                                                    this.size.height.toInt(),
+                                                    OVERLAY_MAX_CAPTURE_HEIGHT_PX,
                                                 )
+                                            onDrawWithContent {
+                                                graphicsLayer.record(
+                                                    size =
+                                                        androidx.compose.ui.unit
+                                                            .IntSize(width, captureHeight),
+                                                ) {
+                                                    this@onDrawWithContent.drawContent()
+                                                }
+                                                drawContent()
+                                            }
+                                        }.onGloballyPositioned { coordinates ->
+                                            bubbleX = coordinates.positionInRoot().x
+                                            bubbleY = coordinates.positionInRoot().y
+                                            bubbleWidth = coordinates.size.width
+                                            bubbleHeight = coordinates.size.height
+                                        }.scale(scale) // Apply scale animation after bitmap capture
+                                        .combinedClickable(
+                                            onClick = {},
+                                            onLongClick = {
+                                                hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
+                                                scope.launch {
+                                                    val bitmap = captureBubbleSnapshot(graphicsLayer)
+                                                    val capturedHeight =
+                                                        min(bubbleHeight, OVERLAY_MAX_CAPTURE_HEIGHT_PX)
+                                                    onLongPress(message.id, isFromMe, message.status == "failed", bitmap, bubbleX, bubbleY, bubbleWidth, capturedHeight)
+                                                }
                                             },
-                                            maxWidth = imageMaxWidth,
+                                            // Disable ripple - we use scale animation instead
+                                            indication = null,
+                                            interactionSource = interactionSource,
+                                        ),
+                            ) {
+                                // PERFORMANCE: Use pre-decoded image from MessageUi to avoid expensive
+                                // decoding during composition (critical for smooth scrolling)
+                                val imageBitmap = message.decodedImage
+                                val imageData = message.imageData
+                                val isAnimated = message.isAnimatedImage
+
+                                Column(
+                                    modifier =
+                                        Modifier.padding(
+                                            horizontal = 16.dp,
+                                            vertical = 10.dp,
+                                        ),
+                                ) {
+                                    // Display reply preview if this message is a reply
+                                    message.replyPreview?.let { replyPreview ->
+                                        ReplyPreviewBubble(
+                                            replyPreview = replyPreview,
+                                            isFromMe = isFromMe,
+                                            onClick = { onReplyPreviewClick(replyPreview.messageId) },
                                         )
                                         Spacer(modifier = Modifier.height(8.dp))
                                     }
-                                }
 
-                                if (message.content.isNotBlank()) {
-                                    if (message.renderer == MessageRenderer.MARKDOWN) {
-                                        MarkdownMessageText(
-                                            markdown = message.content,
-                                            isFromMe = isFromMe,
-                                            fontScale = fontScale,
+                                    // Display image attachment if present (LXMF field 6 = IMAGE)
+                                    // Use Coil AsyncImage for animated GIFs, static Image for regular images
+                                    if (isAnimated && imageData != null) {
+                                        // Animated GIF - use Coil for animated rendering
+                                        AsyncImage(
+                                            model =
+                                                ImageRequest
+                                                    .Builder(context)
+                                                    .data(imageData)
+                                                    .crossfade(true)
+                                                    .build(),
+                                            imageLoader = AnimatedImageLoader.getInstance(context),
+                                            contentDescription = stringResource(R.string.messaging_animated_image_attachment),
+                                            modifier =
+                                                Modifier
+                                                    .widthIn(max = imageMaxWidth)
+                                                    .clip(RoundedCornerShape(12.dp))
+                                                    .clickable { showFullscreenImage = true },
+                                            contentScale = ContentScale.FillWidth,
                                         )
-                                    } else {
-                                        LinkifiedMessageText(
-                                            text = message.content,
-                                            isFromMe = isFromMe,
-                                            fontScale = fontScale,
+                                        Spacer(modifier = Modifier.height(8.dp))
+                                    } else if (imageBitmap != null) {
+                                        // Static image - use pre-decoded bitmap for efficiency
+                                        Image(
+                                            bitmap = imageBitmap,
+                                            contentDescription = stringResource(R.string.messaging_image_attachment),
+                                            modifier =
+                                                Modifier
+                                                    .widthIn(max = imageMaxWidth)
+                                                    .clip(RoundedCornerShape(12.dp))
+                                                    .clickable { showFullscreenImage = true },
+                                            contentScale = ContentScale.FillWidth,
+                                        )
+                                        Spacer(modifier = Modifier.height(8.dp))
+                                    } else if (isImageLoading) {
+                                        // Image is loading - show placeholder
+                                        Box(
+                                            modifier =
+                                                Modifier
+                                                    .size(100.dp)
+                                                    .clip(RoundedCornerShape(12.dp))
+                                                    .background(MaterialTheme.colorScheme.surfaceVariant),
+                                            contentAlignment = Alignment.Center,
+                                        ) {
+                                            CircularProgressIndicator(
+                                                modifier = Modifier.size(24.dp),
+                                                strokeWidth = 2.dp,
+                                            )
+                                        }
+                                        Spacer(modifier = Modifier.height(8.dp))
+                                    } else if (message.hasImageAttachment) {
+                                        // Image was expected but not available (file missing)
+                                        Box(
+                                            modifier =
+                                                Modifier
+                                                    .size(100.dp)
+                                                    .clip(RoundedCornerShape(12.dp))
+                                                    .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
+                                                    .clickable { showMissingImageInfo = true },
+                                            contentAlignment = Alignment.Center,
+                                        ) {
+                                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                                Icon(
+                                                    imageVector = Icons.Default.BrokenImage,
+                                                    contentDescription = stringResource(R.string.messaging_image_unavailable),
+                                                    modifier = Modifier.size(32.dp),
+                                                    tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                                                )
+                                                Spacer(modifier = Modifier.height(4.dp))
+                                                Text(
+                                                    stringResource(R.string.messaging_not_available),
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                                                )
+                                            }
+                                        }
+                                        Spacer(modifier = Modifier.height(8.dp))
+                                    }
+
+                                    // Missing image info dialog
+                                    if (showMissingImageInfo) {
+                                        ScrollableAlertDialog(
+                                            onDismissRequest = { showMissingImageInfo = false },
+                                            icon = {
+                                                Icon(
+                                                    imageVector = Icons.Default.BrokenImage,
+                                                    contentDescription = null,
+                                                )
+                                            },
+                                            title = { Text(stringResource(R.string.messaging_image_not_available_title)) },
+                                            text = {
+                                                Text(
+                                                    stringResource(R.string.messaging_image_not_available_body),
+                                                )
+                                            },
+                                            confirmButton = {
+                                                TextButton(onClick = { showMissingImageInfo = false }) {
+                                                    Text(stringResource(R.string.messaging_ok))
+                                                }
+                                            },
                                         )
                                     }
-                                    Spacer(modifier = Modifier.height(4.dp))
-                                }
-                                transferProgress?.let { progress ->
-                                    Spacer(modifier = Modifier.height(8.dp))
-                                    MessageTransferProgress(update = progress)
-                                }
-                                Spacer(modifier = Modifier.height(4.dp))
-                                Row(
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                ) {
-                                    Text(
-                                        text = formatTimestamp(context, message.receivedAt ?: message.timestamp, timestampTick),
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color =
-                                            if (isFromMe) {
-                                                MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f)
-                                            } else {
-                                                MaterialTheme.colorScheme.onSurfaceVariant
-                                            },
-                                    )
-                                    if (isFromMe) {
-                                        MessageStatusIndicator(
-                                            status = message.status,
-                                            color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f),
+
+                                    // Fullscreen image dialog - show when clicked and image is available
+                                    val hasDisplayableImage = imageBitmap != null || (isAnimated && imageData != null)
+                                    if (showFullscreenImage && hasDisplayableImage) {
+                                        if (isAnimated && imageData != null) {
+                                            // For animated GIFs, show fullscreen with Coil
+                                            FullscreenAnimatedImageDialog(
+                                                imageData = imageData,
+                                                onDismiss = { showFullscreenImage = false },
+                                                onShowOptions = {
+                                                    showFullscreenImage = false
+                                                    onImageOptionsTap(message.id, true)
+                                                },
+                                            )
+                                        } else if (imageBitmap != null) {
+                                            FullscreenImageDialog(
+                                                bitmap = imageBitmap,
+                                                onDismiss = { showFullscreenImage = false },
+                                                onShowOptions = {
+                                                    showFullscreenImage = false
+                                                    onImageOptionsTap(message.id, false)
+                                                },
+                                            )
+                                        }
+                                    }
+
+                                    message.audioAttachment?.let { audio ->
+                                        DisposableEffect(message.id, audio) {
+                                            if (audio.isPlayable) onVoiceMetadataNeeded(audio)
+                                            onDispose { onVoiceMetadataCancelled(message.id) }
+                                        }
+                                        VoiceMessageBubble(
+                                            title = stringResource(R.string.message_voice_bubble_title),
+                                            state =
+                                                if (audio.isPlayable) {
+                                                    voicePlayerState
+                                                } else {
+                                                    VoiceMessagePlayerState(error = "unsupported")
+                                                },
+                                            onToggle = onVoiceToggle,
+                                            durationMillis = audio.durationMs?.toInt() ?: voiceMetadata?.durationMs,
+                                            waveformLevels = voiceMetadata?.waveformLevels.orEmpty(),
                                         )
+                                        Spacer(
+                                            modifier =
+                                                Modifier.height(
+                                                    if (message.hasFileAttachments || message.content.isNotBlank()) 8.dp else 4.dp,
+                                                ),
+                                        )
+                                    }
+
+                                    // Display file attachments if present (LXMF field 5 = FILE_ATTACHMENTS)
+                                    if (message.hasFileAttachments) {
+                                        message.fileAttachments.forEach { fileAttachment ->
+                                            FileAttachmentCard(
+                                                attachment = fileAttachment,
+                                                onTap = {
+                                                    onFileAttachmentTap(
+                                                        message.id,
+                                                        fileAttachment.index,
+                                                        fileAttachment.filename,
+                                                    )
+                                                },
+                                                maxWidth = imageMaxWidth,
+                                            )
+                                            Spacer(modifier = Modifier.height(8.dp))
+                                        }
+                                    }
+
+                                    if (message.content.isNotBlank()) {
+                                        if (message.renderer == MessageRenderer.MARKDOWN) {
+                                            MarkdownMessageText(
+                                                markdown = message.content,
+                                                isFromMe = isFromMe,
+                                                fontScale = fontScale,
+                                            )
+                                        } else {
+                                            LinkifiedMessageText(
+                                                text = message.content,
+                                                isFromMe = isFromMe,
+                                                fontScale = fontScale,
+                                            )
+                                        }
+                                        Spacer(modifier = Modifier.height(4.dp))
+                                    }
+                                    transferProgress?.let { progress ->
+                                        Spacer(modifier = Modifier.height(8.dp))
+                                        MessageTransferProgress(update = progress)
+                                    }
+                                    Spacer(modifier = Modifier.height(4.dp))
+                                    Row(
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                    ) {
+                                        Text(
+                                            text = formatTimestamp(context, message.receivedAt ?: message.timestamp, timestampTick),
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color =
+                                                if (isFromMe) {
+                                                    MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f)
+                                                } else {
+                                                    MaterialTheme.colorScheme.onSurfaceVariant
+                                                },
+                                        )
+                                        if (isFromMe) {
+                                            MessageStatusIndicator(
+                                                status = message.status,
+                                                color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f),
+                                            )
+                                        }
                                     }
                                 }
                             }

@@ -1,5 +1,6 @@
 package network.columba.app.ui.components
 
+import network.columba.app.ui.theme.header
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
@@ -104,7 +105,7 @@ fun IdentityQrCodeDialogContent(
                         },
                         colors =
                             TopAppBarDefaults.topAppBarColors(
-                                containerColor = MaterialTheme.colorScheme.primaryContainer,
+                                containerColor = MaterialTheme.colorScheme.header,
                                 titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
                                 navigationIconContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
                             ),
