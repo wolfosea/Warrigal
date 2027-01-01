@@ -1,44 +1,10 @@
-# Columba Teams
-
-A fork of Columba with group chat and three ways to set up a phone. It installs
-beside official Columba under its own app ID.
+# Warrigal guide
 
 ## Install
 
-1. Open [Releases](https://github.com/wolfosea/columba-teams/releases) and take the newest one.
-2. Install the `arm64` APK (the x86_64 one is for emulators).
-3. Force stop official Columba while you test, so they don't both use the radio.
-4. Make a **new identity** in Columba Teams. Do not import your Columba one.
-5. Set up your radio and server as you did in Columba.
-6. Choose **Individual**, **Team member** or **Team admin**.
-
-Everyone in a group needs Columba Teams.
-
-![Choosing a profile](screenshots/groups/chooser.png)
-
-## Signing key (once, so updates install over the top)
-
-On your laptop:
-
-```
-sudo apt install -y default-jdk-headless
-keytool -genkeypair -v -keystore ~/columba-groups.jks -alias columbagroups \
-  -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Columba Teams"
-base64 -w0 ~/columba-groups.jks > ~/columba-groups.b64
-```
-
-In your fork: **Settings, Secrets and variables, Actions, New repository secret**, four times:
-
-| Name | Value |
-|---|---|
-| `KEYSTORE_FILE` | contents of `columba-groups.b64` |
-| `KEYSTORE_PASSWORD` | the password you typed |
-| `KEY_ALIAS` | `columbagroups` |
-| `KEY_PASSWORD` | the same password |
-
-Keep the `.jks` file and password safe and private. Then run the workflow again
-(**Run workflow**). Until you do this, each build has a different throwaway key and
-you must uninstall before updating, which erases the app's identity and messages.
+1. Open [Releases](https://github.com/wolfosea/columba-teams/releases/latest) and install the newest `arm64` APK.
+2. Create your identity, then set up your radio or server.
+3. Choose **Individual**, **Team member** or **Team admin**.
 
 ## Group chats
 
@@ -53,10 +19,6 @@ In a group:
 - Long press a message to react, see who has it, or send it again.
 - The **(i)** button lists members. The admin (the creator) can add and remove people,
   **rename** the group and **change its icon**. Everyone sees the change.
-
-| New group | Messages | Renamed, with an icon |
-|---|---|---|
-| ![](screenshots/groups/newgroup.png) | ![](screenshots/groups/added.png) | ![](screenshots/groups/renamed.png) |
 
 **Updating to 0.5.0:** everyone in a group must update together. An older version can't read
 the new format and shows group messages as private messages. Groups and messages are kept when the
@@ -97,16 +59,14 @@ someone who can't be reached right now, until they collect them. It doesn't save
 - Members: joining a group with a message holder makes your phone use it for **all** your messages,
   including one to one chats. The button says **Join and use its message holder**. If the creator adds a
   holder later, a **Use it** button appears in the group.
-- A phone has one message holder (Columba's settings call it the relay) at a time, so only one group can choose it. It also switches off
-  Columba's automatic relay choice. You can change it back in **Settings**.
+- A phone has one message holder (Settings calls it the relay) at a time, so only one group can choose it. It also switches off
+  the automatic relay choice. You can change it back in **Settings**.
 - Choosing **No offline message holder** later leaves members' setting as it is.
 - The holding phone keeps up to 50 MB and can't read the messages in it.
 
-![Choosing the offline message holder](screenshots/groups/grouprelay.png)
-
 ### Setting up a server to hold messages: lower its stamp cost
 
-A propagation node asks each sender to do a little computing per message (the "stamp"). Columba still
+A propagation node asks each sender to do a little computing per message (the "stamp"). Warrigal
 uses the older, slower stamp method, and current relay software asks for 22.5 by default.
 That is many minutes per message on a phone. Set it to 16 on your relay, in `~/.lxmd/config`:
 
@@ -116,10 +76,10 @@ enable_node = yes
 propagation_stamp_cost_target = 16
 ```
 
-Restart `lxmd` afterwards. Tested with LXMF 1.3.2: at 16 the message was sent in seconds
+Restart `lxmd` afterwards. With LXMF 1.3.2, at 16 the message was sent in seconds
 and collected by the recipient. The same applies to any public relay that uses the default.
 
-A phone holding messages works between Columba Teams phones. Apps on newer LXMF (some desktop and
+A phone holding messages works between Warrigal phones. Apps on newer LXMF (some desktop and
 other apps) may have their messages rejected by it.
 
 ## Map
@@ -129,8 +89,8 @@ Wardrive squares and the heat map start switched off; tick them to see them. Peo
 location show as small figures, each in their own shirt colour. Tap one for their details.
 
 Their locations are drawn on your phone and are not sent to the map server. The map is a web page,
-so it needs internet, and the map server and tile servers see which area you look at. For Columba's
-own map, including offline maps, turn on **Standard Columba map** in **Settings → Map**.
+so it needs internet, and the map server and tile servers see which area you look at. For the built-in
+map, including offline maps, turn on **Standard Columba map** in **Settings → Map**.
 
 ## Network tools
 
@@ -152,8 +112,8 @@ an optional size limit.
 
 ## Rooms
 
-Public, club or family chat rooms on a hub, using RRC (Reticulum Relay Chat). The
-**Rooms** button is in the middle of the bottom bar.
+Public, club or family chat rooms on a hub, using RRC (Reticulum Relay Chat). Open
+**Chats**, then **Rooms**.
 
 1. **Rooms** lists hubs your phone has heard announce themselves. Tap **Connect** on one, or
    **Add a hub** and paste its address (32 letters and numbers).
@@ -190,9 +150,6 @@ Rooms are different from groups:
 
 Use groups for the family when camping; use rooms to meet other people.
 
-If you customised your bottom bar before this version, add Rooms under
-**Settings → Bottom Navigation**. You can also remove it there.
-
 A team admin can add a hub and room to a member's phone under **Manage**. The
 member types the room password.
 
@@ -210,10 +167,6 @@ on it is how many people are sharing.
 - **Stop sharing** ends it.
 
 Nothing is shared until a person taps Share on their own phone.
-
-| Group map | How long to share |
-|---|---|
-| ![](screenshots/groups/groupmap.png) | ![](screenshots/groups/shareduration.png) |
 
 ## Teams: setting up and managing other phones
 
@@ -246,18 +199,10 @@ which is why they are copied between phones.
    **Add interface**, or change an app setting.
 6. Tap **Send**. The page updates when their phone has made the changes and answered.
 
-| Their interfaces | Their settings |
-|---|---|
-| ![](screenshots/groups/control.png) | ![](screenshots/groups/controlsettings.png) |
-
 **Send the same to everyone**
 
 Further down the Team screen, fill in only the settings you want and tap
 **Send to accepted members**. To stop managing a phone, tap **Remove** next to it.
-
-| Member joins | Admin accepts | Admin sends settings | Member's phone |
-|---|---|---|---|
-| ![](screenshots/groups/jointeam.png) | ![](screenshots/groups/asking.png) | ![](screenshots/groups/adminform.png) | ![](screenshots/groups/member.png) |
 
 **What an admin can change**
 
@@ -296,45 +241,5 @@ by accident. It is a child lock, not security: someone can still uninstall the a
   above about 10 people. The limit is 50. For public community rooms use RRC.
 - Pictures are shrunk to 128 KB and files limited to 1 MB.
 - If the admin leaves a group nobody else can change its members.
-- Groups and team setup are not included in Columba's backup/export.
+- Groups and team setup are not included in backup and export.
 - New screens are English only.
-
-## What has been tested
-
-On a virtual Android phone, talking to a scripted second person over a local
-network (workflow **Columba Teams phone test**):
-
-- Create a group, invitation sent and signed, text both ways, delivery tick.
-- Accept an invitation from someone else.
-- Reactions both ways, voice message sent, remove and add a person.
-- Notification while the app is in the background, and opening it from there.
-- Messages and sending still work after the app is closed and reopened.
-- Team member: join request, receiving settings, settings screen hidden.
-- Team admin: accept a member and send settings.
-- Control centre: a member's phone reports its interfaces, adds and removes one, and refuses
-  to switch them all off; the admin screen shows a member's interfaces and removes one.
-- Send a picture.
-- Three people in one group, delivery count "2 of 2".
-- Leave a group, and decline an invitation.
-- Group locations on the map: share and stop sharing.
-- Network tools: test a link to a contact.
-- This phone as the offline message holder: a message left on it was collected by a second person.
-- Rename a group and change its icon.
-- A member showing an old member list is sent the admin's signed one.
-
-By unit tests only: forged, altered and malformed member lists are refused (the
-[test vectors](test-vectors/group_v2.json)), and groups saved by 0.4.0 survive the database upgrade.
-- Rooms against a real RRC hub (rrcd): the hub showing up by itself, join, chat both ways and
-  password rooms. **Reconnecting after the hub restarts is unreliable**: it passes in some runs,
-  and in one had not reconnected after 10 minutes.
-
-## Not tested: check on real phones before relying on it
-
-- Anything over LoRa or Bluetooth to a radio.
-- Two real phones together, including a new identity on each.
-- Larger groups, and someone being out of range.
-- Sending a file, and receiving a picture or file.
-- Playing a voice message, and how it sounds.
-- Sending through a server relay from a phone.
-- Changing a radio or server connection from the admin phone on real hardware.
-- Battery use.

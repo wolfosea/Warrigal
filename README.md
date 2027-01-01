@@ -1,97 +1,60 @@
-<p align="center"><img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="128" alt="Columba Teams icon"></p>
+<p align="center"><img src="docs/warrigal/logo.jpg" width="300" alt="Warrigal, Reticulum Chat"></p>
 
-# Columba Teams: Reticulum group chat for off-grid, secure messaging
+<p align="center"><b>Stay with your pack.</b><br>
+Private, off-grid group chat for Android over LoRa radio, Bluetooth, Wi-Fi, 4G and internet.</p>
 
-**Reticulum group chat for Android: off-grid messaging over LoRa radio and Bluetooth, or over
-4G and internet, with team locations on a map.**
+<p align="center"><a href="https://github.com/wolfosea/columba-teams/releases/latest"><b>Download for Android</b></a> &nbsp;·&nbsp;
+<a href="https://github.com/wolfosea/Columba-Desktop"><b>Warrigal for Windows and Linux</b></a></p>
 
-Made for adventures and expeditions, families and camping trips, farms and properties, and
-businesses and volunteer crews that need to message each other and see where people are.
+Warrigal is made for adventures and expeditions, families and camping trips, farms and properties, and
+businesses and volunteer crews that need to message each other and see where people are. No phone
+number, no account and no central server.
 
-- **Group chats** over Reticulum and LXMF: text, pictures, files and voice messages
-- **Off grid:** works over LoRa radios (RNode), with no phone coverage needed between radios
-- **Secure:** private and group messages are end-to-end encrypted (public Rooms are not)
-- **Locate team members:** share your location with a group and see each other on a map
-- **Team admin:** set up and manage your team's phones
-- **Radio tools:** neighbour search and link tests with signal strength (RSSI and SNR)
+![Messages, a group chat, Rooms and Calls](docs/warrigal/phone-chats.png)
 
-An unofficial fork of [Columba](https://github.com/torlando-tech/columba) by torlando-tech, not
-endorsed by the original project. It adds group chats, group locations and team setup, and
-installs beside official Columba. Everything Columba does still works.
+![Map, Contacts, NomadNet and team management](docs/warrigal/phone-team.png)
 
-> **Test build.** Checked on a virtual phone only, not yet on real phones or radios.
-> Please don't rely on it for safety yet.
+## The name
 
-## Download
+**Warrigal** is the word for the dingo, the wild dog of this country, in the language of the Dharawal
+people. The neighbouring Dharug language shares it.
 
-**[Latest release](https://github.com/wolfosea/columba-teams/releases)**: take the newest
-`columba-teams-…-arm64.apk`. Android 7 or newer. The x86_64 file is for emulators only.
+Dingoes live and move as a pack. They howl to find one another across long distances, they work
+together, and they look out for their own. Warrigal is built for the same things: to keep your pack
+talking, to show you where everyone is, and to help you look after each other, including out where
+there is no phone coverage.
 
-Builds from 0.7.0 are signed with this project's own key, so updates install over the top, from
-inside the app.
+The logo is a dingo's face drawn as a network: every point a node, every line a link.
 
-## What's added to Columba
+## Features
 
-- **Group chats** in the normal Chats list: text, pictures, files, voice messages, reactions,
-  delivery counts. The creator can add and remove people, rename the group and set its icon.
-- **Offline message holder** (holds messages for people who can't be reached; it does not save airtime): none, a server, the leader's phone (for camping), or server with the
-  phone as backup.
-- **Group locations:** a pin in the group chat opens a map of the group; share yours with the
-  whole group for a set time.
-- **Three profiles** chosen on first start: Individual, Team admin, Team member.
-- **Control centre:** the admin sees and changes each member's interfaces and app settings.
-- **Map:** the Wardrive Reticulum map with your team on it, or switch back to Columba's own.
-- **Network tools:** test links, see RSSI and SNR history, and set page loading limits.
-- **Rooms:** public, club and family chat rooms on an RRC hub, from a button in the middle of
-  the bottom bar. Reconnects by itself.
-- No group server: each member gets their own end to end encrypted LXMF copy.
-- New name and a pastel green icon.
+- **Group chats:** text, pictures, files, voice messages and reactions, with delivery counts.
+- **Private messages and voice calls** between two people.
+- **Off grid:** works through LoRa radios (RNode) with no phone coverage between them.
+- **Private by design:** personal and group messages are end-to-end encrypted. Public Rooms are open to everyone in them.
+- **Team map:** share your location with a group and see each other on the Wardrive Reticulum map.
+- **Teams:** set each phone up as Individual, Team admin or Team member. An admin manages the team's radio and app settings.
+- **Rooms:** public, club and family chat rooms on RRC hubs.
+- **NomadNet:** browse pages published on the network.
+- **Network tools:** find neighbours and test links, with hops, round-trip time, signal strength and history graphs.
+- **Offline message holder:** keeps messages for people who are out of reach.
+- **Spinifex Gold theme:** black, ochre, earthy yellow and starlight.
+
+## Get started
+
+1. Download the newest `arm64` APK from [Releases](https://github.com/wolfosea/columba-teams/releases/latest) and install it. Android 7 or newer.
+2. Create your identity, then add your radio or server.
+3. Choose **Individual**, **Team member** or **Team admin**.
+4. Add each person to **Contacts**, on both phones.
+5. On **Chats**, make a group and pick your people. They tap **Join group**.
 
 ## Guides
 
-- [Install, group chats, locations and team management](docs/COLUMBA_TEAMS.md)
-- [Group protocol](docs/GROUP_PROTOCOL.md): format, signing and checks
-- [Tester checklist](docs/TESTING.md): copy it, tick it, send it back
-- [What's next](docs/ROADMAP.md)
+- [Groups, locations, teams, Rooms and network tools](docs/COLUMBA_TEAMS.md)
+- [Group protocol](docs/GROUP_PROTOCOL.md)
 
-## Quick start
+## Licence and credits
 
-1. Install, make a new identity, set up your radio or server as in Columba.
-2. Choose **Individual**, **Team member** or **Team admin**.
-3. Add each person to **Contacts**, on both phones.
-4. On Chats, tap the **people icon**, name the group, pick people. They tap **Join group**.
-
-## Team admin in short
-
-1. Admin phone: choose **Team admin**.
-2. Member phone: add the admin as a contact, choose **Team member**, pick the admin.
-3. Admin phone: **Team** button, check the address, **Accept**.
-4. Tap **Manage** to see and change that phone's interfaces and settings.
-
-[Full steps and what the admin can and can't change](docs/COLUMBA_TEAMS.md#teams-setting-up-and-managing-other-phones)
-
-## Tests
-
-On 0.9.0 the unit tests pass, and a virtual phone run passed every check. Earlier versions had a
-check on a three-person group fail now and then, and the cause is not explained.
-
-A room hub should announce no more than about once an hour
-(`announce_period_s = 5400.0` in `rrcd.toml`), or relays can lose track of it after a restart.
-See [Rooms](docs/COLUMBA_TEAMS.md).
-An ordinary server relay (LXMF 1.3.2) was tested with the app's libraries, outside the app,
-with its stamp cost set to 16.
-
-**Not tested:** updating a real phone from an older version, LoRa and Bluetooth radios, the Wardrive map with real people on it, repeat pings with the screen off, your own room hub, two real phones, larger groups, a real out of
-range delivery, a server relay from a real phone, battery use.
-
-## Known limits
-
-- Each message is one transmission per member. Fine for a family, slow on LoRa above about 10.
-- An out of range member gets messages from a relay, or when the sender hears them again.
-- If the group creator leaves, nobody can change its members.
-- Groups and team setup are not in Columba's backup. New screens are English only.
-
-## Licence
-
-[MPL-2.0](LICENSE.md), the same as Columba. Source for every release is in this repository.
-For Columba itself, see the [original project](https://github.com/torlando-tech/columba).
+Warrigal is released under the [Mozilla Public License 2.0](LICENSE.md), and the source for every release is in this
+repository. It is built on [Columba](https://github.com/torlando-tech/columba) by torlando-tech, and on
+[Reticulum, LXMF and LXST](https://github.com/markqvist) by markqvist.
