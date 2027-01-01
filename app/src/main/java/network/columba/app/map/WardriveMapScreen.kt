@@ -279,7 +279,9 @@ private class MapClient(
         view: WebView,
         url: String,
     ) {
-        if (Uri.parse(url).host == WardriveMap.HOST) onLoaded()
+        if (Uri.parse(url).host != WardriveMap.HOST) return
+        view.evaluateJavascript(WardriveMap.START_PLAIN, null)
+        onLoaded()
     }
 
     override fun onReceivedError(

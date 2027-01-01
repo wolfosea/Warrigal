@@ -41,6 +41,12 @@ object WardriveMap {
     fun colour(address: String, wardrobe: List<String>): String =
         COLOURS[wardrobe.indexOf(address).coerceAtLeast(0) % COLOURS.size]
 
+    /**
+     * In the app the map opens with the wardrive squares and heat map off. Clicking their own
+     * boxes runs the page's handlers, so they can be switched back on as usual.
+     */
+    const val START_PLAIN = "['pings','heat'].forEach(function(id){var b=document.getElementById(id);if(b&&b.checked)b.click();});"
+
     fun isAddress(text: String): Boolean = ADDRESS.matches(text)
 
     /** JavaScript that replaces the people on the map with [pins]. */
