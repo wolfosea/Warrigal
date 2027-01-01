@@ -9,6 +9,7 @@ import android.content.pm.PackageManager
 import android.location.Location
 import android.location.LocationManager
 import android.net.Uri
+import android.view.ViewGroup
 import android.webkit.GeolocationPermissions
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceError
@@ -150,6 +151,9 @@ fun WardriveMapScreen(
             modifier = Modifier.fillMaxSize(),
             factory = { viewContext ->
                 WebView(viewContext).apply {
+                    // Without a size the page has no height, and the map in it draws nothing.
+                    layoutParams =
+                        ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
                     settings.javaScriptEnabled = true
                     settings.domStorageEnabled = true
                     settings.setGeolocationEnabled(true)
@@ -189,7 +193,7 @@ fun WardriveMapScreen(
                     verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    Text("The Wardrive map needs internet.", style = MaterialTheme.typography.titleMedium)
+                    Text("The Warrigal map needs internet.", style = MaterialTheme.typography.titleMedium)
                     Text("For offline maps, turn on Standard map in Settings, Map.")
                     Button(onClick = {
                         failed = false

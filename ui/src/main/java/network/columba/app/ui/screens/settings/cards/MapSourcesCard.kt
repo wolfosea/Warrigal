@@ -126,7 +126,7 @@ fun MapSourcesCard(
             MapSourceToggle(
                 title = "Standard map",
                 description =
-                    "Off: the Map tab shows the Wardrive Reticulum map with your team on it. " +
+                    "Off: the Map tab shows the Warrigal Reticulum Map with your team on it. " +
                         "It needs internet. On: the standard map, with offline maps.",
                 enabled = standardMap,
                 onEnabledChange = change,

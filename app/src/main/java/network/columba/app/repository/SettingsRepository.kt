@@ -233,7 +233,7 @@ class SettingsRepository
             val NOMADNET_LAST_PATH = stringPreferencesKey("nomadnet_last_path")
             val NOMADNET_AUTO_IDENTIFY_NODES = stringSetPreferencesKey("nomadnet_auto_identify_nodes")
             val NOMADNET_SAVED_SITES = stringPreferencesKey("nomadnet_saved_sites")
-            val BOTTOM_NAV_TABS = stringPreferencesKey("bottom_nav_tabs")
+            val BOTTOM_NAV_TABS = stringPreferencesKey("bottom_nav_tabs_warrigal")
             val HTTP_ENABLED_FOR_DOWNLOAD = booleanPreferencesKey("http_enabled_for_download")
 
             // Privacy preferences
