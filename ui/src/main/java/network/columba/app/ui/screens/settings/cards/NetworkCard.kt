@@ -45,8 +45,8 @@ fun NetworkCard(
     onViewStatus: () -> Unit,
     onManageInterfaces: () -> Unit,
     onBleConnections: () -> Unit = {},
-    onNetworkTools: () -> Unit = {},
-    onPageLoading: () -> Unit = {},
+    onNetworkTools: (() -> Unit)? = null,
+    onPageLoading: (() -> Unit)? = null,
     isSharedInstance: Boolean = false,
     sharedInstanceOnline: Boolean = true,
 ) {
@@ -130,16 +130,20 @@ fun NetworkCard(
             Text(stringResource(R.string.settings_network_ble_connections))
         }
 
-        OutlinedButton(onClick = onNetworkTools, modifier = Modifier.fillMaxWidth()) {
-            Icon(Icons.Default.NetworkCheck, contentDescription = null, modifier = Modifier.size(18.dp))
-            Spacer(modifier = Modifier.width(8.dp))
-            Text(stringResource(R.string.settings_network_tools))
+        onNetworkTools?.let { open ->
+            OutlinedButton(onClick = open, modifier = Modifier.fillMaxWidth()) {
+                Icon(Icons.Default.NetworkCheck, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(stringResource(R.string.settings_network_tools))
+            }
         }
 
-        OutlinedButton(onClick = onPageLoading, modifier = Modifier.fillMaxWidth()) {
-            Icon(Icons.Default.Timer, contentDescription = null, modifier = Modifier.size(18.dp))
-            Spacer(modifier = Modifier.width(8.dp))
-            Text(stringResource(R.string.settings_network_page_loading))
+        onPageLoading?.let { open ->
+            OutlinedButton(onClick = open, modifier = Modifier.fillMaxWidth()) {
+                Icon(Icons.Default.Timer, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(stringResource(R.string.settings_network_page_loading))
+            }
         }
     }
 }

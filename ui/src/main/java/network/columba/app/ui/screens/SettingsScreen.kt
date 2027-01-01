@@ -173,7 +173,7 @@ fun SettingsScreen(
     onSetMapSourceRmspEnabled: (Boolean) -> Unit,
     onSetMapMarkerDeclutterEnabled: (Boolean) -> Unit,
     standardMap: Boolean = false,
-    onStandardMapChange: (Boolean) -> Unit = {},
+    onStandardMapChange: ((Boolean) -> Unit)? = null,
     onSetDefaultDeliveryMethod: (String) -> Unit,
     onSetTryPropagationOnFail: (Boolean) -> Unit,
     onSetAutoSelectPropagationNode: (Boolean) -> Unit,
