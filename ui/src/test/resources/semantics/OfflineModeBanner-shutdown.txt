@@ -6,7 +6,7 @@ Node
       IsContainer = 'true'
       Shape = 'RectangleShape'
        |-Node
-       | Text = '[Columba is offline]'
+       | Text = '[Warrigal is offline]'
        | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
        |-Node
          Focused = 'false'

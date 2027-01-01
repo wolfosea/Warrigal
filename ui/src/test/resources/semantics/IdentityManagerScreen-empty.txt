@@ -9,7 +9,7 @@ Node
        | Text = '[No Identities Yet]'
        | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
        |-Node
-       | Text = '[Create your first identity to start using Columba, or import an existing identity from a backup file.]'
+       | Text = '[Create your first identity to start using Warrigal, or import an existing identity from a backup file.]'
        | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
        |-Node
        | Focused = 'false'

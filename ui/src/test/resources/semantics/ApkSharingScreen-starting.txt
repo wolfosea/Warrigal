@@ -41,5 +41,5 @@ Node
           | MergeDescendants = 'true'
           |-Node
              |-Node
-               Text = '[Share Columba]'
+               Text = '[Share Warrigal]'
                Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]

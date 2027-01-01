@@ -31,10 +31,10 @@ Node
                VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=0.0, reverseScrolling=false)'
                Actions = [ScrollBy, ScrollByOffset]
                 |-Node
-                | Text = '[How Columba uses your location]'
+                | Text = '[How Warrigal uses your location]'
                 | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
                 |-Node
-                | Text = '[Columba collects your device's location (precise or approximate, depending on what you grant) to:
+                | Text = '[Warrigal collects your device's location (precise or approximate, depending on what you grant) to:
 
 • Show your position on the map
 • Calculate distance and direction to contacts
@@ -43,7 +43,7 @@ Node
 • Choose an area for offline maps
 • Sort nearby interfaces by distance
 
-Group Tracker and active Location Sharing sessions can also keep sending while the app is closed or not in use. When Group Tracker is on, Columba also receives locations shared by your group. Location is encrypted and sent only to the contacts or group host you choose. It is never stored on a central server. You can stop sharing at any time.
+Group Tracker and active Location Sharing sessions can also keep sending while the app is closed or not in use. When Group Tracker is on, Warrigal also receives locations shared by your group. Location is encrypted and sent only to the contacts or group host you choose. It is never stored on a central server. You can stop sharing at any time.
 ]'
                 | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
                 |-Node

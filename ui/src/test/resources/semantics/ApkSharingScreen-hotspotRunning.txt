@@ -26,7 +26,7 @@ Node
     |  | Text = '[Network: ColumbaShare  /  Password: hunter2hunter2]'
     |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
     |  |-Node
-    |  | Text = '[Step 2: Scan to download Columba]'
+    |  | Text = '[Step 2: Scan to download Warrigal]'
     |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
     |  |-Node
     |  | ContentDescription = '[QR Code]'
@@ -82,5 +82,5 @@ Node
           | MergeDescendants = 'true'
           |-Node
              |-Node
-               Text = '[Share Columba]'
+               Text = '[Share Warrigal]'
                Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]

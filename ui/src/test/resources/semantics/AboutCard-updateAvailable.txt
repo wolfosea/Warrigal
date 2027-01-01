@@ -19,14 +19,14 @@ Node
        | MergeDescendants = 'true'
        |-Node
           |-Node
-          | ContentDescription = '[Columba Logo]'
+          | ContentDescription = '[Warrigal Logo]'
           | Role = 'Image'
           | Shape = 'RectangleShape'
           |-Node
-          | Text = '[Columba]'
+          | Text = '[Warrigal]'
           | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
           |-Node
-          | Text = '[Native Android messaging app using Bluetooth LE, TCP, or RNode (LoRa) over LXMF and Reticulum]'
+          | Text = '[Reticulum Chat. Based on Columba.]'
           | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
           |-Node
           | Text = '[App Information]'

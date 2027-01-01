@@ -22,8 +22,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - name: app
+            tasks: ':app:testNoSentryPythonBackendDebugUnitTest'
           - name: modules
-            tasks: "':ui:testDebugUnitTest' --tests '*SemanticsTest'"
+            tasks: ':rns-host:testPythonBackendDebugUnitTest :data:testDebugUnitTest :ui:testDebugUnitTest'
     steps:
       - uses: actions/checkout@v7
         with:
@@ -38,11 +40,10 @@ jobs:
           python-version: '3.11'
       - run: |
           chmod +x gradlew
-          rm -f ui/src/test/resources/semantics/*.txt
-          ./gradlew ${{ matrix.tasks }} --continue --max-workers=4 -PrecordTexts=true
-        env:
-          JAVA_TOOL_OPTIONS: -DrecordTexts=true
-      - if: always()
+          ./gradlew ${{ matrix.tasks }} --continue --max-workers=4
+      - name: Show what failed
+        if: failure()
         run: |
-          git status --porcelain -- ui/src/test/resources | grep -v '^ D' | awk '{print $2}' | tar czf recorded.tgz -T -
-          echo RECORDED-BEGIN; base64 -w 200 recorded.tgz | sed 's/^/REC:/'; echo RECORDED-END
+          for f in */build/test-results/*/*.xml; do
+            if grep -q "<failure " "$f"; then echo "== $f"; grep -A40 "<failure " "$f" | head -60; fi
+          done

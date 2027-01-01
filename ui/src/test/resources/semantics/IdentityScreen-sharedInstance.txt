@@ -18,7 +18,7 @@ Node
     |  |  |-Node
     |  |  | Shape = 'RectangleShape'
     |  |  |-Node
-    |  |    Text = '[BLE connections are not available while using a shared Reticulum instance. Only Columba's own instance can initiate Bluetooth LE connections.]'
+    |  |    Text = '[BLE connections are not available while using a shared Reticulum instance. Only Warrigal's own instance can initiate Bluetooth LE connections.]'
     |  |    Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
     |  |-Node
     |  | IsContainer = 'true'

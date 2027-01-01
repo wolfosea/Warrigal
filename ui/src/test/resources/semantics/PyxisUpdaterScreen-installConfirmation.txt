@@ -17,7 +17,7 @@ Node
           | VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=0.0, reverseScrolling=false)'
           | Actions = [ScrollBy, ScrollByOffset]
           |  |-Node
-          |    Text = '[The package format, image hashes, target hardware, and flash layout were verified. Columba cannot verify who created the package, so continue only if you trust its contents. The updater writes only OTA metadata and the application slot; NVS and LittleFS are preserved.]'
+          |    Text = '[The package format, image hashes, target hardware, and flash layout were verified. Warrigal cannot verify who created the package, so continue only if you trust its contents. The updater writes only OTA metadata and the application slot; NVS and LittleFS are preserved.]'
           |    Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
           |-Node
           | Focused = 'true'
@@ -77,7 +77,7 @@ Node
        |  |  | Text = '[Verify your update package]'
        |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
        |  |  |-Node
-       |  |    Text = '[Columba verifies the package format and SHA-256 hashes, but Pyxis packages are not cryptographically signed. Install only firmware you trust, whether you downloaded it, received it as an attachment, or built it yourself.]'
+       |  |    Text = '[Warrigal verifies the package format and SHA-256 hashes, but Pyxis packages are not cryptographically signed. Install only firmware you trust, whether you downloaded it, received it as an attachment, or built it yourself.]'
        |  |    Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
        |  |-Node
        |  | IsContainer = 'true'

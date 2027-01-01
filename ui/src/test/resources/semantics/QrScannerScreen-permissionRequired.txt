@@ -8,7 +8,7 @@ Node
     | Text = '[Camera Permission Required]'
     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
     |-Node
-    | Text = '[Columba needs camera access to:
+    | Text = '[Warrigal needs camera access to:
 • Scan QR codes to add contacts
 • Read identity information from QR codes
 

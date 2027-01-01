@@ -34,7 +34,7 @@ Node
                 | Text = '[Location for Offline Maps]'
                 | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
                 |-Node
-                | Text = '[Columba uses your location once to center the offline-map download area on your current position. For offline maps, the location is not shared. The same Location permission also enables the map, distance to contacts, Location Sharing, and Group Tracker; each feature explains its use when you enable it.]'
+                | Text = '[Warrigal uses your location once to center the offline-map download area on your current position. For offline maps, the location is not shared. The same Location permission also enables the map, distance to contacts, Location Sharing, and Group Tracker; each feature explains its use when you enable it.]'
                 | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
                 |-Node
                 | Focused = 'false'

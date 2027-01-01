@@ -11,9 +11,9 @@ Node
     |  | Text = '[Permissions Required]'
     |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
     |  |-Node
-    |  | Text = '[Bluetooth permissions have been denied. To use BLE features in Columba, please grant Bluetooth permissions in your device settings.
+    |  | Text = '[Bluetooth permissions have been denied. To use BLE features in Warrigal, please grant Bluetooth permissions in your device settings.
 
-Without these permissions, Columba cannot discover or connect to nearby devices via Bluetooth.]'
+Without these permissions, Warrigal cannot discover or connect to nearby devices via Bluetooth.]'
     |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
     |  |-Node
     |    Focused = 'false'

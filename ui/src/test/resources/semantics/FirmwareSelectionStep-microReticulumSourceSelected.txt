@@ -57,7 +57,7 @@ Node
     |  | Text = '[About microReticulum]'
     |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
     |  |-Node
-    |    Text = '[microReticulum runs an embedded Reticulum transport stack on the device itself. It operates as a standalone transport node and will not pair with Columba as a radio interface.
+    |    Text = '[microReticulum runs an embedded Reticulum transport stack on the device itself. It operates as a standalone transport node and will not pair with Warrigal as a radio interface.
 
 After flashing, you will be prompted to configure the radio parameters for transport mode.]'
     |    Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]

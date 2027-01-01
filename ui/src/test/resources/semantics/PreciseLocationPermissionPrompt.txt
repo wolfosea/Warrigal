@@ -38,9 +38,9 @@ Node
                 | Text = '[Precise Location]'
                 | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
                 |-Node
-                | Text = '[Columba collects your precise location to share accurate positions with the contacts or group host you choose.
+                | Text = '[Warrigal collects your precise location to share accurate positions with the contacts or group host you choose.
 
-Without precise access, shared positions are approximate and can be off by a kilometre or more. You can still use Columba with approximate location.
+Without precise access, shared positions are approximate and can be off by a kilometre or more. You can still use Warrigal with approximate location.
 
 The same Location permission also enables the map, distance to contacts, Location Sharing, Group Tracker, and offline-map setup. Each feature explains its use when you enable it.]'
                 | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]

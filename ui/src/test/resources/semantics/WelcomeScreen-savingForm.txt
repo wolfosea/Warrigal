@@ -10,10 +10,10 @@ Node
       VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=332.0, reverseScrolling=false)'
       Actions = [ScrollBy, ScrollByOffset]
        |-Node
-       | ContentDescription = '[Columba]'
+       | ContentDescription = '[Warrigal]'
        | Role = 'Image'
        |-Node
-       | Text = '[Welcome to Columba]'
+       | Text = '[Welcome to Warrigal]'
        | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
        |-Node
        | Text = '[Secure mesh messaging over Reticulum]'

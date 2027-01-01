@@ -10,7 +10,7 @@ Node
     | Text = '[Stay Connected]'
     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
     |-Node
-    | Text = '[Columba can notify you when:]'
+    | Text = '[Warrigal can notify you when:]'
     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
     |-Node
     | Text = '[•]'
@@ -84,7 +84,7 @@ Node
     |  | Text = '[Receive messages even when phone is idle]'
     |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
     |  |-Node
-    |  | Text = '[Prevents Android from pausing Columba]'
+    |  | Text = '[Prevents Android from pausing Warrigal]'
     |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
     |  |-Node
     |    ContentDescription = '[Granted]'

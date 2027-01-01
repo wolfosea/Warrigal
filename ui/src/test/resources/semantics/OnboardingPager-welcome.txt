@@ -23,15 +23,11 @@ Node
     |    VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=288.0, reverseScrolling=false)'
     |    Actions = [ScrollBy, ScrollByOffset]
     |     |-Node
-    |     | Shape = 'RoundedCornerShape(topStart = CornerSize(size = 50.0%), topEnd = CornerSize(size = 50.0%), bottomEnd = CornerSize(size = 50.0%), bottomStart = CornerSize(size = 50.0%))'
-    |     |  |-Node
-    |     |  | Shape = 'RectangleShape'
-    |     |  |-Node
-    |     |    ContentDescription = '[Columba]'
-    |     |    Role = 'Image'
-    |     |    Shape = 'RectangleShape'
+    |     | ContentDescription = '[Warrigal]'
+    |     | Role = 'Image'
+    |     | Shape = 'RectangleShape'
     |     |-Node
-    |     | Text = '[Welcome to Columba]'
+    |     | Text = '[Welcome to Warrigal]'
     |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
     |     |-Node
     |     | Text = '[A private messenger that requires:]'

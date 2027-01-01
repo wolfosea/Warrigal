@@ -34,7 +34,7 @@ Node
                 | Text = '[Background Location]'
                 | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
                 |-Node
-                | Text = '[Columba collects location data to enable Group Tracker and active Location Sharing sessions even when the app is closed or not in use.
+                | Text = '[Warrigal collects location data to enable Group Tracker and active Location Sharing sessions even when the app is closed or not in use.
 
 Group Tracker automatically sends your location to the group host you choose at the interval you set so your group can see it. Active Location Sharing sessions keep sending to the contacts you chose for the duration you set. You can stop either at any time.
 

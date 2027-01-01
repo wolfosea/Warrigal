@@ -46,24 +46,24 @@ Node
           | Actions = [OnClick, RequestFocus]
           | MergeDescendants = 'true'
           |-Node
-          | Text = '[Voice]'
+          | Text = '[Calls]'
           | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
           |-Node
-          | ContentDescription = '[Remove Voice from bottom bar]'
+          | ContentDescription = '[Remove Calls from bottom bar]'
           | Focused = 'false'
           | Role = 'Button'
           | Shape = 'RoundedCornerShape(topStart = CornerSize(size = 50.0%), topEnd = CornerSize(size = 50.0%), bottomEnd = CornerSize(size = 50.0%), bottomStart = CornerSize(size = 50.0%))'
           | Actions = [OnClick, RequestFocus]
           | MergeDescendants = 'true'
           |-Node
-          | ContentDescription = '[Move Voice up]'
+          | ContentDescription = '[Move Calls up]'
           | Focused = 'false'
           | Role = 'Button'
           | Shape = 'RoundedCornerShape(topStart = CornerSize(size = 50.0%), topEnd = CornerSize(size = 50.0%), bottomEnd = CornerSize(size = 50.0%), bottomStart = CornerSize(size = 50.0%))'
           | Actions = [OnClick, RequestFocus]
           | MergeDescendants = 'true'
           |-Node
-          | ContentDescription = '[Move Voice down]'
+          | ContentDescription = '[Move Calls down]'
           | Focused = 'false'
           | Role = 'Button'
           | Shape = 'RoundedCornerShape(topStart = CornerSize(size = 50.0%), topEnd = CornerSize(size = 50.0%), bottomEnd = CornerSize(size = 50.0%), bottomStart = CornerSize(size = 50.0%))'
@@ -140,14 +140,6 @@ Node
           |-Node
           | Text = '[Remove a tab to add another]'
           | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
-          |-Node
-          | Role = 'Checkbox'
-          | Selected = 'false'
-          | Shape = 'RoundedCornerShape(topStart = CornerSize(size = 8.0.dp), topEnd = CornerSize(size = 8.0.dp), bottomEnd = CornerSize(size = 8.0.dp), bottomStart = CornerSize(size = 8.0.dp))'
-          | Text = '[Rooms]'
-          | [Disabled]
-          | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, SetTextSubstitution, ShowTextSubstitution]
-          | MergeDescendants = 'true'
           |-Node
           | Role = 'Checkbox'
           | Selected = 'false'

@@ -42,7 +42,7 @@ Node
        |  |  | Text = '[Verify your update package]'
        |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
        |  |  |-Node
-       |  |    Text = '[Columba verifies the package format and SHA-256 hashes, but Pyxis packages are not cryptographically signed. Install only firmware you trust, whether you downloaded it, received it as an attachment, or built it yourself.]'
+       |  |    Text = '[Warrigal verifies the package format and SHA-256 hashes, but Pyxis packages are not cryptographically signed. Install only firmware you trust, whether you downloaded it, received it as an attachment, or built it yourself.]'
        |  |    Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
        |  |-Node
        |  | IsContainer = 'true'

@@ -34,7 +34,7 @@ Node
                 | Text = '[Bluetooth Permissions Required]'
                 | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
                 |-Node
-                | Text = '[Columba uses Bluetooth Low Energy (BLE) to communicate with nearby devices in a mesh network.
+                | Text = '[Warrigal uses Bluetooth Low Energy (BLE) to communicate with nearby devices in a mesh network.
 
 To enable this functionality, we need the following permissions:
 
@@ -42,9 +42,9 @@ To enable this functionality, we need the following permissions:
 • Bluetooth Connect: To establish connections with peers
 • Bluetooth Advertise: To broadcast your presence to other devices
 
-These permissions allow Columba to create a decentralized, off-grid communication network.
+These permissions allow Warrigal to create a decentralized, off-grid communication network.
 
-On Android 11 and older, Android also requires the Location permission to scan for Bluetooth devices. Columba uses the permission to discover nearby peers. The same permission also enables the map, distance to contacts, Location Sharing, Group Tracker, and offline-map setup; each feature explains its use before accessing location.]'
+On Android 11 and older, Android also requires the Location permission to scan for Bluetooth devices. Warrigal uses the permission to discover nearby peers. The same permission also enables the map, distance to contacts, Location Sharing, Group Tracker, and offline-map setup; each feature explains its use before accessing location.]'
                 | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
                 |-Node
                 | Focused = 'false'
