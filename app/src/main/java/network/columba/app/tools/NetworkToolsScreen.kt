@@ -226,7 +226,7 @@ private fun TestCard(
             Hint("Choosing one changes the route to this address until it is next announced.")
         }
         Button(onClick = { viewModel.test() }, enabled = !state.testing, modifier = Modifier.fillMaxWidth()) {
-            Text(if (state.testing) "Testing…" else "Test")
+            Text(if (state.testing) "Testing…" else "Test now")
         }
         if (state.testing) {
             LinearProgressIndicator(Modifier.fillMaxWidth())

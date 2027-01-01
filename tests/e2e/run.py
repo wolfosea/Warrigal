@@ -730,23 +730,26 @@ def rooms(peer):
 
 
 def network_tools(peer):
+    def scroll_to(pattern):
+        for _ in range(8):
+            if phone.find(pattern):
+                return
+            phone.swipe_up()
+
     go_to("Settings")
-    for _ in range(15):
-        if phone.find("Network tools.*"):
-            break
-        phone.swipe_up()
+    scroll_to("Network")
     phone.tap("Network")
-    for _ in range(5):
-        if phone.find("Network tools"):
-            break
-        phone.swipe_up()
+    scroll_to("Network tools")
     phone.tap("Network tools")
     peer.announce()
     has("Test a link", 30)
     phone.tap_field(0)
     phone.type_text(peer.hex)
     phone.back()  # closes the keyboard
-    phone.tap("Test")
+    scroll_to("Test now")
+    phone.tap("Test now")
+    time.sleep(20)
+    scroll_to("There and back")
     has("There and back", 90)
     has("Hops")
     phone.shot("networktools")
