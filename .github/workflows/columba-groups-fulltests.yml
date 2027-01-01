@@ -40,7 +40,16 @@ jobs:
           python-version: '3.11'
       - run: |
           chmod +x gradlew
-          ./gradlew ${{ matrix.tasks }} --continue --max-workers=4
+          ./gradlew ${{ matrix.tasks }} --continue --max-workers=4 -PrecordTexts=true
+        env:
+          JAVA_TOOL_OPTIONS: -DrecordTexts=true
+      - if: always()
+        run: git status --porcelain -- '*/src/test/resources' | awk '{print $2}' | tar czf recorded.tgz -T -
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: recorded-${{ matrix.name }}
+          path: recorded.tgz
       - name: Show what failed
         if: failure()
         run: |
