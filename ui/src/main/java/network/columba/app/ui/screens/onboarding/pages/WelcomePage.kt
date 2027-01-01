@@ -52,7 +52,7 @@ fun WelcomePage(
         Image(
             painter = painterResource(id = R.drawable.warrigal_logo),
             contentDescription = stringResource(R.string.onboarding_welcome_app_name),
-            modifier = Modifier.size(width = 180.dp, height = 200.dp),
+            modifier = Modifier.size(width = 108.dp, height = 120.dp),
         )
 
         Spacer(modifier = Modifier.height(24.dp))

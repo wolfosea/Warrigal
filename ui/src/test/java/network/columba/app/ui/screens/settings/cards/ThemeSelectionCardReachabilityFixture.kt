@@ -785,7 +785,7 @@ abstract class ThemeSelectionCardReachabilityFixture {
         private const val SCROLL_END_TOLERANCE_DP = 1f
 
         /** `PresetTheme.entries` as of this writing, counted literally so a preset cannot vanish unnoticed. */
-        private const val BUILT_IN_CHIP_COUNT = 8
+        private const val BUILT_IN_CHIP_COUNT = 9
 
         /** `ThemeMode.entries`: System, Light, Dark. */
         private const val MODE_CHIP_COUNT = 3

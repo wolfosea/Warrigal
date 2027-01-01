@@ -131,7 +131,7 @@ class AboutCardTest {
         }
 
         composeTestRule.onNodeWithText(
-            "Native Android messaging app using Bluetooth LE, TCP, or RNode (LoRa) over LXMF and Reticulum",
+            "Reticulum Chat. Based on Columba.",
         ).assertExists()
     }
 
