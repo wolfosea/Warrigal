@@ -124,10 +124,10 @@ fun MapSourcesCard(
 
         onStandardMapChange?.let { change ->
             MapSourceToggle(
-                title = "Standard Columba map",
+                title = "Standard map",
                 description =
                     "Off: the Map tab shows the Wardrive Reticulum map with your team on it. " +
-                        "It needs internet. On: Columba's own map, with offline maps.",
+                        "It needs internet. On: the standard map, with offline maps.",
                 enabled = standardMap,
                 onEnabledChange = change,
             )

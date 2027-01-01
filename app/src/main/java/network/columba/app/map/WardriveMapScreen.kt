@@ -190,7 +190,7 @@ fun WardriveMapScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Text("The Wardrive map needs internet.", style = MaterialTheme.typography.titleMedium)
-                    Text("For offline maps, turn on Standard Columba map in Settings, Map.")
+                    Text("For offline maps, turn on Standard map in Settings, Map.")
                     Button(onClick = {
                         failed = false
                         view?.loadUrl(WardriveMap.URL)
