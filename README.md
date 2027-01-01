@@ -3,8 +3,8 @@
 <p align="center"><b>Stay with your pack.</b><br>
 Private, off-grid group chat for Android over LoRa radio, Bluetooth, Wi-Fi, 4G and internet.</p>
 
-<p align="center"><a href="https://github.com/wolfosea/columba-teams/releases/latest"><b>Download for Android</b></a> &nbsp;·&nbsp;
-<a href="https://github.com/wolfosea/Columba-Desktop"><b>Warrigal for Windows and Linux</b></a></p>
+<p align="center"><a href="https://github.com/wolfosea/Warrigal/releases/latest"><b>Download for Android</b></a> &nbsp;·&nbsp;
+<a href="https://github.com/wolfosea/Warrigal-Desktop"><b>Warrigal for Windows and Linux</b></a></p>
 
 Warrigal is made for adventures and expeditions, families and camping trips, farms and properties, and
 businesses and volunteer crews that need to message each other and see where people are. No phone
@@ -42,7 +42,7 @@ The logo is a dingo's face drawn as a network: every point a node, every line a 
 
 ## Get started
 
-1. Download the newest `arm64` APK from [Releases](https://github.com/wolfosea/columba-teams/releases/latest) and install it. Android 7 or newer.
+1. Download the newest `arm64` APK from [Releases](https://github.com/wolfosea/Warrigal/releases/latest) and install it. Android 7 or newer.
 2. Create your identity, then add your radio or server.
 3. Choose **Individual**, **Team member** or **Team admin**.
 4. Add each person to **Contacts**, on both phones.

@@ -2,7 +2,7 @@
 
 ## Install
 
-1. Open [Releases](https://github.com/wolfosea/columba-teams/releases/latest) and install the newest `arm64` APK.
+1. Open [Releases](https://github.com/wolfosea/Warrigal/releases/latest) and install the newest `arm64` APK.
 2. Create your identity, then set up your radio or server.
 3. Choose **Individual**, **Team member** or **Team admin**.
 
