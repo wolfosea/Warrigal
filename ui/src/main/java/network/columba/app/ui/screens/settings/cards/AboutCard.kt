@@ -65,7 +65,10 @@ fun AboutCard(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             // Logo and Header
-            BrandTitle(stringResource(R.string.about_app_name).uppercase())
+            BrandTitle(
+                stringResource(R.string.about_app_name).uppercase(),
+                logoDescription = stringResource(R.string.about_logo_cd),
+            )
 
             Text(
                 text = stringResource(R.string.about_developer),

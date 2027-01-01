@@ -20,13 +20,14 @@ import network.columba.app.ui.R
 fun BrandTitle(
     name: String,
     modifier: Modifier = Modifier,
+    logoDescription: String? = null,
 ) {
     Row(
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Image(painterResource(R.drawable.warrigal_icon), contentDescription = null, modifier = Modifier.size(28.dp))
+        Image(painterResource(R.drawable.warrigal_icon), contentDescription = logoDescription, modifier = Modifier.size(28.dp))
         Text(
             text = name,
             style = MaterialTheme.typography.titleMedium,

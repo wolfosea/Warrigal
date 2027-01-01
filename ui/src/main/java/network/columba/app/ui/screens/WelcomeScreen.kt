@@ -2,7 +2,6 @@ package network.columba.app.ui.screens
 
 import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.Image
-import network.columba.app.ui.theme.Ph
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
