@@ -1,5 +1,7 @@
 package network.columba.app.ui.screens
 
+import androidx.compose.ui.res.painterResource
+import androidx.compose.foundation.Image
 import network.columba.app.ui.theme.Ph
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -85,11 +87,10 @@ fun WelcomeScreen(
                 Spacer(modifier = Modifier.weight(1f))
 
                 // App branding
-                Icon(
-                    imageVector = Ph.Sensors,
+                Image(
+                    painter = painterResource(R.drawable.warrigal_icon),
                     contentDescription = stringResource(R.string.welcome_app_name),
                     modifier = Modifier.size(80.dp),
-                    tint = MaterialTheme.colorScheme.primary,
                 )
 
                 Spacer(modifier = Modifier.height(24.dp))

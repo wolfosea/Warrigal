@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens.settings.cards
 
+import network.columba.app.ui.components.BrandTitle
 import network.columba.app.ui.theme.Ph
 import android.content.Context
 import android.widget.Toast
@@ -64,17 +65,7 @@ fun AboutCard(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             // Logo and Header
-            Image(
-                painter = painterResource(id = R.drawable.warrigal_icon),
-                contentDescription = stringResource(R.string.about_logo_cd),
-                modifier = Modifier.size(108.dp),
-            )
-
-            Text(
-                text = stringResource(R.string.about_app_name),
-                style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.Bold,
-            )
+            BrandTitle(stringResource(R.string.about_app_name).uppercase())
 
             Text(
                 text = stringResource(R.string.about_developer),

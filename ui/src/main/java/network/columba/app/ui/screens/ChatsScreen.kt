@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens
 
+import network.columba.app.ui.components.BrandTitle
 import network.columba.app.ui.theme.onActionContainer
 import network.columba.app.ui.theme.actionContainer
 import network.columba.app.ui.theme.Ph
@@ -273,7 +274,11 @@ fun ChatsScreen(
         topBar = {
             Column {
                 if (isRooms) {
-                    TopAppBar(title = { Text(brandTitle ?: stringResource(R.string.chats_title)) })
+                    TopAppBar(
+                        title = {
+                            if (brandTitle != null) BrandTitle(brandTitle) else Text(stringResource(R.string.chats_title))
+                        },
+                    )
                 } else {
                 SearchableTopAppBar(
                 title =
@@ -282,6 +287,7 @@ fun ChatsScreen(
                         else -> brandTitle ?: stringResource(R.string.chats_title)
                     },
                 subtitle = brandSubtitle.takeUnless { voiceOnly },
+                branded = brandTitle != null && !voiceOnly,
                 isSearching = isSearching,
                 searchQuery = if (effectiveSegment == ChatsSegment.TEXT) searchQuery else voiceSearchQuery,
                 onSearchQueryChange = {

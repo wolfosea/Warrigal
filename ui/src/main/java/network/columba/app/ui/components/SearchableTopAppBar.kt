@@ -46,16 +46,22 @@ fun SearchableTopAppBar(
     onSearchToggle: () -> Unit,
     searchPlaceholder: String = stringResource(R.string.search_app_bar_search_placeholder),
     additionalActions: @Composable (RowScope.() -> Unit)? = null,
+    /** The title is the app's own name, drawn with its logo. */
+    branded: Boolean = false,
 ) {
     Column {
         TopAppBar(
             title = {
                 Column {
-                    Text(
-                        text = title,
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold,
-                    )
+                    if (branded) {
+                        BrandTitle(title)
+                    } else {
+                        Text(
+                            text = title,
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.Bold,
+                        )
+                    }
                     if (subtitle != null) {
                         Text(
                             text = subtitle,
