@@ -59,6 +59,21 @@ jobs:
         with:
           name: phone-test
           path: e2e-out
+      - name: Temporary - print map pictures
+        if: always()
+        run: |
+          pip install pillow
+          python3 - <<'EOF'
+          import base64, glob, io
+          from PIL import Image
+          for f in sorted(glob.glob("e2e-out/*.png")):
+              if not any(k in f for k in ("shareduration", "groupmap", "chats", "failed")): continue
+              im = Image.open(f).convert("RGB"); im.thumbnail((400, 900))
+              b = io.BytesIO(); im.save(b, "JPEG", quality=60)
+              name = f.split("/")[-1][:-4]
+              s = base64.b64encode(b.getvalue()).decode()
+              for i in range(0, len(s), 4000): print("PIC", name, s[i:i+4000])
+          EOF
 
   # Puts the pictures used by the guide into the repo, only after every check passed.
   screenshots:
