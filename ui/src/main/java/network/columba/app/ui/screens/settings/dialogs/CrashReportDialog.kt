@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens.settings.dialogs
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -7,9 +8,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.BugReport
-import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -50,7 +48,7 @@ fun CrashReportDialog(
         onDismissRequest = onDismiss,
         icon = {
             Icon(
-                imageVector = Icons.Default.Warning,
+                imageVector = Ph.Warning,
                 contentDescription = null,
                 modifier = Modifier.size(48.dp),
                 tint = MaterialTheme.colorScheme.error,
@@ -112,7 +110,7 @@ fun CrashReportDialog(
         confirmButton = {
             Button(onClick = onReportBug) {
                 Icon(
-                    imageVector = Icons.Default.BugReport,
+                    imageVector = Ph.BugReport,
                     contentDescription = null,
                     modifier = Modifier.size(18.dp),
                 )

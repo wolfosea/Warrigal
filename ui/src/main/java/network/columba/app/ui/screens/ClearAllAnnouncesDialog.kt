@@ -1,7 +1,6 @@
 package network.columba.app.ui.screens
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.DeleteSweep
+import network.columba.app.ui.theme.Ph
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -21,7 +20,7 @@ fun ClearAllAnnouncesDialog(
         onDismissRequest = onDismiss,
         icon = {
             Icon(
-                imageVector = Icons.Default.DeleteSweep,
+                imageVector = Ph.DeleteSweep,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.error,
             )

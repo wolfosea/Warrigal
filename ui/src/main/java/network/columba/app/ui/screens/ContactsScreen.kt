@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens
 
+import network.columba.app.ui.theme.Ph
 import android.util.Log
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
@@ -28,34 +29,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Call
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Campaign
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Clear
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.DeleteSweep
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Error
-import androidx.compose.material.icons.filled.FilterAlt
-import androidx.compose.material.icons.filled.FilterAltOff
-import androidx.compose.material.icons.filled.HourglassEmpty
-import androidx.compose.material.icons.filled.Hub
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.LocationOn
-import androidx.compose.material.icons.filled.Map
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.People
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.QrCode
-import androidx.compose.material.icons.filled.QrCodeScanner
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.Star
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -333,9 +306,9 @@ fun ContactsScreen(
                             Icon(
                                 imageVector =
                                     if (filtersExpanded) {
-                                        Icons.Default.FilterAltOff
+                                        Ph.FilterAltOff
                                     } else {
-                                        Icons.Default.FilterAlt
+                                        Ph.FilterAlt
                                     },
                                 contentDescription =
                                     if (filtersExpanded) stringResource(R.string.filters_hide) else stringResource(R.string.filters_show),
@@ -355,7 +328,7 @@ fun ContactsScreen(
                                 )
                             } else {
                                 Icon(
-                                    imageVector = Icons.Default.Campaign,
+                                    imageVector = Ph.Campaign,
                                     contentDescription = stringResource(R.string.announce_now),
                                 )
                             }
@@ -366,7 +339,7 @@ fun ContactsScreen(
                         if (selectedTab == ContactsTab.MY_CONTACTS) {
                             IconButton(onClick = { showAddContactSheet = true }) {
                                 Icon(
-                                    imageVector = Icons.Default.Add,
+                                    imageVector = Ph.Add,
                                     contentDescription = stringResource(R.string.contacts_add_contact),
                                 )
                             }
@@ -377,7 +350,7 @@ fun ContactsScreen(
                             Box {
                                 IconButton(onClick = { showNetworkOverflowMenu = true }) {
                                     Icon(
-                                        imageVector = Icons.Default.MoreVert,
+                                        imageVector = Ph.MoreVert,
                                         contentDescription = stringResource(R.string.contacts_more_options),
                                     )
                                 }
@@ -388,7 +361,7 @@ fun ContactsScreen(
                                     DropdownMenuItem(
                                         leadingIcon = {
                                             Icon(
-                                                imageVector = Icons.Default.DeleteSweep,
+                                                imageVector = Ph.DeleteSweep,
                                                 contentDescription = null,
                                                 tint = MaterialTheme.colorScheme.error,
                                             )
@@ -470,7 +443,7 @@ fun ContactsScreen(
                     onClick = { showAddContactSheet = true },
                     containerColor = MaterialTheme.colorScheme.primary,
                 ) {
-                    Icon(Icons.Default.Add, contentDescription = stringResource(R.string.contacts_add_contact))
+                    Icon(Ph.Add, contentDescription = stringResource(R.string.contacts_add_contact))
                 }
             }
         },
@@ -555,7 +528,7 @@ fun ContactsScreen(
                                         modifier = Modifier.padding(start = 16.dp, top = 8.dp, bottom = 4.dp),
                                     ) {
                                         Icon(
-                                            imageVector = Icons.Filled.Hub,
+                                            imageVector = Ph.Hub,
                                             contentDescription = null,
                                             modifier = Modifier.size(16.dp),
                                             tint = MaterialTheme.colorScheme.tertiary,
@@ -826,7 +799,7 @@ fun ContactsScreen(
             },
             icon = {
                 Icon(
-                    imageVector = Icons.Default.CheckCircle,
+                    imageVector = Ph.CheckCircle,
                     contentDescription = stringResource(R.string.contacts_exists_cd),
                     tint = MaterialTheme.colorScheme.primary,
                 )
@@ -873,7 +846,7 @@ fun ContactsScreen(
             },
             icon = {
                 Icon(
-                    imageVector = Icons.Filled.Hub,
+                    imageVector = Ph.Hub,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.tertiary,
                 )
@@ -1136,7 +1109,7 @@ fun ContactListItem(
                             contentAlignment = Alignment.Center,
                         ) {
                             Icon(
-                                imageVector = Icons.Filled.Error,
+                                imageVector = Ph.Error,
                                 contentDescription = stringResource(R.string.contacts_identity_not_found_cd),
                                 modifier = Modifier.size(14.dp),
                                 tint = MaterialTheme.colorScheme.error,
@@ -1157,7 +1130,7 @@ fun ContactListItem(
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(
-                            imageVector = Icons.Filled.Hub,
+                            imageVector = Ph.Hub,
                             contentDescription = stringResource(R.string.contacts_my_relay_cd),
                             modifier = Modifier.size(14.dp),
                             tint = MaterialTheme.colorScheme.onTertiary,
@@ -1249,7 +1222,7 @@ fun ContactListItem(
                 // Show location icon if contact is sharing their location with us
                 if (contact.isReceivingLocationFrom) {
                     Icon(
-                        imageVector = Icons.Default.LocationOn,
+                        imageVector = Ph.LocationOn,
                         contentDescription = stringResource(R.string.contacts_sharing_location),
                         modifier = Modifier.size(20.dp),
                         tint = MaterialTheme.colorScheme.primary,
@@ -1279,17 +1252,17 @@ fun ContactListItem(
                 val (badgeIcon, badgeColor) =
                     when {
                         contact.status == ContactStatus.PENDING_IDENTITY ->
-                            Icons.Default.HourglassEmpty to MaterialTheme.colorScheme.secondary
+                            Ph.HourglassEmpty to MaterialTheme.colorScheme.secondary
                         contact.status == ContactStatus.UNRESOLVED ->
-                            Icons.Default.Error to MaterialTheme.colorScheme.error
+                            Ph.Error to MaterialTheme.colorScheme.error
                         contact.addedVia == "ANNOUNCE" ->
-                            Icons.Default.Star to MaterialTheme.colorScheme.tertiary
+                            Ph.Star to MaterialTheme.colorScheme.tertiary
                         contact.addedVia == "QR_CODE" ->
-                            Icons.Default.QrCode to MaterialTheme.colorScheme.secondary
+                            Ph.QrCode to MaterialTheme.colorScheme.secondary
                         contact.addedVia == "MANUAL" || contact.addedVia == "MANUAL_PENDING" ->
-                            Icons.Default.Edit to MaterialTheme.colorScheme.secondary
+                            Ph.Edit to MaterialTheme.colorScheme.secondary
                         else ->
-                            Icons.Default.Person to MaterialTheme.colorScheme.onSurfaceVariant
+                            Ph.Person to MaterialTheme.colorScheme.onSurfaceVariant
                     }
                 Icon(
                     imageVector = badgeIcon,
@@ -1302,7 +1275,7 @@ fun ContactListItem(
             if (isActive && onCallClick != null) {
                 IconButton(onClick = onCallClick) {
                     Icon(
-                        imageVector = Icons.Default.Call,
+                        imageVector = Ph.Call,
                         contentDescription = stringResource(R.string.messaging_voice_call),
                         tint = MaterialTheme.colorScheme.primary,
                     )
@@ -1313,7 +1286,7 @@ fun ContactListItem(
             if (isUnresolved) {
                 IconButton(onClick = onClick) {
                     Icon(
-                        imageVector = Icons.Filled.Refresh,
+                        imageVector = Ph.Refresh,
                         contentDescription = stringResource(R.string.contacts_retry_search),
                         tint = MaterialTheme.colorScheme.primary,
                     )
@@ -1321,7 +1294,7 @@ fun ContactListItem(
             } else {
                 IconButton(onClick = onPinClick) {
                     Icon(
-                        imageVector = if (contact.isPinned) Icons.Filled.Star else Icons.Outlined.Star,
+                        imageVector = if (contact.isPinned) Ph.Star else Ph.Star,
                         contentDescription = if (contact.isPinned) stringResource(R.string.contacts_unpin_cd) else stringResource(R.string.contacts_pin_cd),
                         tint =
                             if (contact.isPinned) {
@@ -1361,7 +1334,7 @@ fun ContactContextMenu(
         DropdownMenuItem(
             leadingIcon = {
                 Icon(
-                    imageVector = if (isPinned) Icons.Filled.Star else Icons.Outlined.Star,
+                    imageVector = if (isPinned) Ph.Star else Ph.Star,
                     contentDescription = null,
                     tint = if (isPinned) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                 )
@@ -1378,7 +1351,7 @@ fun ContactContextMenu(
         DropdownMenuItem(
             leadingIcon = {
                 Icon(
-                    imageVector = Icons.Default.Info,
+                    imageVector = Ph.Info,
                     contentDescription = null,
                 )
             },
@@ -1393,7 +1366,7 @@ fun ContactContextMenu(
             DropdownMenuItem(
                 leadingIcon = {
                     Icon(
-                        imageVector = Icons.Default.Map,
+                        imageVector = Ph.Map,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary,
                     )
@@ -1411,7 +1384,7 @@ fun ContactContextMenu(
         DropdownMenuItem(
             leadingIcon = {
                 Icon(
-                    imageVector = Icons.Default.Edit,
+                    imageVector = Ph.Edit,
                     contentDescription = null,
                 )
             },
@@ -1427,7 +1400,7 @@ fun ContactContextMenu(
         DropdownMenuItem(
             leadingIcon = {
                 Icon(
-                    imageVector = Icons.Default.Delete,
+                    imageVector = Ph.Delete,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.error,
                 )
@@ -1470,7 +1443,7 @@ fun EmptyContactsState(modifier: Modifier = Modifier) {
         verticalArrangement = Arrangement.Center,
     ) {
         Icon(
-            imageVector = Icons.Default.People,
+            imageVector = Ph.People,
             contentDescription = null,
             modifier = Modifier.size(96.dp),
             tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
@@ -1509,7 +1482,7 @@ fun NoContactsMatchFilterState(
         verticalArrangement = Arrangement.Center,
     ) {
         Icon(
-            imageVector = Icons.Default.FilterAltOff,
+            imageVector = Ph.FilterAltOff,
             contentDescription = null,
             modifier = Modifier.size(72.dp),
             tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
@@ -1563,7 +1536,7 @@ fun AddContactBottomSheet(
                 supportingContent = { Text(stringResource(R.string.contacts_scan_qr_sub)) },
                 leadingContent = {
                     Icon(
-                        Icons.Default.QrCodeScanner,
+                        Ph.QrCodeScanner,
                         contentDescription = null,
                     )
                 },
@@ -1580,7 +1553,7 @@ fun AddContactBottomSheet(
                 supportingContent = { Text(stringResource(R.string.contacts_paste_rns_identity)) },
                 leadingContent = {
                     Icon(
-                        Icons.Default.Edit,
+                        Ph.Edit,
                         contentDescription = null,
                     )
                 },
@@ -1747,7 +1720,7 @@ fun PendingContactBottomSheet(
                 verticalAlignment = Alignment.Top,
             ) {
                 Icon(
-                    imageVector = if (isPending) Icons.Default.HourglassEmpty else Icons.Default.Error,
+                    imageVector = if (isPending) Ph.HourglassEmpty else Ph.Error,
                     contentDescription = null,
                     tint = if (isPending) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
                     modifier = Modifier.size(24.dp),
@@ -1785,7 +1758,7 @@ fun PendingContactBottomSheet(
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Refresh,
+                        imageVector = Ph.Refresh,
                         contentDescription = null,
                         modifier = Modifier.size(20.dp),
                     )
@@ -1806,7 +1779,7 @@ fun PendingContactBottomSheet(
                         ),
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Delete,
+                        imageVector = Ph.Delete,
                         contentDescription = null,
                         modifier = Modifier.size(20.dp),
                     )
@@ -1870,7 +1843,7 @@ fun EditNicknameDialog(
                         if (nickname.isNotEmpty()) {
                             IconButton(onClick = { nickname = "" }) {
                                 Icon(
-                                    imageVector = Icons.Default.Clear,
+                                    imageVector = Ph.Clear,
                                     contentDescription = stringResource(R.string.contacts_clear_nickname),
                                 )
                             }

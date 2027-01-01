@@ -1,5 +1,6 @@
 package network.columba.app.ui.components
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -34,17 +35,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Reply
-import androidx.compose.material.icons.automirrored.filled.Send
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Chat
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.SelectAll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -388,7 +378,7 @@ fun MessageActionBar(
                 // Retry button (only for failed messages)
                 if (onRetry != null) {
                     ActionButton(
-                        icon = Icons.Default.Refresh,
+                        icon = Ph.Refresh,
                         label = stringResource(R.string.call_history_retry),
                         onClick = {
                             hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -399,7 +389,7 @@ fun MessageActionBar(
 
                 // Reply button
                 ActionButton(
-                    icon = Icons.AutoMirrored.Filled.Reply,
+                    icon = Ph.Reply,
                     label = stringResource(R.string.reply_comp_reply),
                     onClick = {
                         hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -409,7 +399,7 @@ fun MessageActionBar(
 
                 // Copy button
                 ActionButton(
-                    icon = Icons.Default.ContentCopy,
+                    icon = Ph.ContentCopy,
                     label = stringResource(R.string.qr_composables_copy),
                     onClick = {
                         hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -420,7 +410,7 @@ fun MessageActionBar(
                 // Details button (shown for all messages)
                 if (onViewDetails != null) {
                     ActionButton(
-                        icon = Icons.Default.Info,
+                        icon = Ph.Info,
                         label = stringResource(R.string.reaction_details),
                         onClick = {
                             hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -630,7 +620,7 @@ private fun AddMoreEmojiButton(
             modifier = Modifier.fillMaxWidth(),
         ) {
             Icon(
-                imageVector = Icons.Default.Add,
+                imageVector = Ph.Add,
                 contentDescription = stringResource(R.string.reaction_more_emojis),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(24.dp),
@@ -1280,7 +1270,7 @@ private fun MessageActionButtons(
             // Retry button (failed messages only)
             if (onRetry != null) {
                 ReactionModeActionButton(
-                    icon = Icons.Default.Refresh,
+                    icon = Ph.Refresh,
                     label = stringResource(R.string.call_history_retry),
                     onClick = onRetry,
                 )
@@ -1288,7 +1278,7 @@ private fun MessageActionButtons(
 
             // Reply button (all messages)
             ReactionModeActionButton(
-                icon = Icons.AutoMirrored.Filled.Reply,
+                icon = Ph.Reply,
                 label = stringResource(R.string.reply_comp_reply),
                 onClick = onReply,
             )
@@ -1296,7 +1286,7 @@ private fun MessageActionButtons(
             // Threads P2: start a thread from this message (Main view only)
             if (onThreadFromHere != null) {
                 ReactionModeActionButton(
-                    icon = Icons.Default.Chat,
+                    icon = Ph.Chat,
                     label = stringResource(R.string.thread_from_here),
                     onClick = onThreadFromHere,
                 )
@@ -1304,7 +1294,7 @@ private fun MessageActionButtons(
 
             // Copy button (all messages)
             ReactionModeActionButton(
-                icon = Icons.Default.ContentCopy,
+                icon = Ph.ContentCopy,
                 label = stringResource(R.string.qr_composables_copy),
                 onClick = onCopy,
             )
@@ -1312,14 +1302,14 @@ private fun MessageActionButtons(
             // Voice actions (sent voice messages only)
             if (onVoiceDownload != null) {
                 ReactionModeActionButton(
-                    icon = Icons.Default.Download,
+                    icon = Ph.Download,
                     label = stringResource(R.string.message_voice_download),
                     onClick = onVoiceDownload,
                 )
             }
             if (onVoiceResend != null) {
                 ReactionModeActionButton(
-                    icon = Icons.AutoMirrored.Filled.Send,
+                    icon = Ph.Send,
                     label = stringResource(R.string.message_voice_resend),
                     onClick = onVoiceResend,
                 )
@@ -1328,7 +1318,7 @@ private fun MessageActionButtons(
             // Select text button (only for messages with selectable text content)
             if (onSelectText != null) {
                 ReactionModeActionButton(
-                    icon = Icons.Default.SelectAll,
+                    icon = Ph.SelectAll,
                     label = stringResource(R.string.reaction_select_text),
                     onClick = onSelectText,
                 )
@@ -1337,7 +1327,7 @@ private fun MessageActionButtons(
             // View Details button (shown for all messages)
             if (onViewDetails != null) {
                 ReactionModeActionButton(
-                    icon = Icons.Default.Info,
+                    icon = Ph.Info,
                     label = stringResource(R.string.reaction_details),
                     onClick = onViewDetails,
                 )
@@ -1346,7 +1336,7 @@ private fun MessageActionButtons(
             // Delete button (all messages)
             if (onDelete != null) {
                 ReactionModeActionButton(
-                    icon = Icons.Default.Delete,
+                    icon = Ph.Delete,
                     label = stringResource(R.string.delete),
                     onClick = onDelete,
                 )

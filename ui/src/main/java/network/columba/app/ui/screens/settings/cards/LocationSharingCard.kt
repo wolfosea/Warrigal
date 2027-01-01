@@ -2,6 +2,8 @@
 
 package network.columba.app.ui.screens.settings.cards
 
+import network.columba.app.ui.components.ChoiceSetting
+import network.columba.app.ui.theme.Ph
 import android.content.Context
 import android.util.Log
 import androidx.annotation.StringRes
@@ -20,15 +22,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material.icons.filled.CloudDownload
-import androidx.compose.material.icons.filled.CloudUpload
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.LocationOn
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Send
-import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
@@ -133,7 +126,7 @@ fun LocationSharingCard(
 
     CollapsibleSettingsCard(
         title = stringResource(R.string.settings_location_title),
-        icon = Icons.Default.LocationOn,
+        icon = Ph.LocationOn,
         isExpanded = isExpanded,
         onExpandedChange = onExpandedChange,
         headerAction = {
@@ -168,7 +161,7 @@ fun LocationSharingCard(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Icon(
-                imageVector = Icons.Default.LocationOn,
+                imageVector = Ph.LocationOn,
                 contentDescription = null,
                 tint =
                     if (hasBackgroundLocationPermission) {
@@ -207,7 +200,7 @@ fun LocationSharingCard(
                 )
             }
             Icon(
-                imageVector = Icons.Default.ChevronRight,
+                imageVector = Ph.ChevronRight,
                 contentDescription = stringResource(R.string.settings_location_change_cd),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(20.dp),
@@ -397,7 +390,7 @@ private fun SettingsRow(
             )
         }
         Icon(
-            imageVector = Icons.Default.ChevronRight,
+            imageVector = Ph.ChevronRight,
             contentDescription = stringResource(R.string.settings_location_select_cd),
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.size(24.dp),
@@ -641,7 +634,7 @@ private fun TelemetryCollectorSection(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Icon(
-                imageVector = Icons.Default.CloudUpload,
+                imageVector = Ph.CloudUpload,
                 contentDescription = stringResource(R.string.settings_location_group_tracker),
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(20.dp),
@@ -747,7 +740,7 @@ private fun TelemetryCollectorSection(
                     )
                 } else {
                     Icon(
-                        imageVector = Icons.Default.Person,
+                        imageVector = Ph.Person,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary,
                     )
@@ -808,6 +801,14 @@ private fun TelemetryCollectorSection(
                 fontWeight = FontWeight.Medium,
                 color = MaterialTheme.colorScheme.primary,
             )
+            ChoiceSetting(
+                title = stringResource(R.string.settings_location_send_every, formatTelemetryIntervalDisplay(sendIntervalSeconds)),
+                options = listOf(300, 900, 1800, 3600),
+                isSelected = { sendIntervalSeconds == it },
+                label = { formatTelemetryIntervalDisplay(it) },
+                onSelect = onSendIntervalChange,
+                enabled = enabled && collectorAddress != null,
+            ) {
             FlowRow(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -838,6 +839,7 @@ private fun TelemetryCollectorSection(
                     onClick = { onSendIntervalChange(3600) },
                 )
             }
+            }
         }
 
         // Send Now button with last send time
@@ -864,7 +866,7 @@ private fun TelemetryCollectorSection(
                     Text(stringResource(R.string.settings_location_sending))
                 } else {
                     Icon(
-                        imageVector = Icons.Default.Send,
+                        imageVector = Ph.Send,
                         contentDescription = null,
                         modifier = Modifier.size(16.dp),
                     )
@@ -940,6 +942,14 @@ private fun TelemetryCollectorSection(
                         MaterialTheme.colorScheme.onSurfaceVariant
                     },
             )
+            ChoiceSetting(
+                title = stringResource(R.string.settings_location_request_every, formatTelemetryIntervalDisplay(requestIntervalSeconds)),
+                options = listOf(300, 900, 1800, 3600),
+                isSelected = { requestIntervalSeconds == it },
+                label = { formatTelemetryIntervalDisplay(it) },
+                onSelect = onRequestIntervalChange,
+                enabled = requestEnabled && collectorAddress != null,
+            ) {
             FlowRow(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -970,6 +980,7 @@ private fun TelemetryCollectorSection(
                     onClick = { onRequestIntervalChange(3600) },
                 )
             }
+            }
         }
 
         // Request Now button with last request time
@@ -995,7 +1006,7 @@ private fun TelemetryCollectorSection(
                     Text(stringResource(R.string.settings_location_requesting))
                 } else {
                     Icon(
-                        imageVector = Icons.Default.CloudDownload,
+                        imageVector = Ph.CloudDownload,
                         contentDescription = null,
                         modifier = Modifier.size(16.dp),
                     )
@@ -1099,7 +1110,7 @@ private fun AllowedRequestersSection(
             )
             IconButton(onClick = onEditClick) {
                 Icon(
-                    imageVector = Icons.Default.Edit,
+                    imageVector = Ph.Edit,
                     contentDescription = stringResource(R.string.settings_location_edit_allowed_cd),
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(20.dp),
@@ -1114,7 +1125,7 @@ private fun AllowedRequestersSection(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Icon(
-                    imageVector = Icons.Default.Warning,
+                    imageVector = Ph.Warning,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.error,
                     modifier = Modifier.size(16.dp),
@@ -1444,7 +1455,7 @@ private fun GroupHostPickerDialog(
                                             .padding(horizontal = 8.dp, vertical = 12.dp),
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Default.Person,
+                                        imageVector = Ph.Person,
                                         contentDescription = null,
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.size(40.dp),

@@ -1,12 +1,11 @@
 package network.columba.app.ui.components
 
+import network.columba.app.ui.theme.Ph
 import android.view.HapticFeedbackConstants
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.PersonAdd
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -49,7 +48,7 @@ fun AddContactConfirmationDialog(
         onDismissRequest = onDismiss,
         icon = {
             Icon(
-                imageVector = Icons.Default.PersonAdd,
+                imageVector = Ph.PersonAdd,
                 contentDescription = stringResource(R.string.add_contact_action),
                 tint = MaterialTheme.colorScheme.primary,
             )

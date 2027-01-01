@@ -2,6 +2,7 @@
 
 package network.columba.app.groups
 
+import network.columba.app.ui.theme.Ph
 import network.columba.app.domain.util.attemptCatching
 import network.columba.app.ui.components.IconPickerDialog
 import network.columba.app.data.groups.GroupWire
@@ -31,16 +32,8 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Send
-import androidx.compose.material.icons.filled.AttachFile
-import androidx.compose.material.icons.filled.Photo
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
-import androidx.compose.material.icons.filled.Mic
-import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -149,7 +142,7 @@ fun GroupChatScreen(groupId: String, name: String, onBack: () -> Unit, onShowLoc
                 if (state.showLocations && state.group?.state == GroupRules.STATE_ACTIVE) {
                     IconButton(onClick = onShowLocations) {
                         BadgedBox(badge = { if (state.sharingCount > 0) Badge { Text("${state.sharingCount}") } }) {
-                            Icon(Icons.Default.LocationOn, contentDescription = "Group locations")
+                            Icon(Ph.LocationOn, contentDescription = "Group locations")
                         }
                     }
                 }
@@ -158,7 +151,7 @@ fun GroupChatScreen(groupId: String, name: String, onBack: () -> Unit, onShowLoc
                         viewModel.loadContacts()
                         showInfo = true
                     },
-                ) { Icon(Icons.Default.Info, contentDescription = "Group members") }
+                ) { Icon(Ph.Info, contentDescription = "Group members") }
             }
         },
         bottomBar = {
@@ -442,8 +435,8 @@ private fun Composer(
         }
 
     Row(Modifier.fillMaxWidth().padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
-        IconButton(onClick = { pickPicture.launch("image/*") }) { Icon(Icons.Default.Photo, "Send a picture") }
-        IconButton(onClick = { pickFile.launch("*/*") }) { Icon(Icons.Default.AttachFile, "Send a file") }
+        IconButton(onClick = { pickPicture.launch("image/*") }) { Icon(Ph.Photo, "Send a picture") }
+        IconButton(onClick = { pickFile.launch("*/*") }) { Icon(Ph.AttachFile, "Send a file") }
         OutlinedTextField(
             value = text,
             onValueChange = { text = it },
@@ -463,7 +456,7 @@ private fun Composer(
                         else -> permission.launch(Manifest.permission.RECORD_AUDIO)
                     }
                 },
-            ) { Icon(if (recording) Icons.Default.Stop else Icons.Default.Mic, "Record a voice message") }
+            ) { Icon(if (recording) Ph.Stop else Ph.Mic, "Record a voice message") }
         } else {
             IconButton(
                 enabled = text.isNotBlank(),
@@ -471,7 +464,7 @@ private fun Composer(
                     onSend(text.trim(), null)
                     text = ""
                 },
-            ) { Icon(Icons.AutoMirrored.Filled.Send, "Send") }
+            ) { Icon(Ph.Send, "Send") }
         }
     }
     problem?.let { ErrorDialog(it) { problem = null } }

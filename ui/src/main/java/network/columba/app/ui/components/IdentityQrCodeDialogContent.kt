@@ -1,5 +1,6 @@
 package network.columba.app.ui.components
 
+import network.columba.app.ui.theme.Ph
 import network.columba.app.ui.theme.header
 import android.app.Activity
 import android.content.Context
@@ -16,8 +17,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -98,7 +97,7 @@ fun IdentityQrCodeDialogContent(
                         navigationIcon = {
                             IconButton(onClick = onDismiss) {
                                 Icon(
-                                    imageVector = Icons.Default.Close,
+                                    imageVector = Ph.Close,
                                     contentDescription = stringResource(R.string.identity_qr_close),
                                 )
                             }

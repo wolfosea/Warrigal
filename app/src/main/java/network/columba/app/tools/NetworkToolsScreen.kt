@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 package network.columba.app.tools
 
+import network.columba.app.ui.theme.Ph
 import android.text.format.DateUtils
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -15,9 +16,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -71,10 +69,10 @@ fun NetworkToolsScreen(
             TopAppBar(
                 title = { Text("Network tools") },
                 navigationIcon = {
-                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
+                    IconButton(onClick = onBack) { Icon(Ph.ArrowBack, contentDescription = "Back") }
                 },
                 actions = {
-                    IconButton(onClick = { viewModel.refresh() }) { Icon(Icons.Default.Refresh, contentDescription = "Refresh") }
+                    IconButton(onClick = { viewModel.refresh() }) { Icon(Ph.Refresh, contentDescription = "Refresh") }
                 },
             )
         },

@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens.settings.cards
 
+import network.columba.app.ui.theme.Ph
 import android.content.Context
 import android.widget.Toast
 import androidx.compose.foundation.Image
@@ -11,10 +12,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.BugReport
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -57,7 +54,7 @@ fun AboutCard(
 
     CollapsibleSettingsCard(
         title = stringResource(R.string.about_title),
-        icon = Icons.Default.Info,
+        icon = Ph.Info,
         isExpanded = isExpanded,
         onExpandedChange = onExpandedChange,
     ) {
@@ -77,6 +74,11 @@ fun AboutCard(
                 text = stringResource(R.string.about_app_name),
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
+            )
+
+            Text(
+                text = stringResource(R.string.about_developer),
+                style = MaterialTheme.typography.bodyMedium,
             )
 
             Text(
@@ -279,7 +281,7 @@ fun AboutCard(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Icon(
-                    imageVector = Icons.Default.ContentCopy,
+                    imageVector = Ph.ContentCopy,
                     contentDescription = null,
                     modifier = Modifier.size(18.dp),
                 )
@@ -293,7 +295,7 @@ fun AboutCard(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Icon(
-                    imageVector = Icons.Default.BugReport,
+                    imageVector = Ph.BugReport,
                     contentDescription = null,
                     modifier = Modifier.size(18.dp),
                 )

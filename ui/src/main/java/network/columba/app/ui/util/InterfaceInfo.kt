@@ -1,12 +1,6 @@
 package network.columba.app.ui.util
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Bluetooth
-import androidx.compose.material.icons.filled.CellTower
-import androidx.compose.material.icons.filled.Cloud
-import androidx.compose.material.icons.filled.Public
-import androidx.compose.material.icons.filled.SettingsInputAntenna
-import androidx.compose.material.icons.filled.Wifi
+import network.columba.app.ui.theme.Ph
 import androidx.compose.ui.graphics.vector.ImageVector
 import network.columba.app.data.model.InterfaceType
 
@@ -26,14 +20,14 @@ enum class InterfaceCategory(
     val defaultText: String,
     val markerColor: Int,
 ) {
-    AUTO(Icons.Default.Wifi, com.composables.icons.lucide.R.drawable.lucide_ic_wifi, "Local Network", 0xFF2E7D32.toInt()),
-    TCP(Icons.Default.Public, network.columba.app.ui.R.drawable.ic_public_24, "TCP/IP", 0xFF1565C0.toInt()),
-    BLUETOOTH(Icons.Default.Bluetooth, com.composables.icons.lucide.R.drawable.lucide_ic_bluetooth, "Bluetooth", 0xFF283593.toInt()),
-    LORA(Icons.Default.CellTower, com.composables.icons.lucide.R.drawable.lucide_ic_antenna, "LoRa Radio", 0xFFE64A19.toInt()),
-    I2P(Icons.Default.Cloud, network.columba.app.ui.R.drawable.ic_incognito_24, "I2P", 0xFF7B1FA2.toInt()),
-    YGGDRASIL(Icons.Default.Cloud, com.composables.icons.lucide.R.drawable.lucide_ic_tree_pine, "Yggdrasil", 0xFF00695C.toInt()),
-    SERIAL(Icons.Default.SettingsInputAntenna, com.composables.icons.lucide.R.drawable.lucide_ic_antenna, "Serial", 0xFF616161.toInt()),
-    UNKNOWN(Icons.Default.SettingsInputAntenna, com.composables.icons.lucide.R.drawable.lucide_ic_antenna, "", 0xFF9E9E9E.toInt()),
+    AUTO(Ph.Wifi, com.composables.icons.lucide.R.drawable.lucide_ic_wifi, "Local Network", 0xFF2E7D32.toInt()),
+    TCP(Ph.Public, network.columba.app.ui.R.drawable.ic_public_24, "TCP/IP", 0xFF1565C0.toInt()),
+    BLUETOOTH(Ph.Bluetooth, com.composables.icons.lucide.R.drawable.lucide_ic_bluetooth, "Bluetooth", 0xFF283593.toInt()),
+    LORA(Ph.CellTower, com.composables.icons.lucide.R.drawable.lucide_ic_antenna, "LoRa Radio", 0xFFE64A19.toInt()),
+    I2P(Ph.Cloud, network.columba.app.ui.R.drawable.ic_incognito_24, "I2P", 0xFF7B1FA2.toInt()),
+    YGGDRASIL(Ph.Cloud, com.composables.icons.lucide.R.drawable.lucide_ic_tree_pine, "Yggdrasil", 0xFF00695C.toInt()),
+    SERIAL(Ph.SettingsInputAntenna, com.composables.icons.lucide.R.drawable.lucide_ic_antenna, "Serial", 0xFF616161.toInt()),
+    UNKNOWN(Ph.SettingsInputAntenna, com.composables.icons.lucide.R.drawable.lucide_ic_antenna, "", 0xFF9E9E9E.toInt()),
 }
 
 /**

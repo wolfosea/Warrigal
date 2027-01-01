@@ -1,7 +1,6 @@
 package network.columba.app.ui.components
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Bluetooth
+import network.columba.app.ui.theme.Ph
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.SheetState
 import androidx.compose.runtime.Composable
@@ -30,7 +29,7 @@ fun BlePermissionBottomSheet(
     primaryActionLabel: String? = null,
 ) {
     PermissionRationaleSheet(
-        icon = Icons.Default.Bluetooth,
+        icon = Ph.Bluetooth,
         title = stringResource(R.string.ble_perm_title),
         rationale = rationale,
         notNowLabel = stringResource(R.string.ble_perm_not_now),

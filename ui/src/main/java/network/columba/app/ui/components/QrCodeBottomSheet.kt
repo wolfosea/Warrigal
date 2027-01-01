@@ -1,14 +1,12 @@
 package network.columba.app.ui.components
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.QrCode
-import androidx.compose.material.icons.filled.QrCodeScanner
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -57,7 +55,7 @@ fun QrCodeBottomSheet(
                 supportingContent = { Text(stringResource(R.string.qr_sheet_scan_supporting)) },
                 leadingContent = {
                     Icon(
-                        Icons.Default.QrCodeScanner,
+                        Ph.QrCodeScanner,
                         contentDescription = null,
                     )
                 },
@@ -74,7 +72,7 @@ fun QrCodeBottomSheet(
                 supportingContent = { Text(stringResource(R.string.qr_sheet_show_supporting)) },
                 leadingContent = {
                     Icon(
-                        Icons.Default.QrCode,
+                        Ph.QrCode,
                         contentDescription = null,
                     )
                 },

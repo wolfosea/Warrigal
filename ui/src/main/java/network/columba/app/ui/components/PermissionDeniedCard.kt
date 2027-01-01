@@ -1,5 +1,6 @@
 package network.columba.app.ui.components
 
+import network.columba.app.ui.theme.Ph
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -11,8 +12,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -63,7 +62,7 @@ fun PermissionDeniedCard(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Icon(
-                    imageVector = Icons.Default.Warning,
+                    imageVector = Ph.Warning,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.error,
                     modifier = Modifier.padding(end = 12.dp),

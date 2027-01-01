@@ -2,6 +2,7 @@
 
 package network.columba.app.ui.screens
 
+import network.columba.app.ui.theme.Ph
 import network.columba.app.ui.theme.header
 import android.content.Context
 import android.widget.Toast
@@ -23,20 +24,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material.icons.filled.LocationOn
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Public
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -190,12 +177,12 @@ fun DiscoveredInterfacesScreen(
                 title = { Text(stringResource(R.string.iface_disc_title)) },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
+                        Icon(Ph.ArrowBack, contentDescription = stringResource(R.string.back))
                     }
                 },
                 actions = {
                     IconButton(onClick = onLoadDiscoveredInterfaces) {
-                        Icon(Icons.Default.Refresh, contentDescription = stringResource(R.string.iface_refresh))
+                        Icon(Ph.Refresh, contentDescription = stringResource(R.string.iface_refresh))
                     }
                 },
                 colors =
@@ -490,7 +477,7 @@ internal fun DiscoverySettingsCard(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Icon(
-                    imageVector = Icons.Default.Info,
+                    imageVector = Ph.Info,
                     contentDescription = null,
                     modifier = Modifier.size(16.dp),
                     tint =
@@ -602,7 +589,7 @@ internal fun DiscoverySettingsCard(
                             Column(modifier = Modifier.weight(1f)) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Icon(
-                                        imageVector = Icons.Default.Lock,
+                                        imageVector = Ph.Lock,
                                         contentDescription = null,
                                         modifier = Modifier.size(14.dp),
                                         tint = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -796,7 +783,7 @@ internal fun NoFilterMatchesCard(onClearFilters: () -> Unit) {
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Icon(
-                imageVector = Icons.Default.Search,
+                imageVector = Ph.Search,
                 contentDescription = null,
                 modifier = Modifier.size(48.dp),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -859,7 +846,7 @@ internal fun DiscoveredInterfaceSearchAndFilter(
                 placeholder = { Text(stringResource(R.string.iface_disc_search_placeholder)) },
                 leadingIcon = {
                     Icon(
-                        imageVector = Icons.Default.Search,
+                        imageVector = Ph.Search,
                         contentDescription = null,
                     )
                 },
@@ -867,7 +854,7 @@ internal fun DiscoveredInterfaceSearchAndFilter(
                     if (searchQuery.isNotEmpty()) {
                         IconButton(onClick = { onSearchQueryChange("") }) {
                             Icon(
-                                imageVector = Icons.Default.Close,
+                                imageVector = Ph.Close,
                                 contentDescription = stringResource(R.string.iface_disc_clear_search),
                             )
                         }
@@ -893,7 +880,7 @@ internal fun DiscoveredInterfaceSearchAndFilter(
                     label = { Text(stringResource(R.string.iface_disc_ifac_only_chip)) },
                     leadingIcon = {
                         Icon(
-                            imageVector = Icons.Default.Lock,
+                            imageVector = Ph.Lock,
                             contentDescription = null,
                             modifier = Modifier.size(16.dp),
                         )
@@ -939,7 +926,7 @@ internal fun EmptyDiscoveredCard() {
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Icon(
-                imageVector = Icons.Default.Settings,
+                imageVector = Ph.Settings,
                 contentDescription = null,
                 modifier = Modifier.size(48.dp),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -1143,7 +1130,7 @@ internal fun DiscoveredInterfaceCard(
                             // Info icon for special networks (Yggdrasil, I2P)
                             if (isYggdrasil || isI2p) {
                                 Icon(
-                                    imageVector = Icons.Default.Info,
+                                    imageVector = Ph.Info,
                                     contentDescription = stringResource(R.string.iface_disc_network_info),
                                     modifier =
                                         Modifier
@@ -1314,7 +1301,7 @@ internal fun DiscoveredInterfaceCard(
                         ),
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Add,
+                        imageVector = Ph.Add,
                         contentDescription = null,
                         modifier = Modifier.size(18.dp),
                     )
@@ -1336,7 +1323,7 @@ internal fun DiscoveredInterfaceCard(
                         modifier = Modifier.weight(1f),
                     ) {
                         Icon(
-                            imageVector = Icons.Default.ContentCopy,
+                            imageVector = Ph.ContentCopy,
                             contentDescription = null,
                             modifier = Modifier.size(18.dp),
                         )
@@ -1386,9 +1373,9 @@ internal fun DiscoveredInterfaceAllFieldsSection(iface: DiscoveredInterface) {
             Icon(
                 imageVector =
                     if (expanded) {
-                        Icons.Default.KeyboardArrowUp
+                        Ph.KeyboardArrowUp
                     } else {
-                        Icons.Default.KeyboardArrowDown
+                        Ph.KeyboardArrowDown
                     },
                 contentDescription = stringResource(if (expanded) R.string.iface_disc_collapse_details else R.string.iface_disc_expand_details),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -1563,7 +1550,7 @@ internal fun LocationDetails(
         modifier = Modifier.clickable(onClick = onClick),
     ) {
         Icon(
-            imageVector = Icons.Default.LocationOn,
+            imageVector = Ph.LocationOn,
             contentDescription = stringResource(R.string.iface_disc_open_in_maps),
             modifier = Modifier.size(16.dp),
             tint = MaterialTheme.colorScheme.primary,
@@ -1640,7 +1627,7 @@ internal fun InterfaceTypeIcon(
                 )
             } else {
                 Icon(
-                    imageVector = Icons.Default.Public,
+                    imageVector = Ph.Public,
                     contentDescription = stringResource(R.string.iface_disc_icon_tcp),
                     modifier = modifier.size(size),
                     tint = tint,
@@ -1661,7 +1648,7 @@ internal fun InterfaceTypeIcon(
                 )
             } else {
                 Icon(
-                    imageVector = Icons.Default.Settings,
+                    imageVector = Ph.Settings,
                     contentDescription = stringResource(R.string.iface_disc_icon_i2p),
                     modifier = modifier.size(size),
                     tint = tint,
@@ -1679,7 +1666,7 @@ internal fun InterfaceTypeIcon(
         }
         else -> {
             Icon(
-                imageVector = Icons.Default.Settings,
+                imageVector = Ph.Settings,
                 contentDescription = stringResource(R.string.iface_disc_icon_unknown),
                 modifier = modifier.size(size),
                 tint = tint,

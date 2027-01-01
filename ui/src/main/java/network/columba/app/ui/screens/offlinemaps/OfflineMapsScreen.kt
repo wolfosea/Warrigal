@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens.offlinemaps
 
+import network.columba.app.ui.theme.Ph
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -19,18 +20,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.FileOpen
-import androidx.compose.material.icons.filled.Map
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.StarBorder
-import androidx.compose.material.icons.filled.Update
-import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -124,7 +113,7 @@ fun OfflineMapsScreen(
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            imageVector = Ph.ArrowBack,
                             contentDescription = stringResource(R.string.back),
                         )
                     }
@@ -147,7 +136,7 @@ fun OfflineMapsScreen(
                             )
                         } else {
                             Icon(
-                                imageVector = Icons.Default.FileOpen,
+                                imageVector = Ph.FileOpen,
                                 contentDescription = stringResource(R.string.offline_maps_import_content_description),
                             )
                         }
@@ -162,7 +151,7 @@ fun OfflineMapsScreen(
                 containerColor = MaterialTheme.colorScheme.primary,
             ) {
                 Icon(
-                    imageVector = Icons.Default.Add,
+                    imageVector = Ph.Add,
                     contentDescription = stringResource(R.string.offline_maps_download_new_region_content_description),
                 )
             }
@@ -318,7 +307,7 @@ fun OfflineMapRegionCard(
         ) {
             // Map icon
             Icon(
-                imageVector = Icons.Default.Map,
+                imageVector = Ph.Map,
                 contentDescription = null,
                 modifier =
                     Modifier
@@ -382,7 +371,7 @@ fun OfflineMapRegionCard(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Warning,
+                            imageVector = Ph.Warning,
                             contentDescription = null,
                             modifier = Modifier.size(16.dp),
                             tint = MaterialTheme.colorScheme.error,
@@ -452,7 +441,7 @@ fun OfflineMapRegionCard(
                                 }
                                 updateCheckResult?.hasUpdate == true -> {
                                     Icon(
-                                        imageVector = Icons.Default.Update,
+                                        imageVector = Ph.Update,
                                         contentDescription = null,
                                         modifier = Modifier.size(16.dp),
                                         tint = MaterialTheme.colorScheme.primary,
@@ -472,7 +461,7 @@ fun OfflineMapRegionCard(
                                 }
                                 updateCheckResult?.error != null -> {
                                     Icon(
-                                        imageVector = Icons.Default.Warning,
+                                        imageVector = Ph.Warning,
                                         contentDescription = null,
                                         modifier = Modifier.size(16.dp),
                                         tint = MaterialTheme.colorScheme.error,
@@ -488,7 +477,7 @@ fun OfflineMapRegionCard(
                                         modifier = Modifier.height(28.dp),
                                     ) {
                                         Icon(
-                                            imageVector = Icons.Default.Refresh,
+                                            imageVector = Ph.Refresh,
                                             contentDescription = null,
                                             modifier = Modifier.size(14.dp),
                                         )
@@ -498,7 +487,7 @@ fun OfflineMapRegionCard(
                                 }
                                 updateCheckResult?.latestVersion != null && !updateCheckResult.hasUpdate -> {
                                     Icon(
-                                        imageVector = Icons.Default.CheckCircle,
+                                        imageVector = Ph.CheckCircle,
                                         contentDescription = null,
                                         modifier = Modifier.size(16.dp),
                                         tint = MaterialTheme.colorScheme.tertiary,
@@ -516,7 +505,7 @@ fun OfflineMapRegionCard(
                                         modifier = Modifier.height(28.dp),
                                     ) {
                                         Icon(
-                                            imageVector = Icons.Default.Refresh,
+                                            imageVector = Ph.Refresh,
                                             contentDescription = null,
                                             modifier = Modifier.size(14.dp),
                                         )
@@ -540,7 +529,7 @@ fun OfflineMapRegionCard(
                         onClick = onToggleDefault,
                     ) {
                         Icon(
-                            imageVector = if (region.isDefault) Icons.Default.Star else Icons.Default.StarBorder,
+                            imageVector = if (region.isDefault) Ph.Star else Ph.StarBorder,
                             contentDescription = if (region.isDefault) stringResource(R.string.offline_map_remove_default) else stringResource(R.string.offline_map_set_default),
                             tint =
                                 if (region.isDefault) {
@@ -558,7 +547,7 @@ fun OfflineMapRegionCard(
                     enabled = !isDeleting,
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Delete,
+                        imageVector = Ph.Delete,
                         contentDescription = stringResource(R.string.delete),
                         tint = MaterialTheme.colorScheme.error,
                     )
@@ -649,7 +638,7 @@ fun EmptyOfflineMapsState(modifier: Modifier = Modifier) {
         verticalArrangement = Arrangement.Center,
     ) {
         Icon(
-            imageVector = Icons.Default.Map,
+            imageVector = Ph.Map,
             contentDescription = null,
             modifier = Modifier.size(64.dp),
             tint = MaterialTheme.colorScheme.onSurfaceVariant,

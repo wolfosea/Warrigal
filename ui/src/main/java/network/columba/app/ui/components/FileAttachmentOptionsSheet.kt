@@ -1,15 +1,12 @@
 package network.columba.app.ui.components
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.OpenInNew
-import androidx.compose.material.icons.filled.Save
-import androidx.compose.material.icons.filled.SystemUpdate
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -78,7 +75,7 @@ fun FileAttachmentOptionsSheet(
                     supportingContent = { Text(stringResource(R.string.pyxis_update_attachment_action_description)) },
                     leadingContent = {
                         Icon(
-                            Icons.Default.SystemUpdate,
+                            Ph.SystemUpdate,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary,
                         )
@@ -93,7 +90,7 @@ fun FileAttachmentOptionsSheet(
                 supportingContent = { Text(stringResource(R.string.file_attach_opts_open_with_description)) },
                 leadingContent = {
                     Icon(
-                        Icons.Default.OpenInNew,
+                        Ph.OpenInNew,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary,
                     )
@@ -107,7 +104,7 @@ fun FileAttachmentOptionsSheet(
                 supportingContent = { Text(stringResource(R.string.file_attach_opts_save_description)) },
                 leadingContent = {
                     Icon(
-                        Icons.Default.Save,
+                        Ph.Save,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary,
                     )

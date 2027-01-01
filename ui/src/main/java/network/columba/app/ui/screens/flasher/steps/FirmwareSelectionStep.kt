@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens.flasher.steps
 
+import network.columba.app.ui.theme.Ph
 import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -13,10 +14,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CloudDownload
-import androidx.compose.material.icons.filled.Memory
-import androidx.compose.material.icons.filled.RadioButtonChecked
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -265,7 +262,7 @@ private fun BoardSelectionCard(
         Column(modifier = Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
-                    imageVector = Icons.Default.Memory,
+                    imageVector = Ph.Memory,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                 )
@@ -346,7 +343,7 @@ private fun FrequencyBandCard(
         Column(modifier = Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
-                    imageVector = Icons.Default.RadioButtonChecked,
+                    imageVector = Ph.RadioButtonChecked,
                     contentDescription = null,
                     tint =
                         if (!bandExplicitlySelected) {
@@ -477,7 +474,7 @@ private fun FirmwareVersionCard(
         Column(modifier = Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
-                    imageVector = Icons.Default.CloudDownload,
+                    imageVector = Ph.CloudDownload,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                 )
@@ -666,7 +663,7 @@ private fun FirmwareSourceCard(
         Column(modifier = Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
-                    imageVector = Icons.Default.CloudDownload,
+                    imageVector = Ph.CloudDownload,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                 )
@@ -721,7 +718,7 @@ private fun CustomFirmwareCard(
         Column(modifier = Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
-                    imageVector = Icons.Default.CloudDownload,
+                    imageVector = Ph.CloudDownload,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                 )

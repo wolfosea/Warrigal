@@ -1,5 +1,6 @@
 package network.columba.app.ui.components
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -10,9 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.CloudSync
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -68,7 +66,7 @@ fun SyncStatusBottomSheet(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(
-                    imageVector = Icons.Default.CloudSync,
+                    imageVector = Ph.CloudSync,
                     contentDescription = null,
                     modifier = Modifier.size(28.dp),
                     tint = MaterialTheme.colorScheme.primary,
@@ -87,7 +85,7 @@ fun SyncStatusBottomSheet(
             when (syncProgress) {
                 is SyncProgress.Idle -> {
                     SyncStateRow(
-                        icon = { Icon(Icons.Default.Check, null, tint = MaterialTheme.colorScheme.primary) },
+                        icon = { Icon(Ph.Check, null, tint = MaterialTheme.colorScheme.primary) },
                         title = stringResource(R.string.sync_sheet_ready),
                         subtitle = stringResource(R.string.sync_sheet_ready_sub),
                     )
@@ -136,7 +134,7 @@ fun SyncStatusBottomSheet(
                 }
                 is SyncProgress.Complete -> {
                     SyncStateRow(
-                        icon = { Icon(Icons.Default.Check, null, tint = MaterialTheme.colorScheme.primary) },
+                        icon = { Icon(Ph.Check, null, tint = MaterialTheme.colorScheme.primary) },
                         title = stringResource(R.string.sync_sheet_complete),
                         subtitle = stringResource(R.string.sync_sheet_complete_sub),
                     )

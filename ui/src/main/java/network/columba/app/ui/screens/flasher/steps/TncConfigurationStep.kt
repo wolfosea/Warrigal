@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens.flasher.steps
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -16,14 +17,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.ExpandLess
-import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.SignalCellularAlt
-import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -96,7 +89,7 @@ fun TncConfigurationStep(
         // Header
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(
-                imageVector = if (isStandaloneConfig) Icons.Default.Settings else Icons.Default.CheckCircle,
+                imageVector = if (isStandaloneConfig) Ph.Settings else Ph.CheckCircle,
                 contentDescription = null,
                 modifier = Modifier.size(32.dp),
                 tint = MaterialTheme.colorScheme.primary,
@@ -176,7 +169,7 @@ fun TncConfigurationStep(
         if (!showAllRegions) {
             TextButton(onClick = { showAllRegions = true }) {
                 Text(stringResource(R.string.flasher_tnc_show_all_regions))
-                Icon(Icons.Default.ExpandMore, contentDescription = null, modifier = Modifier.size(18.dp))
+                Icon(Ph.ExpandMore, contentDescription = null, modifier = Modifier.size(18.dp))
             }
         }
 
@@ -199,7 +192,7 @@ fun TncConfigurationStep(
                 }
                 TextButton(onClick = { showAllRegions = false }) {
                     Text(stringResource(R.string.flasher_tnc_show_fewer))
-                    Icon(Icons.Default.ExpandLess, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Icon(Ph.ExpandLess, contentDescription = null, modifier = Modifier.size(18.dp))
                 }
             }
         }
@@ -257,7 +250,7 @@ fun TncConfigurationStep(
         ) {
             Text(stringResource(R.string.flasher_tnc_advanced_settings))
             Icon(
-                imageVector = if (showAdvanced) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                imageVector = if (showAdvanced) Ph.ExpandLess else Ph.ExpandMore,
                 contentDescription = null,
                 modifier = Modifier.size(18.dp),
             )
@@ -412,8 +405,8 @@ private fun TncPresetCard(
             Icon(
                 imageVector =
                     when {
-                        preset.name.startsWith("SHORT") -> Icons.Default.Speed
-                        else -> Icons.Default.SignalCellularAlt
+                        preset.name.startsWith("SHORT") -> Ph.Speed
+                        else -> Ph.SignalCellularAlt
                     },
                 contentDescription = null,
                 modifier = Modifier.size(28.dp),
@@ -470,7 +463,7 @@ private fun TncPresetCard(
 
             if (isSelected) {
                 Icon(
-                    imageVector = Icons.Default.Check,
+                    imageVector = Ph.Check,
                     contentDescription = stringResource(R.string.flasher_cd_selected),
                     tint = MaterialTheme.colorScheme.primary,
                 )

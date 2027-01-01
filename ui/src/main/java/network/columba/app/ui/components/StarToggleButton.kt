@@ -1,12 +1,10 @@
 package network.columba.app.ui.components
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -52,7 +50,7 @@ fun StarToggleButton(
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                imageVector = if (isStarred) Icons.Default.Star else Icons.Default.StarBorder,
+                imageVector = if (isStarred) Ph.Star else Ph.StarBorder,
                 contentDescription =
                     if (isStarred) {
                         stringResource(R.string.star_toggle_remove)

@@ -19,7 +19,7 @@ data class TeamPin(
  * phone, into the page already loaded; nothing about them is sent to the map server.
  */
 object WardriveMap {
-    const val HOST = "wardrive-reticulum.wolfoseacnasaig.workers.dev"
+    const val HOST = "warrigal-map.wolfoseacnasaig.workers.dev"
     const val URL = "https://$HOST/"
 
     /** Tapping a person goes to this address, which the app catches to show their details. */

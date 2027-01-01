@@ -1,5 +1,7 @@
 package network.columba.app.ui.screens.settings.cards
 
+import network.columba.app.ui.components.ChoiceSetting
+import network.columba.app.ui.theme.Ph
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
@@ -13,10 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -50,13 +48,13 @@ fun ThemeSelectionCard(
 ) {
     CollapsibleSettingsCard(
         title = stringResource(R.string.settings_theme_title),
-        icon = Icons.Default.Palette,
+        icon = Ph.Palette,
         isExpanded = isExpanded,
         onExpandedChange = onExpandedChange,
         headerAction = {
             TextButton(onClick = onNavigateToCustomThemes) {
                 Icon(
-                    imageVector = Icons.Default.Edit,
+                    imageVector = Ph.Edit,
                     contentDescription = null,
                     modifier = Modifier.size(18.dp),
                 )
@@ -72,64 +70,78 @@ fun ThemeSelectionCard(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
 
-        // Theme mode section
-        Text(
-            text = stringResource(R.string.theme_mode_title),
-            style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(top = 4.dp),
-        )
-
-        ThemeChipRow(
+        ChoiceSetting(
+            title = stringResource(R.string.theme_mode_title),
             options = ThemeMode.entries.toList(),
-            selected = themeMode,
+            isSelected = { themeMode == it },
+            label = { stringResource(themeModeName(it)) },
             onSelect = onThemeModeChange,
         ) {
-            stringResource(
-                when (it) {
-                    ThemeMode.SYSTEM -> R.string.theme_mode_system
-                    ThemeMode.LIGHT -> R.string.theme_mode_light
-                    ThemeMode.DARK -> R.string.theme_mode_dark
-                },
+            Text(
+                text = stringResource(R.string.theme_mode_title),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 4.dp),
             )
-        }
-
-        // Built-in themes section
-        Text(
-            text = stringResource(R.string.settings_theme_builtin_themes),
-            style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(top = 4.dp),
-        )
-
-        ThemeChipRow(
-            options = PresetTheme.entries.toList(),
-            selected = selectedTheme,
-            onSelect = onThemeChange,
-        ) { theme ->
-            when (theme) {
-                is PresetTheme -> stringResource(theme.displayNameRes)
-                is CustomTheme -> theme.displayName
+    ThemeChipRow(
+                options = ThemeMode.entries.toList(),
+                selected = themeMode,
+                onSelect = onThemeModeChange,
+            ) {
+                stringResource(
+                    when (it) {
+                        ThemeMode.SYSTEM -> R.string.theme_mode_system
+                        ThemeMode.LIGHT -> R.string.theme_mode_light
+                        ThemeMode.DARK -> R.string.theme_mode_dark
+                    },
+                )
             }
         }
 
-        // Custom themes section (only show if there are custom themes)
-        if (customThemes.isNotEmpty()) {
+        ChoiceSetting<AppTheme>(
+            title = stringResource(R.string.settings_theme_title),
+            options = PresetTheme.entries + customThemes,
+            isSelected = { selectedTheme == it },
+            label = { themeName(it) },
+            onSelect = onThemeChange,
+        ) {
+            // Built-in themes section
             Text(
-                text = stringResource(R.string.settings_theme_custom_themes_section),
+                text = stringResource(R.string.settings_theme_builtin_themes),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(top = 8.dp),
+                modifier = Modifier.padding(top = 4.dp),
             )
-
+    
             ThemeChipRow(
-                options = customThemes,
+                options = PresetTheme.entries.toList(),
                 selected = selectedTheme,
                 onSelect = onThemeChange,
             ) { theme ->
                 when (theme) {
                     is PresetTheme -> stringResource(theme.displayNameRes)
                     is CustomTheme -> theme.displayName
+                }
+            }
+    
+            // Custom themes section (only show if there are custom themes)
+            if (customThemes.isNotEmpty()) {
+                Text(
+                    text = stringResource(R.string.settings_theme_custom_themes_section),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 8.dp),
+                )
+    
+                ThemeChipRow(
+                    options = customThemes,
+                    selected = selectedTheme,
+                    onSelect = onThemeChange,
+                ) { theme ->
+                    when (theme) {
+                        is PresetTheme -> stringResource(theme.displayNameRes)
+                        is CustomTheme -> theme.displayName
+                    }
                 }
             }
         }
@@ -150,6 +162,20 @@ fun ThemeSelectionCard(
         ThemeColorPreview(theme = selectedTheme, isDark = themeMode.resolveDark(isSystemInDarkTheme()))
     }
 }
+
+private fun themeModeName(mode: ThemeMode): Int =
+    when (mode) {
+        ThemeMode.SYSTEM -> R.string.theme_mode_system
+        ThemeMode.LIGHT -> R.string.theme_mode_light
+        ThemeMode.DARK -> R.string.theme_mode_dark
+    }
+
+@Composable
+private fun themeName(theme: AppTheme): String =
+    when (theme) {
+        is PresetTheme -> stringResource(theme.displayNameRes)
+        is CustomTheme -> theme.displayName
+    }
 
 @Composable
 fun ThemeColorPreview(theme: AppTheme, isDark: Boolean) {
@@ -222,7 +248,7 @@ private fun <T> ThemeChipRow(
                     if (selected == option) {
                         {
                             Icon(
-                                imageVector = Icons.Default.Check,
+                                imageVector = Ph.Check,
                                 contentDescription = stringResource(R.string.selected),
                                 modifier = Modifier.size(18.dp),
                             )

@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens.settings.cards
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.shrinkVertically
@@ -12,13 +13,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Cast
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material.icons.filled.Link
-import androidx.compose.material.icons.filled.LinkOff
-import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -182,10 +176,10 @@ fun SharedInstanceBannerCard(
                     Icon(
                         imageVector =
                             when {
-                                isHostingShareInstanceConflict -> Icons.Default.Warning
-                                isHostingSharedInstance -> Icons.Default.Cast
-                                isInformationalState -> Icons.Default.LinkOff
-                                else -> Icons.Default.Link
+                                isHostingShareInstanceConflict -> Ph.Warning
+                                isHostingSharedInstance -> Ph.Cast
+                                isInformationalState -> Ph.LinkOff
+                                else -> Ph.Link
                             },
                         contentDescription = stringResource(R.string.settings_shared_cd_mode),
                         tint = contentColor,
@@ -207,9 +201,9 @@ fun SharedInstanceBannerCard(
                 Icon(
                     imageVector =
                         if (isExpanded) {
-                            Icons.Default.KeyboardArrowUp
+                            Ph.KeyboardArrowUp
                         } else {
-                            Icons.Default.KeyboardArrowDown
+                            Ph.KeyboardArrowDown
                         },
                     contentDescription = if (isExpanded) stringResource(R.string.collapsible_card_collapse) else stringResource(R.string.collapsible_card_expand),
                     tint = contentColor,

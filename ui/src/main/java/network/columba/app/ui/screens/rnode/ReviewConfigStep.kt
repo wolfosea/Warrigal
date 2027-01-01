@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens.rnode
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -13,17 +14,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Bluetooth
-import androidx.compose.material.icons.filled.ExpandLess
-import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material.icons.filled.Public
-import androidx.compose.material.icons.filled.Radio
-import androidx.compose.material.icons.filled.SignalCellularAlt
-import androidx.compose.material.icons.filled.Speed
-import androidx.compose.material.icons.filled.Usb
-import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material.icons.filled.Wifi
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -80,9 +70,9 @@ fun ReviewConfigStep(
             ) {
                 Icon(
                     when {
-                        isTcpMode -> Icons.Default.Wifi
-                        isUsbMode -> Icons.Default.Usb
-                        else -> Icons.Default.Bluetooth
+                        isTcpMode -> Ph.Wifi
+                        isUsbMode -> Ph.Usb
+                        else -> Ph.Bluetooth
                     },
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -142,7 +132,7 @@ fun ReviewConfigStep(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Icon(
-                            Icons.Default.SignalCellularAlt,
+                            Ph.SignalCellularAlt,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -186,7 +176,7 @@ fun ReviewConfigStep(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Icon(
-                                Icons.Default.Warning,
+                                Ph.Warning,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.onErrorContainer,
                             )
@@ -224,9 +214,9 @@ fun ReviewConfigStep(
                     ) {
                         Icon(
                             if (preset.name.startsWith("SHORT")) {
-                                Icons.Default.Speed
+                                Ph.Speed
                             } else {
-                                Icons.Default.Radio
+                                Ph.Radio
                             },
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -264,7 +254,7 @@ fun ReviewConfigStep(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Icon(
-                            Icons.Default.Radio,
+                            Ph.Radio,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -301,7 +291,7 @@ fun ReviewConfigStep(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(
-                        Icons.Default.Public,
+                        Ph.Public,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -330,7 +320,7 @@ fun ReviewConfigStep(
             modifier = Modifier.fillMaxWidth(),
         ) {
             Icon(
-                if (state.showAdvancedSettings) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                if (state.showAdvancedSettings) Ph.ExpandLess else Ph.ExpandMore,
                 contentDescription = null,
             )
             Spacer(Modifier.width(8.dp))

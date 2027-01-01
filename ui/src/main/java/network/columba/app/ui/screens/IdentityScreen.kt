@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens
 
+import network.columba.app.ui.theme.Ph
 import network.columba.app.ui.theme.header
 import android.content.Intent
 import android.util.Log
@@ -21,20 +22,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.ArrowForward
-import androidx.compose.material.icons.filled.Bluetooth
-import androidx.compose.material.icons.filled.BluetoothDisabled
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Error
-import androidx.compose.material.icons.filled.List
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Send
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -131,7 +118,7 @@ fun IdentityScreen(
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Icon(
-                            imageVector = Icons.Default.ArrowBack,
+                            imageVector = Ph.ArrowBack,
                             contentDescription = stringResource(R.string.back),
                         )
                     }
@@ -245,9 +232,9 @@ fun StatusCard(
                 Icon(
                     imageVector =
                         when {
-                            isLoading || isConnecting -> Icons.Default.Refresh
-                            initialized && error == null -> Icons.Default.CheckCircle
-                            else -> Icons.Default.Warning
+                            isLoading || isConnecting -> Ph.Refresh
+                            initialized && error == null -> Ph.CheckCircle
+                            else -> Ph.Warning
                         },
                     contentDescription = null,
                     tint =
@@ -358,7 +345,7 @@ fun InterfacesCard(
                     modifier = Modifier.size(24.dp),
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Settings,
+                        imageVector = Ph.Settings,
                         contentDescription = stringResource(R.string.identity_manage_interfaces),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(20.dp),
@@ -419,7 +406,7 @@ fun InterfacesCard(
             onDismissRequest = { selectedInterface = null },
             icon = {
                 Icon(
-                    if (hasFailed) Icons.Default.Error else Icons.Default.Warning,
+                    if (hasFailed) Ph.Error else Ph.Warning,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.error,
                 )
@@ -519,9 +506,9 @@ fun InterfaceRow(
             Icon(
                 imageVector =
                     when {
-                        iface.online -> Icons.Default.CheckCircle
-                        hasFailed -> Icons.Default.Error
-                        else -> Icons.Default.Warning
+                        iface.online -> Ph.CheckCircle
+                        hasFailed -> Ph.Error
+                        else -> Ph.Warning
                     },
                 contentDescription =
                     when {
@@ -538,7 +525,7 @@ fun InterfaceRow(
             )
             if (showChevron) {
                 Icon(
-                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                    imageVector = Ph.KeyboardArrowRight,
                     contentDescription = stringResource(R.string.identity_view_details),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -576,7 +563,7 @@ fun TestActionsCard(
                 onClick = onTestAnnounce,
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Icon(Icons.Default.Send, contentDescription = null)
+                Icon(Ph.Send, contentDescription = null)
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(stringResource(R.string.identity_send_test_announce))
             }
@@ -594,7 +581,7 @@ fun TestActionsCard(
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Icon(
-                                    Icons.Default.CheckCircle,
+                                    Ph.CheckCircle,
                                     contentDescription = null,
                                     tint = MaterialTheme.colorScheme.primary,
                                 )
@@ -630,7 +617,7 @@ fun TestActionsCard(
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Icon(
-                                    Icons.Default.Warning,
+                                    Ph.Warning,
                                     contentDescription = null,
                                     tint = MaterialTheme.colorScheme.error,
                                 )
@@ -748,7 +735,7 @@ fun BleConnectionsCard(
                                     verticalAlignment = Alignment.CenterVertically,
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Default.Bluetooth,
+                                        imageVector = Ph.Bluetooth,
                                         contentDescription = null,
                                         tint = MaterialTheme.colorScheme.primary,
                                         modifier = Modifier.size(16.dp),
@@ -770,7 +757,7 @@ fun BleConnectionsCard(
                                     modifier = Modifier.fillMaxWidth(),
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Default.Settings,
+                                        imageVector = Ph.Settings,
                                         contentDescription = null,
                                         modifier = Modifier.size(18.dp),
                                     )
@@ -865,7 +852,7 @@ fun BleConnectionsCard(
                             ) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Icon(
-                                        imageVector = Icons.Default.CheckCircle,
+                                        imageVector = Ph.CheckCircle,
                                         contentDescription = null,
                                         tint = signalColor,
                                         modifier = Modifier.size(16.dp),
@@ -880,7 +867,7 @@ fun BleConnectionsCard(
                                 TextButton(onClick = onViewDetails) {
                                     Text(stringResource(R.string.identity_view_details_caps))
                                     Icon(
-                                        imageVector = Icons.Default.ArrowForward,
+                                        imageVector = Ph.ArrowForward,
                                         contentDescription = null,
                                         modifier = Modifier.size(16.dp),
                                     )
@@ -895,7 +882,7 @@ fun BleConnectionsCard(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Warning,
+                                imageVector = Ph.Warning,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.error,
                             )
@@ -927,7 +914,7 @@ fun BleConnectionsCard(
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.BluetoothDisabled,
+                                    imageVector = Ph.BluetoothDisabled,
                                     contentDescription = null,
                                     tint = MaterialTheme.colorScheme.error,
                                     modifier = Modifier.size(16.dp),
@@ -944,7 +931,7 @@ fun BleConnectionsCard(
                                 modifier = Modifier.fillMaxWidth(),
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.Bluetooth,
+                                    imageVector = Ph.Bluetooth,
                                     contentDescription = null,
                                     modifier = Modifier.size(18.dp),
                                 )
@@ -992,7 +979,7 @@ private fun ServiceControlCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(
-                    imageVector = Icons.Default.List,
+                    imageVector = Ph.List,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -1026,7 +1013,7 @@ private fun ServiceControlCard(
                     modifier = Modifier.weight(1f),
                     enabled = !controlDisabled,
                 ) {
-                    Icon(Icons.Default.Close, contentDescription = null)
+                    Icon(Ph.Close, contentDescription = null)
                     Spacer(modifier = Modifier.width(4.dp))
                     Text(stringResource(R.string.identity_shutdown))
                 }
@@ -1036,7 +1023,7 @@ private fun ServiceControlCard(
                     modifier = Modifier.weight(1f),
                     enabled = !controlDisabled,
                 ) {
-                    Icon(Icons.Default.Send, contentDescription = null)
+                    Icon(Ph.Send, contentDescription = null)
                     Spacer(modifier = Modifier.width(4.dp))
                     Text(stringResource(R.string.identity_restart))
                 }

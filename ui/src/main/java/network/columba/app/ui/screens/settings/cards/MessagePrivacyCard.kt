@@ -1,12 +1,11 @@
 package network.columba.app.ui.screens.settings.cards
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.Divider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -45,7 +44,7 @@ fun MessagePrivacyCard(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Icon(
-                imageVector = Icons.Default.Lock,
+                imageVector = Ph.Lock,
                 contentDescription = stringResource(R.string.message_privacy_cd),
                 tint = MaterialTheme.colorScheme.primary,
             )

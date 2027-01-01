@@ -1,5 +1,6 @@
 package network.columba.app
 
+import network.columba.app.ui.theme.Ph
 import android.Manifest
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -30,15 +31,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Build
-import androidx.compose.material.icons.filled.Chat
-import androidx.compose.material.icons.filled.Contacts
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Map
-import androidx.compose.material.icons.filled.People
-import androidx.compose.material.icons.filled.Sensors
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -825,21 +817,21 @@ sealed class Screen(
     val title: String,
     val icon: androidx.compose.ui.graphics.vector.ImageVector,
 ) {
-    object Welcome : Screen(AppDestination.WELCOME.routePattern, "Welcome", Icons.Default.Sensors)
+    object Welcome : Screen(AppDestination.WELCOME.routePattern, "Welcome", Ph.Sensors)
 
-    object IdentityUnlock : Screen(AppDestination.IDENTITY_UNLOCK.routePattern, "Restore Identity", Icons.Default.Sensors)
+    object IdentityUnlock : Screen(AppDestination.IDENTITY_UNLOCK.routePattern, "Restore Identity", Ph.Sensors)
 
-    object Chats : Screen(AppDestination.CHATS.routePattern, "Chats", Icons.Default.Chat)
+    object Chats : Screen(AppDestination.CHATS.routePattern, "Chats", Ph.Chat)
 
-    object Announces : Screen("announce_stream", "Announces", Icons.Default.Sensors)
+    object Announces : Screen("announce_stream", "Announces", Ph.Sensors)
 
-    object Contacts : Screen(AppDestination.CONTACTS.routePattern, "Contacts", Icons.Default.People)
+    object Contacts : Screen(AppDestination.CONTACTS.routePattern, "Contacts", Ph.People)
 
-    object Map : Screen(AppDestination.MAP.routePattern, "Map", Icons.Default.Map)
+    object Map : Screen(AppDestination.MAP.routePattern, "Map", Ph.Map)
 
-    object Identity : Screen(AppDestination.IDENTITY.routePattern, "Network Status", Icons.Default.Info)
+    object Identity : Screen(AppDestination.IDENTITY.routePattern, "Network Status", Ph.Info)
 
-    object Settings : Screen(AppDestination.SETTINGS.routePattern, "Settings", Icons.Default.Settings)
+    object Settings : Screen(AppDestination.SETTINGS.routePattern, "Settings", Ph.Settings)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

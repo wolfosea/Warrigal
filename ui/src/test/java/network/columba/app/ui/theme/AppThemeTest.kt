@@ -28,16 +28,6 @@ class AppThemeTest {
     }
 
     @Test
-    fun presetTheme_dynamic_hasDisplayNameRes() {
-        assertEquals(R.string.preset_theme_dynamic_label, PresetTheme.DYNAMIC.displayNameRes)
-    }
-
-    @Test
-    fun presetTheme_dynamic_hasDescriptionRes() {
-        assertEquals(R.string.preset_theme_dynamic_desc, PresetTheme.DYNAMIC.descriptionRes)
-    }
-
-    @Test
     fun presetTheme_ocean_hasDisplayNameRes() {
         assertEquals(R.string.preset_theme_ocean_label, PresetTheme.OCEAN.displayNameRes)
     }
@@ -77,26 +67,11 @@ class AppThemeTest {
         assertEquals(R.string.preset_theme_monochrome_desc, PresetTheme.MONOCHROME.descriptionRes)
     }
 
-    @Test
-    fun presetTheme_expressive_hasDisplayNameRes() {
-        assertEquals(R.string.preset_theme_expressive_label, PresetTheme.EXPRESSIVE.displayNameRes)
-    }
-
-    @Test
-    fun presetTheme_expressive_hasDescriptionRes() {
-        assertEquals(R.string.preset_theme_expressive_desc, PresetTheme.EXPRESSIVE.descriptionRes)
-    }
-
     // ========== PresetTheme Identifier Tests ==========
 
     @Test
     fun presetTheme_vibrant_getIdentifier_returnsCorrectFormat() {
         assertEquals("preset:VIBRANT", PresetTheme.VIBRANT.getIdentifier())
-    }
-
-    @Test
-    fun presetTheme_dynamic_getIdentifier_returnsCorrectFormat() {
-        assertEquals("preset:DYNAMIC", PresetTheme.DYNAMIC.getIdentifier())
     }
 
     @Test
@@ -117,11 +92,6 @@ class AppThemeTest {
     @Test
     fun presetTheme_monochrome_getIdentifier_returnsCorrectFormat() {
         assertEquals("preset:MONOCHROME", PresetTheme.MONOCHROME.getIdentifier())
-    }
-
-    @Test
-    fun presetTheme_expressive_getIdentifier_returnsCorrectFormat() {
-        assertEquals("preset:EXPRESSIVE", PresetTheme.EXPRESSIVE.getIdentifier())
     }
 
     // ========== PresetTheme ColorScheme Tests ==========
@@ -220,37 +190,6 @@ class AppThemeTest {
         val lightScheme = PresetTheme.MONOCHROME.getColorScheme(isDarkTheme = false)
         val darkScheme = PresetTheme.MONOCHROME.getColorScheme(isDarkTheme = true)
         assertNotEquals(lightScheme.primary, darkScheme.primary)
-    }
-
-    @Test
-    fun presetTheme_expressive_lightScheme_isNotNull() {
-        val scheme = PresetTheme.EXPRESSIVE.getColorScheme(isDarkTheme = false)
-        assertNotNull(scheme)
-    }
-
-    @Test
-    fun presetTheme_expressive_darkScheme_isNotNull() {
-        val scheme = PresetTheme.EXPRESSIVE.getColorScheme(isDarkTheme = true)
-        assertNotNull(scheme)
-    }
-
-    @Test
-    fun presetTheme_expressive_lightDark_areDifferent() {
-        val lightScheme = PresetTheme.EXPRESSIVE.getColorScheme(isDarkTheme = false)
-        val darkScheme = PresetTheme.EXPRESSIVE.getColorScheme(isDarkTheme = true)
-        assertNotEquals(lightScheme.primary, darkScheme.primary)
-    }
-
-    @Test
-    fun presetTheme_dynamic_lightScheme_isNotNull() {
-        val scheme = PresetTheme.DYNAMIC.getColorScheme(isDarkTheme = false)
-        assertNotNull(scheme)
-    }
-
-    @Test
-    fun presetTheme_dynamic_darkScheme_isNotNull() {
-        val scheme = PresetTheme.DYNAMIC.getColorScheme(isDarkTheme = true)
-        assertNotNull(scheme)
     }
 
     // ========== PresetTheme Preview Colors Tests ==========
@@ -371,54 +310,6 @@ class AppThemeTest {
     @Test
     fun presetTheme_monochrome_previewColors_areDistinct() {
         val (primary, secondary, tertiary) = PresetTheme.MONOCHROME.getPreviewColors(isDarkTheme = false)
-        assertNotEquals(primary, secondary)
-        assertNotEquals(secondary, tertiary)
-        assertNotEquals(primary, tertiary)
-    }
-
-    @Test
-    fun presetTheme_expressive_getPreviewColors_light_returnsThreeColors() {
-        val (primary, secondary, tertiary) = PresetTheme.EXPRESSIVE.getPreviewColors(isDarkTheme = false)
-        assertNotNull(primary)
-        assertNotNull(secondary)
-        assertNotNull(tertiary)
-    }
-
-    @Test
-    fun presetTheme_expressive_getPreviewColors_dark_returnsThreeColors() {
-        val (primary, secondary, tertiary) = PresetTheme.EXPRESSIVE.getPreviewColors(isDarkTheme = true)
-        assertNotNull(primary)
-        assertNotNull(secondary)
-        assertNotNull(tertiary)
-    }
-
-    @Test
-    fun presetTheme_expressive_previewColors_areDistinct() {
-        val (primary, secondary, tertiary) = PresetTheme.EXPRESSIVE.getPreviewColors(isDarkTheme = false)
-        assertNotEquals(primary, secondary)
-        assertNotEquals(secondary, tertiary)
-        assertNotEquals(primary, tertiary)
-    }
-
-    @Test
-    fun presetTheme_dynamic_getPreviewColors_light_returnsThreeColors() {
-        val (primary, secondary, tertiary) = PresetTheme.DYNAMIC.getPreviewColors(isDarkTheme = false)
-        assertNotNull(primary)
-        assertNotNull(secondary)
-        assertNotNull(tertiary)
-    }
-
-    @Test
-    fun presetTheme_dynamic_getPreviewColors_dark_returnsThreeColors() {
-        val (primary, secondary, tertiary) = PresetTheme.DYNAMIC.getPreviewColors(isDarkTheme = true)
-        assertNotNull(primary)
-        assertNotNull(secondary)
-        assertNotNull(tertiary)
-    }
-
-    @Test
-    fun presetTheme_dynamic_previewColors_areDistinct() {
-        val (primary, secondary, tertiary) = PresetTheme.DYNAMIC.getPreviewColors(isDarkTheme = false)
         assertNotEquals(primary, secondary)
         assertNotEquals(secondary, tertiary)
         assertNotEquals(primary, tertiary)

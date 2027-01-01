@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens
 
+import network.columba.app.ui.theme.Ph
 import android.content.Context
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
@@ -26,23 +27,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.GroupAdd
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Badge
-import androidx.compose.material.icons.filled.Block
-import androidx.compose.material.icons.filled.Chat
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.ExpandLess
-import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Map
-import androidx.compose.material.icons.filled.MarkEmailUnread
-import androidx.compose.material.icons.filled.QrCode2
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material3.Badge
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -314,13 +298,13 @@ fun ChatsScreen(
                     if (effectiveSegment == ChatsSegment.TEXT) {
                     if (onNewGroup != null) {
                         IconButton(onClick = onNewGroup) {
-                            Icon(imageVector = Icons.Default.GroupAdd, contentDescription = stringResource(R.string.chats_new_group))
+                            Icon(imageVector = Ph.GroupAdd, contentDescription = stringResource(R.string.chats_new_group))
                         }
                     }
                     // QR Code button
                     IconButton(onClick = { showQrBottomSheet = true }) {
                         Icon(
-                            imageVector = Icons.Default.QrCode2,
+                            imageVector = Ph.QrCode2,
                             contentDescription = stringResource(R.string.chats_qr_code),
                         )
                     }
@@ -341,7 +325,7 @@ fun ChatsScreen(
                             )
                         } else {
                             Icon(
-                                imageVector = Icons.Default.Refresh,
+                                imageVector = Ph.Refresh,
                                 contentDescription = stringResource(R.string.messaging_sync_messages),
                             )
                         }
@@ -350,13 +334,13 @@ fun ChatsScreen(
                         // New call button — manual destination entry (Voice subtab only)
                         IconButton(onClick = onNewCallClick) {
                             Icon(
-                                imageVector = Icons.Default.Add,
+                                imageVector = Ph.Add,
                                 contentDescription = stringResource(R.string.new_call_title),
                             )
                         }
                         IconButton(onClick = { showVoiceActions = true }) {
                             Icon(
-                                imageVector = Icons.Default.MoreVert,
+                                imageVector = Ph.MoreVert,
                                 contentDescription = stringResource(R.string.call_history_more_actions),
                             )
                         }
@@ -661,7 +645,7 @@ fun ChatsScreen(
                         .padding(end = 16.dp, bottom = 16.dp),
             ) {
                 Icon(
-                    imageVector = Icons.Default.Add,
+                    imageVector = Ph.Add,
                     contentDescription =
                         stringResource(
                             if (isVoiceSegment) R.string.new_call_title else R.string.new_message_title,
@@ -883,7 +867,7 @@ fun ConversationCard(
                                     .background(MaterialTheme.colorScheme.tertiaryContainer),
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Star,
+                                imageVector = Ph.Star,
                                 contentDescription = stringResource(R.string.chats_saved_contact),
                                 tint = MaterialTheme.colorScheme.onTertiaryContainer,
                                 modifier =
@@ -1063,9 +1047,9 @@ fun ConversationCard(
                 Icon(
                     imageVector =
                         if (isExpanded) {
-                            Icons.Default.ExpandLess
+                            Ph.ExpandLess
                         } else {
-                            Icons.Default.ExpandMore
+                            Ph.ExpandMore
                         },
                     contentDescription =
                         stringResource(
@@ -1164,7 +1148,7 @@ fun ConversationContextMenu(
             DropdownMenuItem(
                 leadingIcon = {
                     Icon(
-                        imageVector = if (isSaved) Icons.Default.Star else Icons.Default.StarBorder,
+                        imageVector = if (isSaved) Ph.Star else Ph.StarBorder,
                         contentDescription = null,
                         tint = if (isSaved) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                     )
@@ -1188,7 +1172,7 @@ fun ConversationContextMenu(
         DropdownMenuItem(
             leadingIcon = {
                 Icon(
-                    imageVector = Icons.Default.MarkEmailUnread,
+                    imageVector = Ph.MarkEmailUnread,
                     contentDescription = null,
                 )
             },
@@ -1203,7 +1187,7 @@ fun ConversationContextMenu(
             DropdownMenuItem(
                 leadingIcon = {
                     Icon(
-                        imageVector = Icons.Default.Info,
+                        imageVector = Ph.Info,
                         contentDescription = null,
                     )
                 },
@@ -1219,7 +1203,7 @@ fun ConversationContextMenu(
             DropdownMenuItem(
                 leadingIcon = {
                     Icon(
-                        imageVector = Icons.Default.Map,
+                        imageVector = Ph.Map,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary,
                     )
@@ -1237,7 +1221,7 @@ fun ConversationContextMenu(
         DropdownMenuItem(
             leadingIcon = {
                 Icon(
-                    imageVector = Icons.Default.Delete,
+                    imageVector = Ph.Delete,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.error,
                 )
@@ -1256,7 +1240,7 @@ fun ConversationContextMenu(
             DropdownMenuItem(
                 leadingIcon = {
                     Icon(
-                        imageVector = Icons.Default.Block,
+                        imageVector = Ph.Block,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.error,
                     )
@@ -1283,7 +1267,7 @@ fun DeleteConversationDialog(
         onDismissRequest = onDismiss,
         icon = {
             Icon(
-                imageVector = Icons.Default.Delete,
+                imageVector = Ph.Delete,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.error,
             )
@@ -1327,7 +1311,7 @@ fun BlockUserDialog(
         onDismissRequest = onDismiss,
         icon = {
             Icon(
-                imageVector = Icons.Default.Block,
+                imageVector = Ph.Block,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.error,
             )
@@ -1423,7 +1407,7 @@ fun EmptyChatsState(modifier: Modifier = Modifier) {
         verticalArrangement = Arrangement.Center,
     ) {
         Icon(
-            imageVector = Icons.Default.Chat,
+            imageVector = Ph.Chat,
             contentDescription = null,
             modifier = Modifier.size(64.dp),
             tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),

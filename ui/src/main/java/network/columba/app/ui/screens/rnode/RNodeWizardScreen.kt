@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens.rnode
 
+import network.columba.app.ui.theme.Ph
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.slideInHorizontally
@@ -9,8 +10,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -83,7 +82,7 @@ fun RNodeWizardScreen(
                     title = { Text(stringResource(R.string.rnode_wizard_repair_title)) },
                     navigationIcon = {
                         IconButton(onClick = onNavigateBack) {
-                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.rnode_wizard_cd_back))
+                            Icon(Ph.ArrowBack, contentDescription = stringResource(R.string.rnode_wizard_cd_back))
                         }
                     },
                 )
@@ -176,7 +175,7 @@ fun RNodeWizardScreen(
                         },
                     ) {
                         Icon(
-                            Icons.AutoMirrored.Filled.ArrowBack,
+                            Ph.ArrowBack,
                             contentDescription = stringResource(R.string.rnode_wizard_cd_back),
                         )
                     }

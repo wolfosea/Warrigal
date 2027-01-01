@@ -1,5 +1,6 @@
 package network.columba.app.ui.components
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.foundation.background
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
@@ -14,14 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Mic
-import androidx.compose.material.icons.filled.MicOff
-import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledIconButton
@@ -79,29 +72,29 @@ fun VoiceRecordingControls(
         ) {
             when {
                 !isSupported -> {
-                    Icon(Icons.Filled.Mic, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Icon(Ph.Mic, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(
                         stringResource(R.string.attachment_voice_panel_unsupported),
                         modifier = Modifier.weight(1f),
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     IconButton(onClick = onCancel, modifier = Modifier.size(48.dp)) {
-                        Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.attachment_voice_panel_cancel))
+                        Icon(Ph.Close, contentDescription = stringResource(R.string.attachment_voice_panel_cancel))
                     }
                 }
                 isBlockedByCall -> {
-                    Icon(Icons.Filled.MicOff, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Icon(Ph.MicOff, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(
                         stringResource(R.string.attachment_voice_panel_call_active),
                         modifier = Modifier.weight(1f),
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     IconButton(onClick = onCancel, modifier = Modifier.size(48.dp)) {
-                        Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.attachment_voice_panel_cancel))
+                        Icon(Ph.Close, contentDescription = stringResource(R.string.attachment_voice_panel_cancel))
                     }
                 }
                 !hasPermission -> {
-                    Icon(Icons.Filled.Mic, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                    Icon(Ph.Mic, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                     Text(
                         stringResource(
                             if (permissionPermanentlyDenied) {
@@ -125,7 +118,7 @@ fun VoiceRecordingControls(
                         )
                     }
                     IconButton(onClick = onCancel, modifier = Modifier.size(48.dp)) {
-                        Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.attachment_voice_panel_cancel))
+                        Icon(Ph.Close, contentDescription = stringResource(R.string.attachment_voice_panel_cancel))
                     }
                 }
                 state.recorderState is RecorderState.Recording -> {
@@ -134,7 +127,7 @@ fun VoiceRecordingControls(
                         modifier = Modifier.size(48.dp),
                         colors = IconButtonDefaults.iconButtonColors(contentColor = MaterialTheme.colorScheme.error),
                     ) {
-                        Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.attachment_voice_panel_cancel))
+                        Icon(Ph.Delete, contentDescription = stringResource(R.string.attachment_voice_panel_cancel))
                     }
                     Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -162,7 +155,7 @@ fun VoiceRecordingControls(
                                 contentColor = MaterialTheme.colorScheme.onPrimary,
                             ),
                     ) {
-                        Icon(Icons.Filled.Stop, contentDescription = stringResource(R.string.attachment_voice_panel_stop))
+                        Icon(Ph.Stop, contentDescription = stringResource(R.string.attachment_voice_panel_stop))
                     }
                 }
                 state.recorderState == RecorderState.Finalizing -> {
@@ -172,11 +165,11 @@ fun VoiceRecordingControls(
                         Text(formatMs(state.elapsedMillis), style = MaterialTheme.typography.titleLarge)
                     }
                     IconButton(onClick = onCancel, modifier = Modifier.size(48.dp)) {
-                        Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.attachment_voice_panel_cancel))
+                        Icon(Ph.Close, contentDescription = stringResource(R.string.attachment_voice_panel_cancel))
                     }
                 }
                 else -> {
-                    Icon(Icons.Filled.Mic, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                    Icon(Ph.Mic, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                     Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Text(stringResource(R.string.attachment_voice_panel_ready), style = MaterialTheme.typography.labelLarge)
                         state.errorMessage?.let {
@@ -188,10 +181,10 @@ fun VoiceRecordingControls(
                         }
                     }
                     FilledIconButton(onClick = onStart, modifier = Modifier.size(48.dp)) {
-                        Icon(Icons.Filled.Mic, contentDescription = stringResource(R.string.attachment_voice_panel_start))
+                        Icon(Ph.Mic, contentDescription = stringResource(R.string.attachment_voice_panel_start))
                     }
                     IconButton(onClick = onCancel, modifier = Modifier.size(48.dp)) {
-                        Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.attachment_voice_panel_cancel))
+                        Icon(Ph.Close, contentDescription = stringResource(R.string.attachment_voice_panel_cancel))
                     }
                 }
             }
@@ -215,7 +208,7 @@ fun VoiceDraftPreview(
         ) {
             FilledTonalIconButton(onClick = onToggle, modifier = Modifier.size(48.dp)) {
                 Icon(
-                    imageVector = if (state.playing) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+                    imageVector = if (state.playing) Ph.Pause else Ph.PlayArrow,
                     contentDescription =
                         if (state.playing) {
                             stringResource(R.string.message_voice_pause)
@@ -241,7 +234,7 @@ fun VoiceDraftPreview(
                 modifier = Modifier.size(48.dp),
                 colors = IconButtonDefaults.iconButtonColors(contentColor = MaterialTheme.colorScheme.error),
             ) {
-                Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.attachment_voice_panel_remove))
+                Icon(Ph.Delete, contentDescription = stringResource(R.string.attachment_voice_panel_remove))
             }
         }
         if (state.loading) {
@@ -281,7 +274,7 @@ fun VoiceMessageBubble(
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                     FilledTonalIconButton(onClick = onToggle, modifier = Modifier.size(48.dp)) {
                         Icon(
-                            imageVector = if (state.playing) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+                            imageVector = if (state.playing) Ph.Pause else Ph.PlayArrow,
                             contentDescription = if (state.playing) stringResource(R.string.message_voice_pause) else stringResource(R.string.message_voice_play),
                         )
                     }

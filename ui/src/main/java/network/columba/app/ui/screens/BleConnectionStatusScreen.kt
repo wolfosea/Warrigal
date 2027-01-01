@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens
 
+import network.columba.app.ui.theme.Ph
 import network.columba.app.ui.theme.header
 import network.columba.app.ui.util.rememberLifecycleTickerMillis
 import androidx.compose.foundation.background
@@ -19,19 +20,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.Bluetooth
-import androidx.compose.material.icons.filled.BluetoothConnected
-import androidx.compose.material.icons.filled.BluetoothDisabled
-import androidx.compose.material.icons.filled.BluetoothSearching
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Error
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -99,12 +87,12 @@ fun BleConnectionStatusScreen(
                 title = { Text(stringResource(R.string.identity_ble_connections)) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = stringResource(R.string.back))
+                        Icon(Ph.ArrowBack, contentDescription = stringResource(R.string.back))
                     }
                 },
                 actions = {
                     IconButton(onClick = onRefresh) {
-                        Icon(Icons.Default.Refresh, contentDescription = stringResource(R.string.iface_refresh))
+                        Icon(Ph.Refresh, contentDescription = stringResource(R.string.iface_refresh))
                     }
                 },
                 colors =
@@ -146,7 +134,7 @@ fun BleConnectionStatusScreen(
                         modifier = Modifier.padding(32.dp),
                     ) {
                         Icon(
-                            imageVector = Icons.Default.BluetoothDisabled,
+                            imageVector = Ph.BluetoothDisabled,
                             contentDescription = null,
                             modifier = Modifier.size(80.dp),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -169,7 +157,7 @@ fun BleConnectionStatusScreen(
                             modifier = Modifier.fillMaxWidth(),
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Bluetooth,
+                                imageVector = Ph.Bluetooth,
                                 contentDescription = null,
                             )
                             Spacer(modifier = Modifier.width(8.dp))
@@ -189,7 +177,7 @@ fun BleConnectionStatusScreen(
                                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.Info,
+                                    imageVector = Ph.Info,
                                     contentDescription = null,
                                     tint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 )
@@ -219,7 +207,7 @@ fun BleConnectionStatusScreen(
                             modifier = Modifier.padding(32.dp),
                         ) {
                             Icon(
-                                imageVector = Icons.Default.BluetoothConnected,
+                                imageVector = Ph.BluetoothConnected,
                                 contentDescription = null,
                                 modifier = Modifier.size(64.dp),
                                 tint = MaterialTheme.colorScheme.primary,
@@ -247,7 +235,7 @@ fun BleConnectionStatusScreen(
                                 modifier = Modifier.fillMaxWidth(),
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.Settings,
+                                    imageVector = Ph.Settings,
                                     contentDescription = null,
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
@@ -307,7 +295,7 @@ fun BleConnectionStatusScreen(
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Warning,
+                            imageVector = Ph.Warning,
                             contentDescription = null,
                             modifier = Modifier.size(64.dp),
                             tint = MaterialTheme.colorScheme.error,
@@ -371,17 +359,17 @@ fun SummaryCard(
             SummaryItem(
                 label = stringResource(R.string.identity_total),
                 value = totalConnections.toString(),
-                icon = Icons.Default.Bluetooth,
+                icon = Ph.Bluetooth,
             )
             SummaryItem(
                 label = stringResource(R.string.identity_central),
                 value = centralConnections.toString(),
-                icon = Icons.Default.BluetoothConnected,
+                icon = Ph.BluetoothConnected,
             )
             SummaryItem(
                 label = stringResource(R.string.identity_peripheral),
                 value = peripheralConnections.toString(),
-                icon = Icons.Default.BluetoothSearching,
+                icon = Ph.BluetoothSearching,
             )
         }
     }
@@ -530,7 +518,7 @@ fun ConnectionCard(
                         contentColor = MaterialTheme.colorScheme.error,
                     ),
             ) {
-                Icon(Icons.Default.BluetoothDisabled, contentDescription = null)
+                Icon(Ph.BluetoothDisabled, contentDescription = null)
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(stringResource(R.string.ble_status_disconnect))
             }
@@ -585,7 +573,7 @@ fun SignalStrengthRow(
             val (icon, textRes, color) =
                 if (rssiUnavailable) {
                     Triple(
-                        Icons.Default.Info,
+                        Ph.Info,
                         R.string.ble_status_signal_unavailable,
                         MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -593,25 +581,25 @@ fun SignalStrengthRow(
                     when (signalQuality) {
                         SignalQuality.EXCELLENT ->
                             Triple(
-                                Icons.Default.CheckCircle,
+                                Ph.CheckCircle,
                                 R.string.ble_status_signal_excellent,
                                 MaterialTheme.colorScheme.primary,
                             )
                         SignalQuality.GOOD ->
                             Triple(
-                                Icons.Default.Check,
+                                Ph.Check,
                                 R.string.ble_status_signal_good,
                                 MaterialTheme.colorScheme.primary,
                             )
                         SignalQuality.FAIR ->
                             Triple(
-                                Icons.Default.Warning,
+                                Ph.Warning,
                                 R.string.ble_status_signal_fair,
                                 MaterialTheme.colorScheme.tertiary,
                             )
                         SignalQuality.POOR ->
                             Triple(
-                                Icons.Default.Error,
+                                Ph.Error,
                                 R.string.ble_status_signal_poor,
                                 MaterialTheme.colorScheme.error,
                             )

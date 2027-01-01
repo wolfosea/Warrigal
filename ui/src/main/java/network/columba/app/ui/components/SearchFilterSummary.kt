@@ -1,5 +1,6 @@
 package network.columba.app.ui.components
 
+import network.columba.app.ui.theme.Ph
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -12,9 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.SearchOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.InputChip
 import androidx.compose.material3.InputChipDefaults
@@ -82,7 +80,7 @@ fun SearchFilterSummary(
             },
             trailingIcon = {
                 Icon(
-                    imageVector = Icons.Default.Close,
+                    imageVector = Ph.Close,
                     contentDescription = stringResource(R.string.search_app_bar_clear_search),
                     modifier = Modifier.size(InputChipDefaults.IconSize),
                 )
@@ -130,7 +128,7 @@ fun SearchNoResultsState(
         verticalArrangement = Arrangement.Center,
     ) {
         Icon(
-            imageVector = Icons.Default.SearchOff,
+            imageVector = Ph.SearchOff,
             contentDescription = null,
             modifier = Modifier.size(64.dp),
             tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),

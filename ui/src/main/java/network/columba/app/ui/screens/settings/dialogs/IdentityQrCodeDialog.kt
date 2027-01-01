@@ -1,11 +1,10 @@
 package network.columba.app.ui.screens.settings.dialogs
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -50,7 +49,7 @@ fun IdentityQrCodeDialog(
             modifier = Modifier.fillMaxWidth(),
         ) {
             Icon(
-                imageVector = Icons.Default.Share,
+                imageVector = Ph.Share,
                 contentDescription = null,
                 modifier = Modifier.size(18.dp),
             )

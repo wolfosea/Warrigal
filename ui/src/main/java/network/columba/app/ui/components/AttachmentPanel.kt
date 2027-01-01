@@ -1,5 +1,6 @@
 package network.columba.app.ui.components
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -10,11 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AttachFile
-import androidx.compose.material.icons.filled.Image
-import androidx.compose.material.icons.filled.Mic
-import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -67,7 +63,7 @@ fun AttachmentPanel(
                 verticalArrangement = Arrangement.Center,
             ) {
                 Icon(
-                    imageVector = Icons.Default.PhotoLibrary,
+                    imageVector = Ph.PhotoLibrary,
                     contentDescription = null,
                     modifier =
                         Modifier
@@ -95,7 +91,7 @@ fun AttachmentPanel(
             ) {
                 FilledTonalIconButton(onClick = onGalleryClick) {
                     Icon(
-                        imageVector = Icons.Default.Image,
+                        imageVector = Ph.Image,
                         contentDescription = stringResource(R.string.attachment_gallery),
                     )
                 }
@@ -108,7 +104,7 @@ fun AttachmentPanel(
 
                 FilledTonalIconButton(onClick = onFileClick) {
                     Icon(
-                        imageVector = Icons.Default.AttachFile,
+                        imageVector = Ph.AttachFile,
                         contentDescription = stringResource(R.string.attachment_file),
                     )
                 }
@@ -119,7 +115,7 @@ fun AttachmentPanel(
                 )
                 FilledTonalIconButton(onClick = onVoiceClick) {
                     Icon(
-                        imageVector = Icons.Default.Mic,
+                        imageVector = Ph.Mic,
                         contentDescription = stringResource(R.string.attachment_voice_description),
                     )
                 }

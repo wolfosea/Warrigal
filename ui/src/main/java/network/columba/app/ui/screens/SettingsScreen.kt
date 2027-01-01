@@ -5,7 +5,6 @@ import network.columba.app.ui.components.CollapsibleSettingsCard
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
-import androidx.compose.material.icons.Icons
 import android.Manifest
 import android.content.ClipData
 import android.content.ClipDescription
@@ -58,6 +57,19 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.app.ActivityCompat
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Row
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.IconButton
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.saveable.rememberSaveable
+import network.columba.app.ui.components.LocalSettingsPages
+import network.columba.app.ui.components.SettingsPages
+import network.columba.app.ui.theme.Ph
+import network.columba.app.domain.util.HexCodec
+import network.columba.app.ui.components.ProfileIcon
 import androidx.core.content.ContextCompat
 import androidx.core.content.PermissionChecker
 import androidx.lifecycle.Lifecycle
@@ -230,6 +242,13 @@ fun SettingsScreen(
 
     val showCrashDialog = pendingCrashReport != null
 
+    // Which settings page is open; kept across trips into the screens a page leads to.
+    var openPage by rememberSaveable { mutableStateOf<String?>(null) }
+    val pages = remember { SettingsPages(openPage) }
+    LaunchedEffect(pages.open) { openPage = pages.open }
+    BackHandler(enabled = pages.open != null) { pages.open = null }
+    val listScroll = rememberScrollState()
+
     // Location permission state (for indicator in LocationSharingCard)
     var hasForegroundPermission by remember {
         mutableStateOf(LocationPermissionManager.hasPermission(context))
@@ -401,7 +420,14 @@ fun SettingsScreen(
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.settings_title)) },
+                title = { Text(pages.open ?: stringResource(R.string.settings_title)) },
+                navigationIcon = {
+                    if (pages.open != null) {
+                        IconButton(onClick = { pages.open = null }) {
+                            Icon(Ph.ArrowBack, contentDescription = stringResource(R.string.settings_page_back))
+                        }
+                    }
+                },
                 colors =
                     TopAppBarDefaults.topAppBarColors(
                         containerColor = MaterialTheme.colorScheme.header,
@@ -421,16 +447,23 @@ fun SettingsScreen(
                 CircularProgressIndicator()
             }
         } else {
+            val pageScroll = remember(pages.open) { ScrollState(0) }
+            CompositionLocalProvider(LocalSettingsPages provides pages) {
             Column(
                 modifier =
                     Modifier
                         .fillMaxSize()
                         .padding(paddingValues)
                         .consumeWindowInsets(paddingValues)
-                        .verticalScroll(rememberScrollState())
-                        .padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
+                        .verticalScroll(if (pages.open == null) listScroll else pageScroll),
             ) {
+                if (pages.open == null) {
+                    SettingsProfileRow(
+                        state = state,
+                        onClick = onNavigateToIdentity,
+                    )
+                }
+
                 val showSharedInstanceBanner =
                     shouldShowSharedInstanceBanner(
                         isSharedInstance = state.isSharedInstance,
@@ -440,7 +473,7 @@ fun SettingsScreen(
                         isHostingSharedInstance = state.isHostingSharedInstance,
                         isHostingShareInstanceConflict = state.isHostingShareInstanceConflict,
                     )
-                if (showSharedInstanceBanner) {
+                if (showSharedInstanceBanner && pages.open == null) {
                     SharedInstanceBannerCard(
                         isExpanded = state.isSharedInstanceBannerExpanded,
                         isUsingSharedInstance = state.isSharedInstance,
@@ -851,6 +884,7 @@ fun SettingsScreen(
                 // Bottom spacing for navigation bar
                 Spacer(modifier = Modifier.height(100.dp))
             }
+            }
         }
 
         // QR Code Dialog
@@ -974,5 +1008,35 @@ fun SettingsScreen(
                     ),
             )
         }
+    }
+}
+
+/** Who you are, at the top of the list of settings pages. */
+@Composable
+private fun SettingsProfileRow(
+    state: SettingsState,
+    onClick: () -> Unit,
+) {
+    Column {
+        Row(
+            modifier = Modifier.fillMaxWidth().clickable(onClick = onClick).padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            ProfileIcon(
+                iconName = state.iconName,
+                foregroundColor = state.iconForegroundColor,
+                backgroundColor = state.iconBackgroundColor,
+                size = 56.dp,
+                fallbackHash = HexCodec.decodeChunkedBestEffort(state.destinationHash.orEmpty()),
+            )
+            Text(
+                text = state.displayName.ifEmpty { state.defaultDisplayName },
+                style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.weight(1f),
+            )
+            Icon(Ph.ChevronRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        HorizontalDivider()
     }
 }

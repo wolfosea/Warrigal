@@ -1,5 +1,6 @@
 package network.columba.app.ui.components
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
@@ -12,11 +13,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -58,6 +57,11 @@ fun CollapsibleSettingsCard(
     headerAction: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    val pages = LocalSettingsPages.current
+    if (pages != null) {
+        SettingsPageEntry(pages, title, icon, onExpandedChange, modifier, headerAction, content)
+        return
+    }
     Card(
         modifier =
             modifier
@@ -116,9 +120,9 @@ fun CollapsibleSettingsCard(
                         Icon(
                             imageVector =
                                 if (isExpanded) {
-                                    Icons.Default.KeyboardArrowUp
+                                    Ph.KeyboardArrowUp
                                 } else {
-                                    Icons.Default.KeyboardArrowDown
+                                    Ph.KeyboardArrowDown
                                 },
                             contentDescription =
                                 if (isExpanded) {
@@ -144,5 +148,50 @@ fun CollapsibleSettingsCard(
                 )
             }
         }
+    }
+}
+
+/** In Settings: a flat row on the first screen, and the whole page once opened. */
+@Composable
+private fun SettingsPageEntry(
+    pages: SettingsPages,
+    title: String,
+    icon: ImageVector,
+    onExpandedChange: (Boolean) -> Unit,
+    modifier: Modifier,
+    headerAction: (@Composable () -> Unit)?,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    when (pages.open) {
+        null ->
+            Column(modifier) {
+                Row(
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .clickable {
+                                pages.open = title
+                                onExpandedChange(true)
+                            }.padding(horizontal = 16.dp, vertical = 16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(16.dp),
+                ) {
+                    Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                    Text(title, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                    headerAction?.invoke()
+                    Icon(Ph.ChevronRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            }
+        title ->
+            Column(
+                modifier = modifier.fillMaxWidth().padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                if (headerAction != null) {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) { headerAction() }
+                }
+                content()
+            }
     }
 }

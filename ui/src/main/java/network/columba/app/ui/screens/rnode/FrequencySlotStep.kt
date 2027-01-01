@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens.rnode
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -19,11 +20,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Remove
-import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledIconButton
@@ -116,7 +112,7 @@ fun FrequencySlotStep(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(
-                        Icons.Default.Warning,
+                        Ph.Warning,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onErrorContainer,
                     )
@@ -513,7 +509,7 @@ private fun SlotPicker(
                         containerColor = MaterialTheme.colorScheme.secondaryContainer,
                     ),
             ) {
-                Icon(Icons.Default.Remove, contentDescription = stringResource(R.string.rnode_wizard_decrease_slot))
+                Icon(Ph.Remove, contentDescription = stringResource(R.string.rnode_wizard_decrease_slot))
             }
 
             Spacer(Modifier.width(24.dp))
@@ -536,7 +532,7 @@ private fun SlotPicker(
                         containerColor = MaterialTheme.colorScheme.secondaryContainer,
                     ),
             ) {
-                Icon(Icons.Default.Add, contentDescription = stringResource(R.string.rnode_wizard_increase_slot))
+                Icon(Ph.Add, contentDescription = stringResource(R.string.rnode_wizard_increase_slot))
             }
         }
 
@@ -647,7 +643,7 @@ private fun PopularPresetCard(
                 if (isSelected) {
                     Spacer(Modifier.width(12.dp))
                     Icon(
-                        imageVector = Icons.Default.Check,
+                        imageVector = Ph.Check,
                         contentDescription = stringResource(R.string.rnode_wizard_selected),
                         tint = MaterialTheme.colorScheme.primary,
                     )
@@ -687,7 +683,7 @@ private fun MeshtasticSlotCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(
-                    Icons.Default.Warning,
+                    Ph.Warning,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.error,
                     modifier = Modifier.size(20.dp),

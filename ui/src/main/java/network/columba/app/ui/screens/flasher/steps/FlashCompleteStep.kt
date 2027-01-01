@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens.flasher.steps
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -13,13 +14,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Cancel
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Error
-import androidx.compose.material.icons.filled.Memory
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -109,7 +103,7 @@ private fun SuccessContent(
     ) {
         // Success icon
         Icon(
-            imageVector = Icons.Default.CheckCircle,
+            imageVector = Ph.CheckCircle,
             contentDescription = null,
             modifier = Modifier.size(80.dp),
             tint = MaterialTheme.colorScheme.primary,
@@ -140,7 +134,7 @@ private fun SuccessContent(
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
-                            imageVector = Icons.Default.Memory,
+                            imageVector = Ph.Memory,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary,
                         )
@@ -174,7 +168,7 @@ private fun SuccessContent(
             modifier = Modifier.fillMaxWidth(),
         ) {
             Icon(
-                imageVector = Icons.Default.Settings,
+                imageVector = Ph.Settings,
                 contentDescription = null,
                 modifier = Modifier.size(18.dp),
             )
@@ -187,7 +181,7 @@ private fun SuccessContent(
             modifier = Modifier.fillMaxWidth(),
         ) {
             Icon(
-                imageVector = Icons.Default.Refresh,
+                imageVector = Ph.Refresh,
                 contentDescription = null,
                 modifier = Modifier.size(18.dp),
             )
@@ -223,7 +217,7 @@ private fun FailureContent(
     ) {
         // Error icon
         Icon(
-            imageVector = Icons.Default.Error,
+            imageVector = Ph.Error,
             contentDescription = null,
             modifier = Modifier.size(80.dp),
             tint = MaterialTheme.colorScheme.error,
@@ -287,7 +281,7 @@ private fun FailureContent(
             modifier = Modifier.fillMaxWidth(),
         ) {
             Icon(
-                imageVector = Icons.Default.Refresh,
+                imageVector = Ph.Refresh,
                 contentDescription = null,
                 modifier = Modifier.size(18.dp),
             )
@@ -316,7 +310,7 @@ private fun CancelledContent(
     ) {
         // Cancel icon
         Icon(
-            imageVector = Icons.Default.Cancel,
+            imageVector = Ph.Cancel,
             contentDescription = null,
             modifier = Modifier.size(80.dp),
             tint = MaterialTheme.colorScheme.outline,
@@ -359,7 +353,7 @@ private fun CancelledContent(
             modifier = Modifier.fillMaxWidth(),
         ) {
             Icon(
-                imageVector = Icons.Default.Refresh,
+                imageVector = Ph.Refresh,
                 contentDescription = null,
                 modifier = Modifier.size(18.dp),
             )

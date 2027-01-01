@@ -2,6 +2,7 @@
 
 package network.columba.app.ui.components
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -16,10 +17,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.DragHandle
-import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
@@ -277,7 +274,7 @@ private fun PropagationNodeRowContent(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    imageVector = Icons.Filled.DragHandle,
+                    imageVector = Ph.DragHandle,
                     contentDescription = stringResource(R.string.prop_reorder_reorder_node, row.displayName),
                     modifier = Modifier.size(20.dp),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -315,7 +312,7 @@ private fun PropagationNodeRowContent(
                     if (row.isActive) {
                         Spacer(modifier = Modifier.size(6.dp))
                         Icon(
-                            imageVector = Icons.Filled.CheckCircle,
+                            imageVector = Ph.CheckCircle,
                             contentDescription = stringResource(R.string.prop_reorder_current_relay),
                             modifier = Modifier.size(14.dp),
                             tint = MaterialTheme.colorScheme.primary,
@@ -388,7 +385,7 @@ private fun PropagationNodeRowContent(
                             modifier = Modifier.testTag("prop_node_setactive_${row.destinationHash}"),
                         ) {
                             Icon(
-                                imageVector = Icons.Filled.PlayArrow,
+                                imageVector = Ph.PlayArrow,
                                 contentDescription = stringResource(R.string.prop_reorder_set_active_now),
                                 tint = MaterialTheme.colorScheme.primary,
                             )

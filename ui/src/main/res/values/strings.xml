@@ -2,22 +2,18 @@
 <resources>
     <string name="preset_theme_spinifex_label">Spinifex Gold</string>
     <string name="preset_theme_spinifex_desc">Warrigal\'s gold and ochre on black</string>
-    <string name="preset_theme_vibrant_label">Vibrant</string>
-    <string name="preset_theme_vibrant_desc">Purple-pink gradient matching the app icon</string>
-    <string name="preset_theme_dynamic_label">Dynamic</string>
-    <string name="preset_theme_dynamic_desc">Extracts colors from your device wallpaper</string>
-    <string name="preset_theme_ocean_label">Ocean</string>
-    <string name="preset_theme_ocean_desc">Cool blue tones for clarity and focus</string>
-    <string name="preset_theme_forest_label">Forest</string>
-    <string name="preset_theme_forest_desc">Natural green tones, easy on the eyes</string>
-    <string name="preset_theme_sunset_label">Sunset</string>
-    <string name="preset_theme_sunset_desc">Warm orange-red tones for energy</string>
-    <string name="preset_theme_monochrome_label">Monochrome</string>
-    <string name="preset_theme_monochrome_desc">Grayscale minimalism for professionals</string>
-    <string name="preset_theme_oled_black_label">OLED Black</string>
-    <string name="preset_theme_oled_black_desc">True black (#000000) for OLED screens - maximum battery savings</string>
-    <string name="preset_theme_expressive_label">Expressive</string>
-    <string name="preset_theme_expressive_desc">Purple/lavender palette with sage/mint green accents</string>
+    <string name="preset_theme_vibrant_label">Columba</string>
+    <string name="preset_theme_vibrant_desc">Columba\'s own purple and pink</string>
+    <string name="preset_theme_ocean_label">Coast (Dharawal Country)</string>
+    <string name="preset_theme_ocean_desc">Sea, sand and sandstone</string>
+    <string name="preset_theme_forest_label">Bush</string>
+    <string name="preset_theme_forest_desc">Eucalypt and wattle</string>
+    <string name="preset_theme_sunset_label">Desert</string>
+    <string name="preset_theme_sunset_desc">Red earth and ochre</string>
+    <string name="preset_theme_monochrome_label">Black and white</string>
+    <string name="preset_theme_monochrome_desc">Plain and minimal</string>
+    <string name="preset_theme_oled_black_label">Black, white and yellow</string>
+    <string name="preset_theme_oled_black_desc">Yellow highlights</string>
 
     <!-- NotificationSettingsScreen migration; :app copies intentionally kept -->
     <string name="message_privacy_body">Choose how much a message notification reveals. With \"Name only\" or \"No name or message\" the message text never reaches the notification, so it cannot appear on the lock screen, in Android\'s notification history, or in apps that have notification access. Applies to new notifications only.</string>
@@ -3057,4 +3053,7 @@
     <string name="offline_map_location_rationale">Warrigal uses your location once to center the offline-map download area on your current position. For offline maps, the location is not shared. The same Location permission also enables the map, distance to contacts, Location Sharing, and Group Tracker; each feature explains its use when you enable it.</string>
     <string name="offline_map_location_title">Location for Offline Maps</string>
     <string name="offline_map_no_results">No results found</string>
+    <string name="settings_page_back">Back</string>
+    <string name="about_developer">Developed by Con411</string>
+    <string name="settings_privacy_relock">Lock again after</string>
 </resources>

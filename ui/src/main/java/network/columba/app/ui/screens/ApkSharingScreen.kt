@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens
 
+import network.columba.app.ui.theme.Ph
 import network.columba.app.ui.theme.header
 import android.Manifest
 import android.content.Intent
@@ -19,12 +20,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Share
-import androidx.compose.material.icons.filled.Wifi
-import androidx.compose.material.icons.filled.WifiOff
-import androidx.compose.material.icons.filled.WifiTethering
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -113,7 +108,7 @@ fun ApkSharingScreen(
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            imageVector = Ph.ArrowBack,
                             contentDescription = stringResource(R.string.back),
                         )
                     }
@@ -216,9 +211,9 @@ private fun SharingSection(
         Icon(
             imageVector =
                 when {
-                    sharingMode == SharingMode.HOTSPOT -> Icons.Default.WifiTethering
-                    isServerRunning -> Icons.Default.Wifi
-                    else -> Icons.Default.WifiOff
+                    sharingMode == SharingMode.HOTSPOT -> Ph.WifiTethering
+                    isServerRunning -> Ph.Wifi
+                    else -> Ph.WifiOff
                 },
             contentDescription = null,
             modifier = Modifier.size(32.dp),
@@ -398,7 +393,7 @@ private fun HotspotFallbackSection(onStartHotspot: () -> Unit) {
 
         Button(onClick = onStartHotspot) {
             Icon(
-                imageVector = Icons.Default.WifiTethering,
+                imageVector = Ph.WifiTethering,
                 contentDescription = null,
                 modifier = Modifier.size(18.dp),
             )
@@ -553,7 +548,7 @@ private fun AlternativeSharingSection(onShareViaIntent: () -> Unit) {
             modifier = Modifier.fillMaxWidth(),
         ) {
             Icon(
-                imageVector = Icons.Default.Share,
+                imageVector = Ph.Share,
                 contentDescription = null,
                 modifier = Modifier.size(18.dp),
             )

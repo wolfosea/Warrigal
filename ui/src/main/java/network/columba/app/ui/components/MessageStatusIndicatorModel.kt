@@ -1,8 +1,6 @@
 package network.columba.app.ui.components
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CloudDone
-import androidx.compose.material.icons.filled.CloudUpload
+import network.columba.app.ui.theme.Ph
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -47,13 +45,13 @@ fun MessageStatusIndicator(
             color = color,
         )
         MessageStatusIndicatorModel.RelayUploading -> Icon(
-            imageVector = Icons.Default.CloudUpload,
+            imageVector = Ph.CloudUpload,
             contentDescription = stringResource(R.string.message_status_sending_to_relay),
             tint = color,
             modifier = Modifier.size(14.dp),
         )
         MessageStatusIndicatorModel.RelayStored -> Icon(
-            imageVector = Icons.Default.CloudDone,
+            imageVector = Ph.CloudDone,
             contentDescription = stringResource(R.string.message_status_stored_on_relay),
             tint = color,
             modifier = Modifier.size(14.dp),

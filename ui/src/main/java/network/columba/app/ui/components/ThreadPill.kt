@@ -1,10 +1,8 @@
 package network.columba.app.ui.components
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Circle
-import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -82,7 +80,7 @@ fun ThreadPill(
             if (pill.unreadCount > 0) {
                 {
                     Icon(
-                        imageVector = Icons.Default.Circle,
+                        imageVector = Ph.Circle,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(8.dp),
@@ -93,7 +91,7 @@ fun ThreadPill(
             },
         trailingIcon = {
             Icon(
-                imageVector = Icons.Default.ExpandMore,
+                imageVector = Ph.ExpandMore,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(18.dp),

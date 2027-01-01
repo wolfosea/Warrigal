@@ -1,5 +1,7 @@
 package network.columba.app.ui.screens.settings.cards
 
+import network.columba.app.ui.components.ChoiceSetting
+import network.columba.app.ui.theme.Ph
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -8,9 +10,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Image
-import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
@@ -50,7 +49,7 @@ fun ImageCompressionCard(
     android.util.Log.d("ImageCompressionCard", "Rendering: selected=$selectedPreset, detected=$detectedPreset, hasSlowInterface=$hasSlowInterface")
     CollapsibleSettingsCard(
         title = stringResource(R.string.settings_imgcomp_title),
-        icon = Icons.Default.Image,
+        icon = Ph.Image,
         isExpanded = isExpanded,
         onExpandedChange = onExpandedChange,
     ) {
@@ -62,6 +61,13 @@ fun ImageCompressionCard(
         )
 
         // Preset chips
+        ChoiceSetting(
+            title = stringResource(R.string.settings_imgcomp_title),
+            options = ImageCompressionPreset.entries.toList(),
+            isSelected = { selectedPreset == it },
+            label = { buildPresetLabel(it, detectedPreset, selectedPreset == it) },
+            onSelect = onPresetChange,
+        ) {
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -82,6 +88,7 @@ fun ImageCompressionCard(
                         ),
                 )
             }
+        }
         }
 
         // Selected preset description
@@ -179,7 +186,7 @@ private fun SlowInterfaceWarning() {
             verticalAlignment = Alignment.Top,
         ) {
             Icon(
-                imageVector = Icons.Default.Info,
+                imageVector = Ph.Info,
                 contentDescription = stringResource(R.string.settings_imgcomp_warning_cd),
                 tint = MaterialTheme.colorScheme.onErrorContainer,
             )

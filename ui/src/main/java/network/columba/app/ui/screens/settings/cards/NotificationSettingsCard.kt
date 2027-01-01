@@ -1,7 +1,6 @@
 package network.columba.app.ui.screens.settings.cards
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Notifications
+import network.columba.app.ui.theme.Ph
 import androidx.compose.material3.Switch
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
@@ -45,7 +44,7 @@ fun NotificationSettingsCard(
 ) {
     CollapsibleSettingsCard(
         title = stringResource(R.string.settings_notif_card_title),
-        icon = Icons.Default.Notifications,
+        icon = Ph.Notifications,
         isExpanded = isExpanded,
         onExpandedChange = onExpandedChange,
         headerAction = {

@@ -1,5 +1,7 @@
 package network.columba.app.ui.screens.settings.cards
 
+import network.columba.app.ui.components.CollapsibleSettingsCard
+import network.columba.app.ui.theme.Ph
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
@@ -15,12 +17,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -100,77 +96,14 @@ fun BatteryOptimizationCard(
         }
     }
 
-    val containerColor =
-        if (isExempted) {
-            MaterialTheme.colorScheme.secondaryContainer
-        } else {
-            MaterialTheme.colorScheme.errorContainer
-        }
-    val contentColor =
-        if (isExempted) {
-            MaterialTheme.colorScheme.onSecondaryContainer
-        } else {
-            MaterialTheme.colorScheme.onErrorContainer
-        }
+    val contentColor = MaterialTheme.colorScheme.onSurfaceVariant
 
-    Card(
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .clickable { onExpandedChange(!isExpanded) },
-        shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = containerColor),
+    CollapsibleSettingsCard(
+        title = stringResource(R.string.settings_battery_title),
+        icon = if (isExempted) Ph.CheckCircle else Ph.Info,
+        isExpanded = isExpanded,
+        onExpandedChange = onExpandedChange,
     ) {
-        Column(
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.weight(1f),
-                ) {
-                    Icon(
-                        imageVector = if (isExempted) Icons.Default.CheckCircle else Icons.Default.Info,
-                        contentDescription = null,
-                        tint = contentColor,
-                    )
-                    Column {
-                        Text(
-                            text = stringResource(R.string.settings_battery_title),
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = contentColor,
-                        )
-                        Text(
-                            text = stringResource(batteryProfile.displayName),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = contentColor,
-                        )
-                    }
-                }
-
-                Icon(
-                    imageVector = if (isExpanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
-                    contentDescription = if (isExpanded) stringResource(R.string.collapsible_card_collapse) else stringResource(R.string.collapsible_card_expand),
-                    tint = contentColor,
-                )
-            }
-
-            AnimatedVisibility(
-                visible = isExpanded,
-                enter = expandVertically(animationSpec = tween(durationMillis = 300)),
-                exit = shrinkVertically(animationSpec = tween(durationMillis = 300)),
-            ) {
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     if (batteryProfileTuningSupported) {
                         Text(
                             text = stringResource(R.string.settings_battery_profile_hint),
@@ -243,7 +176,7 @@ fun BatteryOptimizationCard(
                             },
                             modifier = Modifier.fillMaxWidth(),
                         ) {
-                            Icon(Icons.Default.Settings, contentDescription = null)
+                            Icon(Ph.Settings, contentDescription = null)
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(stringResource(R.string.settings_battery_view_settings))
                         }
@@ -277,8 +210,5 @@ fun BatteryOptimizationCard(
                             Text(stringResource(R.string.settings_battery_open_manual))
                         }
                     }
-                }
-            }
-        }
     }
 }

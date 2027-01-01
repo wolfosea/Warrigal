@@ -1,5 +1,8 @@
 package network.columba.app.ui.screens.settings.cards
 
+import network.columba.app.ui.components.CustomChoice
+import network.columba.app.ui.components.ChoiceSetting
+import network.columba.app.ui.theme.Ph
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -12,11 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Send
-import androidx.compose.material.icons.filled.Sensors
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -68,7 +66,7 @@ fun AutoAnnounceCard(
 
     CollapsibleSettingsCard(
         title = stringResource(R.string.settings_announce_title),
-        icon = Icons.Default.Sensors,
+        icon = Ph.Sensors,
         isExpanded = isExpanded,
         onExpandedChange = onExpandedChange,
         headerAction = {
@@ -141,6 +139,14 @@ private fun IntervalSelector(
             color = MaterialTheme.colorScheme.primary,
         )
 
+        ChoiceSetting(
+            title = pluralStringResource(R.plurals.settings_announce_interval, intervalHours, intervalHours),
+            options = presetIntervals,
+            isSelected = { intervalHours == it },
+            label = { "${it}h" },
+            onSelect = onIntervalChange,
+            custom = CustomChoice(stringResource(R.string.settings_announce_custom), onCustomClick),
+        ) {
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -176,6 +182,7 @@ private fun IntervalSelector(
                         selectedLabelColor = MaterialTheme.colorScheme.onTertiaryContainer,
                     ),
             )
+        }
         }
     }
 }
@@ -272,7 +279,7 @@ private fun ManualAnnounceSection(
                     Spacer(modifier = Modifier.width(8.dp))
                 } else {
                     Icon(
-                        imageVector = Icons.Default.Send,
+                        imageVector = Ph.Send,
                         contentDescription = stringResource(R.string.settings_announce_now),
                         modifier = Modifier.size(18.dp),
                     )
@@ -292,7 +299,7 @@ private fun ManualAnnounceSection(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(
-                    imageVector = Icons.Default.CheckCircle,
+                    imageVector = Ph.CheckCircle,
                     contentDescription = stringResource(R.string.settings_announce_success_cd),
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(16.dp),
@@ -316,7 +323,7 @@ private fun ManualAnnounceSection(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(
-                    imageVector = Icons.Default.Info,
+                    imageVector = Ph.Info,
                     contentDescription = stringResource(R.string.settings_announce_error_cd),
                     tint = MaterialTheme.colorScheme.error,
                     modifier = Modifier.size(16.dp),

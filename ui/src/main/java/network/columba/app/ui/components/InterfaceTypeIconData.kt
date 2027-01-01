@@ -1,10 +1,6 @@
 package network.columba.app.ui.components
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Bluetooth
-import androidx.compose.material.icons.filled.Hub
-import androidx.compose.material.icons.filled.Public
-import androidx.compose.material.icons.filled.Wifi
+import network.columba.app.ui.theme.Ph
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
@@ -31,10 +27,10 @@ data class InterfaceTypeIconData(
 @Composable
 fun interfaceTypeIconData(type: InterfaceType): InterfaceTypeIconData? =
     when (type) {
-        InterfaceType.AUTO -> InterfaceTypeIconData(Icons.Default.Wifi, stringResource(R.string.peer_card_iface_wifi))
-        InterfaceType.TCP_CLIENT -> InterfaceTypeIconData(Icons.Default.Public, stringResource(R.string.peer_card_iface_internet))
-        InterfaceType.TCP_SERVER -> InterfaceTypeIconData(Icons.Default.Public, stringResource(R.string.peer_card_iface_internet))
-        InterfaceType.BLE -> InterfaceTypeIconData(Icons.Default.Bluetooth, stringResource(R.string.rnode_wizard_conn_bt))
+        InterfaceType.AUTO -> InterfaceTypeIconData(Ph.Wifi, stringResource(R.string.peer_card_iface_wifi))
+        InterfaceType.TCP_CLIENT -> InterfaceTypeIconData(Ph.Public, stringResource(R.string.peer_card_iface_internet))
+        InterfaceType.TCP_SERVER -> InterfaceTypeIconData(Ph.Public, stringResource(R.string.peer_card_iface_internet))
+        InterfaceType.BLE -> InterfaceTypeIconData(Ph.Bluetooth, stringResource(R.string.rnode_wizard_conn_bt))
         InterfaceType.RNODE ->
             InterfaceTypeIconData(
                 ImageVector.vectorResource(com.composables.icons.lucide.R.drawable.lucide_ic_antenna),
@@ -45,6 +41,6 @@ fun interfaceTypeIconData(type: InterfaceType): InterfaceTypeIconData? =
         // this device. Material's `Hub` reads "central distribution
         // point" which matches the role.
         InterfaceType.SHARED_INSTANCE ->
-            InterfaceTypeIconData(Icons.Default.Hub, stringResource(R.string.peer_card_iface_shared_instance))
+            InterfaceTypeIconData(Ph.Hub, stringResource(R.string.peer_card_iface_shared_instance))
         InterfaceType.UNKNOWN -> null
     }

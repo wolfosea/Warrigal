@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens.rnode
 
+import network.columba.app.ui.theme.Ph
 import android.Manifest
 import android.app.Activity
 import android.os.Build
@@ -19,19 +20,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Bluetooth
-import androidx.compose.material.icons.filled.BluetoothSearching
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Error
-import androidx.compose.material.icons.filled.Link
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.SignalCellular4Bar
-import androidx.compose.material.icons.filled.Usb
-import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material.icons.filled.Wifi
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -143,7 +131,7 @@ fun DeviceDiscoveryStep(
                     onClick = { actions.setConnectionType(RNodeConnectionType.BLUETOOTH) },
                     label = { Text(stringResource(R.string.rnode_wizard_conn_bt)) },
                     leadingIcon = {
-                        Icon(Icons.Default.Bluetooth, contentDescription = null, Modifier.size(18.dp))
+                        Icon(Ph.Bluetooth, contentDescription = null, Modifier.size(18.dp))
                     },
                 )
                 FilterChip(
@@ -151,7 +139,7 @@ fun DeviceDiscoveryStep(
                     onClick = { actions.setConnectionType(RNodeConnectionType.TCP_WIFI) },
                     label = { Text(stringResource(R.string.rnode_wizard_conn_tcp)) },
                     leadingIcon = {
-                        Icon(Icons.Default.Wifi, contentDescription = null, Modifier.size(18.dp))
+                        Icon(Ph.Wifi, contentDescription = null, Modifier.size(18.dp))
                     },
                 )
                 FilterChip(
@@ -159,7 +147,7 @@ fun DeviceDiscoveryStep(
                     onClick = { actions.setConnectionType(RNodeConnectionType.USB_SERIAL) },
                     label = { Text("USB") },
                     leadingIcon = {
-                        Icon(Icons.Default.Usb, contentDescription = null, Modifier.size(18.dp))
+                        Icon(Ph.Usb, contentDescription = null, Modifier.size(18.dp))
                     },
                 )
             }
@@ -243,7 +231,7 @@ private fun TcpConnectionForm(
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
             leadingIcon = {
-                Icon(Icons.Default.Wifi, contentDescription = null)
+                Icon(Ph.Wifi, contentDescription = null)
             },
         )
 
@@ -273,7 +261,7 @@ private fun TcpConnectionForm(
                 validationSuccess == true -> {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
-                            Icons.Default.CheckCircle,
+                            Ph.CheckCircle,
                             contentDescription = stringResource(R.string.rnode_wizard_cd_success),
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(20.dp),
@@ -289,7 +277,7 @@ private fun TcpConnectionForm(
                 validationSuccess == false -> {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
-                            Icons.Default.Error,
+                            Ph.Error,
                             contentDescription = stringResource(R.string.rnode_wizard_cd_failed),
                             tint = MaterialTheme.colorScheme.error,
                             modifier = Modifier.size(20.dp),
@@ -386,7 +374,7 @@ private fun BluetoothDeviceDiscovery(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(
-                    Icons.Default.BluetoothSearching,
+                    Ph.BluetoothSearching,
                     contentDescription = null,
                     modifier = Modifier.size(20.dp),
                     tint = MaterialTheme.colorScheme.primary,
@@ -653,7 +641,7 @@ private fun BluetoothDeviceDiscovery(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Icon(
-                                Icons.Default.Edit,
+                                Ph.Edit,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -697,7 +685,7 @@ private fun BluetoothDeviceDiscovery(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Icon(
-                                Icons.Default.Usb,
+                                Ph.Usb,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.primary,
                             )
@@ -732,7 +720,7 @@ private fun BluetoothDeviceDiscovery(
                         onClick = { actions.startDeviceScan() },
                         modifier = Modifier.fillMaxWidth(),
                     ) {
-                        Icon(Icons.Default.Refresh, contentDescription = null)
+                        Icon(Ph.Refresh, contentDescription = null)
                         Spacer(Modifier.width(8.dp))
                         Text(stringResource(R.string.rnode_wizard_scan_again))
                     }
@@ -775,7 +763,7 @@ private fun BluetoothDeviceDiscovery(
                         }
                     },
                     leadingIcon = {
-                        Icon(Icons.Default.Bluetooth, contentDescription = null)
+                        Icon(Ph.Bluetooth, contentDescription = null)
                     },
                 )
 
@@ -798,7 +786,7 @@ private fun BluetoothDeviceDiscovery(
                         label = { Text(stringResource(R.string.rnode_wizard_conn_bt_classic)) },
                         leadingIcon =
                             if (state.manualBluetoothType == BluetoothType.CLASSIC) {
-                                { Icon(Icons.Default.Check, contentDescription = null, Modifier.size(18.dp)) }
+                                { Icon(Ph.Check, contentDescription = null, Modifier.size(18.dp)) }
                             } else {
                                 null
                             },
@@ -809,7 +797,7 @@ private fun BluetoothDeviceDiscovery(
                         label = { Text(stringResource(R.string.rnode_wizard_conn_bt_le)) },
                         leadingIcon =
                             if (state.manualBluetoothType == BluetoothType.BLE) {
-                                { Icon(Icons.Default.Check, contentDescription = null, Modifier.size(18.dp)) }
+                                { Icon(Ph.Check, contentDescription = null, Modifier.size(18.dp)) }
                             } else {
                                 null
                             },
@@ -883,7 +871,7 @@ private fun BluetoothDeviceCard(
                     modifier = Modifier.weight(1f),
                 ) {
                     Icon(
-                        Icons.Default.Bluetooth,
+                        Ph.Bluetooth,
                         contentDescription = null,
                         tint =
                             if (isSelected) {
@@ -915,7 +903,7 @@ private fun BluetoothDeviceCard(
                                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                                 ) {
                                     Icon(
-                                        Icons.Default.Warning,
+                                        Ph.Warning,
                                         contentDescription = stringResource(R.string.rnode_wizard_unknown_type),
                                         modifier = Modifier.size(14.dp),
                                         tint = MaterialTheme.colorScheme.error,
@@ -947,7 +935,7 @@ private fun BluetoothDeviceCard(
                             device.rssi?.let { rssi ->
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Icon(
-                                        Icons.Default.SignalCellular4Bar,
+                                        Ph.SignalCellular4Bar,
                                         contentDescription = null,
                                         modifier = Modifier.size(12.dp),
                                         tint =
@@ -975,7 +963,7 @@ private fun BluetoothDeviceCard(
                             if (device.isPaired) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Icon(
-                                        Icons.Default.Link,
+                                        Ph.Link,
                                         contentDescription = null,
                                         modifier = Modifier.size(12.dp),
                                         tint =
@@ -1006,7 +994,7 @@ private fun BluetoothDeviceCard(
                 when {
                     isSelected -> {
                         Icon(
-                            Icons.Default.Check,
+                            Ph.Check,
                             contentDescription = stringResource(R.string.rnode_wizard_selected),
                             tint = MaterialTheme.colorScheme.primary,
                         )
@@ -1174,7 +1162,7 @@ private fun UsbDeviceDiscovery(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Icon(
-                                Icons.Default.Bluetooth,
+                                Ph.Bluetooth,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.primary,
                             )
@@ -1203,7 +1191,7 @@ private fun UsbDeviceDiscovery(
                         onClick = { actions.scanUsbDevices() },
                         modifier = Modifier.fillMaxWidth(),
                     ) {
-                        Icon(Icons.Default.Refresh, contentDescription = null)
+                        Icon(Ph.Refresh, contentDescription = null)
                         Spacer(Modifier.width(8.dp))
                         Text(stringResource(R.string.rnode_wizard_rescan_usb))
                     }
@@ -1251,7 +1239,7 @@ private fun UsbDeviceCard(
                 modifier = Modifier.weight(1f),
             ) {
                 Icon(
-                    Icons.Default.Usb,
+                    Ph.Usb,
                     contentDescription = null,
                     tint =
                         if (isSelected) {
@@ -1303,7 +1291,7 @@ private fun UsbDeviceCard(
                         if (device.hasPermission) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Icon(
-                                    Icons.Default.CheckCircle,
+                                    Ph.CheckCircle,
                                     contentDescription = null,
                                     modifier = Modifier.size(12.dp),
                                     tint =
@@ -1334,7 +1322,7 @@ private fun UsbDeviceCard(
             when {
                 isSelected -> {
                     Icon(
-                        Icons.Default.Check,
+                        Ph.Check,
                         contentDescription = stringResource(R.string.rnode_wizard_selected),
                         tint = MaterialTheme.colorScheme.primary,
                     )

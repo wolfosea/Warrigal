@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens
 
+import network.columba.app.ui.theme.Ph
 import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -23,10 +24,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Call
-import androidx.compose.material.icons.filled.CallEnd
-import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
@@ -165,7 +162,7 @@ fun IncomingCallActivityScreen(
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Person,
+                            imageVector = Ph.Person,
                             contentDescription = null,
                             modifier = Modifier.size(64.dp),
                             tint = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -212,7 +209,7 @@ fun IncomingCallActivityScreen(
                         shape = CircleShape,
                     ) {
                         Icon(
-                            imageVector = Icons.Default.CallEnd,
+                            imageVector = Ph.CallEnd,
                             contentDescription = stringResource(R.string.call_decline_content_description),
                             modifier = Modifier.size(32.dp),
                             tint = MaterialTheme.colorScheme.onError,
@@ -244,7 +241,7 @@ fun IncomingCallActivityScreen(
                         shape = CircleShape,
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Call,
+                            imageVector = Ph.Call,
                             contentDescription = stringResource(R.string.call_answer_content_description),
                             modifier = Modifier.size(32.dp),
                             tint = Color.White,

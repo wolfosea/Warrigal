@@ -1,5 +1,6 @@
 package network.columba.app.ui.components
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -19,11 +20,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Reply
-import androidx.compose.material.icons.filled.AttachFile
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Image
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -130,7 +126,7 @@ fun SwipeableMessageBubble(
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Filled.Reply,
+                        imageVector = Ph.Reply,
                         contentDescription = stringResource(R.string.reply_comp_reply),
                         tint = MaterialTheme.colorScheme.onPrimaryContainer,
                         modifier = Modifier.size(24.dp),
@@ -285,7 +281,7 @@ fun ReplyPreviewBubble(
                 ) {
                     if (replyPreview.hasImage) {
                         Icon(
-                            imageVector = Icons.Default.Image,
+                            imageVector = Ph.Image,
                             contentDescription = stringResource(R.string.reply_comp_image),
                             tint = contentColor.copy(alpha = 0.7f),
                             modifier = Modifier.size(14.dp),
@@ -293,7 +289,7 @@ fun ReplyPreviewBubble(
                     }
                     if (replyPreview.hasFileAttachment) {
                         Icon(
-                            imageVector = Icons.Default.AttachFile,
+                            imageVector = Ph.AttachFile,
                             contentDescription = stringResource(R.string.attachment_file),
                             tint = contentColor.copy(alpha = 0.7f),
                             modifier = Modifier.size(14.dp),
@@ -364,7 +360,7 @@ fun ReplyInputBar(
         ) {
             // Reply icon
             Icon(
-                imageVector = Icons.AutoMirrored.Filled.Reply,
+                imageVector = Ph.Reply,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(20.dp),
@@ -401,7 +397,7 @@ fun ReplyInputBar(
                 ) {
                     if (replyPreview.hasImage) {
                         Icon(
-                            imageVector = Icons.Default.Image,
+                            imageVector = Ph.Image,
                             contentDescription = stringResource(R.string.reply_comp_image),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(14.dp),
@@ -414,7 +410,7 @@ fun ReplyInputBar(
                     }
                     if (replyPreview.hasFileAttachment && replyPreview.firstFileName != null) {
                         Icon(
-                            imageVector = Icons.Default.AttachFile,
+                            imageVector = Ph.AttachFile,
                             contentDescription = stringResource(R.string.attachment_file),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(14.dp),
@@ -445,7 +441,7 @@ fun ReplyInputBar(
                 modifier = Modifier.size(32.dp),
             ) {
                 Icon(
-                    imageVector = Icons.Default.Close,
+                    imageVector = Ph.Close,
                     contentDescription = stringResource(R.string.reply_comp_cancel_reply),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(20.dp),

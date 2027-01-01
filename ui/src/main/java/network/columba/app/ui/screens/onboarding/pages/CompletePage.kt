@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens.onboarding.pages
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -13,10 +14,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.QrCode
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -78,7 +75,7 @@ fun CompletePage(
 
         // Success icon
         Icon(
-            imageVector = Icons.Default.CheckCircle,
+            imageVector = Ph.CheckCircle,
             contentDescription = null,
             modifier = Modifier.size(80.dp),
             tint = MaterialTheme.colorScheme.primary,
@@ -173,7 +170,7 @@ fun CompletePage(
             enabled = qrCodeData != null,
         ) {
             Icon(
-                imageVector = Icons.Default.QrCode,
+                imageVector = Ph.QrCode,
                 contentDescription = null,
                 modifier = Modifier.size(18.dp),
             )
@@ -254,7 +251,7 @@ private fun SummaryRow(
         ) {
             if (isEnabled == true) {
                 Icon(
-                    imageVector = Icons.Default.Check,
+                    imageVector = Ph.Check,
                     contentDescription = null,
                     modifier = Modifier.size(16.dp),
                     tint = MaterialTheme.colorScheme.primary,

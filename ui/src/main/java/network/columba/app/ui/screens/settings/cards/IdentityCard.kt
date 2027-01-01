@@ -1,13 +1,10 @@
 package network.columba.app.ui.screens.settings.cards
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.QrCode
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -30,7 +27,7 @@ fun IdentityCard(
 ) {
     CollapsibleSettingsCard(
         title = stringResource(R.string.settings_identity_title),
-        icon = Icons.Default.Person,
+        icon = Ph.Person,
         isExpanded = isExpanded,
         onExpandedChange = onExpandedChange,
     ) {
@@ -58,7 +55,7 @@ fun IdentityCard(
                 ),
         ) {
             Icon(
-                imageVector = Icons.Default.QrCode,
+                imageVector = Ph.QrCode,
                 contentDescription = null,
                 modifier = Modifier.size(18.dp),
             )
@@ -72,7 +69,7 @@ fun IdentityCard(
             modifier = Modifier.fillMaxWidth(),
         ) {
             Icon(
-                imageVector = Icons.Default.Settings,
+                imageVector = Ph.Settings,
                 contentDescription = null,
                 modifier = Modifier.size(18.dp),
             )

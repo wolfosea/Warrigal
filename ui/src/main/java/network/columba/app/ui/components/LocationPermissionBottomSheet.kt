@@ -1,8 +1,7 @@
 package network.columba.app.ui.components
 
+import network.columba.app.ui.theme.Ph
 import androidx.annotation.StringRes
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.SheetState
 import androidx.compose.runtime.Composable
@@ -34,7 +33,7 @@ fun LocationPermissionBottomSheet(
     primaryActionLabel: String? = null,
 ) {
     PermissionRationaleSheet(
-        icon = Icons.Default.LocationOn,
+        icon = Ph.LocationOn,
         title = stringResource(title),
         rationale = stringResource(rationale),
         notNowLabel = stringResource(R.string.loc_perm_not_now),

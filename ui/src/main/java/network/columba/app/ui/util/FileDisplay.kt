@@ -1,12 +1,6 @@
 package network.columba.app.ui.util
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AudioFile
-import androidx.compose.material.icons.filled.Description
-import androidx.compose.material.icons.filled.FolderZip
-import androidx.compose.material.icons.filled.InsertDriveFile
-import androidx.compose.material.icons.filled.PictureAsPdf
-import androidx.compose.material.icons.filled.VideoFile
+import network.columba.app.ui.theme.Ph
 import androidx.compose.ui.graphics.vector.ImageVector
 import java.util.Locale
 
@@ -18,16 +12,16 @@ import java.util.Locale
  */
 fun fileIconForMimeType(mimeType: String): ImageVector =
     when {
-        mimeType.startsWith("application/pdf") -> Icons.Default.PictureAsPdf
-        mimeType.startsWith("text/") -> Icons.Default.Description
-        mimeType.startsWith("audio/") -> Icons.Default.AudioFile
-        mimeType.startsWith("video/") -> Icons.Default.VideoFile
+        mimeType.startsWith("application/pdf") -> Ph.PictureAsPdf
+        mimeType.startsWith("text/") -> Ph.Description
+        mimeType.startsWith("audio/") -> Ph.AudioFile
+        mimeType.startsWith("video/") -> Ph.VideoFile
         mimeType.contains("zip") ||
             mimeType.contains("compressed") ||
             mimeType.contains("archive") ||
             mimeType.contains("tar") ||
-            mimeType.contains("gzip") -> Icons.Default.FolderZip
-        else -> Icons.Default.InsertDriveFile
+            mimeType.contains("gzip") -> Ph.FolderZip
+        else -> Ph.InsertDriveFile
     }
 
 /**

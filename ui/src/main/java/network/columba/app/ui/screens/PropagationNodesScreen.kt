@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens
 
+import network.columba.app.ui.theme.Ph
 import network.columba.app.ui.theme.header
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -13,10 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.Public
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -99,7 +96,7 @@ fun PropagationNodesScreen(
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Icon(
-                            imageVector = Icons.Filled.ArrowBack,
+                            imageVector = Ph.ArrowBack,
                             contentDescription = stringResource(R.string.back),
                         )
                     }
@@ -120,7 +117,7 @@ fun PropagationNodesScreen(
                 contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
             ) {
                 Icon(
-                    imageVector = Icons.Filled.Add,
+                    imageVector = Ph.Add,
                     contentDescription = stringResource(R.string.propagation_add_node),
                 )
             }
@@ -207,7 +204,7 @@ private fun ActiveRelayHeader(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Icon(
-                imageVector = Icons.Filled.Public,
+                imageVector = Ph.Public,
                 contentDescription = null,
                 tint =
                     if (activeHash != null) {
@@ -268,7 +265,7 @@ private fun EmptyPropagationsState(
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Icon(
-            imageVector = Icons.Filled.Public,
+            imageVector = Ph.Public,
             contentDescription = null,
             modifier = Modifier.size(56.dp).testTag("prop_node_empty_icon"),
             tint = MaterialTheme.colorScheme.onSurfaceVariant,

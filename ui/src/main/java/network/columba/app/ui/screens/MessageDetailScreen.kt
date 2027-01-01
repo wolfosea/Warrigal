@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens
 
+import network.columba.app.ui.theme.Ph
 import network.columba.app.ui.theme.header
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -14,17 +15,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.Send
-import androidx.compose.material.icons.filled.AccessTime
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Error
-import androidx.compose.material.icons.filled.HourglassEmpty
-import androidx.compose.material.icons.filled.Hub
-import androidx.compose.material.icons.filled.Link
-import androidx.compose.material.icons.filled.VerifiedUser
-import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -86,7 +76,7 @@ fun MessageDetailScreen(
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            imageVector = Ph.ArrowBack,
                             contentDescription = stringResource(R.string.back),
                         )
                     }
@@ -130,20 +120,20 @@ fun MessageDetailScreen(
                 if (msg.isFromMe) {
                     // Sent messages: show sent time
                     MessageInfoCard(
-                        icon = Icons.Default.AccessTime,
+                        icon = Ph.AccessTime,
                         title = stringResource(R.string.message_detail_sent),
                         content = formatFullTimestamp(msg.timestamp),
                     )
                 } else {
                     // Received messages: show received time prominently, sent time as secondary
                     MessageInfoCard(
-                        icon = Icons.Default.AccessTime,
+                        icon = Ph.AccessTime,
                         title = stringResource(R.string.message_detail_received),
                         content = formatFullTimestamp(msg.receivedAt ?: msg.timestamp),
                     )
                     // Show sender's claimed time (may differ if their clock is wrong)
                     MessageInfoCard(
-                        icon = Icons.AutoMirrored.Filled.Send,
+                        icon = Ph.Send,
                         title = stringResource(R.string.message_detail_sent_by_sender),
                         content = formatFullTimestamp(msg.timestamp),
                         subtitle =
@@ -192,7 +182,7 @@ fun MessageDetailScreen(
                     // Error card (only if failed and has error message)
                     if (msg.status == "failed" && !msg.errorMessage.isNullOrBlank()) {
                         MessageInfoCard(
-                            icon = Icons.Default.Error,
+                            icon = Ph.Error,
                             iconTint = MaterialTheme.colorScheme.error,
                             title = stringResource(R.string.message_detail_error_details),
                             content = msg.errorMessage ?: "",
@@ -224,7 +214,7 @@ fun MessageDetailScreen(
                     msg.receivedHopCount?.let { hops ->
                         val hopInfo = getHopCountInfo(hops)
                         MessageInfoCard(
-                            icon = Icons.Default.Hub,
+                            icon = Ph.Hub,
                             title = stringResource(R.string.message_detail_hop_count),
                             content = hopInfo.text,
                             subtitle = hopInfo.subtitle,
@@ -277,14 +267,14 @@ internal fun MessageSignatureInfoCard(status: SignatureStatus) {
     when (status) {
         SignatureStatus.VERIFIED ->
             MessageInfoCard(
-                icon = Icons.Default.VerifiedUser,
+                icon = Ph.VerifiedUser,
                 title = stringResource(R.string.message_detail_signature_title),
                 content = stringResource(R.string.message_detail_signature_verified),
                 subtitle = stringResource(R.string.message_detail_signature_verified_detail),
             )
         SignatureStatus.SOURCE_UNKNOWN ->
             MessageInfoCard(
-                icon = Icons.Default.Warning,
+                icon = Ph.Warning,
                 iconTint = OnWarningContainer,
                 iconContainerColor = WarningContainer,
                 title = stringResource(R.string.message_detail_signature_title),
@@ -293,7 +283,7 @@ internal fun MessageSignatureInfoCard(status: SignatureStatus) {
             )
         SignatureStatus.INVALID ->
             MessageInfoCard(
-                icon = Icons.Default.Error,
+                icon = Ph.Error,
                 iconTint = MaterialTheme.colorScheme.onErrorContainer,
                 iconContainerColor = MaterialTheme.colorScheme.errorContainer,
                 title = stringResource(R.string.message_detail_signature_title),
@@ -303,7 +293,7 @@ internal fun MessageSignatureInfoCard(status: SignatureStatus) {
             )
         SignatureStatus.UNVERIFIED ->
             MessageInfoCard(
-                icon = Icons.Default.Warning,
+                icon = Ph.Warning,
                 iconTint = OnWarningContainer,
                 iconContainerColor = WarningContainer,
                 title = stringResource(R.string.message_detail_signature_title),
@@ -399,7 +389,7 @@ private fun getStatusInfo(status: String): StatusInfo =
     when (status) {
         "delivered" ->
             StatusInfo(
-                icon = Icons.Default.CheckCircle,
+                icon = Ph.CheckCircle,
                 // Green
                 color = Color(0xFF4CAF50),
                 text = stringResource(R.string.message_detail_status_delivered),
@@ -407,21 +397,21 @@ private fun getStatusInfo(status: String): StatusInfo =
             )
         "failed" ->
             StatusInfo(
-                icon = Icons.Default.Error,
+                icon = Ph.Error,
                 color = MaterialTheme.colorScheme.error,
                 text = stringResource(R.string.message_detail_status_failed),
                 subtitle = stringResource(R.string.message_detail_status_failed_sub),
             )
         "pending" ->
             StatusInfo(
-                icon = Icons.Default.HourglassEmpty,
+                icon = Ph.HourglassEmpty,
                 color = MaterialTheme.colorScheme.tertiary,
                 text = stringResource(R.string.message_detail_status_pending),
                 subtitle = stringResource(R.string.message_detail_status_pending_sub),
             )
         else ->
             StatusInfo(
-                icon = Icons.AutoMirrored.Filled.Send,
+                icon = Ph.Send,
                 color = MaterialTheme.colorScheme.primary,
                 text = stringResource(R.string.message_detail_sent),
                 subtitle = stringResource(R.string.message_detail_status_sent_sub),
@@ -439,25 +429,25 @@ private fun getDeliveryMethodInfo(method: String): DeliveryMethodInfo =
     when (method) {
         "opportunistic" ->
             DeliveryMethodInfo(
-                icon = Icons.AutoMirrored.Filled.Send,
+                icon = Ph.Send,
                 text = stringResource(R.string.message_detail_method_opportunistic),
                 subtitle = stringResource(R.string.message_detail_method_opportunistic_sub),
             )
         "direct" ->
             DeliveryMethodInfo(
-                icon = Icons.Default.Link,
+                icon = Ph.Link,
                 text = stringResource(R.string.message_detail_direct),
                 subtitle = stringResource(R.string.message_detail_method_direct_sub),
             )
         "propagated" ->
             DeliveryMethodInfo(
-                icon = Icons.Default.Hub,
+                icon = Ph.Hub,
                 text = stringResource(R.string.message_detail_method_propagated),
                 subtitle = stringResource(R.string.message_detail_method_propagated_sub),
             )
         else ->
             DeliveryMethodInfo(
-                icon = Icons.AutoMirrored.Filled.Send,
+                icon = Ph.Send,
                 text = method.replaceFirstChar { it.uppercase() },
                 subtitle = stringResource(R.string.message_detail_method_unknown),
             )

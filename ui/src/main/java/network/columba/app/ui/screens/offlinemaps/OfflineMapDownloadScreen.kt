@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens.offlinemaps
 
+import network.columba.app.ui.theme.Ph
 import android.Manifest
 import android.location.Location
 import android.util.Log
@@ -25,13 +26,6 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.MyLocation
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -173,9 +167,9 @@ fun OfflineMapDownloadScreen(
                         Icon(
                             imageVector =
                                 if (state.step == DownloadWizardStep.DOWNLOADING) {
-                                    Icons.Default.Close
+                                    Ph.Close
                                 } else {
-                                    Icons.AutoMirrored.Filled.ArrowBack
+                                    Ph.ArrowBack
                                 },
                             contentDescription =
                                 stringResource(
@@ -410,7 +404,7 @@ fun LocationSelectionStep(
                     )
                 } else {
                     Icon(
-                        imageVector = Icons.Default.MyLocation,
+                        imageVector = Ph.MyLocation,
                         contentDescription = null,
                         modifier = Modifier.padding(end = 8.dp),
                     )
@@ -523,7 +517,7 @@ fun LocationSelectionStep(
                         } else if (addressQuery.isNotEmpty()) {
                             IconButton(onClick = onSearchAddress) {
                                 Icon(
-                                    imageVector = Icons.Default.Search,
+                                    imageVector = Ph.Search,
                                     contentDescription = stringResource(R.string.offline_map_download_search_cd),
                                 )
                             }
@@ -626,7 +620,7 @@ fun LocationSelectionStep(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Check,
+                            imageVector = Ph.Check,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary,
                         )
@@ -968,7 +962,7 @@ fun HttpDisabledWarningBanner(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
-                imageVector = Icons.Default.Warning,
+                imageVector = Ph.Warning,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onErrorContainer,
             )

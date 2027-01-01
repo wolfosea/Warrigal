@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens.flasher
 
+import network.columba.app.ui.theme.Ph
 import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -16,12 +17,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Memory
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -102,7 +97,7 @@ fun PyxisUpdaterScreen(
                         enabled = !state.isFlashing,
                     ) {
                         Icon(
-                            Icons.AutoMirrored.Filled.ArrowBack,
+                            Ph.ArrowBack,
                             contentDescription = stringResource(R.string.pyxis_update_back),
                         )
                     }
@@ -183,7 +178,7 @@ fun PyxisUpdaterScreen(
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Icon(Icons.Default.CheckCircle, contentDescription = null)
+                        Icon(Ph.CheckCircle, contentDescription = null)
                         Column {
                             Text(stringResource(R.string.pyxis_update_installed), style = MaterialTheme.typography.titleMedium)
                             Text(stringResource(R.string.pyxis_update_installed_body))
@@ -197,7 +192,7 @@ fun PyxisUpdaterScreen(
                 enabled = actions.canFlash(),
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Icon(Icons.Default.Memory, contentDescription = null)
+                Icon(Ph.Memory, contentDescription = null)
                 Spacer(modifier = Modifier.padding(horizontal = 4.dp))
                 Text(stringResource(R.string.pyxis_update_flash_usb))
             }
@@ -213,7 +208,7 @@ fun PyxisUpdaterScreen(
     if (showConfirmation) {
         ScrollableAlertDialog(
             onDismissRequest = { showConfirmation = false },
-            icon = { Icon(Icons.Default.Warning, contentDescription = null) },
+            icon = { Icon(Ph.Warning, contentDescription = null) },
             title = { Text(stringResource(R.string.pyxis_update_confirm_title)) },
             text = {
                 Text(stringResource(R.string.pyxis_update_confirm_body))
@@ -326,7 +321,7 @@ private fun WarningCard() {
             modifier = Modifier.padding(16.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Icon(Icons.Default.Warning, contentDescription = null)
+            Icon(Ph.Warning, contentDescription = null)
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(stringResource(R.string.pyxis_update_verify_title), style = MaterialTheme.typography.titleSmall)
                 Text(
@@ -361,7 +356,7 @@ private fun DeviceSection(
             ) {
                 Text(stringResource(R.string.pyxis_update_usb_device_title), style = MaterialTheme.typography.titleMedium)
                 IconButton(onClick = onRefresh, enabled = enabled && !isRefreshing) {
-                    Icon(Icons.Default.Refresh, contentDescription = stringResource(R.string.pyxis_update_usb_refresh))
+                    Icon(Ph.Refresh, contentDescription = stringResource(R.string.pyxis_update_usb_refresh))
                 }
             }
             if (devices.isEmpty()) {

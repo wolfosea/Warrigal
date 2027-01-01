@@ -2,6 +2,7 @@
 
 package network.columba.app.ui.screens
 
+import network.columba.app.ui.theme.Ph
 import network.columba.app.ui.theme.header
 import android.app.Activity
 import android.content.ClipData
@@ -35,25 +36,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.Share
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.SettingsInputAntenna
-import androidx.compose.material.icons.filled.SignalCellularAlt
-import androidx.compose.material.icons.filled.SignalCellularOff
-import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material.icons.filled.Wifi
-import androidx.compose.material.icons.filled.WifiOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -216,7 +198,7 @@ fun InterfaceManagementScreen(
                 title = { Text(stringResource(R.string.iface_mgmt_title)) },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = stringResource(R.string.back))
+                        Icon(Ph.ArrowBack, contentDescription = stringResource(R.string.back))
                     }
                 },
                 actions = {
@@ -244,7 +226,7 @@ fun InterfaceManagementScreen(
                             modifier = Modifier.padding(end = 8.dp),
                         ) {
                             Icon(
-                                Icons.Default.Check,
+                                Ph.Check,
                                 contentDescription = null,
                                 modifier = Modifier.size(18.dp),
                             )
@@ -265,7 +247,7 @@ fun InterfaceManagementScreen(
                 onClick = { showTypeSelector = true },
                 containerColor = MaterialTheme.colorScheme.primary,
             ) {
-                Icon(Icons.Default.Add, contentDescription = stringResource(R.string.iface_mgmt_add_interface))
+                Icon(Ph.Add, contentDescription = stringResource(R.string.iface_mgmt_add_interface))
             }
         },
     ) { paddingValues ->
@@ -762,7 +744,7 @@ fun InterfaceCard(
             val typeLabel = getInterfaceTypeLabel(context, interfaceEntity.type)
             val iconData = interfaceTypeIconData(InterfaceType.fromName(interfaceEntity.type))
             Icon(
-                imageVector = iconData?.imageVector ?: Icons.Default.SettingsInputAntenna,
+                imageVector = iconData?.imageVector ?: Ph.SettingsInputAntenna,
                 contentDescription = stringResource(R.string.iface_mgmt_card_type_desc, typeLabel),
                 tint = statusColor,
                 modifier = Modifier.size(32.dp),
@@ -802,7 +784,7 @@ fun InterfaceCard(
                 if (needsPermission) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
-                            Icons.Default.Warning,
+                            Ph.Warning,
                             contentDescription = null,
                             modifier = Modifier.size(14.dp),
                             tint = MaterialTheme.colorScheme.error,
@@ -826,7 +808,7 @@ fun InterfaceCard(
                 } else if (pairingRequired) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
-                            Icons.Default.Warning,
+                            Ph.Warning,
                             contentDescription = null,
                             modifier = Modifier.size(14.dp),
                             tint = MaterialTheme.colorScheme.error,
@@ -924,7 +906,7 @@ fun SpawnedPeerCard(info: network.columba.app.viewmodel.TransportInterfaceInfo) 
         ) {
             val iconData = interfaceTypeIconData(InterfaceType.fromName(info.type))
             Icon(
-                imageVector = iconData?.imageVector ?: Icons.Default.CheckCircle,
+                imageVector = iconData?.imageVector ?: Ph.CheckCircle,
                 contentDescription = null,
                 tint = statusColor,
                 modifier = Modifier.size(20.dp),
@@ -976,7 +958,7 @@ fun SharedInstanceHostCard(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
-                imageVector = iconData?.imageVector ?: Icons.Default.SettingsInputAntenna,
+                imageVector = iconData?.imageVector ?: Ph.SettingsInputAntenna,
                 contentDescription = stringResource(R.string.iface_shared_instance_host),
                 tint = statusColor,
                 modifier = Modifier.size(32.dp),
@@ -1010,7 +992,7 @@ fun EmptyInterfacesView() {
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Icon(
-                imageVector = Icons.Default.Settings,
+                imageVector = Ph.Settings,
                 contentDescription = null,
                 modifier = Modifier.size(64.dp),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -1051,7 +1033,7 @@ fun InterfaceCardContextMenu(
         DropdownMenuItem(
             leadingIcon = {
                 Icon(
-                    imageVector = Icons.Default.Edit,
+                    imageVector = Ph.Edit,
                     contentDescription = null,
                 )
             },
@@ -1063,7 +1045,7 @@ fun InterfaceCardContextMenu(
             DropdownMenuItem(
                 leadingIcon = {
                     Icon(
-                        imageVector = Icons.Default.ContentCopy,
+                        imageVector = Ph.ContentCopy,
                         contentDescription = null,
                     )
                 },
@@ -1076,7 +1058,7 @@ fun InterfaceCardContextMenu(
             DropdownMenuItem(
                 leadingIcon = {
                     Icon(
-                        imageVector = Icons.Default.Share,
+                        imageVector = Ph.Share,
                         contentDescription = null,
                     )
                 },
@@ -1090,7 +1072,7 @@ fun InterfaceCardContextMenu(
         DropdownMenuItem(
             leadingIcon = {
                 Icon(
-                    imageVector = Icons.Default.Delete,
+                    imageVector = Ph.Delete,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.error,
                 )
@@ -1116,7 +1098,7 @@ fun DeleteConfirmationDialog(
         onDismissRequest = onDismiss,
         icon = {
             Icon(
-                Icons.Default.Warning,
+                Ph.Warning,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.error,
             )
@@ -1166,7 +1148,7 @@ fun SuccessMessage(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
-                Icons.Default.CheckCircle,
+                Ph.CheckCircle,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary,
             )
@@ -1201,7 +1183,7 @@ fun ErrorMessage(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
-                Icons.Default.Close,
+                Ph.Close,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.error,
             )
@@ -1236,7 +1218,7 @@ fun InfoMessage(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
-                Icons.Default.Info,
+                Ph.Info,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.tertiary,
             )
@@ -1295,7 +1277,7 @@ fun ApplyErrorDialog(
         onDismissRequest = onDismiss,
         icon = {
             Icon(
-                Icons.Default.Close,
+                Ph.Close,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.error,
             )
@@ -1559,7 +1541,7 @@ fun InterfaceTypeSelector(
                             color = MaterialTheme.colorScheme.onSurface,
                         )
                         Icon(
-                            imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                            imageVector = Ph.KeyboardArrowRight,
                             contentDescription = stringResource(if (advancedExpanded) R.string.collapsible_card_collapse else R.string.collapsible_card_expand),
                             modifier = Modifier.rotate(rotationAngle),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -1654,7 +1636,7 @@ fun InterfaceErrorDialog(
         onDismissRequest = onDismiss,
         icon = {
             Icon(
-                Icons.Default.Warning,
+                Ph.Warning,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.error,
             )
@@ -1724,7 +1706,7 @@ fun DiscoveredInterfacesSummaryCard(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Settings,
+                        imageVector = Ph.Settings,
                         contentDescription = null,
                         modifier = Modifier.size(20.dp),
                         tint =
@@ -1797,7 +1779,7 @@ fun DiscoveredInterfacesSummaryCard(
                 }
             }
             Icon(
-                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                imageVector = Ph.KeyboardArrowRight,
                 contentDescription = stringResource(R.string.iface_view_details),
                 tint =
                     if (isDiscoveryEnabled) {
@@ -1830,9 +1812,9 @@ private fun InterfaceRestrictionChip(view: InterfaceRestrictionView) {
         is InterfaceRestrictionView.Allowed -> {
             val (icon, labelRes) =
                 when (view.restriction) {
-                    NetworkRestriction.WIFI_ONLY -> Icons.Default.Wifi to R.string.interface_restriction_wifi_only
+                    NetworkRestriction.WIFI_ONLY -> Ph.Wifi to R.string.interface_restriction_wifi_only
                     NetworkRestriction.CELLULAR_ONLY ->
-                        Icons.Default.SignalCellularAlt to R.string.interface_restriction_cellular_only
+                        Ph.SignalCellularAlt to R.string.interface_restriction_cellular_only
                     NetworkRestriction.ANY -> return // Defensive — Allowed(ANY) shouldn't reach here.
                 }
             RestrictionChip(
@@ -1846,9 +1828,9 @@ private fun InterfaceRestrictionChip(view: InterfaceRestrictionView) {
             val (icon, labelRes) =
                 when (view.restriction) {
                     NetworkRestriction.WIFI_ONLY ->
-                        Icons.Default.WifiOff to R.string.interface_restriction_wifi_only_paused
+                        Ph.WifiOff to R.string.interface_restriction_wifi_only_paused
                     NetworkRestriction.CELLULAR_ONLY ->
-                        Icons.Default.SignalCellularOff to R.string.interface_restriction_cellular_only_paused
+                        Ph.SignalCellularOff to R.string.interface_restriction_cellular_only_paused
                     NetworkRestriction.ANY -> return // Defensive — Blocked(ANY) shouldn't reach here.
                 }
             // tertiaryContainer (not errorContainer) — a transport-restricted pause is
@@ -1866,8 +1848,8 @@ private fun InterfaceRestrictionChip(view: InterfaceRestrictionView) {
             // missing default route). The label stays "No network · paused" either way.
             val icon =
                 when (view.restriction) {
-                    NetworkRestriction.CELLULAR_ONLY -> Icons.Default.SignalCellularOff
-                    NetworkRestriction.WIFI_ONLY, NetworkRestriction.ANY -> Icons.Default.WifiOff
+                    NetworkRestriction.CELLULAR_ONLY -> Ph.SignalCellularOff
+                    NetworkRestriction.WIFI_ONLY, NetworkRestriction.ANY -> Ph.WifiOff
                 }
             RestrictionChip(
                 icon = icon,

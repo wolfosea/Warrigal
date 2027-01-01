@@ -1,11 +1,10 @@
 package network.columba.app.ui.screens.settings.cards
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ImportExport
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -25,7 +24,7 @@ fun DataMigrationCard(
 ) {
     CollapsibleSettingsCard(
         title = stringResource(R.string.settings_migration_title),
-        icon = Icons.Default.ImportExport,
+        icon = Ph.ImportExport,
         isExpanded = isExpanded,
         onExpandedChange = onExpandedChange,
     ) {
@@ -42,7 +41,7 @@ fun DataMigrationCard(
             modifier = Modifier.fillMaxWidth(),
         ) {
             Icon(
-                imageVector = Icons.Default.ImportExport,
+                imageVector = Ph.ImportExport,
                 contentDescription = null,
                 modifier = Modifier.size(18.dp),
             )

@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -15,12 +16,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.RestartAlt
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -92,7 +87,7 @@ fun AnnounceFilterScreen(
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
                         Icon(
-                            imageVector = Icons.Default.ArrowBack,
+                            imageVector = Ph.ArrowBack,
                             contentDescription = stringResource(R.string.navigate_up),
                         )
                     }
@@ -253,7 +248,7 @@ fun AnnounceFilterScreen(
                         modifier = Modifier.testTag("announce_filter_aspect_remove"),
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Close,
+                            imageVector = Ph.Close,
                             contentDescription = stringResource(
                                 R.string.settings_announce_filter_custom_remove,
                                 aspect,
@@ -267,7 +262,7 @@ fun AnnounceFilterScreen(
                 modifier = Modifier.testTag("announce_filter_add_aspect"),
             ) {
                 Icon(
-                    imageVector = Icons.Default.Add,
+                    imageVector = Ph.Add,
                     contentDescription = null,
                     modifier = Modifier.size(18.dp),
                 )
@@ -371,7 +366,7 @@ private fun LockedRow(title: String) {
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Icon(
-            imageVector = Icons.Default.Lock,
+            imageVector = Ph.Lock,
             contentDescription = null,
             modifier = Modifier.size(16.dp),
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -427,7 +422,7 @@ private fun RestartBar(
                     Text(stringResource(R.string.settings_advanced_restarting))
                 } else {
                     Icon(
-                        imageVector = Icons.Default.RestartAlt,
+                        imageVector = Ph.RestartAlt,
                         contentDescription = null,
                         modifier = Modifier.size(18.dp),
                     )

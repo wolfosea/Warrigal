@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens
 
+import network.columba.app.ui.theme.Ph
 import network.columba.app.ui.theme.header
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -19,22 +20,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AccessTime
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.Block
-import androidx.compose.material.icons.filled.Call
-import androidx.compose.material.icons.filled.Chat
-import androidx.compose.material.icons.filled.Fingerprint
-import androidx.compose.material.icons.filled.Hub
-import androidx.compose.material.icons.filled.Label
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.PersonRemove
-import androidx.compose.material.icons.filled.Router
-import androidx.compose.material.icons.filled.Share
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.StarBorder
-import androidx.compose.material.icons.filled.Storage
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -149,7 +134,7 @@ fun AnnounceDetailScreen(
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Icon(
-                            imageVector = Icons.Default.ArrowBack,
+                            imageVector = Ph.ArrowBack,
                             contentDescription = stringResource(R.string.back),
                         )
                     }
@@ -173,7 +158,7 @@ fun AnnounceDetailScreen(
                             },
                         ) {
                             Icon(
-                                imageVector = if (isContact) Icons.Default.Star else Icons.Default.StarBorder,
+                                imageVector = if (isContact) Ph.Star else Ph.StarBorder,
                                 contentDescription = if (isContact) stringResource(R.string.announce_remove_from_saved) else stringResource(R.string.announce_save_peer),
                                 tint =
                                     if (isContact) {
@@ -277,7 +262,7 @@ fun AnnounceDetailScreen(
                         shape = RoundedCornerShape(16.dp),
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Chat,
+                            imageVector = Ph.Chat,
                             contentDescription = null,
                             modifier = Modifier.size(24.dp),
                         )
@@ -313,7 +298,7 @@ fun AnnounceDetailScreen(
                         enabled = !isMyRelay,
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Hub,
+                            imageVector = Ph.Hub,
                             contentDescription = null,
                             modifier = Modifier.size(24.dp),
                         )
@@ -348,7 +333,7 @@ fun AnnounceDetailScreen(
                         enabled = !isPreferredRelay,
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Star,
+                            imageVector = Ph.Star,
                             contentDescription = null,
                             modifier = Modifier.size(24.dp),
                         )
@@ -380,7 +365,7 @@ fun AnnounceDetailScreen(
                                         ),
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Default.Chat,
+                                        imageVector = Ph.Chat,
                                         contentDescription = null,
                                         modifier = Modifier.size(24.dp),
                                     )
@@ -409,7 +394,7 @@ fun AnnounceDetailScreen(
                                         ),
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Default.Call,
+                                        imageVector = Ph.Call,
                                         contentDescription = null,
                                         modifier = Modifier.size(24.dp),
                                     )
@@ -442,7 +427,7 @@ fun AnnounceDetailScreen(
                             ),
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Hub,
+                            imageVector = Ph.Hub,
                             contentDescription = null,
                             modifier = Modifier.size(24.dp),
                         )
@@ -486,7 +471,7 @@ fun AnnounceDetailScreen(
                     border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.error),
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Block,
+                        imageVector = Ph.Block,
                         contentDescription = null,
                         modifier = Modifier.size(20.dp),
                     )
@@ -499,7 +484,7 @@ fun AnnounceDetailScreen(
                 }
                 // Information cards
                 InfoCard(
-                    icon = Icons.Default.Fingerprint,
+                    icon = Ph.Fingerprint,
                     title = stringResource(R.string.announce_destination_hash),
                     content = announceNonNull.destinationHash,
                     isMonospace = true,
@@ -509,7 +494,7 @@ fun AnnounceDetailScreen(
                 )
 
                 InfoCard(
-                    icon = Icons.Default.Router,
+                    icon = Ph.Router,
                     title = stringResource(R.string.announce_network_distance),
                     content = pluralStringResource(R.plurals.announce_hops_count, announceNonNull.hops, announceNonNull.hops),
                     subtitle =
@@ -524,7 +509,7 @@ fun AnnounceDetailScreen(
                 val transferLimit = announceNonNull.propagationTransferLimitKb
                 if (announceNonNull.nodeType == "PROPAGATION_NODE" && transferLimit != null) {
                     InfoCard(
-                        icon = Icons.Default.Storage,
+                        icon = Ph.Storage,
                         title = stringResource(R.string.announce_transfer_size_limit),
                         content = formatSizeLimit(transferLimit),
                         subtitle = stringResource(R.string.announce_transfer_size_limit_sub),
@@ -580,7 +565,7 @@ fun AnnounceDetailScreen(
 
                 // Show aspect information
                 InfoCard(
-                    icon = Icons.Default.Label,
+                    icon = Ph.Label,
                     title = stringResource(R.string.announce_destination_aspect),
                     content = announceNonNull.aspect ?: stringResource(R.string.announce_aspect_unknown),
                     subtitle =
@@ -596,7 +581,7 @@ fun AnnounceDetailScreen(
                 )
 
                 InfoCard(
-                    icon = Icons.Default.AccessTime,
+                    icon = Ph.AccessTime,
                     title = stringResource(R.string.announce_last_seen),
                     content = formatTimeSince(context, announceNonNull.lastSeenTimestamp),
                     subtitle = formatFullTimestamp(announceNonNull.lastSeenTimestamp),
@@ -607,7 +592,7 @@ fun AnnounceDetailScreen(
                     announceNonNull.stampCost?.let { cost ->
                         val flexText = announceNonNull.stampCostFlexibility?.let { " (\u00B1$it)" }.orEmpty()
                         InfoCard(
-                            icon = Icons.Default.Lock,
+                            icon = Ph.Lock,
                             title = stringResource(R.string.announce_stamp_cost),
                             content = "$cost$flexText",
                             subtitle = stringResource(R.string.announce_stamp_cost_sub),
@@ -615,7 +600,7 @@ fun AnnounceDetailScreen(
                     }
                     announceNonNull.peeringCost?.let { cost ->
                         InfoCard(
-                            icon = Icons.Default.Share,
+                            icon = Ph.Share,
                             title = stringResource(R.string.announce_peering_cost),
                             content = cost.toString(),
                             subtitle = stringResource(R.string.announce_peering_cost_sub),
@@ -625,7 +610,7 @@ fun AnnounceDetailScreen(
                     // Display stamp cost for regular peers
                     announceNonNull.stampCost?.let { cost ->
                         InfoCard(
-                            icon = Icons.Default.Lock,
+                            icon = Ph.Lock,
                             title = stringResource(R.string.announce_stamp_cost),
                             content = cost.toString(),
                             subtitle = stringResource(R.string.announce_stamp_cost_sub),
@@ -701,7 +686,7 @@ private fun RemoveContactConfirmationDialog(
         onDismissRequest = onDismiss,
         icon = {
             Icon(
-                Icons.Default.PersonRemove,
+                Ph.PersonRemove,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.error,
             )
@@ -742,7 +727,7 @@ private fun UnsetRelayConfirmationDialog(
         onDismissRequest = onDismiss,
         icon = {
             Icon(
-                Icons.Filled.Hub,
+                Ph.Hub,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.tertiary,
             )
@@ -809,7 +794,7 @@ private fun AutoIdentifyCard(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    imageVector = Icons.Default.Fingerprint,
+                    imageVector = Ph.Fingerprint,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onPrimaryContainer,
                     modifier = Modifier.size(24.dp),

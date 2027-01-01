@@ -1,19 +1,12 @@
 package network.columba.app.ui.screens.settings.cards
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.BugReport
-import androidx.compose.material.icons.filled.Cast
-import androidx.compose.material.icons.filled.Hub
-import androidx.compose.material.icons.filled.Forum
-import androidx.compose.material.icons.filled.RestartAlt
-import androidx.compose.material.icons.filled.Tune
-import androidx.compose.material.icons.filled.FilterAlt
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalButton
@@ -96,7 +89,7 @@ fun AdvancedCard(
     val canFilterAnnounces = LocalCapabilities.current.performance.announceIngressFilter
     CollapsibleSettingsCard(
         title = stringResource(R.string.settings_advanced_title),
-        icon = Icons.Default.Tune,
+        icon = Ph.Tune,
         isExpanded = isExpanded,
         onExpandedChange = onExpandedChange,
     ) {
@@ -111,7 +104,7 @@ fun AdvancedCard(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Icon(
-                    imageVector = Icons.Default.Hub,
+                    imageVector = Ph.Hub,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                 )
@@ -146,7 +139,7 @@ fun AdvancedCard(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Cast,
+                        imageVector = Ph.Cast,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary,
                     )
@@ -199,7 +192,7 @@ fun AdvancedCard(
                             Text(stringResource(R.string.settings_advanced_restarting))
                         } else {
                             Icon(
-                                imageVector = Icons.Default.RestartAlt,
+                                imageVector = Ph.RestartAlt,
                                 contentDescription = null,
                                 modifier = Modifier.size(18.dp),
                             )
@@ -227,7 +220,7 @@ fun AdvancedCard(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Icon(
-                        imageVector = Icons.Default.FilterAlt,
+                        imageVector = Ph.FilterAlt,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary,
                     )
@@ -280,7 +273,7 @@ fun AdvancedCard(
                             Text(stringResource(R.string.settings_advanced_restarting))
                         } else {
                             Icon(
-                                imageVector = Icons.Default.RestartAlt,
+                                imageVector = Ph.RestartAlt,
                                 contentDescription = null,
                                 modifier = Modifier.size(18.dp),
                             )
@@ -297,7 +290,7 @@ fun AdvancedCard(
                     modifier = Modifier.testTag("announce_filter_options"),
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Tune,
+                        imageVector = Ph.Tune,
                         contentDescription = null,
                         modifier = Modifier.size(18.dp),
                     )
@@ -321,7 +314,7 @@ fun AdvancedCard(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Icon(
-                        imageVector = Icons.Default.BugReport,
+                        imageVector = Ph.BugReport,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary,
                     )
@@ -357,7 +350,7 @@ fun AdvancedCard(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Icon(
-                    imageVector = Icons.Default.Forum,
+                    imageVector = Ph.Forum,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                 )
@@ -393,7 +386,7 @@ fun AdvancedCard(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Icon(
-                    imageVector = Icons.Default.RestartAlt,
+                    imageVector = Ph.RestartAlt,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                 )

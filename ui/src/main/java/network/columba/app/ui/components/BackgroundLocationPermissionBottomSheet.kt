@@ -1,7 +1,6 @@
 package network.columba.app.ui.components
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ShareLocation
+import network.columba.app.ui.theme.Ph
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.SheetState
 import androidx.compose.runtime.Composable
@@ -30,7 +29,7 @@ fun BackgroundLocationPermissionBottomSheet(
     sheetState: SheetState,
 ) {
     PermissionRationaleSheet(
-        icon = Icons.Default.ShareLocation,
+        icon = Ph.ShareLocation,
         title = stringResource(R.string.bg_location_title),
         rationale = stringResource(R.string.bg_location_body),
         notNowLabel = stringResource(R.string.bg_location_not_now),

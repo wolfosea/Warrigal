@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -10,9 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.selection.SelectionContainer
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Checkbox
@@ -256,13 +254,13 @@ fun CallDetailsContent(
                 title = { Text(stringResource(R.string.call_details_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.navigate_up))
+                        Icon(Ph.ArrowBack, stringResource(R.string.navigate_up))
                     }
                 },
                 actions = {
                     if (state.record?.endedAt != null) {
                         IconButton(onClick = onDelete) {
-                            Icon(Icons.Default.Delete, stringResource(R.string.call_details_delete))
+                            Icon(Ph.Delete, stringResource(R.string.call_details_delete))
                         }
                     }
                 },

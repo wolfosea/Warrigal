@@ -1,5 +1,7 @@
 package network.columba.app.ui.screens.settings.cards
 
+import network.columba.app.ui.components.CollapsibleSettingsCard
+import network.columba.app.ui.theme.Ph
 import android.os.Build
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
@@ -13,12 +15,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -59,103 +55,15 @@ fun VoiceCallPermissionsCard(
     val needsFullScreenPermission = Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE
     val allGranted = micGranted && overlayGranted && (!needsFullScreenPermission || fullScreenGranted)
 
-    val containerColor =
-        if (allGranted) {
-            MaterialTheme.colorScheme.secondaryContainer
-        } else {
-            MaterialTheme.colorScheme.errorContainer
-        }
-    val contentColor =
-        if (allGranted) {
-            MaterialTheme.colorScheme.onSecondaryContainer
-        } else {
-            MaterialTheme.colorScheme.onErrorContainer
-        }
+    val contentColor = MaterialTheme.colorScheme.onSurfaceVariant
 
-    Card(
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .clickable { onExpandedChange(!isExpanded) },
-        shape = RoundedCornerShape(12.dp),
-        colors =
-            CardDefaults.cardColors(
-                containerColor = containerColor,
-            ),
+    CollapsibleSettingsCard(
+        title = stringResource(R.string.settings_voice_title),
+        icon = if (allGranted) Ph.CheckCircle else Ph.Info,
+        isExpanded = isExpanded,
+        onExpandedChange = onExpandedChange,
+        headerAction = { Switch(checked = allowVoiceCalls, onCheckedChange = onAllowVoiceCallsChange) },
     ) {
-        Column(
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            // Header row (always visible)
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.weight(1f),
-                ) {
-                    Icon(
-                        imageVector = if (allGranted) Icons.Default.CheckCircle else Icons.Default.Info,
-                        contentDescription = null,
-                        tint = contentColor,
-                    )
-                    Text(
-                        text = stringResource(R.string.settings_voice_title),
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = contentColor,
-                    )
-                }
-
-                // Right-side controls: Switch + chevron. Wrapped in a
-                // nested Row that mirrors CollapsibleSettingsCard's layout
-                // (used by Notifications + Auto Announce + Privacy) so the
-                // toggle visually lines up with theirs — without this the
-                // outer SpaceBetween row distributes space between every
-                // pair and the Switch ends up floating mid-row. The chevron
-                // also goes through an IconButton for matching ~12dp inset
-                // padding, otherwise the bare Icon hugs the card's right
-                // edge and reads as misaligned next to the other cards'
-                // chevrons.
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Switch(
-                        checked = allowVoiceCalls,
-                        onCheckedChange = onAllowVoiceCallsChange,
-                    )
-                    IconButton(onClick = { onExpandedChange(!isExpanded) }) {
-                        Icon(
-                            imageVector =
-                                if (isExpanded) {
-                                    Icons.Default.KeyboardArrowUp
-                                } else {
-                                    Icons.Default.KeyboardArrowDown
-                                },
-                            contentDescription = if (isExpanded) stringResource(R.string.collapsible_card_collapse) else stringResource(R.string.collapsible_card_expand),
-                            tint = contentColor,
-                        )
-                    }
-                }
-            }
-
-            // Expanded content with animation
-            AnimatedVisibility(
-                visible = isExpanded,
-                enter = expandVertically(animationSpec = tween(durationMillis = 300)),
-                exit = shrinkVertically(animationSpec = tween(durationMillis = 300)),
-            ) {
-                Column(
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
                     if (!allowVoiceCalls) {
                         // Master toggle is OFF — let the user know inbound is
                         // disabled before they see (and worry about) the
@@ -228,9 +136,6 @@ fun VoiceCallPermissionsCard(
                             )
                         }
                     }
-                }
-            }
-        }
     }
 }
 
@@ -284,7 +189,7 @@ private fun PermissionStatusRow(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Icon(
-            imageVector = if (granted) Icons.Default.CheckCircle else Icons.Default.Close,
+            imageVector = if (granted) Ph.CheckCircle else Ph.Close,
             contentDescription = if (granted) stringResource(R.string.settings_voice_granted) else stringResource(R.string.settings_voice_not_granted),
             tint = contentColor,
             modifier = Modifier.size(20.dp),

@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens.flasher.steps
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,11 +12,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.DeveloperBoard
-import androidx.compose.material.icons.filled.Error
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -138,7 +134,7 @@ private fun DetectedState(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(
-                    imageVector = Icons.Default.CheckCircle,
+                    imageVector = Ph.CheckCircle,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(32.dp),
@@ -173,7 +169,7 @@ private fun DetectedState(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(
-                        imageVector = Icons.Default.DeveloperBoard,
+                        imageVector = Ph.DeveloperBoard,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary,
                     )
@@ -267,7 +263,7 @@ private fun UnknownBoardState(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(
-                    imageVector = Icons.Default.DeveloperBoard,
+                    imageVector = Ph.DeveloperBoard,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.tertiary,
                     modifier = Modifier.size(32.dp),
@@ -302,7 +298,7 @@ private fun UnknownBoardState(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(
-                        imageVector = Icons.Default.DeveloperBoard,
+                        imageVector = Ph.DeveloperBoard,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary,
                     )
@@ -339,7 +335,7 @@ private fun UnknownBoardState(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Settings,
+                        imageVector = Ph.Settings,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary,
                     )
@@ -392,7 +388,7 @@ private fun ErrorState(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(
-                    imageVector = Icons.Default.Error,
+                    imageVector = Ph.Error,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.error,
                     modifier = Modifier.size(32.dp),
@@ -426,7 +422,7 @@ private fun ErrorState(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Settings,
+                        imageVector = Ph.Settings,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary,
                     )

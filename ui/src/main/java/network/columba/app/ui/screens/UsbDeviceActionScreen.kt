@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -12,13 +13,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Memory
-import androidx.compose.material.icons.filled.Router
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.SettingsInputAntenna
-import androidx.compose.material.icons.filled.Usb
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -148,7 +142,7 @@ fun UsbDeviceActionScreen(
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
                         Icon(
-                            Icons.AutoMirrored.Filled.ArrowBack,
+                            Ph.ArrowBack,
                             contentDescription = stringResource(R.string.back),
                         )
                     }
@@ -168,7 +162,7 @@ fun UsbDeviceActionScreen(
         ) {
             // USB icon
             Icon(
-                imageVector = Icons.Default.Usb,
+                imageVector = Ph.Usb,
                 contentDescription = null,
                 modifier = Modifier.size(72.dp),
                 tint = MaterialTheme.colorScheme.primary,
@@ -202,7 +196,7 @@ fun UsbDeviceActionScreen(
 
             if (pyxisVersion != null || isEsp32S3Candidate) {
                 ActionCard(
-                    icon = Icons.Default.Memory,
+                    icon = Ph.Memory,
                     title = stringResource(R.string.iface_usb_update_pyxis),
                     description =
                         if (pyxisVersion != null) {
@@ -226,7 +220,7 @@ fun UsbDeviceActionScreen(
 
             // Flash RNode Firmware option
             ActionCard(
-                icon = Icons.Default.Memory,
+                icon = Ph.Memory,
                 title = stringResource(R.string.iface_usb_flash_firmware),
                 description = stringResource(R.string.iface_usb_flash_firmware_desc),
                 onClick = onFlashFirmware,
@@ -236,7 +230,7 @@ fun UsbDeviceActionScreen(
 
             // Configure RNode option
             ActionCard(
-                icon = Icons.Default.Settings,
+                icon = Ph.Settings,
                 title = stringResource(R.string.iface_usb_configure_rnode),
                 description = stringResource(R.string.iface_usb_configure_rnode_desc),
                 onClick = onConfigureRNode,
@@ -246,7 +240,7 @@ fun UsbDeviceActionScreen(
 
             // Configure Transport option (standalone TNC config)
             ActionCard(
-                icon = Icons.Default.Router,
+                icon = Ph.Router,
                 title = stringResource(R.string.iface_usb_configure_transport),
                 description = stringResource(R.string.iface_usb_configure_transport_desc),
                 onClick = onConfigureTransport,
@@ -256,7 +250,7 @@ fun UsbDeviceActionScreen(
 
             // Disable Transport option
             ActionCard(
-                icon = Icons.Default.SettingsInputAntenna,
+                icon = Ph.SettingsInputAntenna,
                 title = stringResource(R.string.iface_usb_disable_transport),
                 description = stringResource(R.string.iface_usb_disable_transport_desc),
                 onClick = { showDisableConfirmation = true },

@@ -1,19 +1,12 @@
 package network.columba.app.ui.screens.settings.cards
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Bluetooth
-import androidx.compose.material.icons.filled.BluetoothDisabled
-import androidx.compose.material.icons.filled.Mail
-import androidx.compose.material.icons.filled.NearMe
-import androidx.compose.material.icons.filled.Sensors
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.WifiOff
 import androidx.compose.material3.Divider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -73,7 +66,7 @@ fun NotificationTypesCard(
         Divider(modifier = Modifier.padding(vertical = 4.dp))
 
         NotificationTypeItem(
-            icon = Icons.Default.Mail,
+            icon = Ph.Mail,
             title = stringResource(R.string.settings_notif_type_received_message),
             description = stringResource(R.string.settings_notif_desc_received_message),
             enabled = masterEnabled,
@@ -82,7 +75,7 @@ fun NotificationTypesCard(
         )
 
         NotificationTypeItem(
-            icon = Icons.Default.Star,
+            icon = Ph.Star,
             title = stringResource(R.string.settings_notif_type_saved_peer),
             description = stringResource(R.string.settings_notif_desc_saved_peer),
             enabled = masterEnabled,
@@ -91,7 +84,7 @@ fun NotificationTypesCard(
         )
 
         NotificationTypeItem(
-            icon = Icons.Default.Sensors,
+            icon = Ph.Sensors,
             title = stringResource(R.string.settings_notif_type_heard_announce),
             description = stringResource(R.string.settings_notif_desc_heard_announce),
             enabled = masterEnabled,
@@ -102,7 +95,7 @@ fun NotificationTypesCard(
         // Announce sub-options (only shown when heard announce is enabled)
         if (heardAnnounce) {
             NotificationTypeItem(
-                icon = Icons.Default.NearMe,
+                icon = Ph.NearMe,
                 title = stringResource(R.string.settings_notif_type_direct_only),
                 description = stringResource(R.string.settings_notif_desc_direct_only),
                 enabled = masterEnabled,
@@ -112,7 +105,7 @@ fun NotificationTypesCard(
             )
 
             NotificationTypeItem(
-                icon = Icons.Default.WifiOff,
+                icon = Ph.WifiOff,
                 title = stringResource(R.string.settings_notif_type_exclude_tcp),
                 description = stringResource(R.string.settings_notif_desc_exclude_tcp),
                 enabled = masterEnabled,
@@ -123,7 +116,7 @@ fun NotificationTypesCard(
         }
 
         NotificationTypeItem(
-            icon = Icons.Default.Bluetooth,
+            icon = Ph.Bluetooth,
             title = stringResource(R.string.settings_notif_type_ble_connected),
             description = stringResource(R.string.settings_notif_desc_ble_connected),
             enabled = masterEnabled,
@@ -132,7 +125,7 @@ fun NotificationTypesCard(
         )
 
         NotificationTypeItem(
-            icon = Icons.Default.BluetoothDisabled,
+            icon = Ph.BluetoothDisabled,
             title = stringResource(R.string.settings_notif_type_ble_disconnected),
             description = stringResource(R.string.settings_notif_desc_ble_disconnected),
             enabled = masterEnabled,

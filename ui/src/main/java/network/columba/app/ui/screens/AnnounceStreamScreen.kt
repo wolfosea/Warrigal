@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens
 
+import network.columba.app.ui.theme.Ph
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
@@ -17,19 +18,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Campaign
-import androidx.compose.material.icons.filled.Chat
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.DeleteSweep
-import androidx.compose.material.icons.filled.FilterAlt
-import androidx.compose.material.icons.filled.FilterAltOff
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
@@ -212,9 +200,9 @@ fun AnnounceStreamScreen(
                         Icon(
                             imageVector =
                                 if (filtersExpanded) {
-                                    Icons.Default.FilterAltOff
+                                    Ph.FilterAltOff
                                 } else {
-                                    Icons.Default.FilterAlt
+                                    Ph.FilterAlt
                                 },
                             contentDescription =
                                 if (filtersExpanded) stringResource(R.string.filters_hide) else stringResource(R.string.filters_show),
@@ -234,7 +222,7 @@ fun AnnounceStreamScreen(
                             )
                         } else {
                             Icon(
-                                imageVector = Icons.Default.Campaign,
+                                imageVector = Ph.Campaign,
                                 contentDescription = stringResource(R.string.announce_now),
                                 tint = MaterialTheme.colorScheme.onPrimaryContainer,
                             )
@@ -244,7 +232,7 @@ fun AnnounceStreamScreen(
                     Box {
                         IconButton(onClick = { showOverflowMenu = true }) {
                             Icon(
-                                imageVector = Icons.Default.MoreVert,
+                                imageVector = Ph.MoreVert,
                                 contentDescription = stringResource(R.string.announce_more_options),
                                 tint = MaterialTheme.colorScheme.onPrimaryContainer,
                             )
@@ -256,7 +244,7 @@ fun AnnounceStreamScreen(
                             DropdownMenuItem(
                                 leadingIcon = {
                                     Icon(
-                                        imageVector = Icons.Default.DeleteSweep,
+                                        imageVector = Ph.DeleteSweep,
                                         contentDescription = null,
                                         tint = MaterialTheme.colorScheme.error,
                                     )
@@ -458,7 +446,7 @@ private fun NewAnnouncesFab(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
-                imageVector = Icons.Default.KeyboardArrowUp,
+                imageVector = Ph.KeyboardArrowUp,
                 contentDescription = stringResource(R.string.announce_scroll_to_top),
             )
             Text(
@@ -516,7 +504,7 @@ fun PeerContextMenu(
         DropdownMenuItem(
             leadingIcon = {
                 Icon(
-                    imageVector = if (announce.isFavorite) Icons.Default.Star else Icons.Default.StarBorder,
+                    imageVector = if (announce.isFavorite) Ph.Star else Ph.StarBorder,
                     contentDescription = null,
                     tint = if (announce.isFavorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                 )
@@ -537,7 +525,7 @@ fun PeerContextMenu(
             DropdownMenuItem(
                 leadingIcon = {
                     Icon(
-                        imageVector = Icons.Default.Chat,
+                        imageVector = Ph.Chat,
                         contentDescription = null,
                     )
                 },
@@ -555,7 +543,7 @@ fun PeerContextMenu(
         DropdownMenuItem(
             leadingIcon = {
                 Icon(
-                    imageVector = Icons.Default.Info,
+                    imageVector = Ph.Info,
                     contentDescription = null,
                 )
             },
@@ -574,7 +562,7 @@ fun PeerContextMenu(
         DropdownMenuItem(
             leadingIcon = {
                 Icon(
-                    imageVector = Icons.Default.Delete,
+                    imageVector = Ph.Delete,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.error,
                 )
@@ -843,7 +831,7 @@ fun EmptyAnnounceState(modifier: Modifier = Modifier) {
         verticalArrangement = Arrangement.Center,
     ) {
         Icon(
-            imageVector = Icons.Default.Search,
+            imageVector = Ph.Search,
             contentDescription = null,
             modifier = Modifier.size(64.dp),
             tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
@@ -890,7 +878,7 @@ fun DeleteAnnounceDialog(
         onDismissRequest = onDismiss,
         icon = {
             Icon(
-                imageVector = Icons.Default.Delete,
+                imageVector = Ph.Delete,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.error,
             )

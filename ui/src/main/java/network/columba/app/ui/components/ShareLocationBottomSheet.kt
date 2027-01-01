@@ -1,5 +1,6 @@
 package network.columba.app.ui.components
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -13,9 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -123,7 +121,7 @@ fun ShareLocationBottomSheet(
                 placeholder = { Text(stringResource(R.string.share_loc_search_contacts)) },
                 leadingIcon = {
                     Icon(
-                        imageVector = Icons.Default.Search,
+                        imageVector = Ph.Search,
                         contentDescription = stringResource(R.string.share_loc_search),
                     )
                 },
@@ -149,7 +147,7 @@ fun ShareLocationBottomSheet(
                             label = { Text(contact.displayName) },
                             trailingIcon = {
                                 Icon(
-                                    imageVector = Icons.Default.Close,
+                                    imageVector = Ph.Close,
                                     contentDescription = stringResource(R.string.share_loc_remove_contact, contact.displayName),
                                     modifier = Modifier.height(InputChipDefaults.IconSize),
                                 )

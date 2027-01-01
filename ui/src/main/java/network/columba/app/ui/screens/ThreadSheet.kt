@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens
 
+import network.columba.app.ui.theme.Ph
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -20,12 +21,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.SearchOff
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -286,7 +281,7 @@ fun ThreadSheet(
                                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Default.SearchOff,
+                                        imageVector = Ph.SearchOff,
                                         contentDescription = null,
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
@@ -511,7 +506,7 @@ private fun ThreadSheetHeader(
     ) {
         IconButton(onClick = onClose) {
             Icon(
-                imageVector = Icons.Default.Close,
+                imageVector = Ph.Close,
                 contentDescription = stringResource(R.string.thread_sheet_close),
             )
         }
@@ -524,7 +519,7 @@ private fun ThreadSheetHeader(
         )
         IconButton(onClick = onCreateThread) {
             Icon(
-                imageVector = Icons.Default.Add,
+                imageVector = Ph.Add,
                 contentDescription = stringResource(R.string.thread_sheet_new_thread),
             )
         }
@@ -542,13 +537,13 @@ private fun ThreadSearchField(
         onValueChange = onQueryChange,
         singleLine = true,
         leadingIcon = {
-            Icon(imageVector = Icons.Default.Search, contentDescription = null)
+            Icon(imageVector = Ph.Search, contentDescription = null)
         },
         trailingIcon = {
             if (query.isNotEmpty()) {
                 IconButton(onClick = { onQueryChange("") }) {
                     Icon(
-                        imageVector = Icons.Default.Close,
+                        imageVector = Ph.Close,
                         contentDescription = stringResource(R.string.thread_search_clear),
                     )
                 }
@@ -585,7 +580,7 @@ private fun ThreadSelectionBar(
     ) {
         IconButton(onClick = onExit) {
             Icon(
-                imageVector = Icons.Default.Close,
+                imageVector = Ph.Close,
                 contentDescription = stringResource(R.string.thread_selection_exit),
             )
         }
@@ -611,7 +606,7 @@ private fun ThreadSelectionBar(
             Box(modifier = Modifier) {
                 IconButton(onClick = { overflowOpen = true }) {
                     Icon(
-                        imageVector = Icons.Default.MoreVert,
+                        imageVector = Ph.MoreVert,
                         contentDescription = stringResource(R.string.thread_more_actions),
                     )
                 }

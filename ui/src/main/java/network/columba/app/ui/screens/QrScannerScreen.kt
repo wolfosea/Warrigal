@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens
 
+import network.columba.app.ui.theme.Ph
 import network.columba.app.ui.theme.header
 import android.Manifest
 import android.content.Intent
@@ -28,11 +29,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.FlashOff
-import androidx.compose.material.icons.filled.FlashOn
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -185,7 +181,7 @@ fun QrScannerScreen(
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Icon(
-                            imageVector = Icons.Default.ArrowBack,
+                            imageVector = Ph.ArrowBack,
                             contentDescription = stringResource(R.string.back),
                         )
                     }
@@ -194,7 +190,7 @@ fun QrScannerScreen(
                     if (hasCameraPermission) {
                         IconButton(onClick = { torchEnabled = !torchEnabled }) {
                             Icon(
-                                imageVector = if (torchEnabled) Icons.Default.FlashOn else Icons.Default.FlashOff,
+                                imageVector = if (torchEnabled) Ph.FlashOn else Ph.FlashOff,
                                 contentDescription = if (torchEnabled) stringResource(R.string.qr_scanner_turn_off_flash) else stringResource(R.string.qr_scanner_turn_on_flash),
                             )
                         }
@@ -354,7 +350,7 @@ fun QrScannerScreen(
                     },
                     icon = {
                         Icon(
-                            imageVector = Icons.Default.CheckCircle,
+                            imageVector = Ph.CheckCircle,
                             contentDescription = stringResource(R.string.qr_scanner_contact_exists_cd),
                             tint = MaterialTheme.colorScheme.primary,
                         )

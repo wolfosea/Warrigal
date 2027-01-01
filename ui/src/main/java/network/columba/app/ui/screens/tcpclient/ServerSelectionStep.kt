@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens.tcpclient
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -11,9 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Cloud
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -125,7 +123,7 @@ private fun ServerCard(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
-                imageVector = Icons.Default.Cloud,
+                imageVector = Ph.Cloud,
                 contentDescription = null,
                 tint =
                     if (isSelected) {
@@ -158,7 +156,7 @@ private fun ServerCard(
 
             if (isSelected) {
                 Icon(
-                    imageVector = Icons.Default.Check,
+                    imageVector = Ph.Check,
                     contentDescription = stringResource(R.string.tcp_wizard_selected),
                     tint = MaterialTheme.colorScheme.primary,
                 )

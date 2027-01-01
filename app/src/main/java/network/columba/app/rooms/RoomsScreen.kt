@@ -2,6 +2,7 @@
 
 package network.columba.app.rooms
 
+import network.columba.app.ui.theme.Ph
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -17,12 +18,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.Send
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.Badge
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -128,7 +123,7 @@ private fun HubList(
                             Text(hub.address, style = MaterialTheme.typography.bodySmall)
                         }
                         IconButton(onClick = { removing = hub.address }) {
-                            Icon(Icons.Default.Delete, contentDescription = "Remove ${hub.name}")
+                            Icon(Ph.Delete, contentDescription = "Remove ${hub.name}")
                         }
                         Button(onClick = { manager.connect(hub.address) }) { Text("Connect") }
                     }
@@ -136,7 +131,7 @@ private fun HubList(
             }
             item {
                 OutlinedButton(onClick = { adding = true }, modifier = Modifier.fillMaxWidth()) {
-                    Icon(Icons.Default.Add, contentDescription = null)
+                    Icon(Ph.Add, contentDescription = null)
                     Text("Add a hub")
                 }
             }
@@ -275,7 +270,7 @@ private fun HubView(
                 title = { Text(state.hubName ?: state.hub?.name.orEmpty()) },
                 navigationIcon = {
                     IconButton(onClick = manager::disconnect) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Ph.ArrowBack, contentDescription = "Back")
                     }
                 },
                 actions = { TextButton(onClick = manager::disconnect) { Text("Disconnect") } },
@@ -318,7 +313,7 @@ private fun HubView(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text("On this hub", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
                         IconButton(onClick = manager::refreshList) {
-                            Icon(Icons.Default.Refresh, contentDescription = "Refresh room list")
+                            Icon(Ph.Refresh, contentDescription = "Refresh room list")
                         }
                     }
                 }
@@ -416,7 +411,7 @@ private fun RoomChat(
                 },
                 navigationIcon = {
                     IconButton(onClick = { manager.open(null) }) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Ph.ArrowBack, contentDescription = "Back")
                     }
                 },
                 actions = { TextButton(onClick = { manager.leave(room.name) }, enabled = online) { Text("Leave") } },
@@ -448,7 +443,7 @@ private fun RoomChat(
                     },
                     enabled = online && draft.isNotBlank(),
                 ) {
-                    Icon(Icons.AutoMirrored.Filled.Send, contentDescription = "Send")
+                    Icon(Ph.Send, contentDescription = "Send")
                 }
             }
         }

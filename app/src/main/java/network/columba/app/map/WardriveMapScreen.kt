@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 package network.columba.app.map
 
+import network.columba.app.ui.theme.Ph
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Context
@@ -23,9 +24,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.LocationOff
-import androidx.compose.material.icons.filled.ShareLocation
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
@@ -212,7 +210,7 @@ fun WardriveMapScreen(
                 }
             },
             icon = {
-                Icon(if (state.isSharing) Icons.Default.LocationOff else Icons.Default.ShareLocation, contentDescription = null)
+                Icon(if (state.isSharing) Ph.LocationOff else Ph.ShareLocation, contentDescription = null)
             },
             text = { Text(if (state.isSharing) "Stop sharing" else "Share location") },
             modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 32.dp),

@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens.settings.cards
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -9,13 +10,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Remove
-import androidx.compose.material.icons.filled.Sensors
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -49,7 +43,7 @@ fun BottomNavigationCard(
 ) {
     CollapsibleSettingsCard(
         title = stringResource(R.string.settings_bnav_title),
-        icon = Icons.Default.Sensors,
+        icon = Ph.Sensors,
         isExpanded = isExpanded,
         onExpandedChange = onExpandedChange,
     ) {
@@ -125,7 +119,7 @@ fun BottomNavigationCard(
                         },
                         leadingIcon = {
                             Icon(
-                                imageVector = Icons.Default.Add,
+                                imageVector = Ph.Add,
                                 contentDescription = null,
                                 modifier = Modifier.size(16.dp),
                             )
@@ -166,7 +160,7 @@ private fun TabRow(
             if (tab == NavTab.SETTINGS) {
                 Spacer(modifier = Modifier.width(8.dp))
                 Icon(
-                    imageVector = Icons.Default.Lock,
+                    imageVector = Ph.Lock,
                     contentDescription = stringResource(R.string.settings_bnav_pinned),
                     modifier = Modifier.size(14.dp),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -176,20 +170,20 @@ private fun TabRow(
         if (onRemove != null) {
             IconButton(onClick = onRemove) {
                 Icon(
-                    imageVector = Icons.Default.Remove,
+                    imageVector = Ph.Remove,
                     contentDescription = stringResource(R.string.settings_bnav_remove, stringResource(tab.labelRes)),
                 )
             }
         }
         IconButton(onClick = onMoveUp, enabled = canMoveUp) {
             Icon(
-                imageVector = Icons.Default.KeyboardArrowUp,
+                imageVector = Ph.KeyboardArrowUp,
                 contentDescription = stringResource(R.string.settings_bnav_move_up, stringResource(tab.labelRes)),
             )
         }
         IconButton(onClick = onMoveDown, enabled = canMoveDown) {
             Icon(
-                imageVector = Icons.Default.KeyboardArrowDown,
+                imageVector = Ph.KeyboardArrowDown,
                 contentDescription = stringResource(R.string.settings_bnav_move_down, stringResource(tab.labelRes)),
             )
         }

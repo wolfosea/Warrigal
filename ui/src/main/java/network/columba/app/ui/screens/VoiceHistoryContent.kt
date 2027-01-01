@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens
 
+import network.columba.app.ui.theme.Ph
 import network.columba.app.ui.util.rememberLifecycleTickerMillis
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -18,9 +19,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.CallMade
-import androidx.compose.material.icons.automirrored.filled.CallReceived
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -253,9 +251,9 @@ private fun VoiceHistoryCard(
             )
             Icon(
                 imageVector = if (record.direction == "INCOMING") {
-                    Icons.AutoMirrored.Filled.CallReceived
+                    Ph.CallReceived
                 } else {
-                    Icons.AutoMirrored.Filled.CallMade
+                    Ph.CallMade
                 },
                 contentDescription = null,
                 tint = severityColor(callOutcomeSeverity(record.outcome, isActiveCall)),

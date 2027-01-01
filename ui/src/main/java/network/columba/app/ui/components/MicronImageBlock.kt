@@ -1,5 +1,6 @@
 package network.columba.app.ui.components
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -13,11 +14,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Image
-import androidx.compose.material.icons.outlined.Lock
-import androidx.compose.material.icons.outlined.Refresh
-import androidx.compose.material.icons.outlined.SaveAlt
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme.colorScheme
@@ -276,7 +272,7 @@ fun MicronImageBlock(
                 statusLine = stringResource(R.string.micron_img_access_denied),
                 showTapAffordance = false,
                 onClick = {},
-                icon = { Icon(Icons.Outlined.Lock, contentDescription = null) },
+                icon = { Icon(Ph.Lock, contentDescription = null) },
                 modifier = blockModifier.testTag("micron-image-denied"),
             )
         }
@@ -326,17 +322,17 @@ fun MicronImageBlock(
                 style = typography.titleSmall,
                 modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp),
             )
-            SheetAction(Icons.Outlined.SaveAlt, stringResource(R.string.micron_img_save_to_gallery)) {
+            SheetAction(Ph.SaveAlt, stringResource(R.string.micron_img_save_to_gallery)) {
                 effectiveState.file?.let { f ->
                     saveImageToGallery(context, f.absolutePath, f.name)
                 }
                 scope.launch { sheetState.hide() }.invokeOnCompletion { showSheet = false }
             }
-            SheetAction(Icons.Outlined.Refresh, stringResource(R.string.micron_img_reload)) {
+            SheetAction(Ph.Refresh, stringResource(R.string.micron_img_reload)) {
                 onImageReload()
                 scope.launch { sheetState.hide() }.invokeOnCompletion { showSheet = false }
             }
-            SheetAction(Icons.Outlined.Image, stringResource(R.string.micron_img_copy_link)) {
+            SheetAction(Ph.Image, stringResource(R.string.micron_img_copy_link)) {
                 onCopyLink(element.url)
                 scope.launch { sheetState.hide() }.invokeOnCompletion { showSheet = false }
             }
@@ -405,7 +401,7 @@ private fun ImagePlaceholder(
         Row(verticalAlignment = Alignment.CenterVertically) {
             icon?.invoke()
                 ?: Icon(
-                    Icons.Outlined.Image,
+                    Ph.Image,
                     contentDescription = null,
                     tint = colorScheme.onSurfaceVariant,
                 )

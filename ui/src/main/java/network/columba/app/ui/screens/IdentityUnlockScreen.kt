@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens
 
+import network.columba.app.ui.theme.Ph
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -18,9 +19,6 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalButton
@@ -113,7 +111,7 @@ fun IdentityUnlockScreen(
             Spacer(Modifier.height(32.dp))
 
             Icon(
-                imageVector = Icons.Default.Lock,
+                imageVector = Ph.Lock,
                 contentDescription = null,
                 modifier = Modifier.size(72.dp),
                 tint = MaterialTheme.colorScheme.primary,
@@ -232,7 +230,7 @@ fun IdentityUnlockScreen(
 
             TextButton(onClick = { showExplainer = true }) {
                 Icon(
-                    imageVector = Icons.Default.Info,
+                    imageVector = Ph.Info,
                     contentDescription = null,
                     modifier = Modifier.size(16.dp),
                 )

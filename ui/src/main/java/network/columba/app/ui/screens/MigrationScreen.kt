@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens
 
+import network.columba.app.ui.theme.Ph
 import android.Manifest
 import android.net.Uri
 import android.os.Build
@@ -19,13 +20,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.Error
-import androidx.compose.material.icons.filled.Notifications
-import androidx.compose.material.icons.filled.Upload
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -209,7 +203,7 @@ fun MigrationScreen(
                 title = { Text(stringResource(R.string.settings_migration_title)) },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
-                        Icon(Icons.Default.ArrowBack, stringResource(R.string.identity_navigate_back))
+                        Icon(Ph.ArrowBack, stringResource(R.string.identity_navigate_back))
                     }
                 },
             )
@@ -403,7 +397,7 @@ private fun ExportSection(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(
-                    Icons.Default.Upload,
+                    Ph.Upload,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                 )
@@ -482,7 +476,7 @@ private fun ExportSection(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Icon(
-                            Icons.Default.CheckCircle,
+                            Ph.CheckCircle,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary,
                         )
@@ -573,7 +567,7 @@ private fun ImportSection(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(
-                    Icons.Default.Download,
+                    Ph.Download,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.secondary,
                 )
@@ -626,7 +620,7 @@ private fun ImportSection(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Icon(
-                                Icons.Default.CheckCircle,
+                                Ph.CheckCircle,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(24.dp),
@@ -665,7 +659,7 @@ private fun ImportSection(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Icon(
-                                Icons.Default.Error,
+                                Ph.Error,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.error,
                             )
@@ -830,7 +824,7 @@ private fun NotificationPermissionDialog(
         onDismissRequest = onDismiss,
         icon = {
             Icon(
-                Icons.Default.Notifications,
+                Ph.Notifications,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(48.dp),

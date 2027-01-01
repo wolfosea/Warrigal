@@ -1,9 +1,7 @@
 package network.columba.app.ui.components
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.Icon
@@ -41,7 +39,7 @@ fun SharingStatusChip(
         },
         leadingIcon = {
             Icon(
-                imageVector = Icons.Default.LocationOn,
+                imageVector = Ph.LocationOn,
                 contentDescription = null,
                 modifier = Modifier.size(18.dp),
                 tint = MaterialTheme.colorScheme.primary,
@@ -53,7 +51,7 @@ fun SharingStatusChip(
                 modifier = Modifier.size(24.dp),
             ) {
                 Icon(
-                    imageVector = Icons.Default.Close,
+                    imageVector = Ph.Close,
                     contentDescription = stringResource(R.string.sharing_status_stop),
                     modifier = Modifier.size(16.dp),
                 )

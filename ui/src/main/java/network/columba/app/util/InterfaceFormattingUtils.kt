@@ -1,10 +1,6 @@
 package network.columba.app.util
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Bluetooth
-import androidx.compose.material.icons.filled.SignalCellularAlt
-import androidx.compose.material.icons.filled.Usb
-import androidx.compose.material.icons.filled.Wifi
+import network.columba.app.ui.theme.Ph
 import androidx.compose.ui.graphics.vector.ImageVector
 import java.util.Locale
 
@@ -70,16 +66,16 @@ object InterfaceFormattingUtils {
         connectionMode: String?,
     ): Pair<ImageVector, String> {
         return when {
-            interfaceType == "RNode" && connectionMode == "tcp" -> Icons.Default.Wifi to "RNode (TCP/WiFi)"
-            interfaceType == "RNode" && connectionMode == "usb" -> Icons.Default.Usb to "RNode (USB)"
-            interfaceType == "RNode" && connectionMode == "ble" -> Icons.Default.Bluetooth to "RNode (BLE)"
-            interfaceType == "RNode" -> Icons.Default.Bluetooth to "RNode (Classic)"
-            interfaceType == "TCPClient" -> Icons.Default.Wifi to "TCP Client"
-            interfaceType == "TCPServer" -> Icons.Default.Wifi to "TCP Server"
-            interfaceType == "AndroidBLE" -> Icons.Default.Bluetooth to "Bluetooth LE"
-            interfaceType == "AutoInterface" -> Icons.Default.SignalCellularAlt to "Auto Discovery"
-            interfaceType == "UDP" -> Icons.Default.Wifi to "UDP"
-            else -> Icons.Default.SignalCellularAlt to interfaceType
+            interfaceType == "RNode" && connectionMode == "tcp" -> Ph.Wifi to "RNode (TCP/WiFi)"
+            interfaceType == "RNode" && connectionMode == "usb" -> Ph.Usb to "RNode (USB)"
+            interfaceType == "RNode" && connectionMode == "ble" -> Ph.Bluetooth to "RNode (BLE)"
+            interfaceType == "RNode" -> Ph.Bluetooth to "RNode (Classic)"
+            interfaceType == "TCPClient" -> Ph.Wifi to "TCP Client"
+            interfaceType == "TCPServer" -> Ph.Wifi to "TCP Server"
+            interfaceType == "AndroidBLE" -> Ph.Bluetooth to "Bluetooth LE"
+            interfaceType == "AutoInterface" -> Ph.SignalCellularAlt to "Auto Discovery"
+            interfaceType == "UDP" -> Ph.Wifi to "UDP"
+            else -> Ph.SignalCellularAlt to interfaceType
         }
     }
 }

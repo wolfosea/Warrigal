@@ -1,5 +1,6 @@
 package network.columba.app.ui.components
 
+import network.columba.app.ui.theme.Ph
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
@@ -19,8 +20,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -283,7 +282,7 @@ fun HashSection(
                 )
                 IconButton(onClick = onCopy) {
                     Icon(
-                        imageVector = Icons.Default.ContentCopy,
+                        imageVector = Ph.ContentCopy,
                         contentDescription = stringResource(R.string.qr_composables_copy),
                         modifier = Modifier.size(20.dp),
                     )

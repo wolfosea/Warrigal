@@ -1,5 +1,6 @@
 package network.columba.app.ui.components
 
+import network.columba.app.ui.theme.Ph
 import android.content.Context
 import android.content.Intent
 import android.location.Location
@@ -18,10 +19,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Message
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Directions
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -155,7 +152,7 @@ fun ContactLocationBottomSheet(
                     modifier = Modifier.weight(1f),
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Directions,
+                        imageVector = Ph.Directions,
                         contentDescription = null,
                         modifier = Modifier.size(18.dp),
                     )
@@ -168,7 +165,7 @@ fun ContactLocationBottomSheet(
                     modifier = Modifier.weight(1f),
                 ) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Filled.Message,
+                        imageVector = Ph.Message,
                         contentDescription = null,
                         modifier = Modifier.size(18.dp),
                     )
@@ -190,7 +187,7 @@ fun ContactLocationBottomSheet(
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Close,
+                        imageVector = Ph.Close,
                         contentDescription = null,
                         modifier = Modifier.size(18.dp),
                         tint = MaterialTheme.colorScheme.error,

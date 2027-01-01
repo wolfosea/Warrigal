@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens.onboarding.pages
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
@@ -14,11 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Bluetooth
-import androidx.compose.material.icons.filled.Language
-import androidx.compose.material.icons.filled.Router
-import androidx.compose.material.icons.filled.Wifi
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -64,7 +60,7 @@ fun ConnectivityPage(
 
         // Icon
         Icon(
-            imageVector = Icons.Default.Router,
+            imageVector = Ph.Router,
             contentDescription = null,
             modifier = Modifier.size(64.dp),
             tint = MaterialTheme.colorScheme.primary,
@@ -98,7 +94,7 @@ fun ConnectivityPage(
             interfaceType = OnboardingInterfaceType.AUTO,
             isSelected = selectedInterfaces.contains(OnboardingInterfaceType.AUTO),
             onClick = { onInterfaceToggle(OnboardingInterfaceType.AUTO) },
-            icon = Icons.Default.Wifi,
+            icon = Ph.Wifi,
         )
 
         Spacer(modifier = Modifier.height(12.dp))
@@ -107,7 +103,7 @@ fun ConnectivityPage(
             interfaceType = OnboardingInterfaceType.BLE,
             isSelected = selectedInterfaces.contains(OnboardingInterfaceType.BLE),
             onClick = { onInterfaceToggle(OnboardingInterfaceType.BLE) },
-            icon = Icons.Default.Bluetooth,
+            icon = Ph.Bluetooth,
             statusText =
                 when {
                     blePermissionsDenied -> stringResource(R.string.onboarding_connect_perm_denied)
@@ -123,7 +119,7 @@ fun ConnectivityPage(
             interfaceType = OnboardingInterfaceType.TCP,
             isSelected = selectedInterfaces.contains(OnboardingInterfaceType.TCP),
             onClick = { onInterfaceToggle(OnboardingInterfaceType.TCP) },
-            icon = Icons.Default.Language,
+            icon = Ph.Language,
         )
 
         Spacer(modifier = Modifier.height(12.dp))
@@ -132,7 +128,7 @@ fun ConnectivityPage(
             interfaceType = OnboardingInterfaceType.RNODE,
             isSelected = selectedInterfaces.contains(OnboardingInterfaceType.RNODE),
             onClick = { onInterfaceToggle(OnboardingInterfaceType.RNODE) },
-            icon = Icons.Default.Router,
+            icon = Ph.Router,
         )
 
         Spacer(modifier = Modifier.height(16.dp))

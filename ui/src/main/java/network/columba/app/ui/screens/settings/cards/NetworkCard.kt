@@ -1,16 +1,10 @@
 package network.columba.app.ui.screens.settings.cards
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Bluetooth
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.NetworkCheck
-import androidx.compose.material.icons.filled.Sensors
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -55,7 +49,7 @@ fun NetworkCard(
     val interfacesDisabled = isSharedInstance && sharedInstanceOnline
     CollapsibleSettingsCard(
         title = stringResource(R.string.settings_network_title),
-        icon = Icons.Default.Sensors,
+        icon = Ph.Sensors,
         isExpanded = isExpanded,
         onExpandedChange = onExpandedChange,
     ) {
@@ -93,7 +87,7 @@ fun NetworkCard(
                 ),
         ) {
             Icon(
-                imageVector = Icons.Default.Info,
+                imageVector = Ph.Info,
                 contentDescription = null,
                 modifier = Modifier.size(18.dp),
             )
@@ -108,7 +102,7 @@ fun NetworkCard(
             enabled = !interfacesDisabled,
         ) {
             Icon(
-                imageVector = Icons.Default.Settings,
+                imageVector = Ph.Settings,
                 contentDescription = null,
                 modifier = Modifier.size(18.dp),
             )
@@ -122,7 +116,7 @@ fun NetworkCard(
             modifier = Modifier.fillMaxWidth(),
         ) {
             Icon(
-                imageVector = Icons.Default.Bluetooth,
+                imageVector = Ph.Bluetooth,
                 contentDescription = null,
                 modifier = Modifier.size(18.dp),
             )
@@ -132,7 +126,7 @@ fun NetworkCard(
 
         onNetworkTools?.let { open ->
             OutlinedButton(onClick = open, modifier = Modifier.fillMaxWidth()) {
-                Icon(Icons.Default.NetworkCheck, contentDescription = null, modifier = Modifier.size(18.dp))
+                Icon(Ph.NetworkCheck, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(stringResource(R.string.settings_network_tools))
             }
@@ -140,7 +134,7 @@ fun NetworkCard(
 
         onPageLoading?.let { open ->
             OutlinedButton(onClick = open, modifier = Modifier.fillMaxWidth()) {
-                Icon(Icons.Default.Timer, contentDescription = null, modifier = Modifier.size(18.dp))
+                Icon(Ph.Timer, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(stringResource(R.string.settings_network_page_loading))
             }

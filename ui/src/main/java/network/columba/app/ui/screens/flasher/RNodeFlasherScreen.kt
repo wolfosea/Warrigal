@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens.flasher
 
+import network.columba.app.ui.theme.Ph
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -12,9 +13,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -166,7 +164,7 @@ fun RNodeFlasherScreen(
                         FlasherStep.COMPLETE -> {
                             IconButton(onClick = onNavigateBack) {
                                 Icon(
-                                    Icons.Default.Close,
+                                    Ph.Close,
                                     contentDescription = stringResource(R.string.flasher_cd_close),
                                 )
                             }
@@ -184,7 +182,7 @@ fun RNodeFlasherScreen(
                                 },
                             ) {
                                 Icon(
-                                    Icons.AutoMirrored.Filled.ArrowBack,
+                                    Ph.ArrowBack,
                                     contentDescription = stringResource(R.string.flasher_cd_back),
                                 )
                             }

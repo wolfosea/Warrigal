@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens
 
+import network.columba.app.ui.theme.Ph
 import network.columba.app.ui.theme.header
 import android.content.Intent
 import android.webkit.MimeTypeMap
@@ -28,18 +29,6 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.BookmarkBorder
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.DeleteSweep
-import androidx.compose.material.icons.filled.Fingerprint
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Language
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.PhotoLibrary
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
@@ -270,7 +259,7 @@ fun NomadNetBrowserScreen(
             onDismissRequest = { showIdentifyConfirm = false },
             icon = {
                 Icon(
-                    Icons.Default.Fingerprint,
+                    Ph.Fingerprint,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                 )
@@ -451,7 +440,7 @@ fun NomadNetBrowserScreen(
                             onBackClick()
                         }
                     }) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = stringResource(R.string.back))
+                        Icon(Ph.ArrowBack, contentDescription = stringResource(R.string.back))
                     }
                 },
                 actions = {
@@ -482,7 +471,7 @@ fun NomadNetBrowserScreen(
                         ) {
                             Icon(
                                 imageVector =
-                                    if (saved) Icons.Filled.Bookmark else Icons.Filled.BookmarkBorder,
+                                    if (saved) Ph.Bookmark else Ph.BookmarkBorder,
                                 contentDescription =
                                     stringResource(
                                         if (saved) R.string.nomadnet_bookmark_remove_cd else R.string.nomadnet_bookmark_add_cd,
@@ -504,7 +493,7 @@ fun NomadNetBrowserScreen(
                             enabled = !identifyInProgress,
                         ) {
                             Icon(
-                                Icons.Default.Fingerprint,
+                                Ph.Fingerprint,
                                 contentDescription =
                                     if (isIdentified) {
                                         stringResource(R.string.nomadnet_identify_manage_cd)
@@ -520,12 +509,12 @@ fun NomadNetBrowserScreen(
                             )
                         }
                         IconButton(onClick = { onRefresh() }) {
-                            Icon(Icons.Default.Refresh, contentDescription = stringResource(R.string.nomadnet_refresh_cd))
+                            Icon(Ph.Refresh, contentDescription = stringResource(R.string.nomadnet_refresh_cd))
                         }
                     }
                     Box {
                         IconButton(onClick = { showMenu = true }) {
-                            Icon(Icons.Default.MoreVert, contentDescription = stringResource(R.string.nomadnet_menu_cd))
+                            Icon(Ph.MoreVert, contentDescription = stringResource(R.string.nomadnet_menu_cd))
                         }
                         DropdownMenu(
                             expanded = showMenu,
@@ -638,7 +627,7 @@ fun NomadNetBrowserScreen(
                                 if (imageStates.isNotEmpty()) {
                                     DropdownMenuItem(
                                         text = { Text(stringResource(R.string.nomadnet_load_all_images)) },
-                                        leadingIcon = { Icon(Icons.Default.PhotoLibrary, contentDescription = null) },
+                                        leadingIcon = { Icon(Ph.PhotoLibrary, contentDescription = null) },
                                         onClick = {
                                             onLoadPageImages(false)
                                             showMenu = false
@@ -646,7 +635,7 @@ fun NomadNetBrowserScreen(
                                     )
                                     DropdownMenuItem(
                                         text = { Text(stringResource(R.string.nomadnet_reload_all_images)) },
-                                        leadingIcon = { Icon(Icons.Default.Refresh, contentDescription = null) },
+                                        leadingIcon = { Icon(Ph.Refresh, contentDescription = null) },
                                         onClick = {
                                             onLoadPageImages(true)
                                             showMenu = false
@@ -656,7 +645,7 @@ fun NomadNetBrowserScreen(
                             }
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.nomadnet_clear_image_cache)) },
-                                leadingIcon = { Icon(Icons.Default.DeleteSweep, contentDescription = null) },
+                                leadingIcon = { Icon(Ph.DeleteSweep, contentDescription = null) },
                                 onClick = {
                                     onClearImageCache()
                                     showMenu = false
@@ -884,7 +873,7 @@ fun NomadNetBrowserScreen(
                     )
                     Spacer(modifier = Modifier.height(16.dp))
                     Button(onClick = { onRetry() }) {
-                        Icon(Icons.Default.Refresh, contentDescription = null)
+                        Icon(Ph.Refresh, contentDescription = null)
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(stringResource(R.string.nomadnet_retry))
                     }
@@ -1024,7 +1013,7 @@ internal fun BrowserCloseSiteMenuItem(onCloseSite: () -> Unit) {
         text = { Text(stringResource(R.string.nomadnet_close_site)) },
         leadingIcon = {
             Icon(
-                Icons.Default.Close,
+                Ph.Close,
                 contentDescription = null,
             )
         },
@@ -1051,7 +1040,7 @@ internal fun NomadNetAddToHomeScreenMenuItem(
 ) {
     DropdownMenuItem(
         text = { Text(stringResource(R.string.nomadnet_add_to_home_screen)) },
-        leadingIcon = { Icon(Icons.Default.Home, contentDescription = null) },
+        leadingIcon = { Icon(Ph.Home, contentDescription = null) },
         onClick = {
             onDismissMenu()
             val spec =

@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens.flasher.steps
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -15,10 +16,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Memory
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -141,7 +138,7 @@ private fun FlashingContent(
     ) {
         // Animated icon
         Icon(
-            imageVector = Icons.Default.Memory,
+            imageVector = Ph.Memory,
             contentDescription = null,
             modifier =
                 Modifier
@@ -238,7 +235,7 @@ private fun ManualResetContent(
     ) {
         // Animated icon
         Icon(
-            imageVector = Icons.Default.Refresh,
+            imageVector = Ph.Refresh,
             contentDescription = null,
             modifier =
                 Modifier
@@ -324,7 +321,7 @@ private fun ProvisioningContent(
     ) {
         // Animated icon
         Icon(
-            imageVector = Icons.Default.Settings,
+            imageVector = Ph.Settings,
             contentDescription = null,
             modifier =
                 Modifier

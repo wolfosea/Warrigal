@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens
 
+import network.columba.app.ui.theme.Ph
 import android.annotation.SuppressLint
 import android.content.Context
 import android.location.Location
@@ -27,19 +28,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.CloudDownload
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.Layers
-import androidx.compose.material.icons.filled.LocationOn
-import androidx.compose.material.icons.filled.MyLocation
-import androidx.compose.material.icons.filled.Radio
-import androidx.compose.material.icons.filled.Send
-import androidx.compose.material.icons.filled.ShareLocation
-import androidx.compose.material.icons.filled.Stop
-import androidx.compose.material.icons.filled.WifiOff
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Button
@@ -1389,7 +1377,7 @@ fun MapScreen(
                         },
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Layers,
+                            imageVector = Ph.Layers,
                             contentDescription = stringResource(R.string.map_layers),
                         )
                     }
@@ -1467,7 +1455,7 @@ fun MapScreen(
                 containerColor = MaterialTheme.colorScheme.tertiaryContainer,
                 contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
             ) {
-                Icon(Icons.Default.Download, contentDescription = stringResource(R.string.map_offline_maps))
+                Icon(Ph.Download, contentDescription = stringResource(R.string.map_offline_maps))
             }
 
             // My Location button
@@ -1493,7 +1481,7 @@ fun MapScreen(
                 containerColor = MaterialTheme.colorScheme.secondaryContainer,
                 contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
             ) {
-                Icon(Icons.Default.MyLocation, contentDescription = stringResource(R.string.map_my_location))
+                Icon(Ph.MyLocation, contentDescription = stringResource(R.string.map_my_location))
             }
 
             // Bottom row: optional Send/Request Now + Share/Stop Location
@@ -1524,7 +1512,7 @@ fun MapScreen(
                                 color = MaterialTheme.colorScheme.onSecondaryContainer,
                             )
                         } else {
-                            Icon(Icons.Default.Send, contentDescription = stringResource(R.string.map_send_now))
+                            Icon(Ph.Send, contentDescription = stringResource(R.string.map_send_now))
                         }
                     }
                 }
@@ -1543,7 +1531,7 @@ fun MapScreen(
                                 color = MaterialTheme.colorScheme.onTertiaryContainer,
                             )
                         } else {
-                            Icon(Icons.Default.CloudDownload, contentDescription = stringResource(R.string.map_request_now))
+                            Icon(Ph.CloudDownload, contentDescription = stringResource(R.string.map_request_now))
                         }
                     }
                 }
@@ -1559,7 +1547,7 @@ fun MapScreen(
                     },
                     icon = {
                         Icon(
-                            if (isAnySharingActive) Icons.Default.Stop else Icons.Default.ShareLocation,
+                            if (isAnySharingActive) Ph.Stop else Ph.ShareLocation,
                             contentDescription = null,
                         )
                     },
@@ -2022,7 +2010,7 @@ internal fun FocusInterfaceContent(
                     modifier = Modifier.weight(1f),
                 ) {
                     Icon(
-                        imageVector = Icons.Default.ContentCopy,
+                        imageVector = Ph.ContentCopy,
                         contentDescription = null,
                         modifier = Modifier.size(18.dp),
                     )
@@ -2039,7 +2027,7 @@ internal fun FocusInterfaceContent(
                         ),
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Radio,
+                        imageVector = Ph.Radio,
                         contentDescription = null,
                         modifier = Modifier.size(18.dp),
                     )
@@ -2142,7 +2130,7 @@ internal fun EmptyMapStateCard(
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Icon(
-                    imageVector = Icons.Default.LocationOn,
+                    imageVector = Ph.LocationOn,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(48.dp),
@@ -2166,7 +2154,7 @@ internal fun EmptyMapStateCard(
                 modifier = Modifier.align(Alignment.TopEnd),
             ) {
                 Icon(
-                    imageVector = Icons.Default.Close,
+                    imageVector = Ph.Close,
                     contentDescription = stringResource(R.string.map_dismiss),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -2205,7 +2193,7 @@ internal fun NoMapSourceOverlay(
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Icon(
-                    imageVector = Icons.Default.WifiOff,
+                    imageVector = Ph.WifiOff,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(48.dp),
@@ -2250,7 +2238,7 @@ internal fun NoMapSourceOverlay(
                 modifier = Modifier.align(Alignment.TopEnd),
             ) {
                 Icon(
-                    imageVector = Icons.Default.Close,
+                    imageVector = Ph.Close,
                     contentDescription = stringResource(R.string.map_dismiss),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

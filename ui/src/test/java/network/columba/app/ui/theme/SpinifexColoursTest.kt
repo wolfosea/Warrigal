@@ -22,7 +22,7 @@ class SpinifexColoursTest {
 
     @Test
     fun `other themes keep their own colours`() {
-        val scheme = PresetTheme.OCEAN.getColorScheme(isDarkTheme = true)
+        val scheme = PresetTheme.VIBRANT.getColorScheme(isDarkTheme = true)
         assertEquals(scheme, scheme.forSentBubble())
         assertEquals(scheme.primaryContainer, scheme.header)
     }

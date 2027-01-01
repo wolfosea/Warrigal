@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens
 
+import network.columba.app.ui.theme.Ph
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -19,22 +20,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.ContentPaste
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Key
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Share
-import androidx.compose.material.icons.filled.SwapHoriz
-import androidx.compose.material.icons.filled.TextSnippet
-import androidx.compose.material.icons.filled.Upload
-import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CardDefaults
@@ -235,7 +220,7 @@ fun IdentityManagerScreen(
                 title = { Text(stringResource(R.string.identity_manager_title)) },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = stringResource(R.string.identity_navigate_back))
+                        Icon(Ph.ArrowBack, contentDescription = stringResource(R.string.identity_navigate_back))
                     }
                 },
                 actions = {
@@ -244,11 +229,11 @@ fun IdentityManagerScreen(
                         pasteKeyInitialValue = ""
                         showPasteKeyDialog = true
                     }) {
-                        Icon(Icons.Default.ContentPaste, contentDescription = stringResource(R.string.identity_paste_key_cd))
+                        Icon(Ph.ContentPaste, contentDescription = stringResource(R.string.identity_paste_key_cd))
                     }
                     // Import identity button
                     IconButton(onClick = { showImportTypeDialog = true }) {
-                        Icon(Icons.Default.Download, contentDescription = stringResource(R.string.identity_import_identity_cd))
+                        Icon(Ph.Download, contentDescription = stringResource(R.string.identity_import_identity_cd))
                     }
                 },
             )
@@ -300,7 +285,7 @@ fun IdentityManagerScreen(
                         .padding(end = 16.dp, bottom = 8.dp),
                 containerColor = MaterialTheme.colorScheme.primary,
             ) {
-                Icon(Icons.Default.Add, contentDescription = stringResource(R.string.identity_create_identity_cd), tint = MaterialTheme.colorScheme.onPrimary)
+                Icon(Ph.Add, contentDescription = stringResource(R.string.identity_create_identity_cd), tint = MaterialTheme.colorScheme.onPrimary)
             }
         }
     }

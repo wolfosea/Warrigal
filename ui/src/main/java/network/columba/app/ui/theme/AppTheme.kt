@@ -50,10 +50,6 @@ enum class PresetTheme(
         displayNameRes = R.string.preset_theme_vibrant_label,
         descriptionRes = R.string.preset_theme_vibrant_desc,
     ),
-    DYNAMIC(
-        displayNameRes = R.string.preset_theme_dynamic_label,
-        descriptionRes = R.string.preset_theme_dynamic_desc,
-    ),
     OCEAN(
         displayNameRes = R.string.preset_theme_ocean_label,
         descriptionRes = R.string.preset_theme_ocean_desc,
@@ -74,27 +70,22 @@ enum class PresetTheme(
         displayNameRes = R.string.preset_theme_oled_black_label,
         descriptionRes = R.string.preset_theme_oled_black_desc,
     ),
-    EXPRESSIVE(
-        displayNameRes = R.string.preset_theme_expressive_label,
-        descriptionRes = R.string.preset_theme_expressive_desc,
-    ),
     ;
 
     override fun getColorScheme(isDarkTheme: Boolean): ColorScheme {
         return when (this) {
             SPINIFEX -> if (isDarkTheme) spinifexDarkScheme else spinifexLightScheme
             VIBRANT -> if (isDarkTheme) vibrantDarkScheme else vibrantLightScheme
-            OCEAN -> if (isDarkTheme) oceanDarkScheme else oceanLightScheme
-            FOREST -> if (isDarkTheme) forestDarkScheme else forestLightScheme
-            SUNSET -> if (isDarkTheme) sunsetDarkScheme else sunsetLightScheme
-            MONOCHROME -> if (isDarkTheme) monochromeDarkScheme else monochromeLightScheme
-            OLED_BLACK -> if (isDarkTheme) oledBlackDarkScheme else oledBlackLightScheme
-            EXPRESSIVE -> if (isDarkTheme) expressiveDarkScheme else expressiveLightScheme
-            DYNAMIC -> if (isDarkTheme) vibrantDarkScheme else vibrantLightScheme // Fallback, handled in Theme.kt
+            MONOCHROME -> if (isDarkTheme) blackWhite.dark else blackWhite.light
+            OLED_BLACK -> if (isDarkTheme) blackYellow.dark else blackYellow.light
+            OCEAN -> if (isDarkTheme) coast.dark else coast.light
+            SUNSET -> if (isDarkTheme) desert.dark else desert.light
+            FOREST -> if (isDarkTheme) bush.dark else bush.light
         }
     }
 
     override fun getPreviewColors(isDarkTheme: Boolean): Triple<Color, Color, Color> {
+        val scheme = getColorScheme(isDarkTheme)
         return when (this) {
             SPINIFEX -> Triple(SpinifexGold, SpinifexOchre, SpinifexStar)
             VIBRANT ->
@@ -103,48 +94,7 @@ enum class PresetTheme(
                 } else {
                     Triple(Purple40, PurpleGrey40, Pink40)
                 }
-            OCEAN ->
-                if (isDarkTheme) {
-                    Triple(OceanBlue80, OceanTeal80, OceanCyan80)
-                } else {
-                    Triple(OceanBlue40, OceanTeal40, OceanCyan40)
-                }
-            FOREST ->
-                if (isDarkTheme) {
-                    Triple(ForestGreen80, ForestEmerald80, ForestSage80)
-                } else {
-                    Triple(ForestGreen40, ForestEmerald40, ForestSage40)
-                }
-            SUNSET ->
-                if (isDarkTheme) {
-                    Triple(SunsetOrange80, SunsetRed80, SunsetCoral80)
-                } else {
-                    Triple(SunsetOrange40, SunsetRed40, SunsetCoral40)
-                }
-            MONOCHROME ->
-                if (isDarkTheme) {
-                    Triple(MonoGray80, MonoSlate80, MonoCharcoal80)
-                } else {
-                    Triple(MonoGray40, MonoSlate40, MonoCharcoal40)
-                }
-            OLED_BLACK ->
-                if (isDarkTheme) {
-                    Triple(OledPrimary80, OledSecondary80, OledTertiary80)
-                } else {
-                    Triple(OledPrimary40, OledSecondary40, OledTertiary40)
-                }
-            EXPRESSIVE ->
-                if (isDarkTheme) {
-                    Triple(ExpressivePurple80, ExpressiveMauve80, ExpressiveSage80)
-                } else {
-                    Triple(ExpressivePurple40, ExpressiveMauve40, ExpressiveSage40)
-                }
-            DYNAMIC ->
-                if (isDarkTheme) {
-                    Triple(DynamicPrimary80, DynamicSecondary80, DynamicTertiary80)
-                } else {
-                    Triple(DynamicPrimary40, DynamicSecondary40, DynamicTertiary40)
-                }
+            else -> Triple(scheme.primary, scheme.secondaryContainer, scheme.surfaceVariant)
         }
     }
 
@@ -210,267 +160,6 @@ private val vibrantLightScheme =
         outlineVariant = VibrantOutline40,
     )
 
-// Ocean theme
-private val oceanDarkScheme =
-    darkColorScheme(
-        primary = OceanBlue80,
-        onPrimary = OceanOnPrimary80,
-        primaryContainer = OceanContainer80,
-        onPrimaryContainer = OceanOnContainer80,
-        secondary = OceanTeal80,
-        onSecondary = OceanOnSecondary80,
-        tertiary = OceanCyan80,
-        onTertiary = OceanOnTertiary80,
-        surfaceVariant = OceanSurface80,
-        outline = OceanOutline80,
-        outlineVariant = OceanOutline80,
-    )
-
-private val oceanLightScheme =
-    lightColorScheme(
-        primary = OceanBlue40,
-        onPrimary = Color.White,
-        primaryContainer = OceanContainer40,
-        onPrimaryContainer = OceanOnContainer40,
-        secondary = OceanTeal40,
-        onSecondary = Color.White,
-        tertiary = OceanCyan40,
-        onTertiary = Color.White,
-        surfaceVariant = OceanSurface40,
-        outline = OceanOutline40,
-        outlineVariant = OceanOutline40,
-    )
-
-// Forest theme
-private val forestDarkScheme =
-    darkColorScheme(
-        primary = ForestGreen80,
-        onPrimary = ForestOnPrimary80,
-        primaryContainer = ForestContainer80,
-        onPrimaryContainer = ForestOnContainer80,
-        secondary = ForestEmerald80,
-        onSecondary = ForestOnSecondary80,
-        tertiary = ForestSage80,
-        onTertiary = ForestOnTertiary80,
-        surfaceVariant = ForestSurface80,
-        outline = ForestOutline80,
-        outlineVariant = ForestOutline80,
-    )
-
-private val forestLightScheme =
-    lightColorScheme(
-        primary = ForestGreen40,
-        onPrimary = Color.White,
-        primaryContainer = ForestContainer40,
-        onPrimaryContainer = ForestOnContainer40,
-        secondary = ForestEmerald40,
-        onSecondary = Color.White,
-        tertiary = ForestSage40,
-        onTertiary = Color.White,
-        surfaceVariant = ForestSurface40,
-        outline = ForestOutline40,
-        outlineVariant = ForestOutline40,
-    )
-
-// Sunset theme
-private val sunsetDarkScheme =
-    darkColorScheme(
-        primary = SunsetOrange80,
-        onPrimary = SunsetOnPrimary80,
-        primaryContainer = SunsetContainer80,
-        onPrimaryContainer = SunsetOnContainer80,
-        secondary = SunsetRed80,
-        onSecondary = SunsetOnSecondary80,
-        tertiary = SunsetCoral80,
-        onTertiary = SunsetOnTertiary80,
-        surfaceVariant = SunsetSurface80,
-        outline = SunsetOutline80,
-        outlineVariant = SunsetOutline80,
-    )
-
-private val sunsetLightScheme =
-    lightColorScheme(
-        primary = SunsetOrange40,
-        onPrimary = Color.White,
-        primaryContainer = SunsetContainer40,
-        onPrimaryContainer = SunsetOnContainer40,
-        secondary = SunsetRed40,
-        onSecondary = Color.White,
-        tertiary = SunsetCoral40,
-        onTertiary = Color.White,
-        surfaceVariant = SunsetSurface40,
-        outline = SunsetOutline40,
-        outlineVariant = SunsetOutline40,
-    )
-
-// Monochrome theme
-private val monochromeDarkScheme =
-    darkColorScheme(
-        primary = MonoGray80,
-        onPrimary = MonoOnPrimary80,
-        primaryContainer = MonoContainer80,
-        onPrimaryContainer = MonoOnContainer80,
-        secondary = MonoSlate80,
-        onSecondary = MonoOnSecondary80,
-        tertiary = MonoCharcoal80,
-        onTertiary = MonoOnTertiary80,
-        surfaceVariant = MonoSurface80,
-        outline = MonoOutline80,
-        outlineVariant = MonoOutline80,
-    )
-
-private val monochromeLightScheme =
-    lightColorScheme(
-        primary = MonoGray40,
-        onPrimary = Color.White,
-        primaryContainer = MonoContainer40,
-        onPrimaryContainer = MonoOnContainer40,
-        secondary = MonoSlate40,
-        onSecondary = Color.White,
-        tertiary = MonoCharcoal40,
-        onTertiary = Color.White,
-        surfaceVariant = MonoSurface40,
-        outline = MonoOutline40,
-        outlineVariant = MonoOutline40,
-    )
-
-// OLED Black theme - True black for OLED screens
-private val oledBlackDarkScheme =
-    darkColorScheme(
-        primary = OledPrimary80,
-        onPrimary = OledOnPrimary80,
-        primaryContainer = OledContainer80,
-        onPrimaryContainer = OledOnContainer80,
-        secondary = OledSecondary80,
-        onSecondary = OledOnSecondary80,
-        tertiary = OledTertiary80,
-        onTertiary = OledOnTertiary80,
-        // True black (#000000)
-        background = OledSurfaceDim80,
-        onBackground = OledOnSurface80,
-        // True black (#000000)
-        surface = OledSurfaceDim80,
-        onSurface = OledOnSurface80,
-        surfaceVariant = OledSurface80,
-        onSurfaceVariant = OledOnSurface80,
-        surfaceTint = OledPrimary80,
-        // True black
-        surfaceDim = OledSurfaceDim80,
-        surfaceBright = OledSurfaceBright80,
-        // True black
-        surfaceContainerLowest = OledSurfaceContainerLowest80,
-        surfaceContainerLow = OledSurfaceContainerLow80,
-        surfaceContainer = OledSurfaceContainer80,
-        surfaceContainerHigh = OledSurfaceContainerHigh80,
-        surfaceContainerHighest = OledSurfaceContainerHighest80,
-    )
-
-private val oledBlackLightScheme =
-    lightColorScheme(
-        primary = OledPrimary40,
-        onPrimary = Color.White,
-        primaryContainer = OledContainer40,
-        onPrimaryContainer = OledOnContainer40,
-        secondary = OledSecondary40,
-        onSecondary = Color.White,
-        secondaryContainer = OledSecondaryContainer40,
-        onSecondaryContainer = OledOnSecondaryContainer40,
-        tertiary = OledTertiary40,
-        onTertiary = Color.White,
-        background = OledSurface40,
-        onBackground = OledOnContainer40,
-        surface = OledSurface40,
-        onSurface = OledOnContainer40,
-        surfaceVariant = OledContainer40,
-        onSurfaceVariant = OledOnContainer40,
-        outline = OledOutline40,
-    )
-
-// Expressive theme
-private val expressiveDarkScheme =
-    darkColorScheme(
-        primary = ExpressivePurple80,
-        onPrimary = ExpressiveOnPrimary80,
-        primaryContainer = ExpressiveContainer80,
-        onPrimaryContainer = ExpressiveOnContainer80,
-        secondary = ExpressiveMauve80,
-        onSecondary = ExpressiveOnSecondary80,
-        secondaryContainer = ExpressiveSecondaryContainer80,
-        onSecondaryContainer = ExpressiveOnSecondaryContainer80,
-        tertiary = ExpressiveSage80,
-        onTertiary = ExpressiveOnTertiary80,
-        tertiaryContainer = ExpressiveTertiaryContainer80,
-        onTertiaryContainer = ExpressiveOnTertiaryContainer80,
-        background = ExpressiveSurfaceDim80,
-        onBackground = ExpressiveOnSurface80,
-        surface = ExpressiveSurfaceDim80,
-        onSurface = ExpressiveOnSurface80,
-        surfaceVariant = ExpressiveSurface80,
-        onSurfaceVariant = ExpressiveOnSurface80,
-        surfaceTint = ExpressivePurple80,
-        surfaceDim = ExpressiveSurfaceDim80,
-        surfaceBright = ExpressiveSurfaceBright80,
-        surfaceContainerLowest = ExpressiveSurfaceContainerLowest80,
-        surfaceContainerLow = ExpressiveSurfaceContainerLow80,
-        surfaceContainer = ExpressiveSurfaceContainer80,
-        surfaceContainerHigh = ExpressiveSurfaceContainerHigh80,
-        surfaceContainerHighest = ExpressiveSurfaceContainerHighest80,
-        outline = ExpressiveOutline80,
-        outlineVariant = ExpressiveOutline80,
-        error = ExpressiveError80,
-        onError = Color.Black,
-    )
-
-private val expressiveLightScheme =
-    lightColorScheme(
-        primary = ExpressivePurple40,
-        onPrimary = Color.White,
-        primaryContainer = ExpressiveContainer40,
-        onPrimaryContainer = ExpressiveOnContainer40,
-        secondary = ExpressiveMauve40,
-        onSecondary = Color.White,
-        secondaryContainer = ExpressiveSecondaryContainer40,
-        onSecondaryContainer = ExpressiveOnSecondaryContainer40,
-        tertiary = ExpressiveSage40,
-        onTertiary = Color.White,
-        tertiaryContainer = ExpressiveSage40,
-        onTertiaryContainer = Color.White,
-        background = ExpressiveSurface40,
-        onBackground = ExpressiveOnContainer40,
-        surface = ExpressiveSurface40,
-        onSurface = ExpressiveOnContainer40,
-        surfaceVariant = ExpressiveContainer40,
-        onSurfaceVariant = ExpressiveOnContainer40,
-        surfaceTint = ExpressivePurple40,
-        outline = ExpressiveOutline40,
-        outlineVariant = ExpressiveOutline40,
-        error = Color(0xFFBA1A1A),
-        onError = Color.White,
-    )
-
-/** Screen headers: Warrigal's are near black; other themes use their primary container. */
-internal val ColorScheme.header: Color
-    get() = if (primary == SpinifexGold) surfaceContainer else primaryContainer
-
-/** The colours inside a message you sent: Warrigal's are gold with everything on them black. */
-internal fun ColorScheme.forSentBubble(): ColorScheme =
-    if (primary != SpinifexGold) {
-        this
-    } else {
-        copy(
-            primary = Color.Black,
-            onPrimary = SpinifexGold,
-            primaryContainer = SpinifexGold,
-            onPrimaryContainer = Color.Black,
-            secondary = Color.Black,
-            onSurface = Color.Black,
-            onSurfaceVariant = Color.Black,
-            surfaceContainerHigh = Color(0x22000000),
-            surfaceContainerHighest = Color(0x22000000),
-            outline = Color(0x99000000),
-        )
-    }
-
 // Warrigal's own theme: gold and ochre on black.
 private val SpinifexGold = Color(0xFFC29A52)
 private val SpinifexOchre = Color(0xFFD96C34)
@@ -528,3 +217,114 @@ private val spinifexLightScheme =
         outline = Color(0xFF817660),
         outlineVariant = Color(0xFFD3C5A8),
     )
+
+private class ThemePair(
+    val dark: ColorScheme,
+    val light: ColorScheme,
+)
+
+/**
+ * One Warrigal scheme from the values shared with the desktop app, in this order: accent, text on
+ * accent, background, card, bars, lines, text, quiet text, selected.
+ */
+private fun palette(
+    base: ColorScheme,
+    values: LongArray,
+): ColorScheme {
+    val (accent, onAccent, background, card, bars) = values.map { Color(it) }
+    val (lines, text, quiet, selected) = values.drop(5).map { Color(it) }
+    return base.copy(
+        primary = accent,
+        onPrimary = onAccent,
+        primaryContainer = selected,
+        onPrimaryContainer = text,
+        inversePrimary = accent,
+        secondary = accent,
+        onSecondary = onAccent,
+        secondaryContainer = selected,
+        onSecondaryContainer = text,
+        tertiary = text,
+        onTertiary = background,
+        background = background,
+        onBackground = text,
+        surface = background,
+        onSurface = text,
+        surfaceVariant = card,
+        onSurfaceVariant = quiet,
+        surfaceTint = accent,
+        surfaceContainerLowest = background,
+        surfaceContainerLow = bars,
+        surfaceContainer = bars,
+        surfaceContainerHigh = card,
+        surfaceContainerHighest = card,
+        outline = quiet,
+        outlineVariant = lines,
+    )
+}
+
+private fun pair(
+    dark: LongArray,
+    light: LongArray,
+) = ThemePair(palette(darkColorScheme(), dark), palette(lightColorScheme(), light))
+
+private val blackWhite =
+    pair(
+        longArrayOf(0xFFFFFFFF, 0xFF000000, 0xFF000000, 0xFF121212, 0xFF0A0A0A, 0xFF2E2E2E, 0xFFFFFFFF, 0xFFB4B4B4, 0xFF2A2A2A),
+        longArrayOf(0xFF000000, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFF3F3F3, 0xFFFAFAFA, 0xFFD6D6D6, 0xFF000000, 0xFF545454, 0xFFE8E8E8),
+    )
+
+private val blackYellow =
+    pair(
+        longArrayOf(0xFFF2CC0C, 0xFF000000, 0xFF000000, 0xFF121212, 0xFF0A0A0A, 0xFF2E2E2E, 0xFFFFFFFF, 0xFFBDBDBD, 0xFF33290A),
+        longArrayOf(0xFF7D6600, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFF4F4F4, 0xFFFAFAFA, 0xFFD6D6D6, 0xFF000000, 0xFF545454, 0xFFFBEB8F),
+    )
+
+private val coast =
+    pair(
+        longArrayOf(0xFF5FC4C9, 0xFF00181B, 0xFF04141A, 0xFF0B252E, 0xFF071C24, 0xFF1E4450, 0xFFEEF6F4, 0xFFA7C4C4, 0xFF3A3222),
+        longArrayOf(0xFF0B6670, 0xFFFFFFFF, 0xFFF8F3E8, 0xFFEFE6D3, 0xFFF3ECDD, 0xFFD5C7A6, 0xFF10282E, 0xFF49615F, 0xFFE6D3AC),
+    )
+
+private val desert =
+    pair(
+        longArrayOf(0xFFE4894A, 0xFF1E0B02, 0xFF160A05, 0xFF2A150C, 0xFF200F08, 0xFF54291A, 0xFFF7E6D6, 0xFFCFAB94, 0xFF43220F),
+        longArrayOf(0xFFA8431C, 0xFFFFFFFF, 0xFFFCF2E6, 0xFFF5E3CF, 0xFFF9EBDA, 0xFFDDC0A0, 0xFF33180B, 0xFF73513D, 0xFFEFD0AE),
+    )
+
+private val bush =
+    pair(
+        longArrayOf(0xFF9DC59B, 0xFF0A1C0D, 0xFF09110B, 0xFF152218, 0xFF0F1A12, 0xFF2D4533, 0xFFEEF0E0, 0xFFB3BFA6, 0xFF3B3A17),
+        longArrayOf(0xFF3F6B47, 0xFFFFFFFF, 0xFFF4F5EA, 0xFFE8EBD9, 0xFFEEF0E2, 0xFFC8CDAE, 0xFF17261A, 0xFF55644F, 0xFFE9DF97),
+    )
+
+/** Colours that tell the Warrigal themes apart from Columba's own, which is left as it was. */
+private val warrigalSchemes: List<ColorScheme> by lazy {
+    listOf(spinifexDarkScheme, spinifexLightScheme) +
+        listOf(blackWhite, blackYellow, coast, desert, bush).flatMap { listOf(it.dark, it.light) }
+}
+
+private val ColorScheme.isWarrigal: Boolean
+    get() = warrigalSchemes.any { it.primary == primary && it.background == background }
+
+/** Screen headers: Warrigal's are the bar colour; other themes use their primary container. */
+internal val ColorScheme.header: Color
+    get() = if (isWarrigal) surfaceContainer else primaryContainer
+
+/** The colours inside a message you sent: the accent, with everything on it in the on-accent colour. */
+internal fun ColorScheme.forSentBubble(): ColorScheme =
+    if (!isWarrigal) {
+        this
+    } else {
+        copy(
+            primary = onPrimary,
+            onPrimary = primary,
+            primaryContainer = primary,
+            onPrimaryContainer = onPrimary,
+            secondary = onPrimary,
+            onSurface = onPrimary,
+            onSurfaceVariant = onPrimary,
+            surfaceContainerHigh = onPrimary.copy(alpha = 0.13f),
+            surfaceContainerHighest = onPrimary.copy(alpha = 0.13f),
+            outline = onPrimary.copy(alpha = 0.6f),
+        )
+    }

@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens
 
+import network.columba.app.ui.theme.Ph
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -19,22 +20,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.ContentPaste
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Key
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Share
-import androidx.compose.material.icons.filled.SwapHoriz
-import androidx.compose.material.icons.filled.TextSnippet
-import androidx.compose.material.icons.filled.Upload
-import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CardDefaults
@@ -104,7 +89,7 @@ internal fun EmptyState(
             modifier = Modifier.padding(32.dp),
         ) {
             Icon(
-                Icons.Default.Key,
+                Ph.Key,
                 contentDescription = null,
                 modifier = Modifier.size(64.dp),
                 tint = MaterialTheme.colorScheme.primary,
@@ -120,17 +105,17 @@ internal fun EmptyState(
             )
             Spacer(modifier = Modifier.height(16.dp))
             Button(onClick = onCreateClick) {
-                Icon(Icons.Default.Add, contentDescription = null)
+                Icon(Ph.Add, contentDescription = null)
                 Spacer(Modifier.width(8.dp))
                 Text(stringResource(R.string.identity_create_new_identity))
             }
             OutlinedButton(onClick = onImportClick) {
-                Icon(Icons.Default.Download, contentDescription = null)
+                Icon(Ph.Download, contentDescription = null)
                 Spacer(Modifier.width(8.dp))
                 Text(stringResource(R.string.identity_import_from_file))
             }
             OutlinedButton(onClick = onPasteKeyClick) {
-                Icon(Icons.Default.ContentPaste, contentDescription = null)
+                Icon(Ph.ContentPaste, contentDescription = null)
                 Spacer(Modifier.width(8.dp))
                 Text(stringResource(R.string.identity_paste_key))
             }
@@ -215,7 +200,7 @@ internal fun IdentityCard(
             ) {
                 if (isActive) {
                     Icon(
-                        Icons.Default.CheckCircle,
+                        Ph.CheckCircle,
                         contentDescription = stringResource(R.string.identity_active),
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(24.dp),
@@ -245,7 +230,7 @@ internal fun IdentityCard(
 
             Box {
                 IconButton(onClick = { showMenu = true }) {
-                    Icon(Icons.Default.MoreVert, contentDescription = stringResource(R.string.identity_more_options))
+                    Icon(Ph.MoreVert, contentDescription = stringResource(R.string.identity_more_options))
                 }
                 DropdownMenu(
                     expanded = showMenu,
@@ -258,7 +243,7 @@ internal fun IdentityCard(
                                 showMenu = false
                                 onSwitchClick()
                             },
-                            leadingIcon = { Icon(Icons.Default.SwapHoriz, null) },
+                            leadingIcon = { Icon(Ph.SwapHoriz, null) },
                         )
                     }
                     DropdownMenuItem(
@@ -267,7 +252,7 @@ internal fun IdentityCard(
                             showMenu = false
                             onRenameClick()
                         },
-                        leadingIcon = { Icon(Icons.Default.Edit, null) },
+                        leadingIcon = { Icon(Ph.Edit, null) },
                     )
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.identity_export_as_file)) },
@@ -275,7 +260,7 @@ internal fun IdentityCard(
                             showMenu = false
                             onExportFileClick()
                         },
-                        leadingIcon = { Icon(Icons.Default.Upload, null) },
+                        leadingIcon = { Icon(Ph.Upload, null) },
                     )
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.identity_copy_key_as_text)) },
@@ -283,7 +268,7 @@ internal fun IdentityCard(
                             showMenu = false
                             onExportTextClick()
                         },
-                        leadingIcon = { Icon(Icons.Default.TextSnippet, null) },
+                        leadingIcon = { Icon(Ph.TextSnippet, null) },
                     )
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.identity_password_protection_title)) },
@@ -291,7 +276,7 @@ internal fun IdentityCard(
                             showMenu = false
                             onPasswordProtectionClick()
                         },
-                        leadingIcon = { Icon(Icons.Default.Key, null) },
+                        leadingIcon = { Icon(Ph.Key, null) },
                     )
                     if (!isActive) {
                         DropdownMenuItem(
@@ -300,7 +285,7 @@ internal fun IdentityCard(
                                 showMenu = false
                                 onDeleteClick()
                             },
-                            leadingIcon = { Icon(Icons.Default.Delete, null) },
+                            leadingIcon = { Icon(Ph.Delete, null) },
                         )
                     }
                 }
@@ -359,7 +344,7 @@ internal fun ImportIdentityDialog(
 
     ScrollableAlertDialog(
         onDismissRequest = onDismiss,
-        icon = { Icon(Icons.Default.Download, null) },
+        icon = { Icon(Ph.Download, null) },
         title = { Text(title) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -413,7 +398,7 @@ internal fun PasteKeyDialog(
 
     ScrollableAlertDialog(
         onDismissRequest = onDismiss,
-        icon = { Icon(Icons.Default.ContentPaste, null) },
+        icon = { Icon(Ph.ContentPaste, null) },
         title = { Text(stringResource(R.string.identity_import_key_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -469,7 +454,7 @@ internal fun ExportTextDialog(
 
     ScrollableAlertDialog(
         onDismissRequest = onDismiss,
-        icon = { Icon(Icons.Default.Key, null) },
+        icon = { Icon(Ph.Key, null) },
         title = { Text(stringResource(R.string.identity_key_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -500,7 +485,7 @@ internal fun ExportTextDialog(
                         modifier = Modifier.weight(1f),
                     ) {
                         Icon(
-                            Icons.Default.ContentCopy,
+                            Ph.ContentCopy,
                             contentDescription = null,
                             modifier = Modifier.size(18.dp),
                         )
@@ -521,7 +506,7 @@ internal fun ExportTextDialog(
                         modifier = Modifier.weight(1f),
                     ) {
                         Icon(
-                            Icons.Default.Share,
+                            Ph.Share,
                             contentDescription = null,
                             modifier = Modifier.size(18.dp),
                         )
@@ -567,7 +552,7 @@ internal fun PasswordProtectionDialog(
 
     ScrollableAlertDialog(
         onDismissRequest = onDismiss,
-        icon = { Icon(Icons.Default.Key, null) },
+        icon = { Icon(Ph.Key, null) },
         title = { Text(stringResource(R.string.identity_password_protection_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -689,7 +674,7 @@ internal fun ExportPasswordDialog(
 
     ScrollableAlertDialog(
         onDismissRequest = onDismiss,
-        icon = { Icon(Icons.Default.Key, null) },
+        icon = { Icon(Ph.Key, null) },
         title = { Text(stringResource(R.string.export_auth_password_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -731,7 +716,7 @@ internal fun SwitchPasswordDialog(
 
     ScrollableAlertDialog(
         onDismissRequest = onDismiss,
-        icon = { Icon(Icons.Default.Key, null) },
+        icon = { Icon(Ph.Key, null) },
         title = { Text(stringResource(R.string.export_auth_password_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -772,7 +757,7 @@ internal fun ImportTypeDialog(
 ) {
     ScrollableAlertDialog(
         onDismissRequest = onDismiss,
-        icon = { Icon(Icons.Default.Download, null) },
+        icon = { Icon(Ph.Download, null) },
         title = { Text(stringResource(R.string.identity_import_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -781,7 +766,7 @@ internal fun ImportTypeDialog(
                     onClick = onImportFromFile,
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    Icon(Icons.Default.Key, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Icon(Ph.Key, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(stringResource(R.string.identity_from_identity_file))
                 }
@@ -789,7 +774,7 @@ internal fun ImportTypeDialog(
                     onClick = onImportFromBackup,
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    Icon(Icons.Default.Download, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Icon(Ph.Download, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(stringResource(R.string.identity_from_sideband_backup))
                 }
@@ -797,7 +782,7 @@ internal fun ImportTypeDialog(
                     onClick = onPasteKey,
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    Icon(Icons.Default.ContentPaste, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Icon(Ph.ContentPaste, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(stringResource(R.string.identity_paste_base32_key))
                 }
@@ -821,7 +806,7 @@ internal fun SwitchIdentityDialog(
 ) {
     ScrollableAlertDialog(
         onDismissRequest = onDismiss,
-        icon = { Icon(Icons.Default.SwapHoriz, null) },
+        icon = { Icon(Ph.SwapHoriz, null) },
         title = { Text(stringResource(R.string.identity_switch_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -856,7 +841,7 @@ internal fun DeleteIdentityDialog(
 ) {
     ScrollableAlertDialog(
         onDismissRequest = onDismiss,
-        icon = { Icon(Icons.Default.Warning, null, tint = MaterialTheme.colorScheme.error) },
+        icon = { Icon(Ph.Warning, null, tint = MaterialTheme.colorScheme.error) },
         title = { Text(stringResource(R.string.identity_delete_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

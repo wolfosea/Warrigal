@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
@@ -16,16 +17,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Archive
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.ExpandLess
-import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Unarchive
-import androidx.compose.material.icons.filled.MarkChatRead
-import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -185,7 +176,7 @@ internal fun ThreadSheetRow(
                     if (isCurrent) {
                         Spacer(modifier = Modifier.width(6.dp))
                         Icon(
-                            imageVector = Icons.Default.PushPin,
+                            imageVector = Ph.PushPin,
                             contentDescription = stringResource(R.string.thread_current_indicator),
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(14.dp),
@@ -235,7 +226,7 @@ internal fun ThreadSheetMainRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            imageVector = Icons.Default.PushPin,
+            imageVector = Ph.PushPin,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.size(16.dp),
@@ -284,7 +275,7 @@ private fun ThreadRowMenu(actions: List<ThreadRowMenuAction>) {
     Box {
         IconButton(onClick = { expanded = true }) {
             Icon(
-                imageVector = Icons.Default.MoreVert,
+                imageVector = Ph.MoreVert,
                 contentDescription = stringResource(R.string.thread_more_actions),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -375,7 +366,7 @@ internal fun ThreadSectionFooterRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            imageVector = Icons.Default.Archive,
+            imageVector = Ph.Archive,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.size(18.dp),
@@ -393,7 +384,7 @@ internal fun ThreadSectionFooterRow(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Icon(
-            imageVector = if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+            imageVector = if (expanded) Ph.ExpandLess else Ph.ExpandMore,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.size(18.dp),
@@ -493,8 +484,8 @@ internal fun ThreadDeleteConfirmDialog(
 }
 
 /** Icon set shared by the sheet's rename/delete menu items. */
-internal val ThreadRenameIcon: ImageVector = Icons.Default.Edit
-internal val ThreadDeleteIcon: ImageVector = Icons.Default.Delete
-internal val ThreadArchiveIcon: ImageVector = Icons.Default.Archive
-internal val ThreadUnarchiveIcon: ImageVector = Icons.Default.Unarchive
-internal val ThreadMarkReadIcon: ImageVector = Icons.Default.MarkChatRead
+internal val ThreadRenameIcon: ImageVector = Ph.Edit
+internal val ThreadDeleteIcon: ImageVector = Ph.Delete
+internal val ThreadArchiveIcon: ImageVector = Ph.Archive
+internal val ThreadUnarchiveIcon: ImageVector = Ph.Unarchive
+internal val ThreadMarkReadIcon: ImageVector = Ph.MarkChatRead

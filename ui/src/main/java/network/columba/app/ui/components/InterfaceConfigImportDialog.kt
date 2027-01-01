@@ -1,5 +1,6 @@
 package network.columba.app.ui.components
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -11,10 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.ContentPaste
-import androidx.compose.material.icons.filled.SettingsInputAntenna
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -63,7 +60,7 @@ fun InterfaceConfigImportDialog(
         onDismissRequest = onDismiss,
         icon = {
             Icon(
-                imageVector = Icons.Default.SettingsInputAntenna,
+                imageVector = Ph.SettingsInputAntenna,
                 contentDescription = null,
             )
         },
@@ -103,7 +100,7 @@ fun InterfaceConfigImportDialog(
                             enabled = canPaste,
                         ) {
                             Icon(
-                                imageVector = Icons.Default.ContentPaste,
+                                imageVector = Ph.ContentPaste,
                                 contentDescription = stringResource(R.string.interface_config_import_paste_clipboard),
                             )
                         }
@@ -179,7 +176,7 @@ fun InterfaceConfigImportDialog(
                     )
                 } else {
                     Icon(
-                        imageVector = Icons.Default.Add,
+                        imageVector = Ph.Add,
                         contentDescription = null,
                     )
                     Spacer(modifier = Modifier.width(4.dp))
@@ -291,7 +288,7 @@ fun InterfaceConfigSuggestionCard(
         Column(modifier = Modifier.padding(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
-                    imageVector = Icons.Default.SettingsInputAntenna,
+                    imageVector = Ph.SettingsInputAntenna,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSecondaryContainer,
                     modifier = Modifier.width(20.dp),
@@ -325,7 +322,7 @@ fun InterfaceConfigSuggestionCard(
                 modifier = Modifier.padding(top = 4.dp),
             ) {
                 Icon(
-                    imageVector = Icons.Default.Add,
+                    imageVector = Ph.Add,
                     contentDescription = null,
                 )
                 Spacer(modifier = Modifier.width(4.dp))

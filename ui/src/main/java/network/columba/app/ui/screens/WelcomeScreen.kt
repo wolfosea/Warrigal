@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,8 +18,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Sensors
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -87,7 +86,7 @@ fun WelcomeScreen(
 
                 // App branding
                 Icon(
-                    imageVector = Icons.Default.Sensors,
+                    imageVector = Ph.Sensors,
                     contentDescription = stringResource(R.string.welcome_app_name),
                     modifier = Modifier.size(80.dp),
                     tint = MaterialTheme.colorScheme.primary,

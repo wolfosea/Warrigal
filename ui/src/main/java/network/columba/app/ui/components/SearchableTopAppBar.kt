@@ -1,15 +1,12 @@
 package network.columba.app.ui.components
 
+import network.columba.app.ui.theme.Ph
 import network.columba.app.ui.theme.header
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Clear
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -71,7 +68,7 @@ fun SearchableTopAppBar(
             actions = {
                 IconButton(onClick = onSearchToggle) {
                     Icon(
-                        imageVector = if (isSearching) Icons.Default.Close else Icons.Default.Search,
+                        imageVector = if (isSearching) Ph.Close else Ph.Search,
                         contentDescription =
                             if (isSearching) {
                                 stringResource(R.string.search_app_bar_close_search)
@@ -100,12 +97,12 @@ fun SearchableTopAppBar(
                         .padding(horizontal = 16.dp, vertical = 8.dp),
                 placeholder = { Text(searchPlaceholder) },
                 leadingIcon = {
-                    Icon(Icons.Default.Search, contentDescription = null)
+                    Icon(Ph.Search, contentDescription = null)
                 },
                 trailingIcon = {
                     if (searchQuery.isNotEmpty()) {
                         IconButton(onClick = { onSearchQueryChange("") }) {
-                            Icon(Icons.Default.Clear, contentDescription = stringResource(R.string.search_app_bar_clear_search))
+                            Icon(Ph.Clear, contentDescription = stringResource(R.string.search_app_bar_clear_search))
                         }
                     }
                 },

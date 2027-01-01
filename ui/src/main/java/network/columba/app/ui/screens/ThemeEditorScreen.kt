@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens
 
+import network.columba.app.ui.theme.Ph
 import network.columba.app.ui.theme.header
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -18,11 +19,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -97,7 +93,7 @@ fun ThemeEditorScreen(
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Icon(
-                            imageVector = Icons.Default.ArrowBack,
+                            imageVector = Ph.ArrowBack,
                             contentDescription = stringResource(R.string.back),
                         )
                     }
@@ -106,7 +102,7 @@ fun ThemeEditorScreen(
                     // Cancel button
                     IconButton(onClick = onBackClick) {
                         Icon(
-                            imageVector = Icons.Default.Close,
+                            imageVector = Ph.Close,
                             contentDescription = stringResource(R.string.cancel),
                         )
                     }
@@ -119,7 +115,7 @@ fun ThemeEditorScreen(
                         enabled = state.themeName.isNotBlank(),
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Check,
+                            imageVector = Ph.Check,
                             contentDescription = stringResource(R.string.theme_save),
                         )
                     }
@@ -132,7 +128,7 @@ fun ThemeEditorScreen(
                         enabled = state.themeName.isNotBlank(),
                     ) {
                         Icon(
-                            imageVector = Icons.Default.CheckCircle,
+                            imageVector = Ph.CheckCircle,
                             contentDescription = stringResource(R.string.theme_save_apply),
                             tint = MaterialTheme.colorScheme.primary,
                         )

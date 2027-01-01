@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens.rnode
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -14,10 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.SignalCellularAlt
-import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -119,9 +116,9 @@ private fun ModemPresetCard(
             Icon(
                 imageVector =
                     when {
-                        preset.name.startsWith("SHORT") -> Icons.Default.Speed
-                        preset.name.startsWith("LONG") -> Icons.Default.SignalCellularAlt
-                        else -> Icons.Default.SignalCellularAlt
+                        preset.name.startsWith("SHORT") -> Ph.Speed
+                        preset.name.startsWith("LONG") -> Ph.SignalCellularAlt
+                        else -> Ph.SignalCellularAlt
                     },
                 contentDescription = null,
                 modifier = Modifier.size(32.dp),
@@ -183,7 +180,7 @@ private fun ModemPresetCard(
             // Selection indicator
             if (isSelected) {
                 Icon(
-                    imageVector = Icons.Default.Check,
+                    imageVector = Ph.Check,
                     contentDescription = stringResource(R.string.rnode_wizard_selected),
                     tint = MaterialTheme.colorScheme.primary,
                 )

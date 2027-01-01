@@ -1,5 +1,6 @@
 package network.columba.app.ui.components
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -21,11 +22,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Clear
-import androidx.compose.material.icons.filled.ExpandLess
-import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -121,7 +117,7 @@ fun IconPickerDialog(
                     placeholder = { Text(stringResource(R.string.icon_picker_search_placeholder)) },
                     leadingIcon = {
                         Icon(
-                            imageVector = Icons.Default.Search,
+                            imageVector = Ph.Search,
                             contentDescription = stringResource(R.string.icon_picker_search_desc),
                         )
                     },
@@ -129,7 +125,7 @@ fun IconPickerDialog(
                         if (searchQuery.isNotEmpty()) {
                             IconButton(onClick = { searchQuery = "" }) {
                                 Icon(
-                                    imageVector = Icons.Default.Clear,
+                                    imageVector = Ph.Clear,
                                     contentDescription = stringResource(R.string.icon_picker_clear_search_desc),
                                 )
                             }
@@ -582,7 +578,7 @@ private fun CategoryHeader(
                 )
             }
             Icon(
-                imageVector = if (isExpanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                imageVector = if (isExpanded) Ph.ExpandLess else Ph.ExpandMore,
                 contentDescription = stringResource(if (isExpanded) R.string.icon_picker_collapse else R.string.icon_picker_expand),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )

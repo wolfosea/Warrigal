@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
@@ -22,10 +23,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.filled.Language
-import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -218,7 +215,7 @@ private fun NomadNetAddressHeader(onSubmit: (String) -> Unit) {
     Column(modifier = Modifier.padding(bottom = 8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(
-                imageVector = Icons.Default.Language,
+                imageVector = Ph.Language,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(28.dp),
@@ -270,7 +267,7 @@ private fun NomadNetAddressHeader(onSubmit: (String) -> Unit) {
                         }
                         IconButton(onClick = { onSubmit(address) }) {
                             Icon(
-                                imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                                imageVector = Ph.ArrowForward,
                                 contentDescription = stringResource(R.string.nomadnet_home_go),
                             )
                         }
@@ -329,7 +326,7 @@ private fun ContinueRow(
         identiconBytes = identiconBytes,
         trailing = {
             Icon(
-                imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                imageVector = Ph.ArrowForward,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -367,7 +364,7 @@ private fun SavedSiteRow(
             trailing = {
                 IconButton(onClick = { menuOpen = true }) {
                     Icon(
-                        imageVector = Icons.Default.MoreVert,
+                        imageVector = Ph.MoreVert,
                         contentDescription = stringResource(R.string.nomadnet_menu_cd),
                     )
                 }

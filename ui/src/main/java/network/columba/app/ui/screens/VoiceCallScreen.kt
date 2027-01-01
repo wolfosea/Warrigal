@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens
 
+import network.columba.app.ui.theme.Ph
 import android.Manifest
 import android.content.pm.ActivityInfo
 import android.content.pm.PackageManager
@@ -20,14 +21,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AudioFile
-import androidx.compose.material.icons.filled.CallEnd
-import androidx.compose.material.icons.filled.Mic
-import androidx.compose.material.icons.filled.MicOff
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.SwapVert
-import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
@@ -246,7 +239,7 @@ fun VoiceCallScreen(
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Person,
+                            imageVector = Ph.Person,
                             contentDescription = null,
                             modifier = Modifier.size(64.dp),
                             tint = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -348,7 +341,7 @@ fun VoiceCallScreen(
                 ) {
                     // Mute button (disabled in half duplex since PTT controls transmit)
                     CallControlButton(
-                        icon = if (isMuted) Icons.Default.MicOff else Icons.Default.Mic,
+                        icon = if (isMuted) Ph.MicOff else Ph.Mic,
                         label = if (isMuted) stringResource(R.string.call_unmute) else stringResource(R.string.call_mute),
                         isActive = isMuted,
                         onClick = onToggleMute,
@@ -363,7 +356,7 @@ fun VoiceCallScreen(
                     // transport. Disabled until a call is established
                     // (switchMode is a no-op otherwise).
                     CallControlButton(
-                        icon = Icons.Default.SwapVert,
+                        icon = Ph.SwapVert,
                         label = (callMode ?: "FDX").uppercase(),
                         isActive = isHalfDuplex,
                         onClick = onCycleMode,
@@ -377,7 +370,7 @@ fun VoiceCallScreen(
                     // The label follows the active route; tapping refreshes the
                     // snapshot so a headset connected mid-call appears.
                     CallControlButton(
-                        icon = activeAudioRoute?.let { callAudioRouteIcon(it.type) } ?: Icons.Default.VolumeUp,
+                        icon = activeAudioRoute?.let { callAudioRouteIcon(it.type) } ?: Ph.VolumeUp,
                         label = activeAudioRoute?.let { callAudioRouteShortLabel(it) } ?: stringResource(R.string.call_audio_control),
                         contentDescription = stringResource(R.string.call_audio_control_content_description),
                         isActive = activeAudioRoute != null,
@@ -398,7 +391,7 @@ fun VoiceCallScreen(
                     // LXST abbreviation, falling back to "Audio" until the
                     // backend reports one.
                     CallControlButton(
-                        icon = Icons.Default.AudioFile,
+                        icon = Ph.AudioFile,
                         label = activeProfile?.abbreviation ?: stringResource(R.string.call_profile_control),
                         contentDescription = stringResource(R.string.call_profile_control_content_description),
                         isActive = false,
@@ -422,7 +415,7 @@ fun VoiceCallScreen(
                     shape = CircleShape,
                 ) {
                     Icon(
-                        imageVector = Icons.Default.CallEnd,
+                        imageVector = Ph.CallEnd,
                         contentDescription = stringResource(R.string.call_end_call_content_description),
                         modifier = Modifier.size(32.dp),
                         tint = MaterialTheme.colorScheme.onError,
@@ -528,7 +521,7 @@ private fun PttButton(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Icon(
-                imageVector = Icons.Default.Mic,
+                imageVector = Ph.Mic,
                 contentDescription = if (isActive) stringResource(R.string.call_status_transmitting) else stringResource(R.string.call_hold_to_talk),
                 modifier = Modifier.size(48.dp),
                 tint = contentColor,

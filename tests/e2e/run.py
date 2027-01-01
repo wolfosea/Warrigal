@@ -3,6 +3,7 @@ import glob
 import hashlib
 import json
 import os
+import re
 import secrets
 import struct
 import sys
@@ -90,6 +91,36 @@ def connect(peer):
         time.sleep(10)
     assert peer.app, "the app never announced itself to the test contact"
     peer.announce()
+
+
+def tour():
+    """Pictures of the screens, for checking the look."""
+    go_to("Chats")
+    phone.shot("screen-chats")
+    go_to("Map")
+    time.sleep(25)
+    phone.shot("screen-map")
+    go_to("Settings")
+    phone.shot("screen-settings")
+
+    def open_page(name):
+        for _ in range(6):
+            if phone.find(name):
+                break
+            phone.swipe_up()
+        phone.tap(name)
+
+    open_page("Theme")
+    phone.shot("screen-themepage")
+    for theme in ("Coast.*", "Bush", "Desert", "Black and white", "Black, white and yellow", "Spinifex.*"):
+        phone.tap("Theme")
+        phone.tap(theme)
+        time.sleep(2)
+        phone.shot("screen-theme-" + re.sub("[^a-z]", "", theme.lower()))
+    phone.back()
+    open_page("About")
+    phone.shot("screen-about")
+    phone.back()
 
 
 def go_to(tab):
@@ -761,6 +792,7 @@ def main():
     peer = Peer()
     step("install, start and choose Individual", install, needed=True)
     step("connect to the test server", lambda: connect(peer), needed=True)
+    step("pictures of the screens", tour, needed=True)
     step("add the test contact", lambda: add_contact(peer), needed=True)
     step("create a group and invite", lambda: create_group(peer), needed=True)
     step("send and receive in the group", lambda: exchange(peer))

@@ -1,12 +1,11 @@
 package network.columba.app.ui.screens.settings.cards
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -41,7 +40,7 @@ fun RNodeFlasherCard(
 ) {
     CollapsibleSettingsCard(
         title = stringResource(R.string.firmware_flashers_title),
-        icon = Icons.Default.Memory,
+        icon = Ph.Memory,
         isExpanded = isExpanded,
         onExpandedChange = onExpandedChange,
     ) {
@@ -65,7 +64,7 @@ fun RNodeFlasherCard(
             modifier = Modifier.fillMaxWidth(),
         ) {
             Icon(
-                imageVector = Icons.Default.Memory,
+                imageVector = Ph.Memory,
                 contentDescription = null,
                 modifier = Modifier.size(18.dp),
             )
@@ -80,7 +79,7 @@ fun RNodeFlasherCard(
             modifier = Modifier.fillMaxWidth(),
         ) {
             Icon(
-                imageVector = Icons.Default.Memory,
+                imageVector = Ph.Memory,
                 contentDescription = null,
                 modifier = Modifier.size(18.dp),
             )

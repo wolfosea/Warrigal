@@ -1,5 +1,8 @@
 package network.columba.app.ui.screens.settings.cards
 
+import network.columba.app.ui.components.CustomChoice
+import network.columba.app.ui.components.ChoiceSetting
+import network.columba.app.ui.theme.Ph
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -17,11 +20,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.DragHandle
-import androidx.compose.material.icons.filled.Hub
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Send
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -115,7 +113,7 @@ fun MessageDeliveryRetrievalCard(
 
     CollapsibleSettingsCard(
         title = stringResource(R.string.settings_delivery_title),
-        icon = Icons.Default.Send,
+        icon = Ph.Send,
         isExpanded = isExpanded,
         onExpandedChange = onExpandedChange,
     ) {
@@ -135,6 +133,20 @@ fun MessageDeliveryRetrievalCard(
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.Medium,
             )
+            ChoiceSetting(
+                title = stringResource(R.string.settings_delivery_default_method),
+                options = listOf("direct", "propagated"),
+                isSelected = { defaultMethod == it },
+                label = {
+                    stringResource(if (it == "direct") R.string.settings_delivery_direct else R.string.settings_delivery_propagated)
+                },
+                description = {
+                    stringResource(
+                        if (it == "direct") R.string.settings_delivery_direct_desc else R.string.settings_delivery_propagated_desc,
+                    )
+                },
+                onSelect = onMethodChange,
+            ) {
             Box {
                 OutlinedButton(
                     onClick = { showMethodDropdown = true },
@@ -186,6 +198,7 @@ fun MessageDeliveryRetrievalCard(
                         },
                     )
                 }
+            }
             }
         }
 
@@ -346,7 +359,7 @@ fun MessageDeliveryRetrievalCard(
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Hub,
+                        imageVector = Ph.Hub,
                         contentDescription = null,
                         modifier = Modifier.size(20.dp),
                     )
@@ -382,7 +395,7 @@ fun MessageDeliveryRetrievalCard(
             modifier = Modifier.fillMaxWidth(),
         ) {
             Icon(
-                imageVector = Icons.Filled.DragHandle,
+                imageVector = Ph.DragHandle,
                 contentDescription = null,
                 modifier = Modifier.size(20.dp),
             )
@@ -432,6 +445,19 @@ fun MessageDeliveryRetrievalCard(
                 fontWeight = FontWeight.Medium,
                 color = MaterialTheme.colorScheme.primary,
             )
+            ChoiceSetting(
+                title = stringResource(R.string.settings_delivery_retrieval_interval, formatIntervalDisplay(retrievalIntervalSeconds)),
+                options = presetIntervals,
+                isSelected = { retrievalIntervalSeconds == it },
+                label = { "${it / 3600}h" },
+                onSelect = onIntervalChange,
+                enabled = autoRetrieveEnabled,
+                custom =
+                    CustomChoice(stringResource(R.string.settings_delivery_custom)) {
+                        customIntervalInput = retrievalIntervalSeconds.toString()
+                        showCustomIntervalDialog = true
+                    },
+            ) {
             FlowRow(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -485,6 +511,7 @@ fun MessageDeliveryRetrievalCard(
                         ),
                 )
             }
+            }
         }
 
         // Sync Now button
@@ -507,7 +534,7 @@ fun MessageDeliveryRetrievalCard(
                 Text(stringResource(R.string.settings_delivery_syncing))
             } else {
                 Icon(
-                    imageVector = Icons.Default.Refresh,
+                    imageVector = Ph.Refresh,
                     contentDescription = null,
                     modifier = Modifier.size(20.dp),
                 )
@@ -552,6 +579,18 @@ fun MessageDeliveryRetrievalCard(
                 fontWeight = FontWeight.Medium,
                 color = MaterialTheme.colorScheme.primary,
             )
+            ChoiceSetting(
+                title = stringResource(R.string.settings_delivery_size_limit, formatSizeLimit(incomingMessageSizeLimitKb)),
+                options = presetSizeLimitsKb,
+                isSelected = { incomingMessageSizeLimitKb == it },
+                label = { formatSizeLimit(it) },
+                onSelect = onIncomingMessageSizeLimitChange,
+                custom =
+                    CustomChoice(stringResource(R.string.settings_delivery_custom)) {
+                        customSizeLimitInput = (incomingMessageSizeLimitKb / 1024).toString()
+                        showCustomSizeLimitDialog = true
+                    },
+            ) {
             FlowRow(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -604,6 +643,7 @@ fun MessageDeliveryRetrievalCard(
                             selectedLabelColor = MaterialTheme.colorScheme.onTertiaryContainer,
                         ),
                 )
+            }
             }
         }
 
@@ -723,7 +763,7 @@ private fun CurrentRelayInfo(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    imageVector = Icons.Default.Hub,
+                    imageVector = Ph.Hub,
                     contentDescription = stringResource(R.string.settings_delivery_relay_cd),
                     modifier = Modifier.size(24.dp),
                     tint = MaterialTheme.colorScheme.onTertiary,

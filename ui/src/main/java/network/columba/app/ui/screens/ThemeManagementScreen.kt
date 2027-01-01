@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens
 
+import network.columba.app.ui.theme.Ph
 import network.columba.app.ui.theme.header
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -17,13 +18,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
@@ -83,7 +77,7 @@ fun ThemeManagementScreen(
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Icon(
-                            imageVector = Icons.Default.ArrowBack,
+                            imageVector = Ph.ArrowBack,
                             contentDescription = stringResource(R.string.back),
                         )
                     }
@@ -103,7 +97,7 @@ fun ThemeManagementScreen(
                 contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
             ) {
                 Icon(
-                    imageVector = Icons.Default.Add,
+                    imageVector = Ph.Add,
                     contentDescription = stringResource(R.string.theme_create_title),
                 )
             }
@@ -123,7 +117,7 @@ fun ThemeManagementScreen(
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Add,
+                        imageVector = Ph.Add,
                         contentDescription = null,
                         modifier = Modifier.size(64.dp),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -285,7 +279,7 @@ private fun ThemeCard(
             Box {
                 IconButton(onClick = { showMenu = true }) {
                     Icon(
-                        imageVector = Icons.Default.MoreVert,
+                        imageVector = Ph.MoreVert,
                         contentDescription = stringResource(R.string.theme_more_options),
                     )
                 }
@@ -298,7 +292,7 @@ private fun ThemeCard(
                         text = { Text(stringResource(R.string.theme_apply_theme)) },
                         leadingIcon = {
                             Icon(
-                                imageVector = Icons.Default.Check,
+                                imageVector = Ph.Check,
                                 contentDescription = null,
                             )
                         },
@@ -311,7 +305,7 @@ private fun ThemeCard(
                         text = { Text(stringResource(R.string.theme_edit)) },
                         leadingIcon = {
                             Icon(
-                                imageVector = Icons.Default.Edit,
+                                imageVector = Ph.Edit,
                                 contentDescription = null,
                             )
                         },
@@ -329,7 +323,7 @@ private fun ThemeCard(
                         },
                         leadingIcon = {
                             Icon(
-                                imageVector = Icons.Default.Delete,
+                                imageVector = Ph.Delete,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.error,
                             )

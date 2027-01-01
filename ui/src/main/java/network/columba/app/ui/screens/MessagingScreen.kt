@@ -1,6 +1,7 @@
 @file:Suppress("TooManyFunctions") // Single cohesive messaging surface; chip bar, thread view, and hook-pill helpers live with the screen
 package network.columba.app.ui.screens
 
+import network.columba.app.ui.theme.Ph
 import androidx.lifecycle.repeatOnLifecycle
 import android.content.Context
 import android.content.Intent
@@ -68,31 +69,6 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.rememberTextFieldState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.Reply
-import androidx.compose.material.icons.automirrored.filled.Send
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material.icons.filled.Block
-import androidx.compose.material.icons.filled.BrokenImage
-import androidx.compose.material.icons.filled.Call
-import androidx.compose.material.icons.filled.Circle
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.CloudDownload
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.FormatSize
-import androidx.compose.material.icons.filled.Image
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Link
-import androidx.compose.material.icons.filled.LocationOff
-import androidx.compose.material.icons.filled.LocationOn
-import androidx.compose.material.icons.filled.Map
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material.icons.outlined.LocationOn
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -1362,14 +1338,14 @@ fun MessagingScreen(
                                         label = "pulse",
                                     )
                                     Icon(
-                                        imageVector = Icons.Default.Circle,
+                                        imageVector = Ph.Circle,
                                         contentDescription = dotContentDescription,
                                         tint = MeshConnected.copy(alpha = alpha),
                                         modifier = Modifier.size(8.dp),
                                     )
                                 } else {
                                     Icon(
-                                        imageVector = Icons.Default.Circle,
+                                        imageVector = Ph.Circle,
                                         contentDescription = dotContentDescription,
                                         tint = dotTint,
                                         modifier = Modifier.size(8.dp),
@@ -1416,7 +1392,7 @@ fun MessagingScreen(
                                 // signal vs "recent announce".
                                 if (hasActiveLink) {
                                     Icon(
-                                        imageVector = Icons.Default.Link,
+                                        imageVector = Ph.Link,
                                         contentDescription = stringResource(R.string.messaging_active_link),
                                         tint = MeshConnected,
                                         modifier = Modifier.size(12.dp),
@@ -1436,7 +1412,7 @@ fun MessagingScreen(
                         },
                     ) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            imageVector = Ph.ArrowBack,
                             contentDescription = stringResource(R.string.back),
                         )
                     }
@@ -1460,7 +1436,7 @@ fun MessagingScreen(
                         },
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Call,
+                            imageVector = Ph.Call,
                             contentDescription = stringResource(R.string.messaging_voice_call),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -1487,9 +1463,9 @@ fun MessagingScreen(
                         Icon(
                             imageVector =
                                 if (locationSharingState != LocationSharingState.NONE) {
-                                    Icons.Default.LocationOn
+                                    Ph.LocationOn
                                 } else {
-                                    Icons.Outlined.LocationOn
+                                    Ph.LocationOn
                                 },
                             contentDescription = stringResource(R.string.messaging_share_location),
                             tint =
@@ -1507,7 +1483,7 @@ fun MessagingScreen(
                             onClick = { onLocateOnMap(destinationHash) },
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Map,
+                                imageVector = Ph.Map,
                                 contentDescription = stringResource(R.string.locate_on_map),
                                 tint = MaterialTheme.colorScheme.primary,
                             )
@@ -1525,7 +1501,7 @@ fun MessagingScreen(
                         var showOverflowMenu by remember { mutableStateOf(false) }
                         IconButton(onClick = { showOverflowMenu = true }) {
                             Icon(
-                                imageVector = Icons.Default.MoreVert,
+                                imageVector = Ph.MoreVert,
                                 contentDescription = stringResource(R.string.messaging_more_options),
                                 tint =
                                     if (isSyncing) {
@@ -1549,7 +1525,7 @@ fun MessagingScreen(
                                         )
                                     } else {
                                         Icon(
-                                            imageVector = Icons.Default.Refresh,
+                                            imageVector = Ph.Refresh,
                                             contentDescription = null,
                                         )
                                     }
@@ -1575,7 +1551,7 @@ fun MessagingScreen(
                             DropdownMenuItem(
                                 leadingIcon = {
                                     Icon(
-                                        imageVector = Icons.Default.FormatSize,
+                                        imageVector = Ph.FormatSize,
                                         contentDescription = null,
                                     )
                                 },
@@ -1594,7 +1570,7 @@ fun MessagingScreen(
                                 DropdownMenuItem(
                                     leadingIcon = {
                                         Icon(
-                                            imageVector = Icons.Default.Edit,
+                                            imageVector = Ph.Edit,
                                             contentDescription = null,
                                         )
                                     },
@@ -1609,7 +1585,7 @@ fun MessagingScreen(
                             DropdownMenuItem(
                                 leadingIcon = {
                                     Icon(
-                                        imageVector = Icons.Default.Block,
+                                        imageVector = Ph.Block,
                                         contentDescription = null,
                                         tint = MaterialTheme.colorScheme.error,
                                     )
@@ -2441,7 +2417,7 @@ fun MessagingScreen(
             onDismissRequest = { showStopSharingDialog = false },
             icon = {
                 Icon(
-                    Icons.Default.LocationOff,
+                    Ph.LocationOff,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.error,
                 )
@@ -3010,7 +2986,7 @@ fun MessageBubble(
                                         ) {
                                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                                 Icon(
-                                                    imageVector = Icons.Default.BrokenImage,
+                                                    imageVector = Ph.BrokenImage,
                                                     contentDescription = stringResource(R.string.messaging_image_unavailable),
                                                     modifier = Modifier.size(32.dp),
                                                     tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
@@ -3032,7 +3008,7 @@ fun MessageBubble(
                                             onDismissRequest = { showMissingImageInfo = false },
                                             icon = {
                                                 Icon(
-                                                    imageVector = Icons.Default.BrokenImage,
+                                                    imageVector = Ph.BrokenImage,
                                                     contentDescription = null,
                                                 )
                                             },
@@ -3319,7 +3295,7 @@ fun MessageInputBar(
 
                     IconButton(onClick = onClearImage) {
                         Icon(
-                            imageVector = androidx.compose.material.icons.Icons.Default.Close,
+                            imageVector = Ph.Close,
                             contentDescription = stringResource(R.string.messaging_remove_image),
                         )
                     }
@@ -3489,7 +3465,7 @@ fun MessageInputBar(
                                 .padding(0.dp),
                     ) {
                         Icon(
-                            imageVector = if (isAttachmentPanelActive) Icons.Default.Close else Icons.Default.Add,
+                            imageVector = if (isAttachmentPanelActive) Ph.Close else Ph.Add,
                             contentDescription =
                                 if (isAttachmentPanelActive) {
                                     stringResource(R.string.messaging_close_attachments)
@@ -3532,7 +3508,7 @@ fun MessageInputBar(
                         )
                     } else {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Filled.Send,
+                            imageVector = Ph.Send,
                             contentDescription = null,
                         )
                     }
@@ -3553,7 +3529,7 @@ fun EmptyMessagesState() {
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Icon(
-                imageVector = Icons.AutoMirrored.Filled.Send,
+                imageVector = Ph.Send,
                 contentDescription = null,
                 modifier = Modifier.size(64.dp),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
@@ -3659,7 +3635,7 @@ private fun FullscreenImageDialog(
                     ),
             ) {
                 Icon(
-                    imageVector = Icons.Default.MoreVert,
+                    imageVector = Ph.MoreVert,
                     contentDescription = stringResource(R.string.messaging_more_options),
                 )
             }
@@ -3739,7 +3715,7 @@ private fun FullscreenAnimatedImageDialog(
                     ),
             ) {
                 Icon(
-                    imageVector = Icons.Default.MoreVert,
+                    imageVector = Ph.MoreVert,
                     contentDescription = stringResource(R.string.messaging_more_options),
                 )
             }
@@ -3799,7 +3775,7 @@ fun PendingFileNotificationBubble(
                         )
                     } else {
                         Icon(
-                            imageVector = Icons.Default.CloudDownload,
+                            imageVector = Ph.CloudDownload,
                             contentDescription = null,
                             modifier = Modifier.size(24.dp),
                             tint = MaterialTheme.colorScheme.primary,
@@ -3901,7 +3877,7 @@ private fun TextSizeDialog(
         onDismissRequest = onDismiss,
         icon = {
             Icon(
-                imageVector = Icons.Default.FormatSize,
+                imageVector = Ph.FormatSize,
                 contentDescription = null,
             )
         },
@@ -4019,7 +3995,7 @@ internal fun ThreadPinnedHeader(
                     val invalid = header.signatureStatus == SignatureStatus.INVALID
                     val verificationError = stringResource(R.string.signature_verification_failed)
                     Icon(
-                        imageVector = Icons.Default.Warning,
+                        imageVector = Ph.Warning,
                         contentDescription = warningLabel,
                         tint = if (invalid) MaterialTheme.colorScheme.onErrorContainer else OnWarningContainer,
                         modifier =
@@ -4070,7 +4046,7 @@ private fun ThreadHookPill(
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             Icon(
-                imageVector = Icons.AutoMirrored.Filled.Reply,
+                imageVector = Ph.Reply,
                 contentDescription = stringResource(R.string.thread_open_thread),
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(14.dp),
@@ -4082,7 +4058,7 @@ private fun ThreadHookPill(
             )
             if (hook.unreadCount > 0) {
                 Icon(
-                    imageVector = Icons.Default.Circle,
+                    imageVector = Ph.Circle,
                     contentDescription = stringResource(R.string.thread_unread_indicator),
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(8.dp),

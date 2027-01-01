@@ -1,7 +1,6 @@
 package network.columba.app.ui.screens.settings.dialogs
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.BugReport
+import network.columba.app.ui.theme.Ph
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -24,7 +23,7 @@ fun CrashReportingOptInDialog(
         onDismissRequest = onDismiss,
         icon = {
             Icon(
-                imageVector = Icons.Default.BugReport,
+                imageVector = Ph.BugReport,
                 contentDescription = null,
             )
         },

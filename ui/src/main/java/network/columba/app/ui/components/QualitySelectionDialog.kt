@@ -2,6 +2,7 @@
 
 package network.columba.app.ui.components
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -18,9 +19,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -358,7 +356,7 @@ fun QualityOptionRow(
 @Composable
 fun RecommendedChip() {
     Icon(
-        imageVector = Icons.Filled.Star,
+        imageVector = Ph.Star,
         contentDescription = stringResource(R.string.quality_recommended),
         modifier = Modifier.height(18.dp),
         tint = MaterialTheme.colorScheme.primary,
@@ -371,7 +369,7 @@ fun RecommendedChip() {
 @Composable
 fun ExperimentalChip() {
     Icon(
-        imageVector = Icons.Filled.Warning,
+        imageVector = Ph.Warning,
         contentDescription = stringResource(R.string.quality_experimental),
         modifier = Modifier.height(18.dp),
         tint = MaterialTheme.colorScheme.tertiary,

@@ -1,5 +1,7 @@
 package network.columba.app.ui.screens.settings.cards
 
+import network.columba.app.ui.components.ChoiceSetting
+import network.columba.app.ui.theme.Ph
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -9,11 +11,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Block
-import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Security
 import androidx.compose.material3.Badge
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -51,7 +48,7 @@ fun PrivacyCard(
 ) {
     CollapsibleSettingsCard(
         title = stringResource(R.string.settings_privacy_title),
-        icon = Icons.Default.Security,
+        icon = Ph.Security,
         isExpanded = isExpanded,
         onExpandedChange = onExpandedChange,
     ) {
@@ -134,7 +131,7 @@ fun PrivacyCard(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
-                imageVector = Icons.Default.Lock,
+                imageVector = Ph.Lock,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -159,18 +156,25 @@ fun PrivacyCard(
         if (appLockEnabled) {
             Spacer(modifier = Modifier.height(8.dp))
             // Re-lock interval: 0 = immediately, -1 = never, otherwise minutes.
+            val intervals: List<Pair<Int, Int>> =
+            listOf(
+                0 to R.string.app_lock_relock_immediately,
+                1 to R.string.app_lock_relock_1m,
+                5 to R.string.app_lock_relock_5m,
+                15 to R.string.app_lock_relock_15m,
+                60 to R.string.app_lock_relock_60m,
+                -1 to R.string.app_lock_relock_never,
+            )
+            ChoiceSetting(
+                title = stringResource(R.string.settings_privacy_relock),
+                options = intervals,
+                isSelected = { appLockRelockIntervalMinutes == it.first },
+                label = { stringResource(it.second) },
+                onSelect = { onAppLockRelockIntervalChange(it.first) },
+            ) {
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                val intervals: List<Pair<Int, Int>> =
-                    listOf(
-                        0 to R.string.app_lock_relock_immediately,
-                        1 to R.string.app_lock_relock_1m,
-                        5 to R.string.app_lock_relock_5m,
-                        15 to R.string.app_lock_relock_15m,
-                        60 to R.string.app_lock_relock_60m,
-                        -1 to R.string.app_lock_relock_never,
-                    )
                 intervals.forEach { (minutes, label) ->
                     FilterChip(
                         selected = appLockRelockIntervalMinutes == minutes,
@@ -178,6 +182,7 @@ fun PrivacyCard(
                         label = { Text(stringResource(label)) },
                     )
                 }
+            }
             }
         }
 
@@ -215,7 +220,7 @@ fun PrivacyCard(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
-                imageVector = Icons.Default.Block,
+                imageVector = Ph.Block,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -236,7 +241,7 @@ fun PrivacyCard(
                 }
             }
             Icon(
-                imageVector = Icons.Default.ChevronRight,
+                imageVector = Ph.ChevronRight,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )

@@ -1,14 +1,12 @@
 package network.columba.app.ui.screens.settings.cards
 
+import network.columba.app.ui.theme.Ph
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Map
-import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
@@ -62,7 +60,7 @@ fun MapSourcesCard(
 
     CollapsibleSettingsCard(
         title = stringResource(R.string.settings_map_title),
-        icon = Icons.Default.Map,
+        icon = Ph.Map,
         isExpanded = isExpanded,
         onExpandedChange = onExpandedChange,
     ) {
@@ -152,7 +150,7 @@ fun MapSourcesCard(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Icon(
-                    imageVector = Icons.Default.Warning,
+                    imageVector = Ph.Warning,
                     contentDescription = stringResource(R.string.settings_map_warning_cd),
                     tint = MaterialTheme.colorScheme.error,
                 )

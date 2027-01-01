@@ -1,5 +1,6 @@
 package network.columba.app.ui.components
 
+import network.columba.app.ui.theme.Ph
 import android.media.AudioDeviceInfo
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -11,11 +12,6 @@ import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Bluetooth
-import androidx.compose.material.icons.filled.Headset
-import androidx.compose.material.icons.filled.PhoneInTalk
-import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -196,11 +192,11 @@ public fun callAudioRouteShortLabel(route: CallAudioRoute): String =
 
 public fun callAudioRouteIcon(type: Int): ImageVector =
     when (type) {
-        AudioDeviceInfo.TYPE_BUILTIN_EARPIECE -> Icons.Default.PhoneInTalk
-        AudioDeviceInfo.TYPE_BUILTIN_SPEAKER -> Icons.Default.VolumeUp
+        AudioDeviceInfo.TYPE_BUILTIN_EARPIECE -> Ph.PhoneInTalk
+        AudioDeviceInfo.TYPE_BUILTIN_SPEAKER -> Ph.VolumeUp
         AudioDeviceInfo.TYPE_BLUETOOTH_SCO,
         AudioDeviceInfo.TYPE_BLE_HEADSET,
         AudioDeviceInfo.TYPE_BLE_SPEAKER,
-        -> Icons.Default.Bluetooth
-        else -> Icons.Default.Headset
+        -> Ph.Bluetooth
+        else -> Ph.Headset
     }

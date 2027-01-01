@@ -1,5 +1,6 @@
 package network.columba.app.ui.screens
 
+import network.columba.app.ui.theme.Ph
 import network.columba.app.ui.theme.header
 import android.content.Intent
 import android.view.WindowManager
@@ -26,19 +27,6 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.ExpandLess
-import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Palette
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.QrCode
-import androidx.compose.material.icons.filled.Save
-import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -144,7 +132,7 @@ fun MyIdentityScreen(
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
                         Icon(
-                            imageVector = Icons.Default.ArrowBack,
+                            imageVector = Ph.ArrowBack,
                             contentDescription = stringResource(R.string.back),
                         )
                     }
@@ -286,7 +274,7 @@ private fun DisplayNameIdentityCard(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Icon(
-                    imageVector = Icons.Default.Person,
+                    imageVector = Ph.Person,
                     contentDescription = stringResource(R.string.identity_icon_cd),
                     tint = MaterialTheme.colorScheme.primary,
                 )
@@ -351,7 +339,7 @@ private fun DisplayNameIdentityCard(
                         ),
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Save,
+                        imageVector = Ph.Save,
                         contentDescription = null,
                         modifier = Modifier.size(18.dp),
                     )
@@ -365,7 +353,7 @@ private fun DisplayNameIdentityCard(
                     modifier = Modifier.weight(1f),
                 ) {
                     Icon(
-                        imageVector = Icons.Default.QrCode,
+                        imageVector = Ph.QrCode,
                         contentDescription = null,
                         modifier = Modifier.size(18.dp),
                     )
@@ -389,7 +377,7 @@ private fun DisplayNameIdentityCard(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(
-                        imageVector = Icons.Default.CheckCircle,
+                        imageVector = Ph.CheckCircle,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(20.dp),
@@ -456,7 +444,7 @@ internal fun ProfileIconCard(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Icon(
-                    imageVector = Icons.Default.Palette,
+                    imageVector = Ph.Palette,
                     contentDescription = stringResource(R.string.identity_profile_icon),
                     tint = MaterialTheme.colorScheme.primary,
                 )
@@ -524,7 +512,7 @@ internal fun ProfileIconCard(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Icon(
-                    imageVector = Icons.Default.Palette,
+                    imageVector = Ph.Palette,
                     contentDescription = null,
                     modifier = Modifier.size(18.dp),
                 )
@@ -573,7 +561,7 @@ private fun QrCodeQuickCard(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Icon(
-                    imageVector = Icons.Default.QrCode,
+                    imageVector = Ph.QrCode,
                     contentDescription = stringResource(R.string.identity_qr_code_cd),
                     tint = MaterialTheme.colorScheme.primary,
                 )
@@ -648,7 +636,7 @@ private fun QrCodeQuickCard(
                     enabled = qrCodeData != null,
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Share,
+                        imageVector = Ph.Share,
                         contentDescription = null,
                         modifier = Modifier.size(18.dp),
                     )
@@ -674,7 +662,7 @@ private fun QrCodeQuickCard(
                     enabled = qrCodeData != null,
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Share,
+                        imageVector = Ph.Share,
                         contentDescription = null,
                         modifier = Modifier.size(18.dp),
                     )
@@ -726,7 +714,7 @@ private fun AdvancedIdentityCard(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Icon(
-                    imageVector = if (showAdvanced) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                    imageVector = if (showAdvanced) Ph.ExpandLess else Ph.ExpandMore,
                     contentDescription = stringResource(if (showAdvanced) R.string.identity_hide_advanced else R.string.identity_show_advanced),
                     modifier = Modifier.size(20.dp),
                 )
@@ -793,7 +781,7 @@ private fun AdvancedIdentityCard(
             onDismissRequest = { showIdentityHashHelp = false },
             icon = {
                 Icon(
-                    imageVector = Icons.Default.Info,
+                    imageVector = Ph.Info,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                 )
@@ -817,7 +805,7 @@ private fun AdvancedIdentityCard(
             onDismissRequest = { showDestinationHashHelp = false },
             icon = {
                 Icon(
-                    imageVector = Icons.Default.Info,
+                    imageVector = Ph.Info,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                 )
@@ -841,7 +829,7 @@ private fun AdvancedIdentityCard(
             onDismissRequest = { showPublicKeyHelp = false },
             icon = {
                 Icon(
-                    imageVector = Icons.Default.Info,
+                    imageVector = Ph.Info,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                 )
@@ -892,7 +880,7 @@ private fun IdentityHashRow(
                 modifier = Modifier.size(24.dp),
             ) {
                 Icon(
-                    imageVector = Icons.Default.Info,
+                    imageVector = Ph.Info,
                     contentDescription = stringResource(R.string.identity_info_about, label),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(18.dp),
@@ -915,7 +903,7 @@ private fun IdentityHashRow(
 
             IconButton(onClick = onCopy) {
                 Icon(
-                    imageVector = Icons.Default.ContentCopy,
+                    imageVector = Ph.ContentCopy,
                     contentDescription = stringResource(R.string.identity_copy_about, label),
                     tint = MaterialTheme.colorScheme.primary,
                 )
@@ -976,7 +964,7 @@ private fun IdentityQrCodeDialog(
                         navigationIcon = {
                             IconButton(onClick = onDismiss) {
                                 Icon(
-                                    imageVector = Icons.Default.Close,
+                                    imageVector = Ph.Close,
                                     contentDescription = stringResource(R.string.identity_qr_close),
                                 )
                             }
@@ -1009,7 +997,7 @@ private fun IdentityQrCodeDialog(
                                 },
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.Share,
+                                    imageVector = Ph.Share,
                                     contentDescription = stringResource(R.string.identity_share),
                                 )
                             }
@@ -1093,7 +1081,7 @@ private fun IdentityQrCodeDialog(
                             modifier = Modifier.fillMaxWidth(),
                         ) {
                             Icon(
-                                imageVector = Icons.Default.ContentCopy,
+                                imageVector = Ph.ContentCopy,
                                 contentDescription = null,
                                 modifier = Modifier.size(18.dp),
                             )
@@ -1165,7 +1153,7 @@ private fun DetailRow(
 
             IconButton(onClick = onCopy) {
                 Icon(
-                    imageVector = Icons.Default.ContentCopy,
+                    imageVector = Ph.ContentCopy,
                     contentDescription = stringResource(R.string.identity_copy),
                     tint = MaterialTheme.colorScheme.primary,
                 )

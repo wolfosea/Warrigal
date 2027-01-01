@@ -1,12 +1,9 @@
 package network.columba.app.ui.util
 
+import network.columba.app.ui.theme.Ph
 import androidx.annotation.StringRes
-import androidx.compose.material.icons.Icons
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
-import androidx.compose.material.icons.filled.SignalCellular4Bar
-import androidx.compose.material.icons.filled.SignalCellularAlt
-import androidx.compose.material.icons.filled.SignalCellularConnectedNoInternet0Bar
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import network.columba.app.ui.R
@@ -56,7 +53,7 @@ fun getRssiInfo(rssi: Int): SignalQualityInfo =
     when {
         rssi > -50 ->
             SignalQualityInfo(
-                icon = Icons.Default.SignalCellular4Bar,
+                icon = Ph.SignalCellular4Bar,
                 color = ColorExcellent,
                 textRes = R.string.signal_quality_rssi_excellent,
                 textArgs = listOf(rssi),
@@ -64,7 +61,7 @@ fun getRssiInfo(rssi: Int): SignalQualityInfo =
             )
         rssi > -70 ->
             SignalQualityInfo(
-                icon = Icons.Default.SignalCellular4Bar,
+                icon = Ph.SignalCellular4Bar,
                 color = ColorGood,
                 textRes = R.string.signal_quality_rssi_good,
                 textArgs = listOf(rssi),
@@ -72,7 +69,7 @@ fun getRssiInfo(rssi: Int): SignalQualityInfo =
             )
         rssi > -85 ->
             SignalQualityInfo(
-                icon = Icons.Default.SignalCellularAlt,
+                icon = Ph.SignalCellularAlt,
                 color = ColorFair,
                 textRes = R.string.signal_quality_rssi_fair,
                 textArgs = listOf(rssi),
@@ -80,7 +77,7 @@ fun getRssiInfo(rssi: Int): SignalQualityInfo =
             )
         rssi > -100 ->
             SignalQualityInfo(
-                icon = Icons.Default.SignalCellularAlt,
+                icon = Ph.SignalCellularAlt,
                 color = ColorPoor,
                 textRes = R.string.signal_quality_rssi_weak,
                 textArgs = listOf(rssi),
@@ -88,7 +85,7 @@ fun getRssiInfo(rssi: Int): SignalQualityInfo =
             )
         else ->
             SignalQualityInfo(
-                icon = Icons.Default.SignalCellularConnectedNoInternet0Bar,
+                icon = Ph.SignalCellularConnectedNoInternet0Bar,
                 color = ColorVeryPoor,
                 textRes = R.string.signal_quality_rssi_very_weak,
                 textArgs = listOf(rssi),
@@ -114,7 +111,7 @@ fun getSnrInfo(snr: Float): SignalQualityInfo {
     return when {
         snr > 10f ->
             SignalQualityInfo(
-                icon = Icons.Default.SignalCellular4Bar,
+                icon = Ph.SignalCellular4Bar,
                 color = ColorExcellent,
                 textRes = R.string.signal_quality_snr_excellent,
                 textArgs = listOf(snrStr),
@@ -122,7 +119,7 @@ fun getSnrInfo(snr: Float): SignalQualityInfo {
             )
         snr > 5f ->
             SignalQualityInfo(
-                icon = Icons.Default.SignalCellular4Bar,
+                icon = Ph.SignalCellular4Bar,
                 color = ColorGood,
                 textRes = R.string.signal_quality_snr_good,
                 textArgs = listOf(snrStr),
@@ -130,7 +127,7 @@ fun getSnrInfo(snr: Float): SignalQualityInfo {
             )
         snr > 0f ->
             SignalQualityInfo(
-                icon = Icons.Default.SignalCellularAlt,
+                icon = Ph.SignalCellularAlt,
                 color = ColorFair,
                 textRes = R.string.signal_quality_snr_fair,
                 textArgs = listOf(snrStr),
@@ -138,7 +135,7 @@ fun getSnrInfo(snr: Float): SignalQualityInfo {
             )
         snr > -5f ->
             SignalQualityInfo(
-                icon = Icons.Default.SignalCellularAlt,
+                icon = Ph.SignalCellularAlt,
                 color = ColorPoor,
                 textRes = R.string.signal_quality_snr_poor,
                 textArgs = listOf(snrStr),
@@ -146,7 +143,7 @@ fun getSnrInfo(snr: Float): SignalQualityInfo {
             )
         else ->
             SignalQualityInfo(
-                icon = Icons.Default.SignalCellularConnectedNoInternet0Bar,
+                icon = Ph.SignalCellularConnectedNoInternet0Bar,
                 color = ColorVeryPoor,
                 textRes = R.string.signal_quality_snr_very_poor,
                 textArgs = listOf(snrStr),
