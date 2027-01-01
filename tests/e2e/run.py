@@ -653,6 +653,9 @@ def rename(peer):
     # The grid's glyphs have no readable label, so tap the first cell under the count.
     phone.adb("shell", "input", "keyevent", "KEYCODE_ENTER")
     time.sleep(2)
+    # The dialog scrolls; with the keyboard gone the results may sit below its edge.
+    if not phone.find(r"\d+ icons"):
+        phone.swipe_up()
     count = phone.wait(r"\d+ icons", 15)
     edge = phone.wait("Search", 5)
     assert count and edge, "no search results"
@@ -805,6 +808,7 @@ def network_tools(peer):
     time.sleep(20)
     scroll_to("There and back")
     has("There and back", 90)
+    scroll_to("Hops")
     has("Hops")
     phone.shot("networktools")
 
