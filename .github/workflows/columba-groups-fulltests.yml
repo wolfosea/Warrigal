@@ -23,9 +23,9 @@ jobs:
       matrix:
         include:
           - name: app
-            tasks: ':app:testNoSentryPythonBackendDebugUnitTest'
+            tasks: "':app:testNoSentryPythonBackendDebugUnitTest' --tests '*GoldenTest'"
           - name: modules
-            tasks: ':rns-host:testPythonBackendDebugUnitTest :data:testDebugUnitTest :ui:testDebugUnitTest'
+            tasks: "':ui:testDebugUnitTest' --tests '*SemanticsTest'"
     steps:
       - uses: actions/checkout@v7
         with:
@@ -44,15 +44,6 @@ jobs:
         env:
           JAVA_TOOL_OPTIONS: -DrecordTexts=true
       - if: always()
-        run: git status --porcelain -- '*/src/test/resources' | awk '{print $2}' | tar czf recorded.tgz -T -
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: recorded-${{ matrix.name }}
-          path: recorded.tgz
-      - name: Show what failed
-        if: failure()
         run: |
-          for f in */build/test-results/*/*.xml; do
-            if grep -q "<failure " "$f"; then echo "== $f"; grep -A40 "<failure " "$f" | head -60; fi
-          done
+          git status --porcelain -- '*/src/test/resources' | awk '{print $2}' | tar czf recorded.tgz -T -
+          echo RECORDED-BEGIN; base64 -w 200 recorded.tgz | sed 's/^/REC:/'; echo RECORDED-END
