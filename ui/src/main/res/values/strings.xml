@@ -4,7 +4,7 @@
     <string name="preset_theme_spinifex_desc">Warrigal\'s gold and ochre on black</string>
     <string name="preset_theme_vibrant_label">Columba</string>
     <string name="preset_theme_vibrant_desc">Columba\'s own purple and pink</string>
-    <string name="preset_theme_ocean_label">Coast (Dharawal Country)</string>
+    <string name="preset_theme_ocean_label">Coastal</string>
     <string name="preset_theme_ocean_desc">Sea, sand and sandstone</string>
     <string name="preset_theme_forest_label">Bush</string>
     <string name="preset_theme_forest_desc">Eucalypt and wattle</string>
@@ -12,7 +12,7 @@
     <string name="preset_theme_sunset_desc">Red earth and ochre</string>
     <string name="preset_theme_monochrome_label">Black and white</string>
     <string name="preset_theme_monochrome_desc">Plain and minimal</string>
-    <string name="preset_theme_oled_black_label">Black, white and yellow</string>
+    <string name="preset_theme_oled_black_label">Meeting Place</string>
     <string name="preset_theme_oled_black_desc">Yellow highlights</string>
 
     <!-- NotificationSettingsScreen migration; :app copies intentionally kept -->

@@ -131,7 +131,7 @@ def tour():
     phone.tap("Theme")
     phone.shot("screen-themechoice")
     phone.back()
-    for theme in ("Coast.*", "Bush", "Desert", "Black and white", "Black, white and yellow", "Columba"):
+    for theme in ("Coastal", "Bush", "Desert", "Black and white", "Meeting Place", "Columba"):
         open_page("Theme")
         phone.tap("Theme")
         phone.tap(theme)

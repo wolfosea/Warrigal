@@ -46,22 +46,6 @@ enum class PresetTheme(
         displayNameRes = R.string.preset_theme_spinifex_label,
         descriptionRes = R.string.preset_theme_spinifex_desc,
     ),
-    VIBRANT(
-        displayNameRes = R.string.preset_theme_vibrant_label,
-        descriptionRes = R.string.preset_theme_vibrant_desc,
-    ),
-    OCEAN(
-        displayNameRes = R.string.preset_theme_ocean_label,
-        descriptionRes = R.string.preset_theme_ocean_desc,
-    ),
-    FOREST(
-        displayNameRes = R.string.preset_theme_forest_label,
-        descriptionRes = R.string.preset_theme_forest_desc,
-    ),
-    SUNSET(
-        displayNameRes = R.string.preset_theme_sunset_label,
-        descriptionRes = R.string.preset_theme_sunset_desc,
-    ),
     MONOCHROME(
         displayNameRes = R.string.preset_theme_monochrome_label,
         descriptionRes = R.string.preset_theme_monochrome_desc,
@@ -69,6 +53,22 @@ enum class PresetTheme(
     OLED_BLACK(
         displayNameRes = R.string.preset_theme_oled_black_label,
         descriptionRes = R.string.preset_theme_oled_black_desc,
+    ),
+    OCEAN(
+        displayNameRes = R.string.preset_theme_ocean_label,
+        descriptionRes = R.string.preset_theme_ocean_desc,
+    ),
+    SUNSET(
+        displayNameRes = R.string.preset_theme_sunset_label,
+        descriptionRes = R.string.preset_theme_sunset_desc,
+    ),
+    FOREST(
+        displayNameRes = R.string.preset_theme_forest_label,
+        descriptionRes = R.string.preset_theme_forest_desc,
+    ),
+    VIBRANT(
+        displayNameRes = R.string.preset_theme_vibrant_label,
+        descriptionRes = R.string.preset_theme_vibrant_desc,
     ),
     ;
 
