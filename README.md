@@ -40,6 +40,8 @@ inside the app.
   whole group for a set time.
 - **Three profiles** chosen on first start: Individual, Team admin, Team member.
 - **Control centre:** the admin sees and changes each member's interfaces and app settings.
+- **Map:** the Wardrive Reticulum map with your team on it, or switch back to Columba's own.
+- **Network tools:** test links, see RSSI and SNR history, and set page loading limits.
 - **Rooms:** public, club and family chat rooms on an RRC hub, from a button in the middle of
   the bottom bar. Reconnects by itself.
 - No group server: each member gets their own end to end encrypted LXMF copy.
@@ -70,9 +72,8 @@ inside the app.
 
 ## Tests
 
-On 0.8.0 the unit and style checks pass, and a virtual phone run passed all 22 checks. Other runs
-of the same code each failed a check that passed on a rerun. One of those is not explained: a
-message to a three-person group reached both people but showed as delivered to neither.
+On 0.9.0 the unit tests pass, and a virtual phone run passed every check. Earlier versions had a
+check on a three-person group fail now and then, and the cause is not explained.
 
 A room hub should announce no more than about once an hour
 (`announce_period_s = 5400.0` in `rrcd.toml`), or relays can lose track of it after a restart.
@@ -80,7 +81,7 @@ See [Rooms](docs/COLUMBA_TEAMS.md).
 An ordinary server relay (LXMF 1.3.2) was tested with the app's libraries, outside the app,
 with its stamp cost set to 16.
 
-**Not tested:** updating a real phone from an older version, LoRa and Bluetooth radios, your own room hub, two real phones, larger groups, a real out of
+**Not tested:** updating a real phone from an older version, LoRa and Bluetooth radios, the Wardrive map with real people on it, repeat pings with the screen off, your own room hub, two real phones, larger groups, a real out of
 range delivery, a server relay from a real phone, battery use.
 
 ## Known limits

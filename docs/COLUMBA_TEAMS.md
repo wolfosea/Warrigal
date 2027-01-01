@@ -122,18 +122,33 @@ and collected by the recipient. The same applies to any public relay that uses t
 A phone holding messages works between Columba Teams phones. Apps on newer LXMF (some desktop and
 other apps) may have their messages rejected by it.
 
+## Map
+
+The Map tab shows the [Wardrive Reticulum](https://github.com/wolfosea/Wardrive-Reticulum) map.
+Wardrive squares and the heat map start switched off; tick them to see them. People sharing their
+location show as small figures, each in their own shirt colour. Tap one for their details.
+
+Their locations are drawn on your phone and are not sent to the map server. The map is a web page,
+so it needs internet, and the map server and tile servers see which area you look at. For Columba's
+own map, including offline maps, turn on **Standard Columba map** in **Settings → Map**.
+
 ## Network tools
 
-**Settings → Network tools**, or **Test link** on a person on the map.
+**Settings → Network → Network tools**, or **Test link** on a person on the map.
 
-- **Heard on your network** lists who has announced themselves. **Neighbours only** shows those
-  one hop away. You can search, filter by the interface they were heard on, and add a contact.
-- **Test** shows the number of hops, the interface used and the round-trip time. It only times
-  addresses that take messages.
-- **Signal (RSSI and SNR)** shows only when the answer arrived by radio, and is for the last
-  hop into your phone's radio. Reticulum does not tell you the rest of the route.
-- **Send it over** tries one interface. It changes your route to that address until the address
-  is next announced.
+- **On your network** lists radios that answer probes, page servers, people and message holders.
+  Filter by type or connection, or search.
+- **Test now** shows hops, round-trip time and, when the answer arrived by radio, RSSI and SNR for
+  the last hop into your phone's radio. One-way times can't be measured.
+- A radio can be tested only if it runs Reticulum with probe replies on
+  (`respond_to_probes = Yes`), uses matching radio settings and has announced itself.
+- **History** keeps every test on the phone for up to 30 days, with graphs for 6 hours, 24 hours,
+  a week or a month. You can clear one node or everything.
+- **Keep pinging** tests every 1, 5 or 15 minutes. Every minute stops after an hour. Closing the
+  app stops it, and timing may drift while the phone sleeps. Pings use shared airtime.
+
+**Settings → Network → Page loading** sets how long to wait for a page (normally 60 seconds) and
+an optional size limit.
 
 ## Rooms
 
@@ -302,6 +317,7 @@ network (workflow **Columba Teams phone test**):
 - Three people in one group, delivery count "2 of 2".
 - Leave a group, and decline an invitation.
 - Group locations on the map: share and stop sharing.
+- Network tools: test a link to a contact.
 - This phone as the offline message holder: a message left on it was collected by a second person.
 - Rename a group and change its icon.
 - A member showing an old member list is sent the admin's signed one.
