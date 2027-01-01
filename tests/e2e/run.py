@@ -95,31 +95,52 @@ def connect(peer):
 
 def tour():
     """Pictures of the screens, for checking the look."""
-    go_to("Chats")
-    phone.shot("screen-chats")
-    go_to("Map")
-    time.sleep(25)
-    phone.shot("screen-map")
-    go_to("Settings")
-    phone.shot("screen-settings")
-
     def open_page(name):
+        go_to("Settings")
+        # A page left open stays open when the tab is tapped again.
+        for _ in range(3):
+            if phone.find("Identity") and phone.find("Privacy"):
+                break
+            phone.back()
         for _ in range(6):
             if phone.find(name):
                 break
             phone.swipe_up()
         phone.tap(name)
 
+    def chats(suffix):
+        go_to("Chats")
+        time.sleep(1)
+        phone.shot("screen-chats" + suffix)
+        phone.tap("Family")
+        time.sleep(1)
+        phone.shot("screen-talk" + suffix)
+        phone.back()
+
+    chats("-spinifex")
+    go_to("Map")
+    time.sleep(25)
+    phone.shot("screen-map")
+    go_to("Settings")
+    phone.shot("screen-settings")
+    open_page("About")
+    phone.shot("screen-about")
+    phone.back()
     open_page("Theme")
     phone.shot("screen-themepage")
-    for theme in ("Coast.*", "Bush", "Desert", "Black and white", "Black, white and yellow", "Spinifex.*"):
+    phone.tap("Theme")
+    phone.shot("screen-themechoice")
+    phone.back()
+    for theme in ("Coast.*", "Bush", "Desert", "Black and white", "Black, white and yellow", "Columba"):
+        open_page("Theme")
         phone.tap("Theme")
         phone.tap(theme)
         time.sleep(2)
-        phone.shot("screen-theme-" + re.sub("[^a-z]", "", theme.lower()))
-    phone.back()
-    open_page("About")
-    phone.shot("screen-about")
+        phone.back()
+        chats("-" + re.sub("[^a-z]", "", theme.lower()))
+    open_page("Theme")
+    phone.tap("Theme")
+    phone.tap("Spinifex.*")
     phone.back()
 
 
@@ -792,9 +813,9 @@ def main():
     peer = Peer()
     step("install, start and choose Individual", install, needed=True)
     step("connect to the test server", lambda: connect(peer), needed=True)
-    step("pictures of the screens", tour, needed=True)
     step("add the test contact", lambda: add_contact(peer), needed=True)
     step("create a group and invite", lambda: create_group(peer), needed=True)
+    step("pictures of the screens", tour, needed=True)
     step("send and receive in the group", lambda: exchange(peer))
     step("reactions both ways", lambda: reactions(peer))
     step("notification while in the background", lambda: background(peer))
