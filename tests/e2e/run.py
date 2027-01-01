@@ -637,6 +637,9 @@ def phone_relay(peer):
 
 
 def rename(peer):
+    # Run on its own (only=rename), the contact has not joined yet, and only members hear of changes.
+    peer.send("[joined]", GROUP, {"k": "join", "g": peer.group, "r": 1})
+    time.sleep(10)
     open_group("Family")
     peer.mark()
     phone.tap("Group members")
