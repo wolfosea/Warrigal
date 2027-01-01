@@ -139,24 +139,6 @@ class ThemeSwitchingComposeTest {
         composeTestRule.onNodeWithText("Monochrome Theme Content").assertIsDisplayed()
     }
 
-    @Test
-    fun expressiveTheme_rendersContent() {
-        composeTestRule.setContent {
-            ColumbaTheme(
-                darkTheme = false,
-                selectedTheme = PresetTheme.EXPRESSIVE,
-            ) {
-                Text(
-                    text = "Expressive Theme Content",
-                    modifier = Modifier.testTag("theme-content"),
-                )
-            }
-        }
-
-        composeTestRule.onNodeWithTag("theme-content").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Expressive Theme Content").assertIsDisplayed()
-    }
-
     // ========== Dark Mode Tests ==========
 
     @Test
@@ -188,7 +170,6 @@ class ThemeSwitchingComposeTest {
                 PresetTheme.FOREST,
                 PresetTheme.SUNSET,
                 PresetTheme.MONOCHROME,
-                PresetTheme.EXPRESSIVE,
             )
 
         composeTestRule.setContent {

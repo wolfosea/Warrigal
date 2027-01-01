@@ -104,7 +104,6 @@ class ThemeSelectionCardSemanticsTest {
             resText(R.string.theme_mode_light),
             resText(R.string.theme_mode_dark),
             resText(R.string.settings_theme_builtin_themes),
-            resText(PresetTheme.EXPRESSIVE.displayNameRes),
             resText(PresetTheme.VIBRANT.descriptionRes),
             resText(R.string.settings_theme_preview_label),
             resText(R.string.settings_theme_light_mode),

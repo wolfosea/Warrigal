@@ -346,7 +346,7 @@ class ThemeSelectionCardTest {
             .onAllNodesWithText(resText(R.string.settings_theme_custom_themes_button), substring = false)
             .assertCountEquals(1)
         chipWithLabel(AURORA.displayName).assertDoesNotExist()
-        presetChip(PresetTheme.EXPRESSIVE).intoView()
+        presetChip(PresetTheme.OLED_BLACK).intoView()
     }
 
     // ========== Guarded path: collapsed ==========

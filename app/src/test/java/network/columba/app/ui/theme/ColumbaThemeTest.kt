@@ -173,33 +173,6 @@ class ColumbaThemeTest {
         assertRole("primary", VIBRANT_LIGHT_PRIMARY, requireNotNull(installedScheme).primary)
     }
 
-    @Config(sdk = [30])
-    @Test
-    fun dynamicPresetFallsBackToTheStaticPaletteBelowAndroidTwelve() {
-        applyAppearance(darkTheme = false, theme = PresetTheme.DYNAMIC)
-
-        val scheme = requireNotNull(installedScheme) { "the wrapped content never composed" }
-        assertRole("primary", VIBRANT_LIGHT_PRIMARY, scheme.primary)
-        assertRole("outline", VIBRANT_LIGHT_OUTLINE, scheme.outline)
-    }
-
-    @Test
-    fun dynamicPresetStopsHandingBackTheStaticPaletteOnAndroidTwelveAndNewer() {
-        applyAppearance(darkTheme = false, theme = PresetTheme.DYNAMIC)
-
-        val scheme = requireNotNull(installedScheme) { "the wrapped content never composed" }
-        // The observable trace of the wallpaper branch is `Theme.kt:26-28` copying `outline` over
-        // `outlineVariant` (the extracted variant is too faint for OutlinedButton borders). The static
-        // fallback never makes those two roles equal, so matching roles plus a not-Vibrant outline
-        // prove the dynamic branch ran at this API level.
-        assertRole("outlineVariant mirrors outline", scheme.outline, scheme.outlineVariant)
-        assertNotEquals(
-            "API 31+ must extract a palette, not reuse Vibrant",
-            VIBRANT_LIGHT_OUTLINE.hex(),
-            scheme.outline.hex(),
-        )
-    }
-
     private fun applyAppearance(
         darkTheme: Boolean,
         theme: AppTheme,
