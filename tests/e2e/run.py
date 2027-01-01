@@ -142,6 +142,9 @@ def tour():
     phone.tap("Theme")
     phone.tap("Spinifex.*")
     phone.back()
+    # The next step starts in the group's conversation, as create_group leaves it.
+    go_to("Chats")
+    phone.tap("Family")
 
 
 def go_to(tab):
