@@ -1976,7 +1976,7 @@ fun ColumbaNavigation(
                                         )
                                     }
                                 val mapChoiceViewModel: network.columba.app.map.MapChoiceViewModel = hiltViewModel()
-                                val mapChoice by mapChoiceViewModel.choice.collectAsState()
+                                val mapChoice by mapChoiceViewModel.choice.collectAsStateWithLifecycle()
                                 SettingsScreen(
                                     state = SettingsContactsState(settingsState, settingsViewModel),
                                     systemInfo = systemInfo,
