@@ -19,9 +19,10 @@ class WardriveMapTest {
         val first = WardriveMap.wardrobe(emptyList(), listOf("cd", "ab12"))
         val later = WardriveMap.wardrobe(first, listOf("00", "ab12"))
         assertEquals(WardriveMap.colour("ab12", first), WardriveMap.colour("ab12", later))
-        val many = (10..20).map { "a$it" }
-        assertEquals(WardriveMap.COLOURS.size, many.take(10).map { WardriveMap.colour(it, many) }.distinct().size)
-        assertEquals(WardriveMap.colour(many[0], many), WardriveMap.colour(many[10], many))
+        val colours = WardriveMap.COLOURS.size
+        val many = (0..colours).map { "a$it" }
+        assertEquals(colours, many.take(colours).map { WardriveMap.colour(it, many) }.distinct().size)
+        assertEquals(WardriveMap.colour(many[0], many), WardriveMap.colour(many[colours], many))
         assertTrue(WardriveMap.isAddress("ab12"))
         assertFalse(WardriveMap.isAddress("ab');alert(1)//"))
     }

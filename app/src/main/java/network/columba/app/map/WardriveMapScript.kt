@@ -28,7 +28,8 @@ object WardriveMap {
     val COLOURS =
         listOf(
             "#E53935", "#1E88E5", "#43A047", "#FB8C00", "#8E24AA",
-            "#FDD835", "#00ACC1", "#EC407A", "#6D4C41", "#3949AB",
+            "#FDD835", "#212121", "#9E9E9E", "#6D4C41", "#EC407A",
+            "#00ACC1", "#3949AB",
         )
     private val ADDRESS = Regex("[0-9a-f]+")
 
@@ -75,7 +76,8 @@ object WardriveMap {
           window.teamLayer.clearLayers();
           people.forEach(function (p) {
             // A small white person in a coloured cap and T-shirt. The colour is one of ours, never theirs.
-            var svg = '<svg viewBox="0 0 32 40" width="32" height="40" stroke="#222" stroke-width="1.2" stroke-linejoin="round">' +
+            var edge = p.colour === "#212121" ? "#ddd" : "#222";
+            var svg = '<svg viewBox="0 0 32 40" width="32" height="40" stroke="' + edge + '" stroke-width="1.2" stroke-linejoin="round">' +
               '<path d="M11 29h10l-1 10h-3l-1-6-1 6h-3z" fill="#fff"/>' +
               '<circle cx="16" cy="10" r="6.5" fill="#fff"/>' +
               '<path d="M9.5 9c0-4.5 2.9-7 6.5-7s6.5 2.5 6.5 7h3v1.8h-16z" fill="' + p.colour + '"/>' +
