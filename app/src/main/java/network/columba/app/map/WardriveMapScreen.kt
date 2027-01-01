@@ -219,7 +219,8 @@ fun WardriveMapScreen(
                 Icon(if (state.isSharing) Ph.LocationOff else Ph.ShareLocation, contentDescription = null)
             },
             text = { Text(if (state.isSharing) "Stop sharing" else "Share location") },
-            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 32.dp),
+            // Under the page's sound button, clear of its filter box at the bottom.
+            modifier = Modifier.align(Alignment.TopEnd).padding(top = 176.dp, end = 12.dp),
         )
     }
 
