@@ -659,17 +659,19 @@ def rename(peer):
     # The dialog scrolls; with the keyboard gone the results may sit below its edge.
     if not phone.find(r"\d+ icons"):
         phone.swipe_up()
-    count = phone.wait(r"\d+ icons", 15)
-    edge = phone.wait("Search", 5)
-    assert count and edge, "no search results"
-    # The grid starts below the visible part of the dialog, so scroll to it first.
-    for _ in range(2):
+    assert phone.wait(r"\d+ icons", 15), "no search results"
+    # The grid starts below the visible part of the dialog, so scroll until a cell shows, and
+    # tap the cell itself: each one is a single icon-font glyph.
+    def cells():
+        return [n for n in phone.nodes() if len(n["label"]) == 1 and ord(n["label"]) >= 0xF0000]
+
+    for _ in range(3):
+        if cells():
+            break
         phone.adb("shell", "input", "swipe", "540", "1500", "540", "900", "600")
         time.sleep(1)
-        count = phone.find(r"\d+ icons") or count
-        if count["y"] < 1300:
-            break
-    phone.adb("shell", "input", "tap", str(edge["x"]), str(count["y"] + 100))
+    assert cells(), "no icon to pick"
+    phone.adb("shell", "input", "tap", str(cells()[0]["x"]), str(cells()[0]["y"]))
     time.sleep(1)
     phone.shot("pickicon")
     phone.tap("Save")

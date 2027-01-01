@@ -67,7 +67,7 @@ jobs:
           import base64, glob, io
           from PIL import Image
           for f in sorted(glob.glob("e2e-out/*.png")):
-              if not any(k in f for k in ("screen-", "shareduration", "groupmap", "chats", "picture", "adminform", "admin", "failed")): continue
+              if not any(k in f for k in ("screen-", "pickicon", "shareduration", "groupmap", "chats", "picture", "adminform", "admin", "failed")): continue
               im = Image.open(f).convert("RGB"); im.thumbnail((400, 900))
               b = io.BytesIO(); im.save(b, "JPEG", quality=60)
               name = f.split("/")[-1][:-4]
