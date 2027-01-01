@@ -1975,6 +1975,8 @@ fun ColumbaNavigation(
                                             lxstVersion = settingsState.lxstVersion,
                                         )
                                     }
+                                val mapChoiceViewModel: network.columba.app.map.MapChoiceViewModel = hiltViewModel()
+                                val mapChoice by mapChoiceViewModel.choice.collectAsState()
                                 SettingsScreen(
                                     state = SettingsContactsState(settingsState, settingsViewModel),
                                     systemInfo = systemInfo,
@@ -2033,6 +2035,8 @@ fun ColumbaNavigation(
                                     onSetMapSourceHttpEnabled = settingsViewModel::setMapSourceHttpEnabled,
                                     onSetMapSourceRmspEnabled = settingsViewModel::setMapSourceRmspEnabled,
                                     onSetMapMarkerDeclutterEnabled = settingsViewModel::setMapMarkerDeclutterEnabled,
+                                    standardMap = mapChoice?.standardChosen == true,
+                                    onStandardMapChange = mapChoiceViewModel::useStandardMap,
                                     onSetDefaultDeliveryMethod = settingsViewModel::setDefaultDeliveryMethod,
                                     onSetTryPropagationOnFail = settingsViewModel::setTryPropagationOnFail,
                                     onSetAutoSelectPropagationNode = settingsViewModel::setAutoSelectPropagationNode,

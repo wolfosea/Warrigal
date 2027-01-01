@@ -50,6 +50,8 @@ fun MapSourcesCard(
     onMarkerDeclutterEnabledChange: (Boolean) -> Unit = {},
     rmspServerCount: Int = 0,
     hasOfflineMaps: Boolean = false,
+    standardMap: Boolean = false,
+    onStandardMapChange: (Boolean) -> Unit = {},
 ) {
     // Allow disabling HTTP - the map screen now shows a helpful overlay when no sources enabled
     // This lets users intentionally disable HTTP for offline-only or privacy-conscious use
@@ -118,6 +120,15 @@ fun MapSourcesCard(
             fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.padding(top = 8.dp),
+        )
+
+        MapSourceToggle(
+            title = "Standard Columba map",
+            description =
+                "Off: the Map tab shows the Wardrive Reticulum map with your team on it. " +
+                    "It needs internet. On: Columba's own map, with offline maps.",
+            enabled = standardMap,
+            onEnabledChange = onStandardMapChange,
         )
 
         // Marker declutter toggle

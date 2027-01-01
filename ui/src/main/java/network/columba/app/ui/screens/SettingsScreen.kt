@@ -172,6 +172,8 @@ fun SettingsScreen(
     onSetMapSourceHttpEnabled: (Boolean) -> Unit,
     onSetMapSourceRmspEnabled: (Boolean) -> Unit,
     onSetMapMarkerDeclutterEnabled: (Boolean) -> Unit,
+    standardMap: Boolean = false,
+    onStandardMapChange: (Boolean) -> Unit = {},
     onSetDefaultDeliveryMethod: (String) -> Unit,
     onSetTryPropagationOnFail: (Boolean) -> Unit,
     onSetAutoSelectPropagationNode: (Boolean) -> Unit,
@@ -684,6 +686,8 @@ fun SettingsScreen(
                     onMarkerDeclutterEnabledChange = { onSetMapMarkerDeclutterEnabled(it) },
                     rmspServerCount = state.rmspServerCount,
                     hasOfflineMaps = state.hasOfflineMaps,
+                    standardMap = standardMap,
+                    onStandardMapChange = onStandardMapChange,
                 )
 
                 MessageDeliveryRetrievalCard(

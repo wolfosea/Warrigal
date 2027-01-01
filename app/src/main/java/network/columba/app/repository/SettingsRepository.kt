@@ -226,6 +226,7 @@ class SettingsRepository
             val MAP_SOURCE_RMSP_ENABLED = booleanPreferencesKey("map_source_rmsp_enabled")
             val MAP_MARKER_DECLUTTER_ENABLED = booleanPreferencesKey("map_marker_declutter_enabled")
             val MAP_STYLE_PREFERENCE = stringPreferencesKey("map_style_preference")
+            val STANDARD_MAP = booleanPreferencesKey("standard_map")
             val NOMADNET_RENDERING_MODE = stringPreferencesKey("nomadnet_rendering_mode")
             val NOMADNET_IMAGE_LOADING_MODE = stringPreferencesKey("nomadnet_image_loading_mode")
             val NOMADNET_LAST_NODE = stringPreferencesKey("nomadnet_last_node")
@@ -2880,6 +2881,19 @@ class SettingsRepository
         /**
          * Save whether marker decluttering is enabled on the map.
          */
+        /** True to show Columba's own map in place of the Wardrive Reticulum map. */
+        val standardMapFlow: Flow<Boolean> by lazy {
+            context.dataStore.data
+                .map { preferences -> preferences[PreferencesKeys.STANDARD_MAP] ?: false }
+                .distinctUntilChanged()
+        }
+
+        suspend fun setStandardMap(standard: Boolean) {
+            context.dataStore.edit { preferences ->
+                preferences[PreferencesKeys.STANDARD_MAP] = standard
+            }
+        }
+
         suspend fun saveMapMarkerDeclutterEnabled(enabled: Boolean) {
             context.dataStore.edit { preferences ->
                 preferences[PreferencesKeys.MAP_MARKER_DECLUTTER_ENABLED] = enabled
